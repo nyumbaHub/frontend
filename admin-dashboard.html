@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Command Center — NyumbaHub</title>
+<link rel="icon" href="static/Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--ad-navy:#081C3A;--ad-navy-light:#0F2A52;--ad-orange:#FF6B00;--ad-sidebar-w:264px;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--off-white);}
+.ad-app{display:flex;min-height:100vh;}
+
+/* ══════════ SIDEBAR ══════════ */
+.ad-sidebar{width:var(--ad-sidebar-w);background:var(--ad-navy);flex-shrink:0;position:fixed;top:0;bottom:0;left:0;z-index:200;display:flex;flex-direction:column;transition:transform .3s ease;}
+.ad-sidebar__logo{display:flex;align-items:center;gap:.6rem;padding:1.3rem 1.3rem 1rem;border-bottom:1px solid rgba(255,255,255,.08);}
+.ad-sidebar__logo img{height:42px;width:58px;object-fit:cover;object-position:center top;mix-blend-mode:screen;}
+.ad-sidebar__logo-text{font-size:.92rem;font-weight:900;color:#fff;}
+.ad-sidebar__logo-text em{font-style:normal;color:var(--ad-orange);}
+.ad-sidebar__logo-tag{font-size:.58rem;color:rgba(255,255,255,.4);letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin-top:1px;}
+.ad-sidebar__nav{flex:1;overflow-y:auto;padding:.8rem .7rem;}
+.ad-nav-group-label{font-size:.62rem;font-weight:800;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.08em;padding:.9rem .7rem .35rem;}
+.ad-nav-group-label:first-child{padding-top:.3rem;}
+.ad-nav-item{display:flex;align-items:center;gap:.7rem;padding:.58rem .8rem;border-radius:var(--radius-sm);color:rgba(255,255,255,.62);text-decoration:none;font-size:.78rem;font-weight:600;cursor:pointer;transition:var(--transition);margin-bottom:1px;border:none;background:none;width:100%;text-align:left;position:relative;}
+.ad-nav-item:hover{background:rgba(255,255,255,.06);color:#fff;}
+.ad-nav-item.active{background:rgba(255,107,0,.14);color:#fff;}
+.ad-nav-item.active i{color:var(--ad-orange);}
+.ad-nav-item i{width:16px;text-align:center;font-size:.82rem;flex-shrink:0;}
+.ad-nav-item__badge{margin-left:auto;background:var(--red);color:#fff;font-size:.6rem;font-weight:800;min-width:16px;height:16px;border-radius:100px;display:flex;align-items:center;justify-content:center;padding:0 4px;}
+.ad-sidebar__footer{padding:.8rem .7rem 1.1rem;}
+.ad-sidebar-close{display:none;position:absolute;top:1.1rem;right:1.1rem;background:none;border:none;color:#fff;font-size:1.05rem;cursor:pointer;}
+
+/* ══════════ MAIN ══════════ */
+.ad-main{flex:1;margin-left:var(--ad-sidebar-w);min-width:0;}
+.ad-topnav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--grey-100);padding:.8rem 1.5rem;display:flex;align-items:center;gap:.9rem;}
+.ad-sidebar-toggle{display:none;background:none;border:none;font-size:1.15rem;color:var(--ad-navy);cursor:pointer;}
+.ad-topnav__search{flex:1;max-width:400px;position:relative;}
+.ad-topnav__search i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--grey-500);font-size:.8rem;}
+.ad-topnav__search input{width:100%;height:40px;padding:0 1rem 0 2.2rem;border:1.5px solid var(--grey-200);border-radius:100px;font-size:.8rem;font-family:var(--font);outline:none;}
+.ad-health-pill{display:flex;align-items:center;gap:.4rem;padding:.4rem .85rem;border-radius:100px;font-size:.72rem;font-weight:700;flex-shrink:0;}
+.ad-health-pill--ok{background:rgba(22,163,74,.1);color:var(--green);}
+.ad-health-pill--warn{background:rgba(234,179,8,.14);color:#a16207;}
+.ad-health-pill--unknown{background:rgba(100,116,139,.1);color:#475569;}
+.ad-health-dot{width:7px;height:7px;border-radius:50%;background:currentColor;}
+.ad-topnav__actions{display:flex;align-items:center;gap:.5rem;margin-left:auto;flex-shrink:0;}
+.ad-topnav-icon-btn{position:relative;width:38px;height:38px;border-radius:50%;background:var(--off-white);border:none;color:var(--ad-navy);display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;transition:var(--transition);}
+.ad-topnav-icon-btn:hover{background:var(--grey-100);}
+.ad-topnav-badge{position:absolute;top:-2px;right:-2px;background:var(--ad-orange);color:#fff;font-size:.58rem;font-weight:800;min-width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 3px;}
+.ad-topnav-badge--critical{background:var(--red);}
+.ad-profile-wrap{position:relative;}
+.ad-profile-btn{display:flex;align-items:center;gap:.55rem;background:none;border:none;cursor:pointer;padding:.25rem .55rem .25rem .25rem;border-radius:100px;transition:var(--transition);}
+.ad-profile-btn:hover{background:var(--off-white);}
+.ad-profile-btn img{width:34px;height:34px;border-radius:50%;object-fit:cover;}
+.ad-profile-btn__meta{text-align:left;line-height:1.15;}
+.ad-profile-btn__name{font-size:.78rem;font-weight:700;color:var(--ad-navy);}
+.ad-profile-btn__role{font-size:.62rem;color:var(--text-muted);}
+.ad-profile-dropdown{display:none;position:absolute;top:50px;right:0;background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-lg);border:1px solid var(--grey-100);min-width:180px;overflow:hidden;z-index:150;}
+.ad-profile-dropdown.show{display:block;}
+.ad-profile-dropdown a,.ad-profile-dropdown button{display:flex;align-items:center;gap:.6rem;width:100%;padding:.72rem 1rem;font-size:.8rem;font-weight:600;color:var(--ad-navy);text-decoration:none;border:none;background:none;cursor:pointer;text-align:left;border-bottom:1px solid var(--grey-100);}
+.ad-profile-dropdown a:last-child,.ad-profile-dropdown button:last-child{border-bottom:none;color:var(--red);}
+
+.ad-content{padding:1.5rem;max-width:1500px;}
+.ad-panel{display:none;}
+.ad-panel.active{display:block;animation:adFade .3s ease;}
+@keyframes adFade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+/* HERO */
+.ad-hero{background:linear-gradient(135deg,var(--ad-navy) 0%,var(--ad-navy-light) 100%);border-radius:var(--radius-xl);padding:1.8rem 2rem;color:#fff;margin-bottom:1.4rem;position:relative;overflow:hidden;}
+.ad-hero::before{content:'';position:absolute;top:-40%;right:-6%;width:340px;height:340px;background:radial-gradient(circle,rgba(255,107,0,.16) 0%,transparent 65%);pointer-events:none;}
+.ad-hero__inner{position:relative;z-index:1;}
+.ad-hero__eyebrow{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.4rem;}
+.ad-hero h1{font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:900;margin-bottom:.3rem;}
+.ad-hero p{font-size:.84rem;color:rgba(255,255,255,.7);margin-bottom:1.1rem;}
+.ad-hero__stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;}
+@media(max-width:1100px){.ad-hero__stats{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:640px){.ad-hero__stats{grid-template-columns:repeat(2,1fr);}}
+.ad-hero__stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-md);padding:.8rem .9rem;}
+.ad-hero__stat-label{font-size:.62rem;color:rgba(255,255,255,.55);font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
+.ad-hero__stat-val{font-size:1.2rem;font-weight:900;margin-top:.2rem;}
+
+/* PRIORITY / ATTENTION */
+.ad-priority-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.4rem;}
+@media(max-width:1100px){.ad-priority-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.ad-priority-grid{grid-template-columns:1fr;}}
+.ad-priority-card{border-radius:var(--radius-lg);padding:1.1rem 1.2rem;border:1.5px solid;}
+.ad-priority-card--critical{background:rgba(220,38,38,.05);border-color:rgba(220,38,38,.25);}
+.ad-priority-card--high{background:rgba(255,107,0,.05);border-color:rgba(255,107,0,.25);}
+.ad-priority-card--attention{background:rgba(234,179,8,.06);border-color:rgba(234,179,8,.25);}
+.ad-priority-card--normal{background:rgba(22,163,74,.05);border-color:rgba(22,163,74,.2);}
+.ad-priority-card__head{display:flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:800;margin-bottom:.7rem;}
+.ad-priority-card--critical .ad-priority-card__head{color:var(--red);}
+.ad-priority-card--high .ad-priority-card__head{color:var(--ad-orange);}
+.ad-priority-card--attention .ad-priority-card__head{color:#a16207;}
+.ad-priority-card--normal .ad-priority-card__head{color:var(--green);}
+.ad-priority-list{list-style:none;padding:0;margin:0;font-size:.76rem;color:var(--text-dark);}
+.ad-priority-list li{padding:.35rem 0;display:flex;justify-content:space-between;gap:.5rem;}
+.ad-priority-list li span:last-child{font-weight:800;color:var(--ad-navy);flex-shrink:0;}
+.ad-priority-empty{font-size:.74rem;color:var(--grey-500);font-style:italic;}
+
+/* KPI CARDS */
+.ad-kpi-section-title{font-size:.8rem;font-weight:800;color:var(--ad-navy);text-transform:uppercase;letter-spacing:.04em;margin:1.3rem 0 .8rem;display:flex;align-items:center;gap:.5rem;}
+.ad-kpi-section-title i{color:var(--ad-orange);}
+.ad-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;}
+@media(max-width:1100px){.ad-kpi-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.ad-kpi-grid{grid-template-columns:1fr;}}
+.ad-kpi-card{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--grey-100);padding:1.05rem 1.2rem;box-shadow:var(--shadow-xs);}
+.ad-kpi-card__label{font-size:.66rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;justify-content:space-between;}
+.ad-kpi-card__label i{color:var(--ad-orange);}
+.ad-kpi-card__val{font-size:1.45rem;font-weight:900;color:var(--ad-navy);margin-top:.25rem;}
+.ad-kpi-card__trend{font-size:.7rem;font-weight:700;color:var(--green);margin-top:.25rem;}
+.ad-kpi-card__trend.neg{color:var(--red);}
+
+/* GENERIC CARD */
+.ad-card{background:#fff;border-radius:var(--radius-xl);border:1px solid var(--grey-100);box-shadow:var(--shadow-xs);padding:1.4rem 1.5rem;margin-bottom:1.3rem;}
+.ad-card__head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.1rem;flex-wrap:wrap;}
+.ad-card__title{font-size:.96rem;font-weight:800;color:var(--ad-navy);display:flex;align-items:center;gap:.5rem;}
+.ad-card__title i{color:var(--ad-orange);}
+.ad-card__link{font-size:.76rem;font-weight:700;color:var(--ad-navy);text-decoration:none;background:none;border:none;cursor:pointer;font-family:var(--font);}
+.ad-card__link:hover{text-decoration:underline;}
+
+.ad-not-connected{display:flex;gap:.7rem;align-items:flex-start;background:rgba(37,99,235,.05);border:1.5px dashed rgba(37,99,235,.3);border-radius:var(--radius-md);padding:.8rem 1rem;margin-bottom:1.1rem;}
+.ad-not-connected i{color:#2563EB;font-size:.95rem;margin-top:2px;flex-shrink:0;}
+.ad-not-connected p{font-size:.76rem;color:var(--text-dark);line-height:1.55;margin:0;}
+.ad-not-connected strong{color:#2563EB;}
+
+.ad-range-tabs{display:flex;gap:.4rem;flex-wrap:wrap;}
+.ad-range-tab{padding:.35rem .8rem;border-radius:100px;border:1.5px solid var(--grey-200);background:#fff;font-size:.7rem;font-weight:700;color:var(--text-muted);cursor:pointer;transition:var(--transition);}
+.ad-range-tab.active{background:var(--ad-navy);border-color:var(--ad-navy);color:#fff;}
+
+.ad-2col{display:grid;grid-template-columns:2fr 1fr;gap:1.1rem;}
+@media(max-width:980px){.ad-2col{grid-template-columns:1fr;}}
+.ad-3col{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+@media(max-width:980px){.ad-3col{grid-template-columns:1fr;}}
+.ad-4col{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;}
+@media(max-width:900px){.ad-4col{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:520px){.ad-4col{grid-template-columns:1fr;}}
+
+.ad-chart-wrap{position:relative;height:250px;}
+.ad-chart-wrap--sm{height:190px;}
+
+/* TABLE / LIST TOOLBAR */
+.ad-toolbar{display:flex;gap:.5rem;margin-bottom:1.1rem;flex-wrap:wrap;justify-content:space-between;}
+.ad-chip-row{display:flex;gap:.45rem;flex-wrap:wrap;overflow-x:auto;}
+.ad-chip{padding:.4rem .85rem;border-radius:100px;border:1.5px solid var(--grey-200);background:#fff;font-size:.72rem;font-weight:700;color:var(--text-muted);cursor:pointer;transition:var(--transition);flex-shrink:0;}
+.ad-chip.active{background:var(--ad-navy);border-color:var(--ad-navy);color:#fff;}
+
+/* DATA TABLE (responsive → cards on mobile) */
+.ad-table-wrap{overflow-x:auto;}
+.ad-table{width:100%;border-collapse:collapse;font-size:.8rem;}
+.ad-table th{text-align:left;padding:.65rem .6rem;font-size:.64rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;border-bottom:1.5px solid var(--grey-100);white-space:nowrap;}
+.ad-table td{padding:.7rem .6rem;border-bottom:1px solid var(--grey-100);color:var(--text-dark);white-space:nowrap;}
+.ad-table tr:last-child td{border-bottom:none;}
+.ad-cell-user{display:flex;align-items:center;gap:.55rem;}
+.ad-cell-user img{width:30px;height:30px;border-radius:50%;object-fit:cover;}
+.ad-badge{font-size:.62rem;font-weight:800;padding:.2rem .6rem;border-radius:100px;text-transform:capitalize;display:inline-block;}
+.ad-badge--active,.ad-badge--verified,.ad-badge--paid,.ad-badge--resolved,.ad-badge--operational,.ad-badge--low{background:rgba(22,163,74,.12);color:var(--green);}
+.ad-badge--pending,.ad-badge--investigating,.ad-badge--degraded,.ad-badge--medium{background:rgba(234,179,8,.14);color:#a16207;}
+.ad-badge--suspended,.ad-badge--rejected,.ad-badge--critical,.ad-badge--dismissed,.ad-badge--failed{background:rgba(220,38,38,.1);color:var(--red);}
+.ad-badge--flagged,.ad-badge--suspicious,.ad-badge--escalated,.ad-badge--high{background:rgba(255,107,0,.12);color:var(--ad-orange);}
+.ad-badge--restricted,.ad-badge--warning{background:rgba(100,116,139,.12);color:#475569;}
+.ad-table-actions{display:flex;gap:.35rem;}
+.ad-icon-action{width:28px;height:28px;border-radius:var(--radius-sm);border:1.5px solid var(--grey-200);background:#fff;color:var(--ad-navy);display:flex;align-items:center;justify-content:center;font-size:.7rem;cursor:pointer;transition:var(--transition);}
+.ad-icon-action:hover{border-color:var(--ad-navy);background:var(--off-white);}
+.ad-icon-action--danger{color:var(--red);border-color:rgba(220,38,38,.25);}
+
+/* AI VERIFICATION / RISK CARDS */
+.ad-ai-case{border:1.5px solid var(--grey-100);border-radius:var(--radius-lg);padding:1rem 1.1rem;margin-bottom:.8rem;}
+.ad-ai-case:last-child{margin-bottom:0;}
+.ad-ai-case__head{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;margin-bottom:.6rem;flex-wrap:wrap;}
+.ad-ai-case__title{font-size:.84rem;font-weight:800;color:var(--ad-navy);}
+.ad-ai-case__sub{font-size:.72rem;color:var(--text-muted);}
+.ad-risk-badge{font-size:.64rem;font-weight:800;padding:.22rem .65rem;border-radius:100px;white-space:nowrap;}
+.ad-risk-badge--low{background:rgba(22,163,74,.12);color:var(--green);}
+.ad-risk-badge--medium{background:rgba(234,179,8,.14);color:#a16207;}
+.ad-risk-badge--high{background:rgba(255,107,0,.12);color:var(--ad-orange);}
+.ad-risk-badge--critical{background:rgba(220,38,38,.12);color:var(--red);}
+.ad-ai-case__meta{display:flex;gap:1rem;font-size:.72rem;color:var(--text-muted);margin-bottom:.6rem;flex-wrap:wrap;}
+.ad-ai-case__meta strong{color:var(--ad-navy);}
+.ad-ai-case__reasons{font-size:.74rem;color:var(--text-dark);background:var(--off-white);border-radius:var(--radius-sm);padding:.6rem .8rem;margin-bottom:.7rem;}
+.ad-ai-case__btns{display:flex;gap:.5rem;flex-wrap:wrap;}
+.ad-ai-btn{padding:.4rem .85rem;border-radius:var(--radius-sm);border:1.5px solid var(--grey-200);background:#fff;font-size:.72rem;font-weight:700;color:var(--ad-navy);cursor:pointer;transition:var(--transition);}
+.ad-ai-btn:hover{border-color:var(--ad-navy);}
+.ad-ai-btn--approve{background:var(--green);border-color:var(--green);color:#fff;}
+.ad-ai-btn--reject{color:var(--red);border-color:rgba(220,38,38,.3);}
+.ad-ai-btn--escalate{background:var(--ad-orange);border-color:var(--ad-orange);color:#fff;}
+
+/* AUTOMATION TOGGLES */
+.ad-automation-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;}
+@media(max-width:760px){.ad-automation-grid{grid-template-columns:1fr;}}
+.ad-automation-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 1rem;background:var(--off-white);border-radius:var(--radius-md);}
+.ad-automation-row__label{font-size:.8rem;font-weight:700;color:var(--ad-navy);}
+.ad-automation-row__desc{font-size:.68rem;color:var(--text-muted);margin-top:.15rem;}
+.ad-toggle{position:relative;width:44px;height:24px;flex-shrink:0;}
+.ad-toggle input{opacity:0;width:0;height:0;}
+.ad-toggle-slider{position:absolute;inset:0;background:var(--grey-300);border-radius:100px;cursor:pointer;transition:.25s;}
+.ad-toggle-slider::before{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.25s;}
+.ad-toggle input:checked + .ad-toggle-slider{background:var(--green);}
+.ad-toggle input:checked + .ad-toggle-slider::before{transform:translateX(20px);}
+
+.ad-perm-level-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;}
+@media(max-width:900px){.ad-perm-level-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.ad-perm-level-grid{grid-template-columns:1fr;}}
+.ad-perm-level{border:1.5px solid var(--grey-200);border-radius:var(--radius-lg);padding:1rem;cursor:pointer;transition:var(--transition);}
+.ad-perm-level.selected{border-color:var(--ad-orange);background:rgba(255,107,0,.04);}
+.ad-perm-level__num{font-size:.66rem;font-weight:800;color:var(--ad-orange);text-transform:uppercase;}
+.ad-perm-level__title{font-size:.82rem;font-weight:800;color:var(--ad-navy);margin:.2rem 0 .3rem;}
+.ad-perm-level__desc{font-size:.7rem;color:var(--text-muted);line-height:1.5;}
+
+/* AI ASSISTANT CHAT */
+.ad-assistant-log{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:.8rem;margin-bottom:1rem;padding-right:.3rem;}
+.ad-assistant-msg{max-width:80%;padding:.7rem .9rem;border-radius:var(--radius-md);font-size:.8rem;line-height:1.55;}
+.ad-assistant-msg--user{align-self:flex-end;background:var(--ad-navy);color:#fff;border-bottom-right-radius:2px;}
+.ad-assistant-msg--ai{align-self:flex-start;background:var(--off-white);color:var(--text-dark);border-bottom-left-radius:2px;}
+.ad-assistant-input-row{display:flex;gap:.6rem;}
+.ad-assistant-input-row input{flex:1;height:44px;padding:0 1rem;border:1.5px solid var(--grey-200);border-radius:100px;font-size:.82rem;font-family:var(--font);outline:none;}
+.ad-assistant-suggestions{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;}
+.ad-assistant-suggestion{padding:.4rem .85rem;border-radius:100px;border:1.5px solid var(--grey-200);background:#fff;font-size:.72rem;font-weight:600;color:var(--ad-navy);cursor:pointer;transition:var(--transition);}
+.ad-assistant-suggestion:hover{border-color:var(--ad-navy);}
+
+/* ACTIVITY FEED */
+.ad-activity-item{display:flex;gap:.75rem;padding:.75rem 0;border-bottom:1px solid var(--grey-100);}
+.ad-activity-item:last-child{border-bottom:none;}
+.ad-activity-icon{width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ad-activity-icon i{font-size:.76rem;}
+.ad-activity-icon--critical{background:rgba(220,38,38,.1);}
+.ad-activity-icon--critical i{color:var(--red);}
+.ad-activity-icon--high{background:rgba(255,107,0,.1);}
+.ad-activity-icon--high i{color:var(--ad-orange);}
+.ad-activity-icon--normal i{color:var(--ad-navy);}
+.ad-activity-text{font-size:.78rem;color:var(--text-dark);}
+.ad-activity-meta{font-size:.66rem;color:var(--grey-500);margin-top:.1rem;}
+
+/* SYSTEM HEALTH CARDS */
+.ad-health-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;}
+@media(max-width:900px){.ad-health-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:520px){.ad-health-grid{grid-template-columns:1fr;}}
+.ad-health-card{border:1.5px solid var(--grey-100);border-radius:var(--radius-lg);padding:1rem 1.1rem;}
+.ad-health-card__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
+.ad-health-card__title{font-size:.78rem;font-weight:700;color:var(--ad-navy);}
+.ad-health-card__val{font-size:1.05rem;font-weight:800;color:var(--ad-navy);}
+
+/* AUDIT LOG */
+.ad-audit-item{padding:.8rem 0;border-bottom:1px solid var(--grey-100);font-size:.78rem;}
+.ad-audit-item:last-child{border-bottom:none;}
+.ad-audit-item__top{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;}
+.ad-audit-item__action{font-weight:700;color:var(--ad-navy);}
+.ad-audit-item__time{color:var(--grey-500);font-size:.7rem;flex-shrink:0;}
+.ad-audit-item__detail{color:var(--text-muted);margin-top:.2rem;}
+
+/* SETTINGS FORMS */
+.ad-settings-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:.9rem;}
+@media(max-width:600px){.ad-settings-row{grid-template-columns:1fr;}}
+.ad-settings-group label{display:block;font-size:.7rem;font-weight:700;color:var(--ad-navy);text-transform:uppercase;letter-spacing:.03em;margin-bottom:.3rem;}
+.ad-settings-group input,.ad-settings-group select{width:100%;height:42px;padding:0 .8rem;border:1.5px solid var(--grey-200);border-radius:var(--radius-md);font-size:.82rem;font-family:var(--font);outline:none;}
+.ad-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.3rem;border-radius:100px;font-size:.8rem;font-weight:700;cursor:pointer;border:none;text-decoration:none;transition:all .25s ease;font-family:var(--font);}
+.ad-btn-primary{background:var(--ad-navy);color:#fff;}
+.ad-btn-primary:hover{background:var(--ad-navy-light);}
+.ad-btn-outline{background:#fff;border:1.5px solid var(--grey-200);color:var(--ad-navy);}
+.ad-btn-outline:hover{border-color:var(--ad-navy);}
+.ad-btn-sm{padding:.5rem 1rem;font-size:.74rem;}
+
+.ad-empty-state{text-align:center;padding:2.2rem 1rem;color:var(--text-muted);}
+.ad-empty-state i{font-size:1.8rem;color:var(--grey-300);display:block;margin-bottom:.6rem;}
+.ad-empty-state p{font-size:.82rem;margin:0;}
+
+/* QUICK ACTIONS */
+.ad-qa-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem;}
+@media(max-width:900px){.ad-qa-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:560px){.ad-qa-grid{grid-template-columns:repeat(2,1fr);}}
+.ad-qa-item{display:flex;flex-direction:column;align-items:center;gap:.45rem;padding:.9rem .4rem;border-radius:var(--radius-lg);border:1.5px solid var(--grey-100);text-decoration:none;text-align:center;cursor:pointer;transition:var(--transition);background:#fff;}
+.ad-qa-item:hover{border-color:var(--ad-navy);background:var(--off-white);}
+.ad-qa-item i{color:var(--ad-navy);font-size:1rem;}
+.ad-qa-item span{font-size:.68rem;font-weight:700;color:var(--ad-navy);}
+
+/* MOBILE BOTTOM NAV */
+.ad-bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--grey-100);box-shadow:0 -4px 16px rgba(8,28,58,.08);z-index:150;padding:.5rem 0;}
+.ad-bottom-nav__inner{display:grid;grid-template-columns:repeat(5,1fr);}
+.ad-bottom-nav-item{display:flex;flex-direction:column;align-items:center;gap:.2rem;background:none;border:none;color:var(--text-muted);font-size:.58rem;font-weight:700;cursor:pointer;padding:.3rem;}
+.ad-bottom-nav-item.active{color:var(--ad-navy);}
+.ad-bottom-nav-item i{font-size:.95rem;}
+
+@media(max-width:960px){
+  .ad-sidebar{transform:translateX(-100%);box-shadow:var(--shadow-2xl);}
+  .ad-sidebar.open{transform:translateX(0);}
+  .ad-sidebar-close{display:block;}
+  .ad-main{margin-left:0;}
+  .ad-sidebar-toggle{display:block;}
+  .ad-bottom-nav{display:block;}
+  .ad-content{padding-bottom:5.5rem;}
+  .ad-topnav__search{display:none;}
+}
+.ad-fade{opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease;}
+.ad-fade.visible{opacity:1;transform:none;}
+</style>
+  <link rel="stylesheet" href="dashboard-reference.css">
+</head>
+<body data-dashboard-role="admin">
+
+<div class="ad-app">
+
+  <!-- ══════════ SIDEBAR ══════════ -->
+  <aside class="ad-sidebar" id="adSidebar">
+    <button class="ad-sidebar-close" id="adSidebarClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    <div class="ad-sidebar__logo">
+      <img src="static/Logo-Mark.png" alt="NyumbaHub" onerror="this.style.display='none';">
+      <div><div class="ad-sidebar__logo-text">nyumba<em>Hub</em></div><div class="ad-sidebar__logo-tag">Find. Connect. Live.</div></div>
+    </div>
+    <nav class="ad-sidebar__nav" aria-label="Admin dashboard navigation" id="adSidebarNav">
+
+      <div class="ad-nav-group-label">Overview</div>
+      <button class="ad-nav-item active" data-panel="dashboard"><i class="fa-solid fa-gauge-high"></i> Dashboard</button>
+      <button class="ad-nav-item" data-panel="live-activity"><i class="fa-solid fa-bolt"></i> Live Overview</button>
+      <button class="ad-nav-item" data-panel="analytics"><i class="fa-solid fa-chart-line"></i> Platform Analytics</button>
+
+      <div class="ad-nav-group-label">Users</div>
+      <button class="ad-nav-item" data-panel="users" data-user-filter="all"><i class="fa-solid fa-users"></i> All Users</button>
+      <button class="ad-nav-item" data-panel="users" data-user-filter="tenant"><i class="fa-solid fa-house"></i> Tenants</button>
+      <button class="ad-nav-item" data-panel="users" data-user-filter="airbnb_guest"><i class="fa-solid fa-bed"></i> Airbnb Guests</button>
+      <button class="ad-nav-item" data-panel="users" data-user-filter="commercial_seeker"><i class="fa-solid fa-building"></i> Commercial Seekers</button>
+      <button class="ad-nav-item" data-panel="users" data-user-filter="property_buyer"><i class="fa-solid fa-house-flag"></i> Property Buyers</button>
+      <button class="ad-nav-item" data-panel="users" data-user-filter="landlord"><i class="fa-solid fa-key"></i> Landlords</button>
+      <button class="ad-nav-item" data-panel="users" data-user-filter="agent"><i class="fa-solid fa-briefcase"></i> Real Estate Agents</button>
+      <button class="ad-nav-item" data-panel="users" data-user-filter="airbnb_host"><i class="fa-solid fa-umbrella-beach"></i> Airbnb Hosts</button>
+      <button class="ad-nav-item" data-panel="users" data-user-filter="suspended"><i class="fa-solid fa-ban"></i> Suspended Users</button>
+      <button class="ad-nav-item" data-panel="ai-user-verification"><i class="fa-solid fa-user-shield"></i> Verification Queue <span class="ad-nav-item__badge" id="navBadgeUserVerify">3</span></button>
+
+      <div class="ad-nav-group-label">Properties</div>
+      <button class="ad-nav-item" data-panel="properties" data-prop-filter="all"><i class="fa-solid fa-list"></i> All Properties</button>
+      <button class="ad-nav-item" data-panel="ai-property-verification"><i class="fa-solid fa-shield-halved"></i> Pending Verification <span class="ad-nav-item__badge" id="navBadgePropVerify">4</span></button>
+      <button class="ad-nav-item" data-panel="properties" data-prop-filter="verified"><i class="fa-solid fa-circle-check"></i> Verified Properties</button>
+      <button class="ad-nav-item" data-panel="properties" data-prop-filter="rejected"><i class="fa-solid fa-circle-xmark"></i> Rejected Properties</button>
+      <button class="ad-nav-item" data-panel="reports"><i class="fa-solid fa-flag"></i> Reported Properties <span class="ad-nav-item__badge" id="navBadgeReports">2</span></button>
+      <button class="ad-nav-item" data-panel="properties" data-prop-filter="featured"><i class="fa-solid fa-star"></i> Featured Properties</button>
+      <button class="ad-nav-item" data-panel="properties" data-prop-filter="sold"><i class="fa-solid fa-house-circle-check"></i> Sold Properties</button>
+      <button class="ad-nav-item" data-panel="properties" data-prop-filter="rented"><i class="fa-solid fa-house-user"></i> Rented Properties</button>
+      <button class="ad-nav-item" data-panel="properties" data-prop-filter="airbnb"><i class="fa-solid fa-umbrella-beach"></i> Airbnb Properties</button>
+      <button class="ad-nav-item" data-panel="properties" data-prop-filter="commercial"><i class="fa-solid fa-building"></i> Commercial Properties</button>
+      <button class="ad-nav-item" data-panel="properties" data-prop-filter="land"><i class="fa-solid fa-mountain-sun"></i> Land Listings</button>
+
+      <div class="ad-nav-group-label">Transactions</div>
+      <button class="ad-nav-item" data-panel="payments"><i class="fa-solid fa-money-bill-wave"></i> Payments</button>
+      <button class="ad-nav-item" data-panel="listing-payments"><i class="fa-solid fa-receipt"></i> Listing Payments</button>
+      <button class="ad-nav-item" data-panel="bookings"><i class="fa-regular fa-calendar-check"></i> Bookings</button>
+      <button class="ad-nav-item" data-panel="revenue"><i class="fa-solid fa-sack-dollar"></i> Revenue</button>
+
+      <div class="ad-nav-group-label">Communication</div>
+      <a href="messages.html" class="ad-nav-item"><i class="fa-regular fa-envelope"></i> Messages</a>
+      <a href="notifications.html" class="ad-nav-item"><i class="fa-regular fa-bell"></i> Notifications</a>
+      <button class="ad-nav-item" data-panel="support"><i class="fa-solid fa-headset"></i> Support Tickets</button>
+      <button class="ad-nav-item" data-panel="reports"><i class="fa-solid fa-triangle-exclamation"></i> Reports</button>
+
+      <div class="ad-nav-group-label">AI Control Center</div>
+      <button class="ad-nav-item" data-panel="ai-overview"><i class="fa-solid fa-robot"></i> AI Overview</button>
+      <button class="ad-nav-item" data-panel="ai-user-verification"><i class="fa-solid fa-user-shield"></i> AI User Verification</button>
+      <button class="ad-nav-item" data-panel="ai-property-verification"><i class="fa-solid fa-house-circle-exclamation"></i> AI Property Verification</button>
+      <button class="ad-nav-item" data-panel="ai-fraud"><i class="fa-solid fa-user-secret"></i> AI Fraud Detection</button>
+      <button class="ad-nav-item" data-panel="ai-duplicate"><i class="fa-solid fa-clone"></i> AI Duplicate Detection</button>
+      <button class="ad-nav-item" data-panel="ai-automation"><i class="fa-solid fa-sliders"></i> AI Automation Rules</button>
+      <button class="ad-nav-item" data-panel="ai-assistant"><i class="fa-solid fa-comment-dots"></i> AI Assistant</button>
+      <button class="ad-nav-item" data-panel="ai-activity-log"><i class="fa-regular fa-clock"></i> AI Activity Log</button>
+
+      <div class="ad-nav-group-label">Security</div>
+      <button class="ad-nav-item" data-panel="security"><i class="fa-solid fa-shield-halved"></i> Security Center <span class="ad-nav-item__badge" id="navBadgeSecurity">1</span></button>
+      <button class="ad-nav-item" data-panel="security" data-sec-filter="logins"><i class="fa-solid fa-right-to-bracket"></i> Login Attempts</button>
+      <button class="ad-nav-item" data-panel="security" data-sec-filter="blocked"><i class="fa-solid fa-ban"></i> Blocked Users / IPs</button>
+
+      <div class="ad-nav-group-label">Platform</div>
+      <button class="ad-nav-item" data-panel="system-health"><i class="fa-solid fa-server"></i> System Health</button>
+      <button class="ad-nav-item" data-panel="audit-log"><i class="fa-solid fa-file-shield"></i> Audit Logs</button>
+
+      <div class="ad-nav-group-label">Settings</div>
+      <a href="admin-agreements.html" class="ad-nav-item"><i class="fa-solid fa-file-signature"></i> Agreements &amp; Acceptances</a>
+      <a href="profile.html" class="ad-nav-item"><i class="fa-regular fa-user"></i> Admin Profile</a>
+      <button class="ad-nav-item" data-panel="settings"><i class="fa-solid fa-gear"></i> Platform Settings</button>
+      <a href="help.html" class="ad-nav-item"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
+    </nav>
+    <div class="ad-sidebar__footer">
+      <button class="ad-nav-item" id="logoutBtn" style="color:#fca5a5;"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </aside>
+
+  <!-- ══════════ MAIN ══════════ -->
+  <div class="ad-main">
+    <header class="ad-topnav">
+      <button class="ad-sidebar-toggle" id="adSidebarToggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="ad-topnav__search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search users, properties, transactions…" id="globalSearchInput" aria-label="Global admin search">
+      </div>
+      <div class="ad-health-pill ad-health-pill--unknown" id="systemHealthPill"><span class="ad-health-dot"></span> Checking…</div>
+      <div class="ad-topnav__actions">
+        <a href="messages.html" class="ad-topnav-icon-btn" aria-label="Messages"><i class="fa-regular fa-envelope"></i></a>
+        <a href="notifications.html" class="ad-topnav-icon-btn" aria-label="Notifications"><span class="ad-topnav-badge" id="notifBadgeTop">6</span><i class="fa-regular fa-bell"></i></a>
+        <button type="button" class="ad-topnav-icon-btn" id="securityAlertBtn" aria-label="Security alerts"><span class="ad-topnav-badge ad-topnav-badge--critical" id="secAlertBadge">1</span><i class="fa-solid fa-shield-halved"></i></button>
+        <div class="ad-profile-wrap">
+          <button class="ad-profile-btn" id="adProfileBtn">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=100&q=80" alt="Admin">
+            <div class="ad-profile-btn__meta"><div class="ad-profile-btn__name" id="adminNameTop">Admin</div><div class="ad-profile-btn__role" id="adminRoleTop">Super Admin</div></div>
+            <i class="fa-solid fa-chevron-down" style="font-size:.65rem;color:var(--text-muted);"></i>
+          </button>
+          <div class="ad-profile-dropdown" id="adProfileDropdown">
+            <a href="profile.html"><i class="fa-regular fa-user"></i> Admin Profile</a>
+            <button type="button" data-goto="settings"><i class="fa-solid fa-gear"></i> Platform Settings</button>
+            <a href="help.html"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
+            <button id="dropdownLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="ad-content">
+
+      <!-- ══════════════════════════════════════════
+           PANEL: DASHBOARD (command center overview)
+      ══════════════════════════════════════════ -->
+      <div class="ad-panel active" data-view="dashboard">
+
+        <div class="ad-hero ad-fade">
+          <div class="ad-hero__inner">
+            <div class="ad-hero__eyebrow">NyumbaHub Admin Command Center</div>
+            <h1 id="welcomeGreeting">Good evening, Admin.</h1>
+            <p>A real-time view of platform health, activity, and what needs your attention.</p>
+            <div class="ad-hero__stats">
+              <div class="ad-hero__stat"><div class="ad-hero__stat-label">Users Online</div><div class="ad-hero__stat-val" data-count="142">0</div></div>
+              <div class="ad-hero__stat"><div class="ad-hero__stat-label">New Today</div><div class="ad-hero__stat-val" data-count="38">0</div></div>
+              <div class="ad-hero__stat"><div class="ad-hero__stat-label">Listings Today</div><div class="ad-hero__stat-val" data-count="12">0</div></div>
+              <div class="ad-hero__stat"><div class="ad-hero__stat-label">Revenue Today</div><div class="ad-hero__stat-val" id="heroRevenueToday">—</div></div>
+              <div class="ad-hero__stat"><div class="ad-hero__stat-label">Alerts</div><div class="ad-hero__stat-val" data-count="4">0</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ad-kpi-section-title"><i class="fa-solid fa-triangle-exclamation"></i> What Needs Your Attention</div>
+        <div class="ad-priority-grid" id="priorityGrid"></div>
+
+        <div class="ad-card ad-fade">
+          <div class="ad-card__head"><div class="ad-card__title"><i class="fa-solid fa-bolt"></i> Quick Actions</div></div>
+          <div class="ad-qa-grid">
+            <button type="button" class="ad-qa-item" data-goto="ai-user-verification"><i class="fa-solid fa-user-shield"></i><span>Verify Users</span></button>
+            <button type="button" class="ad-qa-item" data-goto="ai-property-verification"><i class="fa-solid fa-house-circle-exclamation"></i><span>Verify Properties</span></button>
+            <button type="button" class="ad-qa-item" data-goto="reports"><i class="fa-solid fa-flag"></i><span>Review Reports</span></button>
+            <button type="button" class="ad-qa-item" data-goto="ai-fraud"><i class="fa-solid fa-user-secret"></i><span>Fraud Alerts</span></button>
+            <button type="button" class="ad-qa-item" data-goto="payments"><i class="fa-solid fa-money-bill-wave"></i><span>Review Payments</span></button>
+            <button type="button" class="ad-qa-item" data-goto="security"><i class="fa-solid fa-shield-halved"></i><span>Security Alerts</span></button>
+            <button type="button" class="ad-qa-item" data-goto="users"><i class="fa-solid fa-users"></i><span>Manage Users</span></button>
+            <button type="button" class="ad-qa-item" data-goto="properties"><i class="fa-solid fa-list"></i><span>Manage Properties</span></button>
+            <button type="button" class="ad-qa-item" data-goto="analytics"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></button>
+            <button type="button" class="ad-qa-item" data-goto="ai-assistant"><i class="fa-solid fa-comment-dots"></i><span>AI Assistant</span></button>
+          </div>
+        </div>
+
+        <div class="ad-kpi-section-title"><i class="fa-solid fa-users"></i> Users</div>
+        <div class="ad-kpi-grid">
+          <div class="ad-kpi-card ad-fade"><div class="ad-kpi-card__label">Total Users <i class="fa-solid fa-users"></i></div><div class="ad-kpi-card__val" data-count="4820">0</div><div class="ad-kpi-card__trend">+38 today</div></div>
+          <div class="ad-kpi-card ad-fade"><div class="ad-kpi-card__label">Active Users <i class="fa-solid fa-user-check"></i></div><div class="ad-kpi-card__val" data-count="3110">0</div><div class="ad-kpi-card__trend">64.5% of total</div></div>
+          <div class="ad-kpi-card ad-fade"><div class="ad-kpi-card__label">Pending Verification <i class="fa-solid fa-hourglass-half"></i></div><div class="ad-kpi-card__val" data-count="26">0</div><div class="ad-kpi-card__trend neg">3 waiting 48h+</div></div>
+          <div class="ad-kpi-card ad-fade"><div class="ad-kpi-card__label">Suspended <i class="fa-solid fa-ban"></i></div><div class="ad-kpi-card__val" data-count="9">0</div><div class="ad-kpi-card__trend neg">+2 this week</div></div>
+        </div>
+
+        <div class="ad-kpi-section-title"><i class="fa-solid fa-house"></i> Properties</div>
+        <div class="ad-kpi-grid">
+          <div class="ad-kpi-card ad-fade"><div class="ad-kpi-card__label">Total Properties <i class="fa-solid fa-list"></i></div><div class="ad-kpi-card__val" data-count="1284">0</div><div class="ad-kpi-card__trend">+12 today</div></div>
+          <div class="ad-kpi-card ad-fade"><div class="ad-kpi-card__label">Pending Verification <i class="fa-solid fa-shield-halved"></i></div><div class="ad-kpi-card__val" data-count="4">0</div><div class="ad-kpi-card__trend neg">Review needed</div></div>
+          <div class="ad-kpi-card ad-fade"><div class="ad-kpi-card__label">Reported Listings <i class="fa-solid fa-flag"></i></div><div class="ad-kpi-card__val" data-count="2">0</div><div class="ad-kpi-card__trend neg">Review needed</div></div>
+          <div class="ad-kpi-card ad-fade"><div class="ad-kpi-card__label">Sold / Rented (This Month) <i class="fa-solid fa-house-circle-check"></i></div><div class="ad-kpi-card__val" data-count="34">0</div><div class="ad-kpi-card__trend">+6 vs last month</div></div>
+        </div>
+
+        <div class="ad-kpi-section-title"><i class="fa-solid fa-money-bill-wave"></i> Transactions</div>
+        <div class="ad-kpi-grid">
+          <div class="ad-kpi-card ad-fade"><div class="ad-kpi-card__label">Payments Today <i class="fa-solid fa-receipt"></i></div><div class="ad-kpi-card__val" data-count="61">0</div><div class="ad-kpi-card__trend">+9 vs yesterday</div></div>
+          <div class="ad-kpi-card ad-fade"><div class="ad-kpi-card__label">Revenue This Month <i class="fa-solid fa-sack-dollar"></i></div><div class="ad-kpi-card__val" id="kpiRevenueMonth">—</div><div class="ad-kpi-card__trend">+11.4%</div></div>
+          <div class="ad-kpi-card ad-fade"><div class="ad-kpi-card__label">Pending Payments <i class="fa-regular fa-clock"></i></div><div class="ad-kpi-card__val" data-count="14">0</div><div class="ad-kpi-card__trend neg">Needs follow-up</div></div>
+          <div class="ad-kpi-card ad-fade"><div class="ad-kpi-card__label">Refunds <i class="fa-solid fa-rotate-left"></i></div><div class="ad-kpi-card__val" data-count="3">0</div><div class="ad-kpi-card__trend neg">This month</div></div>
+        </div>
+
+        <div class="ad-kpi-section-title"><i class="fa-solid fa-shield-halved"></i> Security</div>
+        <div class="ad-kpi-grid">
+          <div class="ad-kpi-card ad-fade"><div class="ad-kpi-card__label">Security Alerts <i class="fa-solid fa-triangle-exclamation"></i></div><div class="ad-kpi-card__val" data-count="1">0</div><div class="ad-kpi-card__trend neg">1 critical</div></div>
+          <div class="ad-kpi-card ad-fade"><div class="ad-kpi-card__label">Fraud Alerts <i class="fa-solid fa-user-secret"></i></div><div class="ad-kpi-card__val" data-count="5">0</div><div class="ad-kpi-card__trend neg">2 high severity</div></div>
+          <div class="ad-kpi-card ad-fade"><div class="ad-kpi-card__label">Failed Logins (24h) <i class="fa-solid fa-right-to-bracket"></i></div><div class="ad-kpi-card__val" data-count="47">0</div><div class="ad-kpi-card__trend">Within normal range</div></div>
+          <div class="ad-kpi-card ad-fade"><div class="ad-kpi-card__label">Blocked IPs <i class="fa-solid fa-ban"></i></div><div class="ad-kpi-card__val" data-count="6">0</div><div class="ad-kpi-card__trend">Active blocks</div></div>
+        </div>
+
+        <div class="ad-2col" style="margin-top:1.3rem;">
+          <div class="ad-card ad-fade">
+            <div class="ad-card__head"><div class="ad-card__title"><i class="fa-solid fa-bolt"></i> Real-Time Activity</div></div>
+            <div id="liveActivityFeed"></div>
+          </div>
+          <div>
+            <div class="ad-card ad-fade">
+              <div class="ad-card__head"><div class="ad-card__title"><i class="fa-solid fa-file-lines"></i> AI Daily Summary</div></div>
+              <div id="dailySummaryList"></div>
+              <div style="font-size:.66rem;color:var(--grey-500);margin-top:.8rem;font-style:italic;" id="dailySummaryTimestamp"></div>
+            </div>
+            <div class="ad-card ad-fade">
+              <div class="ad-card__head"><div class="ad-card__title"><i class="fa-solid fa-gauge"></i> Platform Health Score</div></div>
+              <div id="healthScoreList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: LIVE OVERVIEW ══════════ -->
+      <div class="ad-panel" data-view="live-activity">
+        <div class="ad-card">
+          <div class="ad-card__head"><div class="ad-card__title" style="font-size:1.05rem;"><i class="fa-solid fa-tower-broadcast"></i> Live Users</div></div>
+          <div class="ad-table-wrap"><table class="ad-table"><thead><tr><th>User</th><th>Type</th><th>Location</th><th>Last Activity</th><th>Status</th></tr></thead><tbody id="liveUsersBody"></tbody></table></div>
+        </div>
+        <div class="ad-card">
+          <div class="ad-card__head"><div class="ad-card__title" style="font-size:1.05rem;"><i class="fa-solid fa-bolt"></i> Full Activity Feed</div></div>
+          <div id="fullActivityFeed"></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: PLATFORM ANALYTICS ══════════ -->
+      <div class="ad-panel" data-view="analytics">
+        <div class="ad-card ad-fade">
+          <div class="ad-card__head">
+            <div class="ad-card__title"><i class="fa-solid fa-chart-line"></i> Platform Growth</div>
+            <div class="ad-range-tabs" id="growthRangeTabs">
+              <div class="ad-range-tab" data-range="7">7 Days</div>
+              <div class="ad-range-tab active" data-range="30">30 Days</div>
+              <div class="ad-range-tab" data-range="90">90 Days</div>
+              <div class="ad-range-tab" data-range="365">1 Year</div>
+            </div>
+          </div>
+          <div class="ad-chart-wrap"><canvas id="growthChart"></canvas></div>
+        </div>
+        <div class="ad-2col">
+          <div class="ad-card ad-fade">
+            <div class="ad-card__head"><div class="ad-card__title"><i class="fa-solid fa-filter"></i> Conversion Funnel</div></div>
+            <div style="display:flex;justify-content:space-between;gap:.6rem;text-align:center;">
+              <div style="flex:1;"><div style="font-size:1.2rem;font-weight:900;color:var(--ad-navy);">28,400</div><div style="font-size:.64rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;">Searches</div></div>
+              <div style="align-self:center;color:var(--grey-300);"><i class="fa-solid fa-chevron-right"></i></div>
+              <div style="flex:1;"><div style="font-size:1.2rem;font-weight:900;color:var(--ad-navy);">3,120</div><div style="font-size:.64rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;">Inquiries</div></div>
+              <div style="align-self:center;color:var(--grey-300);"><i class="fa-solid fa-chevron-right"></i></div>
+              <div style="flex:1;"><div style="font-size:1.2rem;font-weight:900;color:var(--ad-navy);">640</div><div style="font-size:.64rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;">Viewings</div></div>
+              <div style="align-self:center;color:var(--grey-300);"><i class="fa-solid fa-chevron-right"></i></div>
+              <div style="flex:1;"><div style="font-size:1.2rem;font-weight:900;color:var(--ad-navy);">156</div><div style="font-size:.64rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;">Rented/Sold</div></div>
+            </div>
+          </div>
+          <div class="ad-card ad-fade">
+            <div class="ad-card__head"><div class="ad-card__title"><i class="fa-solid fa-compass"></i> Revenue by Stream</div></div>
+            <div class="ad-chart-wrap ad-chart-wrap--sm"><canvas id="revenueStreamChart"></canvas></div>
+          </div>
+        </div>
+        <div class="ad-card ad-fade">
+          <div class="ad-card__head"><div class="ad-card__title"><i class="fa-solid fa-map-location-dot"></i> Growth by Location</div></div>
+          <div class="ad-table-wrap"><table class="ad-table"><thead><tr><th>Location</th><th>New Listings</th><th>New Users</th><th>Growth</th></tr></thead><tbody id="locationGrowthBody"></tbody></table></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: USERS ══════════ -->
+      <div class="ad-panel" data-view="users">
+        <div class="ad-card">
+          <div class="ad-card__head"><div class="ad-card__title" style="font-size:1.05rem;" id="usersTitle"><i class="fa-solid fa-users"></i> All Users</div></div>
+          <div class="ad-toolbar">
+            <div class="ad-chip-row" id="userStatusChips">
+              <div class="ad-chip active" data-status="all">All Statuses</div>
+              <div class="ad-chip" data-status="active">Active</div>
+              <div class="ad-chip" data-status="pending">Pending Verification</div>
+              <div class="ad-chip" data-status="verified">Verified</div>
+              <div class="ad-chip" data-status="suspended">Suspended</div>
+              <div class="ad-chip" data-status="flagged">Flagged</div>
+            </div>
+          </div>
+          <div class="ad-table-wrap"><table class="ad-table"><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Joined</th><th>Last Active</th><th>Actions</th></tr></thead><tbody id="usersTableBody"></tbody></table></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: PROPERTIES ══════════ -->
+      <div class="ad-panel" data-view="properties">
+        <div class="ad-card">
+          <div class="ad-card__head"><div class="ad-card__title" style="font-size:1.05rem;"><i class="fa-solid fa-list"></i> Properties</div></div>
+          <div class="ad-toolbar">
+            <div class="ad-chip-row" id="propertyTypeChips">
+              <div class="ad-chip active" data-type="all">All Types</div>
+              <div class="ad-chip" data-type="residential">Residential</div>
+              <div class="ad-chip" data-type="commercial">Commercial</div>
+              <div class="ad-chip" data-type="land">Land</div>
+              <div class="ad-chip" data-type="airbnb">Airbnb</div>
+            </div>
+          </div>
+          <div class="ad-table-wrap"><table class="ad-table"><thead><tr><th>Property</th><th>Owner/Agent</th><th>Location</th><th>Price</th><th>Status</th><th>Verification</th><th>Actions</th></tr></thead><tbody id="propertiesTableBody"></tbody></table></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: AI USER VERIFICATION ══════════ -->
+      <div class="ad-panel" data-view="ai-user-verification">
+        <div class="ad-card">
+          <div class="ad-card__head"><div class="ad-card__title" style="font-size:1.05rem;"><i class="fa-solid fa-user-shield"></i> AI User Verification Center</div></div>
+          <div class="ad-not-connected"><i class="fa-solid fa-circle-info"></i><p><strong>AI verification backend not yet connected.</strong> The cases below use example data to show the intended interface. Once a real AI/ML verification service exists, this panel should call it directly rather than display sample data.</p></div>
+          <div id="userVerificationCases"></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: AI PROPERTY VERIFICATION ══════════ -->
+      <div class="ad-panel" data-view="ai-property-verification">
+        <div class="ad-card">
+          <div class="ad-card__head"><div class="ad-card__title" style="font-size:1.05rem;"><i class="fa-solid fa-house-circle-exclamation"></i> AI Property Verification Center</div></div>
+          <div class="ad-not-connected"><i class="fa-solid fa-circle-info"></i><p><strong>AI property-verification backend not yet connected.</strong> The cases below use example data to show the intended interface and decision flow.</p></div>
+          <div id="propertyVerificationCases"></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: AI FRAUD DETECTION ══════════ -->
+      <div class="ad-panel" data-view="ai-fraud">
+        <div class="ad-card">
+          <div class="ad-card__head"><div class="ad-card__title" style="font-size:1.05rem;"><i class="fa-solid fa-user-secret"></i> AI Fraud Detection</div></div>
+          <div class="ad-not-connected"><i class="fa-solid fa-circle-info"></i><p><strong>Fraud-detection AI backend not yet connected.</strong> Example alerts below illustrate the intended severity levels and layout.</p></div>
+          <div id="fraudAlertsList"></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: AI DUPLICATE DETECTION ══════════ -->
+      <div class="ad-panel" data-view="ai-duplicate">
+        <div class="ad-card">
+          <div class="ad-card__head"><div class="ad-card__title" style="font-size:1.05rem;"><i class="fa-solid fa-clone"></i> AI Duplicate Detection</div></div>
+          <div class="ad-not-connected"><i class="fa-solid fa-circle-info"></i><p><strong>Duplicate-detection AI backend not yet connected.</strong> No records to compare are automatically generated without human authorization for removal.</p></div>
+          <div id="duplicateList"></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: AI OVERVIEW ══════════ -->
+      <div class="ad-panel" data-view="ai-overview">
+        <div class="ad-card ad-fade">
+          <div class="ad-card__head"><div class="ad-card__title"><i class="fa-solid fa-robot"></i> AI Overview</div></div>
+          <div class="ad-not-connected"><i class="fa-solid fa-circle-info"></i><p>No AI/ML backend is connected to NyumbaHub yet. Everything below is UI scaffolding, ready to display real AI output the moment such a service exists — it does not represent live automated decisions.</p></div>
+          <div class="ad-4col">
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">AI Cases Today</div><div class="ad-kpi-card__val">—</div></div>
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Auto-Resolved</div><div class="ad-kpi-card__val">—</div></div>
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Escalated to Human</div><div class="ad-kpi-card__val">—</div></div>
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Service Status</div><div class="ad-kpi-card__val" style="font-size:.9rem;color:#475569;">Not Connected</div></div>
+          </div>
+        </div>
+        <div class="ad-card ad-fade">
+          <div class="ad-card__head"><div class="ad-card__title"><i class="fa-solid fa-list-check"></i> AI Modules</div></div>
+          <div class="ad-table-wrap"><table class="ad-table"><thead><tr><th>Module</th><th>Purpose</th><th>Status</th></tr></thead><tbody id="aiModulesBody"></tbody></table></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: AI AUTOMATION RULES ══════════ -->
+      <div class="ad-panel" data-view="ai-automation">
+        <div class="ad-card ad-fade">
+          <div class="ad-card__head"><div class="ad-card__title"><i class="fa-solid fa-sliders"></i> Automation Controls</div></div>
+          <p style="font-size:.78rem;color:var(--text-muted);margin:-.5rem 0 1.1rem;">These switches control what AI is <em>allowed</em> to automate once a real AI backend is connected — they don't currently trigger live automation. Toggling them here only stores your intended configuration.</p>
+          <div class="ad-automation-grid" id="automationTogglesGrid"></div>
+        </div>
+        <div class="ad-card ad-fade">
+          <div class="ad-card__head"><div class="ad-card__title"><i class="fa-solid fa-layer-group"></i> AI Permission Level</div></div>
+          <div class="ad-perm-level-grid" id="permLevelGrid"></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: AI ASSISTANT ══════════ -->
+      <div class="ad-panel" data-view="ai-assistant">
+        <div class="ad-card ad-fade">
+          <div class="ad-card__head"><div class="ad-card__title"><i class="fa-solid fa-comment-dots"></i> NyumbaHub AI Admin Assistant</div></div>
+          <div class="ad-not-connected"><i class="fa-solid fa-circle-info"></i><p><strong>No AI assistant backend is connected yet.</strong> Questions below are answered using only the sample data already shown on this dashboard — nothing is fabricated, and anything not covered by that data is reported as unavailable.</p></div>
+          <div class="ad-assistant-suggestions">
+            <button type="button" class="ad-assistant-suggestion" data-q="How many users registered today?">How many users registered today?</button>
+            <button type="button" class="ad-assistant-suggestion" data-q="Show me properties waiting for verification.">Properties waiting for verification?</button>
+            <button type="button" class="ad-assistant-suggestion" data-q="How much revenue did we generate today?">Revenue today?</button>
+            <button type="button" class="ad-assistant-suggestion" data-q="Are there any security threats?">Any security threats?</button>
+            <button type="button" class="ad-assistant-suggestion" data-q="What needs my attention right now?">What needs my attention?</button>
+          </div>
+          <div class="ad-assistant-log" id="assistantLog"></div>
+          <div class="ad-assistant-input-row">
+            <input type="text" id="assistantInput" placeholder="Ask about users, properties, revenue, security…" aria-label="Ask the AI admin assistant">
+            <button type="button" class="ad-btn ad-btn-primary" id="assistantSendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: AI ACTIVITY LOG ══════════ -->
+      <div class="ad-panel" data-view="ai-activity-log">
+        <div class="ad-card">
+          <div class="ad-card__head"><div class="ad-card__title" style="font-size:1.05rem;"><i class="fa-regular fa-clock"></i> AI Activity Log</div></div>
+          <div class="ad-not-connected"><i class="fa-solid fa-circle-info"></i><p>No AI backend is connected, so no real automated decisions have been made. This log will populate automatically once one is.</p></div>
+          <div class="ad-empty-state"><i class="fa-regular fa-clock"></i><p>No AI activity recorded yet.</p></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: PAYMENTS ══════════ -->
+      <div class="ad-panel" data-view="payments">
+        <div class="ad-card">
+          <div class="ad-card__head"><div class="ad-card__title" style="font-size:1.05rem;"><i class="fa-solid fa-money-bill-wave"></i> Payments</div></div>
+          <div class="ad-4col" style="margin-bottom:1.1rem;">
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Revenue Today</div><div class="ad-kpi-card__val" id="payRevenueToday">—</div></div>
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Revenue This Week</div><div class="ad-kpi-card__val" id="payRevenueWeek">—</div></div>
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Revenue This Month</div><div class="ad-kpi-card__val" id="payRevenueMonth">—</div></div>
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Revenue This Year</div><div class="ad-kpi-card__val" id="payRevenueYear">—</div></div>
+          </div>
+          <div class="ad-table-wrap"><table class="ad-table"><thead><tr><th>Transaction</th><th>User</th><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody id="paymentsTableBody"></tbody></table></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: LISTING PAYMENTS ══════════ -->
+      <div class="ad-panel" data-view="listing-payments">
+        <div class="ad-card">
+          <div class="ad-card__head"><div class="ad-card__title" style="font-size:1.05rem;"><i class="fa-solid fa-receipt"></i> Listing Payment Monitoring</div></div>
+          <div class="ad-4col" style="margin-bottom:1.1rem;">
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Paid Listings</div><div class="ad-kpi-card__val" id="lpPaidCount">—</div></div>
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Unpaid Listings</div><div class="ad-kpi-card__val" id="lpUnpaidCount">—</div></div>
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Payment Failed</div><div class="ad-kpi-card__val" id="lpFailedCount">—</div></div>
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Featured/Boost Payments</div><div class="ad-kpi-card__val" id="lpBoostCount">—</div></div>
+          </div>
+          <div class="ad-table-wrap"><table class="ad-table"><thead><tr><th>Property</th><th>Owner/Agent</th><th>Fee</th><th>Status</th><th>Date</th></tr></thead><tbody id="listingPaymentsTableBody"></tbody></table></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: BOOKINGS ══════════ -->
+      <div class="ad-panel" data-view="bookings">
+        <div class="ad-card">
+          <div class="ad-card__head"><div class="ad-card__title" style="font-size:1.05rem;"><i class="fa-regular fa-calendar-check"></i> Bookings</div></div>
+          <p style="font-size:.78rem;color:var(--text-muted);margin:-.5rem 0 1.1rem;">Reflects NyumbaHub's real booking lifecycle: <strong>Pending → Accepted → Confirmed / Not Satisfied</strong>, plus Completed/Expired.</p>
+          <div class="ad-table-wrap"><table class="ad-table"><thead><tr><th>Guest/Tenant</th><th>Property</th><th>Type</th><th>Status</th><th>Date</th></tr></thead><tbody id="bookingsTableBody"></tbody></table></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: REVENUE ══════════ -->
+      <div class="ad-panel" data-view="revenue">
+        <div class="ad-card ad-fade">
+          <div class="ad-card__head">
+            <div class="ad-card__title"><i class="fa-solid fa-sack-dollar"></i> Revenue Overview</div>
+            <div class="ad-range-tabs" id="revenueRangeTabs">
+              <div class="ad-range-tab" data-range="7">7 Days</div>
+              <div class="ad-range-tab active" data-range="30">30 Days</div>
+              <div class="ad-range-tab" data-range="90">90 Days</div>
+              <div class="ad-range-tab" data-range="365">1 Year</div>
+            </div>
+          </div>
+          <div class="ad-chart-wrap"><canvas id="revenueChart"></canvas></div>
+        </div>
+        <div class="ad-card ad-fade">
+          <div class="ad-card__title" style="margin-bottom:.9rem;">Revenue Breakdown</div>
+          <div class="ad-4col">
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Listing Fees</div><div class="ad-kpi-card__val" id="revListingFees">—</div></div>
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Promotions</div><div class="ad-kpi-card__val" id="revPromotions">—</div></div>
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Commissions</div><div class="ad-kpi-card__val" id="revCommissions">—</div></div>
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Airbnb</div><div class="ad-kpi-card__val" id="revAirbnb">—</div></div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: SUPPORT TICKETS ══════════ -->
+      <div class="ad-panel" data-view="support">
+        <div class="ad-card">
+          <div class="ad-card__head"><div class="ad-card__title" style="font-size:1.05rem;"><i class="fa-solid fa-headset"></i> Support Tickets</div></div>
+          <div id="supportTicketsList"></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: REPORTS ══════════ -->
+      <div class="ad-panel" data-view="reports">
+        <div class="ad-card">
+          <div class="ad-card__head"><div class="ad-card__title" style="font-size:1.05rem;"><i class="fa-solid fa-flag"></i> Reports &amp; Complaints</div></div>
+          <div class="ad-toolbar">
+            <div class="ad-chip-row" id="reportStatusChips">
+              <div class="ad-chip active" data-status="all">All</div>
+              <div class="ad-chip" data-status="new">New</div>
+              <div class="ad-chip" data-status="investigating">Investigating</div>
+              <div class="ad-chip" data-status="resolved">Resolved</div>
+              <div class="ad-chip" data-status="dismissed">Dismissed</div>
+              <div class="ad-chip" data-status="escalated">Escalated</div>
+            </div>
+          </div>
+          <div id="reportsList"></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: SECURITY CENTER ══════════ -->
+      <div class="ad-panel" data-view="security">
+        <div class="ad-card ad-fade">
+          <div class="ad-card__head"><div class="ad-card__title"><i class="fa-solid fa-shield-halved"></i> Security Center</div></div>
+          <div class="ad-4col">
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Active Threats</div><div class="ad-kpi-card__val" data-count="1">0</div></div>
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Failed Logins (24h)</div><div class="ad-kpi-card__val" data-count="47">0</div></div>
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Blocked IPs</div><div class="ad-kpi-card__val" data-count="6">0</div></div>
+            <div class="ad-kpi-card"><div class="ad-kpi-card__label">Rate-Limit Events (24h)</div><div class="ad-kpi-card__val" data-count="13">0</div></div>
+          </div>
+        </div>
+        <div class="ad-card ad-fade">
+          <div class="ad-card__head"><div class="ad-card__title"><i class="fa-solid fa-triangle-exclamation"></i> Security Events</div></div>
+          <div id="securityEventsList"></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: SYSTEM HEALTH ══════════ -->
+      <div class="ad-panel" data-view="system-health">
+        <div class="ad-card ad-fade">
+          <div class="ad-card__head"><div class="ad-card__title"><i class="fa-solid fa-server"></i> System Health</div></div>
+          <div class="ad-not-connected"><i class="fa-solid fa-circle-info"></i><p>No live monitoring endpoint is connected yet. Status below reflects the last check attempt, not fabricated "Operational" data.</p></div>
+          <div class="ad-health-grid" id="healthCardsGrid"></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: AUDIT LOG ══════════ -->
+      <div class="ad-panel" data-view="audit-log">
+        <div class="ad-card">
+          <div class="ad-card__head"><div class="ad-card__title" style="font-size:1.05rem;"><i class="fa-solid fa-file-shield"></i> Admin Audit Log</div></div>
+          <p style="font-size:.78rem;color:var(--text-muted);margin:-.5rem 0 1.1rem;">Every action you take on this dashboard this session is recorded below. This is a local, session-only log for demonstration — a real deployment must persist this server-side and make it immutable from the admin UI.</p>
+          <div id="auditLogList"></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: SETTINGS ══════════ -->
+      <div class="ad-panel" data-view="settings">
+        <div class="ad-card ad-fade">
+          <div class="ad-card__head"><div class="ad-card__title"><i class="fa-solid fa-gear"></i> Platform Settings</div></div>
+          <div class="ad-settings-row">
+            <div class="ad-settings-group"><label>Platform Name</label><input type="text" value="NyumbaHub" id="settingPlatformName"></div>
+            <div class="ad-settings-group"><label>Support Email</label><input type="email" value="support@nyumbahub.co.ke" id="settingSupportEmail"></div>
+          </div>
+          <div class="ad-settings-row">
+            <div class="ad-settings-group"><label>Default Listing Fee (KSh)</label><input type="number" value="500" id="settingListingFee"></div>
+            <div class="ad-settings-group"><label>Maintenance Mode</label><select id="settingMaintenanceMode"><option>Off</option><option>On</option></select></div>
+          </div>
+          <button type="button" class="ad-btn ad-btn-primary" id="saveSettingsBtn"><i class="fa-solid fa-floppy-disk"></i> Save Settings</button>
+        </div>
+
+        <div class="ad-card ad-fade">
+          <div class="ad-card__head"><div class="ad-card__title"><i class="fa-solid fa-user-tie"></i> Admin Roles &amp; Permissions</div></div>
+          <p style="font-size:.78rem;color:var(--text-muted);margin:-.5rem 0 1.1rem;">Role-based access must ultimately be enforced by the backend — this table is a management view, not the source of authorization truth.</p>
+          <div class="ad-table-wrap"><table class="ad-table"><thead><tr><th>Admin</th><th>Role</th><th>Access</th></tr></thead><tbody id="adminRolesBody"></tbody></table></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="ad-bottom-nav" aria-label="Mobile dashboard navigation">
+  <div class="ad-bottom-nav__inner">
+    <button class="ad-bottom-nav-item active" data-panel="dashboard"><i class="fa-solid fa-gauge-high"></i>Home</button>
+    <button class="ad-bottom-nav-item" data-panel="users" data-user-filter="all"><i class="fa-solid fa-users"></i>Users</button>
+    <button class="ad-bottom-nav-item" data-panel="properties" data-prop-filter="all"><i class="fa-solid fa-list"></i>Properties</button>
+    <button class="ad-bottom-nav-item" data-panel="security"><i class="fa-solid fa-shield-halved"></i>Security</button>
+    <button class="ad-bottom-nav-item" data-panel="ai-assistant"><i class="fa-solid fa-comment-dots"></i>AI</button>
+  </div>
+</nav>
+
+<script src="nh-api.js"></script>
+<script src="app.js" defer></script>
+<script src="admin-dashboard.js" defer></script>
+</body>
+</html>

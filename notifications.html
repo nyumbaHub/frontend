@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — NyumbaHub</title>
+  <link rel="icon" href="static/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+  /* ── PAGE WRAPPER ── */
+  .nt-page { background: var(--off-white); min-height: 100vh; }
+  .nt-main { padding: 110px 0 64px; }
+  .nt-layout { display: grid; grid-template-columns: 1fr 340px; gap: 2rem; align-items: start; }
+  @media (max-width: 980px) { .nt-layout { grid-template-columns: 1fr; } .nt-sidebar { order: -1; } }
+
+  /* ── HEADER ── */
+  .nt-header { margin-bottom: 1.8rem; }
+  .nt-header__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .3rem; }
+  .nt-header__title { font-size: clamp(1.7rem,3vw,2.3rem); font-weight: 900; color: var(--navy); letter-spacing: -.02em; }
+  .nt-header__sub { font-size: .92rem; color: var(--text-muted); line-height: 1.7; max-width: 560px; margin-bottom: .9rem; }
+  .nt-unread-pill {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--navy); color: #fff; padding: .5rem 1.1rem;
+    border-radius: var(--radius-pill); font-size: .82rem; font-weight: 700;
+    white-space: nowrap;
+  }
+  .nt-unread-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); animation: dotPulse 2s ease-in-out infinite; }
+  @keyframes dotPulse { 0%,100% { box-shadow: 0 0 0 3px rgba(255,122,0,.2); } 50% { box-shadow: 0 0 0 6px rgba(255,122,0,.35); } }
+  .nt-mark-all {
+    font-size: .8rem; font-weight: 700; color: var(--navy);
+    display: inline-flex; align-items: center; gap: .4rem;
+    transition: var(--transition); cursor: pointer; background: none; border: none; font-family: var(--font);
+  }
+  .nt-mark-all:hover { color: var(--orange); }
+  .nt-mark-all svg { width: 14px; height: 14px; }
+
+  /* ── SEARCH BAR ── */
+  .nt-search-wrap { position: relative; margin-bottom: 1.2rem; }
+  .nt-search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--grey-500); pointer-events: none; }
+  .nt-search-icon svg { width: 18px; height: 18px; }
+  .nt-search {
+    width: 100%; height: 54px; padding: 0 1.2rem 0 3rem;
+    border: 1.5px solid var(--grey-200); border-radius: var(--radius-lg);
+    font-size: .92rem; font-family: var(--font); color: var(--text-dark);
+    background: #fff; outline: none; transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+  }
+  .nt-search:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(10,31,68,.1); }
+  .nt-search::placeholder { color: var(--grey-500); }
+
+  /* ── FILTER CHIPS ── */
+  .nt-filters { position: sticky; top: 72px; z-index: 60; background: var(--off-white); padding: .5rem 0 1.2rem; margin-bottom: .4rem; }
+  .nt-filters__inner { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; }
+  .nt-filters__inner::-webkit-scrollbar { display: none; }
+  .nt-chip {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .48rem 1rem; border-radius: var(--radius-pill);
+    font-size: .78rem; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+    border: 1.5px solid var(--grey-200); background: #fff;
+    color: var(--text-muted); cursor: pointer; transition: var(--transition);
+  }
+  .nt-chip:hover { border-color: var(--navy); color: var(--navy); }
+  .nt-chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .nt-chip__count {
+    background: rgba(255,255,255,.2); font-size: .68rem; padding: 1px 6px; border-radius: var(--radius-pill);
+  }
+  .nt-chip:not(.active) .nt-chip__count { background: var(--off-white); color: var(--navy); }
+
+  /* ── TIMELINE GROUP ── */
+  .nt-group { margin-bottom: 1.8rem; }
+  .nt-group__label {
+    font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: .8rem; display: flex; align-items: center; gap: .6rem;
+  }
+  .nt-group__label::after { content: ''; flex: 1; height: 1px; background: var(--grey-100); }
+  .nt-cards { display: flex; flex-direction: column; gap: .7rem; }
+
+  /* ── NOTIFICATION CARD ── */
+  .nt-card {
+    background: #fff; border-radius: var(--radius-lg);
+    border: 1.5px solid var(--grey-100); box-shadow: var(--shadow-xs);
+    padding: 1.1rem 1.3rem; display: flex; gap: .9rem;
+    transition: var(--transition); position: relative; cursor: pointer;
+  }
+  .nt-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: var(--grey-200); }
+  .nt-card.unread { background: rgba(10,31,68,.025); border-color: rgba(10,31,68,.1); }
+  .nt-card.unread::before {
+    content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px;
+    background: var(--orange); border-radius: 0 4px 4px 0;
+  }
+
+  /* Icon / avatar */
+  .nt-card__icon-wrap { flex-shrink: 0; position: relative; }
+  .nt-card__icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .nt-card__icon svg { width: 20px; height: 20px; }
+  .nt-card__avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--grey-100); }
+  .nt-card__unread-dot {
+    position: absolute; top: -2px; right: -2px; width: 11px; height: 11px;
+    background: var(--orange); border-radius: 50%; border: 2px solid #fff;
+  }
+
+  /* Icon color variants */
+  .icon-booking   { background: rgba(10,31,68,.08); color: var(--navy); }
+  .icon-property  { background: rgba(201,168,76,.15); color: #9c7a1f; }
+  .icon-payment   { background: rgba(22,163,74,.12); color: var(--green); }
+  .icon-message   { background: rgba(255,122,0,.12); color: var(--orange); }
+  .icon-verify    { background: rgba(59,130,246,.12); color: #2563eb; }
+  .icon-airbnb    { background: rgba(255,122,0,.12); color: var(--orange); }
+  .icon-ai        { background: rgba(147,51,234,.12); color: #9333ea; }
+  .icon-security  { background: rgba(220,38,38,.1); color: var(--red); }
+  .icon-system    { background: rgba(100,116,139,.12); color: #475569; }
+  .icon-admin     { background: rgba(10,31,68,.08); color: var(--navy); }
+
+  /* Body */
+  .nt-card__body { flex: 1; min-width: 0; }
+  .nt-card__top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: .6rem; margin-bottom: .25rem; }
+  .nt-card__title { font-size: .9rem; font-weight: 700; color: var(--navy); line-height: 1.4; }
+  .nt-card__time { font-size: .7rem; color: var(--grey-500); white-space: nowrap; flex-shrink: 0; font-weight: 600; }
+  .nt-card__desc { font-size: .82rem; color: var(--text-muted); line-height: 1.6; margin-bottom: .65rem; }
+
+  /* Priority badge */
+  .nt-priority { display: inline-flex; align-items: center; gap: .3rem; font-size: .62rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: var(--radius-pill); margin-right: .4rem; }
+  .nt-priority--high   { background: rgba(220,38,38,.1); color: var(--red); }
+  .nt-priority--medium { background: rgba(234,179,8,.14); color: #a16207; }
+  .nt-priority--low    { background: rgba(148,163,184,.14); color: #64748b; }
+
+  /* Quick actions */
+  .nt-card__actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .3rem; }
+  .nt-action-btn {
+    font-size: .74rem; font-weight: 700; padding: .4rem .85rem;
+    border-radius: var(--radius-pill); font-family: var(--font);
+    cursor: pointer; transition: var(--transition); border: 1.5px solid var(--grey-200);
+    background: #fff; color: var(--navy); display: inline-flex; align-items: center; gap: .3rem;
+  }
+  .nt-action-btn svg { width: 12px; height: 12px; }
+  .nt-action-btn:hover { border-color: var(--navy); background: rgba(10,31,68,.04); }
+  .nt-action-btn--primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .nt-action-btn--primary:hover { background: var(--navy-light); }
+  .nt-action-btn--approve { background: var(--green); color: #fff; border-color: var(--green); }
+  .nt-action-btn--approve:hover { background: #128a3e; }
+  .nt-action-btn--decline { background: #fff; color: var(--red); border-color: rgba(220,38,38,.3); }
+  .nt-action-btn--decline:hover { background: rgba(220,38,38,.06); }
+  .nt-action-btn--dismiss { color: var(--text-muted); }
+
+  /* ── RIGHT SIDEBAR ── */
+  .nt-sidebar { display: flex; flex-direction: column; gap: 1.1rem; position: sticky; top: 96px; }
+  .nt-side-card { background: #fff; border-radius: var(--radius-xl); border: 1px solid var(--grey-100); box-shadow: var(--shadow-sm); padding: 1.4rem 1.5rem; }
+  .nt-side-card h4 { font-size: .85rem; font-weight: 800; color: var(--navy); margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
+  .nt-side-card h4 svg { width: 15px; height: 15px; color: var(--orange); }
+
+  /* Unread summary */
+  .nt-summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .nt-summary-item { background: var(--off-white); border-radius: var(--radius-md); padding: .8rem .9rem; text-align: center; }
+  .nt-summary-item__num { font-size: 1.3rem; font-weight: 900; color: var(--navy); }
+  .nt-summary-item__label { font-size: .64rem; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+
+  /* Recent message / viewing / payment rows */
+  .nt-mini-row { display: flex; align-items: center; gap: .65rem; padding: .55rem 0; border-bottom: 1px solid var(--grey-100); color: inherit; transition: var(--transition); border-radius: var(--radius-sm); }
+  a.nt-mini-row:hover { background: var(--off-white); padding-left: .4rem; margin-left: -.4rem; padding-right: .4rem; margin-right: -.4rem; }
+  .nt-mini-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .nt-mini-row img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .nt-mini-row__icon { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .nt-mini-row__icon svg { width: 15px; height: 15px; }
+  .nt-mini-row__title { font-size: .78rem; font-weight: 700; color: var(--navy); }
+  .nt-mini-row__sub { font-size: .68rem; color: var(--text-muted); margin-top: 1px; }
+  .nt-mini-row__meta { margin-left: auto; font-size: .64rem; color: var(--grey-500); font-weight: 600; white-space: nowrap; }
+
+  /* Quick links */
+  .nt-quick-links { display: flex; flex-direction: column; gap: .1rem; }
+  .nt-quick-link {
+    display: flex; align-items: center; gap: .6rem; padding: .6rem 0;
+    font-size: .82rem; font-weight: 600; color: var(--navy);
+    border-bottom: 1px solid var(--grey-100); transition: var(--transition);
+  }
+  .nt-quick-link:last-child { border-bottom: none; }
+  .nt-quick-link svg { width: 15px; height: 15px; color: var(--text-muted); flex-shrink: 0; }
+  .nt-quick-link:hover { color: var(--orange); padding-left: .3rem; }
+  .nt-quick-link:hover svg { color: var(--orange); }
+
+  /* ── EMPTY STATE ── */
+  .nt-empty { display: none; text-align: center; padding: 90px 28px; background: #fff; border-radius: var(--radius-xl); border: 1px solid var(--grey-100); }
+  .nt-empty.show { display: block; }
+  .nt-empty__icon { width: 90px; height: 90px; background: var(--off-white); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.6rem; }
+  .nt-empty__icon svg { width: 42px; height: 42px; color: var(--orange); }
+  .nt-empty h3 { font-size: 1.35rem; margin-bottom: .5rem; }
+  .nt-empty p { font-size: .9rem; color: var(--text-muted); margin-bottom: 1.8rem; }
+
+  /* ── LOADING SKELETON ── */
+  .nt-skel-card { background: #fff; border-radius: var(--radius-lg); border: 1.5px solid var(--grey-100); padding: 1.1rem 1.3rem; display: flex; gap: .9rem; margin-bottom: .7rem; }
+  .nt-skel-icon { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(90deg,var(--grey-100) 25%,var(--grey-200) 50%,var(--grey-100) 75%); background-size: 400% 100%; animation: shimmer 1.4s infinite; flex-shrink: 0; }
+  .nt-skel-lines { flex: 1; }
+  .nt-skel-line { height: 12px; border-radius: 6px; background: linear-gradient(90deg,var(--grey-100) 25%,var(--grey-200) 50%,var(--grey-100) 75%); background-size: 400% 100%; animation: shimmer 1.4s infinite; margin-bottom: .5rem; }
+  .nt-skel-line--short { width: 45%; }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .nt-main { padding: 96px 0 48px; }
+    .nt-card { flex-direction: row; padding: .9rem 1rem; }
+    .nt-card__actions { gap: .35rem; }
+    .nt-action-btn { font-size: .7rem; padding: .35rem .7rem; }
+  }
+  </style>
+  <script src="nh-api.js"></script>
+</head>
+<body class="nt-page">
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+        </a>
+        <nav class="navbar__links">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="airbnb.html">Airbnb</a>
+          <a href="pricing.html">Pricing</a>
+        </nav>
+        <div class="navbar__actions">
+          <a href="notifications.html" class="notif-btn active" aria-label="Notifications" style="color:var(--orange);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="notif-badge" id="notifBadge">0</span>
+          </a>
+          <div class="nt-profile-menu" style="position:relative;">
+            <button id="profileBtn" style="display:flex;align-items:center;gap:.5rem;background:none;border:none;cursor:pointer;font-family:var(--font);">
+              <img src="images/placeholder-avatar.jpg" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80';" alt="Profile" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--grey-200);">
+            </button>
+            <div id="profileDropdown" style="display:none;position:absolute;top:48px;right:0;background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-lg);border:1px solid var(--grey-100);min-width:170px;overflow:hidden;z-index:200;">
+              <a href="profile.html" style="display:block;padding:.7rem 1rem;font-size:.82rem;font-weight:600;color:var(--navy);border-bottom:1px solid var(--grey-100);">Profile</a>
+              <a href="settings.html" style="display:block;padding:.7rem 1rem;font-size:.82rem;font-weight:600;color:var(--navy);border-bottom:1px solid var(--grey-100);">Settings</a>
+              <a href="#" id="logoutBtn" style="display:block;padding:.7rem 1rem;font-size:.82rem;font-weight:600;color:var(--red);">Logout</a>
+            </div>
+          </div>
+          <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="listings.html">Listings</a>
+      <a href="airbnb.html">Airbnb</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="profile.html">Profile</a>
+      <a href="#" id="mobileLogout">Logout</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       MAIN
+  ============================================================ -->
+  <main class="nt-main">
+    <div class="container">
+      <div class="nt-layout">
+
+        <!-- ── LEFT: notifications ── -->
+        <div>
+
+          <!-- Header -->
+          <div class="nt-header">
+            <div class="nt-header__top">
+              <h1 class="nt-header__title">Notifications</h1>
+              <button class="nt-mark-all" id="markAllBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Mark all as read
+              </button>
+            </div>
+            <p class="nt-header__sub">Stay updated with your property activities, bookings, approvals and important account updates.</p>
+            <div class="nt-unread-pill">
+              <span class="dot"></span>
+              <span id="unreadCountText">Loading…</span>
+            </div>
+          </div>
+
+          <!-- Search -->
+          <div class="nt-search-wrap">
+            <span class="nt-search-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </span>
+            <input type="text" class="nt-search" id="notifSearch" placeholder="Search notifications...">
+          </div>
+
+          <!-- Filter chips -->
+          <div class="nt-filters">
+            <div class="nt-filters__inner" id="filterChips">
+              <div class="nt-chip active" data-filter="all">All</div>
+              <div class="nt-chip" data-filter="unread">Unread</div>
+              <div class="nt-chip" data-filter="booking">Bookings</div>
+              <div class="nt-chip" data-filter="property">Properties</div>
+              <div class="nt-chip" data-filter="payment">Payments</div>
+              <div class="nt-chip" data-filter="message">Messages</div>
+              <div class="nt-chip" data-filter="verify">Verification</div>
+              <div class="nt-chip" data-filter="airbnb">Airbnb</div>
+              <div class="nt-chip" data-filter="system">System</div>
+              <div class="nt-chip" data-filter="admin">Announcements</div>
+            </div>
+          </div>
+
+          <!-- Loading skeleton -->
+          <div id="loadingSkeleton" style="display:none;">
+            <div class="nt-skel-card"><div class="nt-skel-icon"></div><div class="nt-skel-lines"><div class="nt-skel-line"></div><div class="nt-skel-line skel-line--short"></div></div></div>
+            <div class="nt-skel-card"><div class="nt-skel-icon"></div><div class="nt-skel-lines"><div class="nt-skel-line"></div><div class="nt-skel-line skel-line--short"></div></div></div>
+            <div class="nt-skel-card"><div class="nt-skel-icon"></div><div class="nt-skel-lines"><div class="nt-skel-line"></div><div class="nt-skel-line skel-line--short"></div></div></div>
+          </div>
+
+          <!-- Timeline -->
+          <div id="notifTimeline"></div>
+
+          <!-- Empty state -->
+          <div class="nt-empty" id="emptyState">
+            <div class="nt-empty__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h3>You're All Caught Up!</h3>
+            <p>No new notifications at the moment.</p>
+            <a href="index.html" class="btn btn-primary btn-lg">Return Home</a>
+          </div>
+
+        </div>
+
+        <!-- ── RIGHT SIDEBAR ── -->
+        <aside class="nt-sidebar">
+
+          <!-- Unread summary -->
+          <div class="nt-side-card">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              Unread Summary
+            </h4>
+            <div class="nt-summary-grid" id="unreadSummary">
+              <div class="nt-summary-item"><div class="nt-summary-item__num">–</div><div class="nt-summary-item__label">Bookings</div></div>
+              <div class="nt-summary-item"><div class="nt-summary-item__num">–</div><div class="nt-summary-item__label">Messages</div></div>
+              <div class="nt-summary-item"><div class="nt-summary-item__num">–</div><div class="nt-summary-item__label">Payments</div></div>
+              <div class="nt-summary-item"><div class="nt-summary-item__num">–</div><div class="nt-summary-item__label">Properties</div></div>
+            </div>
+          </div>
+
+          <!-- Recent messages -->
+          <div class="nt-side-card">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Recent Messages
+            </h4>
+            <div id="recentMessages">
+              <a class="nt-mini-row" href="messages.html?to=achieng-o" style="text-decoration:none;">
+                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&q=80" alt="Achieng">
+                <div><div class="nt-mini-row__title">Achieng O.</div><div class="nt-mini-row__sub">Is the villa still available?</div></div>
+                <span class="nt-mini-row__meta">2h</span>
+              </a>
+              <a class="nt-mini-row" href="messages.html?to=brian-k" style="text-decoration:none;">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="Brian">
+                <div><div class="nt-mini-row__title">Brian K.</div><div class="nt-mini-row__sub">Thanks for confirming!</div></div>
+                <span class="nt-mini-row__meta">5h</span>
+              </a>
+              <a class="nt-mini-row" href="messages.html?to=faith-m" style="text-decoration:none;">
+                <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=60&q=80" alt="Faith">
+                <div><div class="nt-mini-row__title">Faith M.</div><div class="nt-mini-row__sub">Can I view it tomorrow?</div></div>
+                <span class="nt-mini-row__meta">1d</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Upcoming viewings -->
+          <div class="nt-side-card">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Upcoming Viewings
+            </h4>
+            <div id="upcomingViewings">
+              <a class="nt-mini-row" href="booking.html?id=bk-102" style="text-decoration:none;">
+                <div class="nt-mini-row__icon icon-booking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <div><div class="nt-mini-row__title">2BR Kilimani</div><div class="nt-mini-row__sub">Tomorrow, 10:00 AM</div></div>
+              </a>
+              <a class="nt-mini-row" href="booking.html?id=bk-104" style="text-decoration:none;">
+                <div class="nt-mini-row__icon icon-booking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <div><div class="nt-mini-row__title">Villa, Karen</div><div class="nt-mini-row__sub">Fri, 20 Jul · 2:00 PM</div></div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Recent payments -->
+          <div class="nt-side-card">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              Recent Payments
+            </h4>
+            <div id="recentPayments">
+              <a class="nt-mini-row" href="receipts.html?id=pay-201" style="text-decoration:none;">
+                <div class="nt-mini-row__icon icon-payment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div><div class="nt-mini-row__title">KSh 1,000</div><div class="nt-mini-row__sub">Booking fee — Kilimani</div></div>
+                <span class="nt-mini-row__meta">Today</span>
+              </a>
+              <a class="nt-mini-row" href="receipts.html?id=pay-204" style="text-decoration:none;">
+                <div class="nt-mini-row__icon icon-payment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div><div class="nt-mini-row__title">KSh 3,500</div><div class="nt-mini-row__sub">Listing fee — Karen Villa</div></div>
+                <span class="nt-mini-row__meta">2d ago</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick links -->
+          <div class="nt-side-card">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              Quick Links
+            </h4>
+            <div class="nt-quick-links">
+              <a href="notification-settings.html" class="nt-quick-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                Notification Settings
+              </a>
+              <a href="help.html" class="nt-quick-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Help Centre
+              </a>
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+          <p class="footer__tagline">Kenya's trusted marketplace for rentals, property sales and Airbnb stays. Find. Connect. Live.</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" class="footer__social-btn" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg></a>
+            <a href="#" class="footer__social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="footer__social-btn" aria-label="Twitter / X"><svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Quick Links</div>
+          <div class="footer__links">
+            <a href="index.html">Home</a>
+            <a href="listings.html">All Listings</a>
+            <a href="airbnb.html">Airbnb Stays</a>
+            <a href="upload-property.html">List Your Property</a>
+            <a href="pricing.html">Pricing Plans</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Company</div>
+          <div class="footer__links">
+            <a href="about.html">About Us</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="refunds.html">Refund Policy</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <div class="footer__links">
+            <a href="messages.html">Send a Message</a>
+            <a href="tel:+254742125812">+254 742 125 812</a>
+            <a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 NyumbaHub. Find • Connect • Live. All rights reserved.</p>
+        <div class="footer__bottom-links">
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="refunds.html">Refunds</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       notifications.js
+  ============================================================ -->
+  <script src="notifications.js"></script>
+
+  <script>
+  /* ── Hamburger ── */
+  document.getElementById('hamburger').addEventListener('click', function () {
+    this.classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  /* ── Profile dropdown ── */
+  const profileBtn = document.getElementById('profileBtn');
+  const profileDropdown = document.getElementById('profileDropdown');
+  profileBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    profileDropdown.style.display = profileDropdown.style.display === 'block' ? 'none' : 'block';
+  });
+  document.addEventListener('click', () => { profileDropdown.style.display = 'none'; });
+
+  /* ── Logout ── */
+  function doLogout(e) {
+    e.preventDefault();
+    (localStorage.removeItem('nyumbahub_token'), sessionStorage.removeItem('nyumbahub_token'));
+    (localStorage.removeItem('nyumbahub_user'), sessionStorage.removeItem('nyumbahub_user'));
+    sessionStorage.clear();
+    window.location.href = 'login.html';
+  }
+  document.getElementById('logoutBtn').addEventListener('click', doLogout);
+  document.getElementById('mobileLogout').addEventListener('click', doLogout);
+
+  /* ── Icon + label map for notification types — used by notifications.js ── */
+  window.NOTIF_TYPE_MAP = {
+    booking_request:    { icon: 'calendar',  cls: 'icon-booking',  cat: 'booking' },
+    booking_approved:   { icon: 'check',     cls: 'icon-booking',  cat: 'booking' },
+    booking_declined:   { icon: 'x',         cls: 'icon-booking',  cat: 'booking' },
+    viewing_request:    { icon: 'eye',       cls: 'icon-booking',  cat: 'booking' },
+    viewing_approved:   { icon: 'check',     cls: 'icon-booking',  cat: 'booking' },
+    viewing_cancelled:  { icon: 'x',         cls: 'icon-booking',  cat: 'booking' },
+    property_approved:  { icon: 'home',      cls: 'icon-property', cat: 'property' },
+    property_rejected:  { icon: 'home',      cls: 'icon-property', cat: 'property' },
+    property_review:    { icon: 'clock',     cls: 'icon-property', cat: 'property' },
+    property_expiring:  { icon: 'clock',     cls: 'icon-property', cat: 'property' },
+    listing_renewed:    { icon: 'refresh',   cls: 'icon-property', cat: 'property' },
+    payment_success:    { icon: 'check',     cls: 'icon-payment',  cat: 'payment' },
+    payment_failed:     { icon: 'x',         cls: 'icon-payment',  cat: 'payment' },
+    refund_processed:   { icon: 'refresh',   cls: 'icon-payment',  cat: 'payment' },
+    new_message:        { icon: 'message',   cls: 'icon-message',  cat: 'message' },
+    new_inquiry:        { icon: 'message',   cls: 'icon-message',  cat: 'message' },
+    property_favourited:{ icon: 'heart',     cls: 'icon-property', cat: 'property' },
+    property_viewed:    { icon: 'eye',       cls: 'icon-property', cat: 'property' },
+    property_shared:    { icon: 'share',     cls: 'icon-property', cat: 'property' },
+    airbnb_booking:      { icon: 'home',      cls: 'icon-airbnb',   cat: 'airbnb' },
+    airbnb_cancellation: { icon: 'x',         cls: 'icon-airbnb',   cat: 'airbnb' },
+    airbnb_review:       { icon: 'star',      cls: 'icon-airbnb',   cat: 'airbnb' },
+    verify_approved:    { icon: 'check',     cls: 'icon-verify',   cat: 'verify' },
+    verify_pending:     { icon: 'clock',     cls: 'icon-verify',   cat: 'verify' },
+    verify_failed:      { icon: 'x',         cls: 'icon-verify',   cat: 'verify' },
+    identity_verify:    { icon: 'shield',    cls: 'icon-verify',   cat: 'verify' },
+    ai_duplicate:       { icon: 'alert',     cls: 'icon-ai',       cat: 'system' },
+    ai_image:           { icon: 'check',     cls: 'icon-ai',       cat: 'system' },
+    suspicious_activity:{ icon: 'alert',     cls: 'icon-security', cat: 'system' },
+    password_changed:   { icon: 'lock',      cls: 'icon-security', cat: 'system' },
+    login_new_device:   { icon: 'shield',    cls: 'icon-security', cat: 'system' },
+    admin_announcement: { icon: 'megaphone', cls: 'icon-admin',    cat: 'admin' },
+    system_maintenance: { icon: 'settings',  cls: 'icon-system',   cat: 'system' },
+    platform_update:    { icon: 'zap',       cls: 'icon-system',   cat: 'system' },
+    newsletter:         { icon: 'mail',      cls: 'icon-admin',    cat: 'admin' },
+    promotion:          { icon: 'gift',      cls: 'icon-admin',    cat: 'admin' },
+  };
+
+  window.NOTIF_ICONS = {
+    calendar:  '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+    check:     '<polyline points="20 6 9 17 4 12"/>',
+    x:         '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    eye:       '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+    home:      '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+    clock:     '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    refresh:   '<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3"/>',
+    message:   '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    heart:     '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+    share:     '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+    star:      '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+    shield:    '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    alert:     '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+    lock:      '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    megaphone: '<path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+    settings:  '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+    zap:       '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    mail:      '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
+    gift:      '<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
+  };
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Favorites — NyumbaHub</title>
+<link rel="icon" href="static/Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--fv-navy:#081C3A;--fv-navy-light:#0F2A52;--fv-orange:#FF6B00;}
+.fv-page{background:var(--off-white);}
+.fv-main{padding-top:72px;padding-bottom:60px;}
+
+.fv-head{padding:2.2rem 0 1.4rem;}
+.fv-head h1{font-size:clamp(1.5rem,3vw,2rem);font-weight:900;color:var(--fv-navy);margin-bottom:.3rem;}
+.fv-head p{font-size:.86rem;color:var(--text-muted);}
+.fv-count-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(8,28,58,.06);color:var(--fv-navy);font-size:.78rem;font-weight:800;padding:.4rem 1rem;border-radius:100px;margin-top:.6rem;}
+.fv-count-badge i{color:var(--fv-orange);}
+
+/* SEARCH + FILTER BAR */
+.fv-toolbar{display:flex;flex-direction:column;gap:.9rem;margin-bottom:1.6rem;}
+.fv-search-wrap{position:relative;max-width:420px;}
+.fv-search-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--grey-500);font-size:.85rem;}
+.fv-search-input{width:100%;height:46px;padding:0 1rem 0 2.4rem;border:1.5px solid var(--grey-200);border-radius:100px;font-size:.85rem;font-family:var(--font);outline:none;transition:var(--transition);}
+.fv-search-input:focus{border-color:var(--fv-navy);box-shadow:0 0 0 3px rgba(8,28,58,.08);}
+.fv-toolbar-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;}
+.fv-filter-chips{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;flex:1;}
+.fv-filter-chips::-webkit-scrollbar{display:none;}
+.fv-chip{flex-shrink:0;padding:.5rem 1rem;border-radius:100px;border:1.5px solid var(--grey-200);background:#fff;font-size:.78rem;font-weight:700;color:var(--text-muted);cursor:pointer;transition:var(--transition);}
+.fv-chip:hover{border-color:var(--fv-navy);}
+.fv-chip.active{background:var(--fv-navy);border-color:var(--fv-navy);color:#fff;}
+.fv-sort-select{height:42px;padding:0 2.2rem 0 1rem;border:1.5px solid var(--grey-200);border-radius:var(--radius-md);font-size:.8rem;font-family:var(--font);color:var(--fv-navy);outline:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23081C3A' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .8rem center;background-size:14px;flex-shrink:0;}
+.fv-view-toggle{display:flex;gap:.4rem;flex-shrink:0;}
+.fv-view-btn{height:42px;padding:0 1rem;border-radius:var(--radius-md);border:1.5px solid var(--grey-200);background:#fff;color:var(--fv-navy);font-size:.78rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:.4rem;transition:var(--transition);}
+.fv-view-btn:hover,.fv-view-btn.active{border-color:var(--fv-navy);background:var(--fv-navy);color:#fff;}
+.fv-compare-btn{height:42px;padding:0 1rem;border-radius:var(--radius-md);border:1.5px solid rgba(255,107,0,.35);background:rgba(255,107,0,.06);color:var(--fv-orange);font-size:.78rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:.4rem;transition:var(--transition);}
+.fv-compare-btn:hover{background:rgba(255,107,0,.12);}
+
+/* MAP CONTAINER */
+.fv-map-wrap{display:none;height:340px;border-radius:var(--radius-xl);overflow:hidden;margin-bottom:1.6rem;box-shadow:var(--shadow-sm);position:relative;}
+.fv-map-wrap.show{display:block;}
+.fv-map-wrap.fullscreen{position:fixed;inset:0;height:100vh;z-index:800;border-radius:0;}
+#favoritesMap{width:100%;height:100%;}
+.fv-map-close{display:none;position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:#fff;border:none;color:var(--fv-navy);box-shadow:var(--shadow-md);cursor:pointer;z-index:2;}
+.fv-map-wrap.fullscreen .fv-map-close{display:flex;align-items:center;justify-content:center;}
+
+/* PROPERTY GRID */
+.fv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+@media(max-width:960px){.fv-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:640px){.fv-grid{grid-template-columns:1fr;}}
+
+.fv-card{background:#fff;border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--grey-100);transition:var(--transition);}
+.fv-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+.fv-card.nh-card--map-active{outline:2.5px solid var(--fv-orange);}
+.fv-card__img-wrap{position:relative;height:170px;}
+.fv-card__img-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+.fv-card__badges{position:absolute;top:10px;left:10px;display:flex;gap:.4rem;}
+.fv-badge{display:inline-flex;align-items:center;gap:.3rem;font-size:.62rem;font-weight:800;padding:.25rem .6rem;border-radius:100px;text-transform:uppercase;letter-spacing:.03em;}
+.fv-badge--verified{background:rgba(22,163,74,.92);color:#fff;}
+.fv-badge--featured{background:rgba(255,107,0,.92);color:#fff;}
+.fv-heart-btn{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#DC2626;transition:transform .2s ease;}
+.fv-heart-btn i{font-size:.95rem;}
+.fv-heart-btn.favorite-pulse{animation:fvPulse .35s ease;}
+@keyframes fvPulse{0%{transform:scale(1);}50%{transform:scale(1.35);}100%{transform:scale(1);}}
+.fv-card__distance{position:absolute;bottom:10px;right:10px;background:rgba(8,28,58,.75);color:#fff;font-size:.66rem;font-weight:700;padding:.25rem .6rem;border-radius:100px;}
+.fv-card__body{padding:1.1rem 1.2rem;}
+.fv-card__price{font-size:1.05rem;font-weight:900;color:var(--fv-navy);}
+.fv-card__price span{font-size:.68rem;font-weight:500;color:var(--text-muted);}
+.fv-card__title{font-size:.86rem;font-weight:700;color:var(--text-dark);margin:.35rem 0 .25rem;line-height:1.4;}
+.fv-card__loc{font-size:.74rem;color:var(--text-muted);display:flex;align-items:center;gap:.3rem;margin-bottom:.6rem;}
+.fv-card__meta-row{display:flex;gap:.9rem;font-size:.72rem;color:var(--text-muted);margin-bottom:.7rem;flex-wrap:wrap;}
+.fv-card__meta-row span{display:flex;align-items:center;gap:.3rem;}
+.fv-card__rating{display:flex;align-items:center;gap:.3rem;font-size:.72rem;color:#f59e0b;font-weight:700;margin-bottom:.7rem;}
+.fv-card__landlord{font-size:.7rem;color:var(--text-muted);margin-bottom:.9rem;}
+.fv-card__landlord strong{color:var(--fv-navy);}
+.fv-card__btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.4rem;}
+.fv-card__btn{height:36px;border-radius:var(--radius-sm);border:1.5px solid var(--grey-200);background:#fff;font-size:.68rem;font-weight:700;color:var(--fv-navy);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.3rem;text-decoration:none;transition:var(--transition);}
+.fv-card__btn--primary{background:var(--fv-navy);border-color:var(--fv-navy);color:#fff;}
+.fv-card__btn--primary:hover{background:var(--fv-navy-light);}
+.fv-card__btn:hover{border-color:var(--fv-navy);}
+.fv-compare-check{position:absolute;bottom:10px;left:10px;display:none;}
+.fv-compare-mode .fv-compare-check{display:block;}
+.fv-compare-check input{width:20px;height:20px;accent-color:var(--fv-orange);cursor:pointer;}
+
+/* EMPTY STATE */
+.fv-empty{display:none;text-align:center;padding:4rem 1.5rem;}
+.fv-empty.show{display:block;}
+.fv-empty i{font-size:3.4rem;color:var(--grey-300);margin-bottom:1.2rem;}
+.fv-empty h2{font-size:1.15rem;font-weight:800;color:var(--fv-navy);margin-bottom:.5rem;}
+.fv-empty p{font-size:.86rem;color:var(--text-muted);margin-bottom:1.4rem;}
+.fv-empty a{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.6rem;border-radius:100px;background:var(--fv-navy);color:#fff;font-weight:700;font-size:.85rem;text-decoration:none;transition:var(--transition);}
+.fv-empty a:hover{background:var(--fv-navy-light);}
+
+/* COMPARISON PANEL */
+.fv-compare-bar{display:none;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--grey-200);box-shadow:0 -6px 20px rgba(8,28,58,.08);padding:.9rem 0;margin-top:1rem;z-index:50;}
+.fv-compare-bar.show{display:block;}
+.fv-compare-bar__inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.fv-compare-bar__count{font-size:.84rem;font-weight:700;color:var(--fv-navy);}
+.fv-compare-modal-overlay{display:none;position:fixed;inset:0;background:rgba(8,28,58,.6);backdrop-filter:blur(6px);z-index:700;align-items:center;justify-content:center;padding:20px;}
+.fv-compare-modal-overlay.show{display:flex;}
+.fv-compare-modal{background:#fff;border-radius:var(--radius-xl);max-width:900px;width:100%;max-height:85vh;overflow:auto;box-shadow:var(--shadow-2xl);}
+.fv-compare-modal__head{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.5rem;border-bottom:1px solid var(--grey-100);position:sticky;top:0;background:#fff;z-index:2;}
+.fv-compare-modal__title{font-size:1rem;font-weight:800;color:var(--fv-navy);}
+.fv-compare-modal__close{width:32px;height:32px;border-radius:50%;border:none;background:var(--off-white);color:var(--fv-navy);cursor:pointer;}
+.fv-compare-table{width:100%;border-collapse:collapse;}
+.fv-compare-table th,.fv-compare-table td{padding:.8rem 1rem;text-align:left;font-size:.8rem;border-bottom:1px solid var(--grey-100);white-space:nowrap;}
+.fv-compare-table th{background:var(--off-white);color:var(--fv-navy);font-weight:800;position:sticky;top:0;}
+.fv-compare-table td:first-child,.fv-compare-table th:first-child{position:sticky;left:0;background:#fff;font-weight:700;color:var(--fv-navy);z-index:1;}
+
+/* AI RECOMMENDATIONS */
+.fv-ai-section{margin-top:2.4rem;}
+.fv-ai-head{display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem;}
+.fv-ai-head i{color:var(--fv-orange);}
+.fv-ai-head h2{font-size:1.05rem;font-weight:800;color:var(--fv-navy);}
+.fv-ai-scroll{display:flex;gap:1rem;overflow-x:auto;padding-bottom:.5rem;scrollbar-width:thin;}
+.fv-ai-card{flex-shrink:0;width:230px;background:#fff;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-xs);border:1px solid var(--grey-100);}
+.fv-ai-card img{width:100%;height:130px;object-fit:cover;display:block;}
+.fv-ai-card__body{padding:.9rem 1rem;}
+.fv-ai-card__price{font-size:.9rem;font-weight:900;color:var(--fv-navy);}
+.fv-ai-card__title{font-size:.76rem;font-weight:600;color:var(--text-dark);margin:.25rem 0;}
+
+.fv-fade{opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease;}
+.fv-fade.visible{opacity:1;transform:none;}
+
+/* Loading / error / empty state helpers used by app.js Toasts/States */
+.nh-state{text-align:center;padding:2.5rem 1rem;color:var(--text-muted);}
+.nh-state i{font-size:2rem;color:var(--grey-300);margin-bottom:.8rem;display:block;}
+.nh-state--error i{color:var(--red);}
+.nh-state__retry-btn{margin-top:.8rem;padding:.6rem 1.4rem;border-radius:100px;border:1.5px solid var(--grey-200);background:#fff;font-weight:700;font-size:.8rem;cursor:pointer;}
+.nh-skeleton{background:linear-gradient(90deg,var(--grey-100) 25%,var(--grey-200) 50%,var(--grey-100) 75%);background-size:400% 100%;animation:nhShimmer 1.4s infinite;border-radius:8px;}
+@keyframes nhShimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+.nh-skeleton-card{background:#fff;border-radius:var(--radius-xl);padding:1rem;}
+.nh-skeleton--img{height:170px;margin-bottom:.8rem;}
+.nh-skeleton--line{height:12px;margin-bottom:.5rem;}
+
+body.fv-dark{background:#0B1526;}
+body.fv-dark .fv-card{background:#12203A;border-color:#1E3050;}
+</style>
+</head>
+<body class="fv-page">
+
+<header class="navbar" id="navbar" style="--navy:#081C3A;">
+  <div class="container">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <img src="static/Logo-Mark.png" alt="NyumbaHub" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" style="height:52px;width:auto;object-fit:contain;">
+        <div class="navbar__logo-text" style="display:none;"><span class="navbar__logo-name">nyumba<em>Hub</em></span><span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span></div>
+      </a>
+      <nav class="navbar__links">
+        <a href="index.html">Home</a>
+        <a href="listings.html">Listings</a>
+        <a href="airbnb.html">Airbnb</a>
+        <a href="pricing.html">Pricing</a>
+      </nav>
+      <div class="navbar__actions">
+        <a href="notifications.html" class="notif-btn" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="notif-badge" id="notifBadge" style="display:none;">0</span></a>
+        <a href="login.html" class="btn-nav-login">Login</a>
+        <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a><a href="listings.html">Listings</a><a href="airbnb.html">Airbnb</a>
+    <a href="pricing.html">Pricing</a><a href="login.html">Login</a><a href="signup.html">Sign Up</a>
+  </nav>
+</header>
+
+<main class="fv-main">
+  <div class="container">
+
+    <div class="fv-head">
+      <h1>My Favorites</h1>
+      <p>Your saved properties, all in one place.</p>
+      <div class="fv-count-badge"><i class="fa-solid fa-heart"></i> <span id="favCountLabel">0 Saved Properties</span></div>
+    </div>
+
+    <div class="fv-toolbar">
+      <div class="fv-search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" class="fv-search-input" id="favSearchInput" placeholder="Search your saved properties…" aria-label="Search saved properties">
+      </div>
+      <div class="fv-toolbar-row">
+        <div class="fv-filter-chips" id="favFilterChips" role="tablist" aria-label="Filter saved properties">
+          <div class="fv-chip active" data-filter="all">All</div>
+          <div class="fv-chip" data-filter="rent">Rentals</div>
+          <div class="fv-chip" data-filter="hostel">Student Hostels</div>
+          <div class="fv-chip" data-filter="airbnb">Airbnb</div>
+          <div class="fv-chip" data-filter="commercial">Commercial</div>
+          <div class="fv-chip" data-filter="sale">For Sale</div>
+          <div class="fv-chip" data-filter="verified">Verified</div>
+          <div class="fv-chip" data-filter="featured">Featured</div>
+        </div>
+        <select class="fv-sort-select" id="favSortSelect" aria-label="Sort saved properties">
+          <option value="relevant">Most Relevant</option>
+          <option value="newest">Newest</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="distance">Distance</option>
+        </select>
+        <button type="button" class="fv-view-btn" id="toggleMapBtn"><i class="fa-solid fa-map-location-dot"></i> View on Map</button>
+        <button type="button" class="fv-compare-btn" id="toggleCompareBtn"><i class="fa-solid fa-scale-balanced"></i> Compare</button>
+      </div>
+    </div>
+
+    <div class="fv-map-wrap" id="favMapWrap">
+      <button type="button" class="fv-map-close" id="closeFullscreenMapBtn" aria-label="Close fullscreen map"><i class="fa-solid fa-xmark"></i></button>
+      <div id="favoritesMap"></div>
+    </div>
+
+    <div class="fv-grid" id="favGrid"></div>
+
+    <div class="fv-empty" id="favEmptyState">
+      <i class="fa-regular fa-heart"></i>
+      <h2>No Favorites Yet</h2>
+      <p>Save properties you love and they'll appear here.</p>
+      <a href="listings.html"><i class="fa-solid fa-magnifying-glass"></i> Explore Properties</a>
+    </div>
+
+    <div class="fv-compare-bar" id="compareBar">
+      <div class="fv-compare-bar__inner">
+        <span class="fv-compare-bar__count"><span id="compareCount">0</span> selected for comparison</span>
+        <button type="button" class="fv-card__btn fv-card__btn--primary" id="openCompareBtn" style="width:auto;padding:0 1.4rem;">Compare Now</button>
+      </div>
+    </div>
+
+    <!-- AI RECOMMENDATIONS -->
+    <section class="fv-ai-section">
+      <div class="fv-ai-head"><i class="fa-solid fa-wand-magic-sparkles"></i><h2>Recommended for You</h2></div>
+      <div class="fv-ai-scroll" id="aiRecommendationsScroll"></div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="static/Logo-Mark.png" alt="NyumbaHub" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" style="height:52px;width:auto;object-fit:contain;">
+        <div class="navbar__logo-text" style="display:none;"><span class="navbar__logo-name">nyumba<em>Hub</em></span></div>
+        <p class="footer__tagline">Pata Nyumba Bila Stress.</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#" class="footer__social-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" class="footer__social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="footer__social-btn" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div><div class="footer__col-title">Company</div><div class="footer__links"><a href="index.html">Home</a><a href="listings.html">Listings</a><a href="airbnb.html">Airbnb</a></div></div>
+      <div><div class="footer__col-title">Support</div><div class="footer__links"><a href="help.html">Help</a><a href="report-abuse.html">Report Abuse</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div></div>
+    </div>
+    <div class="footer__bottom"><p>© 2026 NyumbaHub. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<!-- COMPARISON MODAL -->
+<div class="fv-compare-modal-overlay" id="compareModalOverlay">
+  <div class="fv-compare-modal">
+    <div class="fv-compare-modal__head">
+      <div class="fv-compare-modal__title">Compare Properties</div>
+      <button class="fv-compare-modal__close" id="closeCompareModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="fv-compare-table" id="compareTable"></table>
+    </div>
+  </div>
+</div>
+
+<script src="nh-api.js"></script>
+<script src="app.js"></script>
+<script src="maps.js"></script>
+<script>
+/**
+ * Page-specific controller for favorites.html.
+ * Inline (not a separate file) since only app.js, maps.js and
+ * favorites.html were requested. Uses ONLY the public APIs exposed by
+ * window.NyumbaHubApp and window.NyumbaHubMaps — no internals reached
+ * into directly, so this stays decoupled from how those two files work.
+ */
+(function () {
+  'use strict';
+
+  const { Favorites, PropertyUtils, Sharing, SearchFilters, Toasts, States } = window.NyumbaHubApp;
+
+  let activeFilter = 'all';
+  let searchQuery = '';
+  let sortBy = 'relevant';
+  let compareMode = false;
+  let compareSelection = new Set();
+  let mapInitialized = false;
+
+  document.addEventListener('DOMContentLoaded', init);
+
+  async function init () {
+    await Favorites.syncFromServer();
+    Favorites.onChange(renderGrid);
+    bindSearch();
+    bindFilters();
+    bindSort();
+    bindMapToggle();
+    bindCompareMode();
+    bindCompareModal();
+    renderGrid();
+    renderRecommendations();
+  }
+
+  /* ── FAVORITES GRID ── */
+  function getFilteredList () {
+    let list = Favorites.getAll();
+    if (searchQuery) list = SearchFilters.byText(list, searchQuery);
+
+    if (activeFilter === 'verified') list = list.filter(p => p.verified);
+    else if (activeFilter === 'featured') list = list.filter(p => p.featured);
+    else if (activeFilter !== 'all') list = list.filter(p => (p.propertyType || '').toLowerCase().includes(activeFilter));
+
+    return SearchFilters.sort(list, sortBy);
+  }
+
+  function renderGrid () {
+    const list = getFilteredList();
+    const grid = document.getElementById('favGrid');
+    const empty = document.getElementById('favEmptyState');
+    const allCount = Favorites.getCount();
+
+    document.getElementById('favCountLabel').textContent = `${allCount} Saved ${allCount === 1 ? 'Property' : 'Properties'}`;
+
+    if (!allCount) {
+      grid.innerHTML = '';
+      empty.classList.add('show');
+      return;
+    }
+    empty.classList.remove('show');
+
+    if (!list.length) {
+      grid.innerHTML = States.emptyHTML('No matches', 'Try a different search or filter.');
+      return;
+    }
+
+    grid.innerHTML = list.map(cardHTML).join('');
+    bindCardButtons();
+    if (mapInitialized) refreshMapMarkers(list);
+  }
+
+  function cardHTML (p) {
+    const price = PropertyUtils.formatPrice(p.price);
+    const distance = p.distanceKm != null ? `<div class="fv-card__distance">${window.NyumbaHubMaps.formatDistance(p.distanceKm)}</div>` : '';
+    return `
+      <div class="fv-card" data-property-card="${escAttr(p.id)}">
+        <div class="fv-card__img-wrap">
+          <img src="${escAttr(PropertyUtils.resolveImage(p))}" alt="${escAttr(p.title)}" loading="lazy">
+          <div class="fv-card__badges">${PropertyUtils.verifiedBadgeHTML(p.verified)}${PropertyUtils.featuredBadgeHTML(p.featured)}</div>
+          <button type="button" class="fv-heart-btn is-saved" data-favorite-toggle='${escAttr(JSON.stringify({ id: p.id, title: p.title, price: p.price, location: p.location, image: p.image, propertyType: p.propertyType }))}' aria-label="Remove from favorites" aria-pressed="true"><i class="fa-solid fa-heart"></i></button>
+          ${distance}
+          <div class="fv-compare-check"><input type="checkbox" data-compare-id="${escAttr(p.id)}" aria-label="Select for comparison"></div>
+        </div>
+        <div class="fv-card__body">
+          <div class="fv-card__price">${price}${p.propertyType === 'rent' ? '<span>/mo</span>' : ''}</div>
+          <div class="fv-card__title">${escHTML(p.title)}</div>
+          <div class="fv-card__loc"><i class="fa-solid fa-location-dot"></i> ${escHTML(p.location || '—')}</div>
+          <div class="fv-card__meta-row">
+            ${p.bedrooms ? `<span><i class="fa-solid fa-bed"></i> ${escHTML(p.bedrooms)} bed</span>` : ''}
+            ${p.bathrooms ? `<span><i class="fa-solid fa-bath"></i> ${escHTML(p.bathrooms)} bath</span>` : ''}
+          </div>
+          ${p.rating ? `<div class="fv-card__rating"><i class="fa-solid fa-star"></i> ${escHTML(p.rating)}</div>` : ''}
+          <div class="fv-card__landlord">Listed by <strong>${escHTML(p.landlordName || 'NyumbaHub Landlord')}</strong></div>
+          <div class="fv-card__btns">
+            <a href="${PropertyUtils.buildPropertyUrl(p.id)}" class="fv-card__btn fv-card__btn--primary">View</a>
+            <a href="messages.html?property=${encodeURIComponent(p.id)}" class="fv-card__btn">Chat</a>
+            <a href="booking.html?id=${encodeURIComponent(p.id)}" class="fv-card__btn">Book</a>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function bindCardButtons () {
+    document.querySelectorAll('[data-compare-id]').forEach(box => {
+      box.checked = compareSelection.has(box.dataset.compareId);
+      box.addEventListener('change', () => {
+        if (box.checked) compareSelection.add(box.dataset.compareId);
+        else compareSelection.delete(box.dataset.compareId);
+        updateCompareBar();
+      });
+    });
+  }
+
+  function escHTML (str) { const d = document.createElement('div'); d.textContent = str ?? ''; return d.innerHTML; }
+  function escAttr (str) { return escHTML(str).replace(/"/g, '&quot;'); }
+
+  /* ── SEARCH / FILTER / SORT ── */
+  function bindSearch () {
+    const input = document.getElementById('favSearchInput');
+    input.addEventListener('input', SearchFilters.debounce(() => { searchQuery = input.value; renderGrid(); }, 250));
+  }
+
+  function bindFilters () {
+    document.getElementById('favFilterChips').addEventListener('click', e => {
+      const chip = e.target.closest('.fv-chip');
+      if (!chip) return;
+      document.querySelectorAll('.fv-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeFilter = chip.dataset.filter;
+      renderGrid();
+    });
+  }
+
+  function bindSort () {
+    document.getElementById('favSortSelect').addEventListener('change', e => { sortBy = e.target.value; renderGrid(); });
+  }
+
+  /* ── MAP VIEW ── */
+  function bindMapToggle () {
+    const wrap = document.getElementById('favMapWrap');
+    const btn = document.getElementById('toggleMapBtn');
+
+    btn.addEventListener('click', async () => {
+      const showing = wrap.classList.toggle('show');
+      btn.classList.toggle('active', showing);
+      if (showing && !mapInitialized) {
+        await window.NyumbaHubMaps.initMap('favoritesMap', {});
+        window.NyumbaHubMaps.bindCardMapSync('favoritesMap');
+        mapInitialized = true;
+        refreshMapMarkers(getFilteredList());
+      }
+      // Full-screen on mobile for a usable map experience on small viewports.
+      if (showing && window.innerWidth <= 640) wrap.classList.add('fullscreen');
+    });
+
+    document.getElementById('closeFullscreenMapBtn').addEventListener('click', () => {
+      wrap.classList.remove('fullscreen');
+      wrap.classList.remove('show');
+      btn.classList.remove('active');
+    });
+  }
+
+  function refreshMapMarkers (list) {
+    const withCoords = list.filter(p => p.lat && p.lng);
+    if (withCoords.length) window.NyumbaHubMaps.addMultipleMarkers('favoritesMap', withCoords);
+  }
+
+  /* ── COMPARISON ── */
+  function bindCompareMode () {
+    document.getElementById('toggleCompareBtn').addEventListener('click', () => {
+      compareMode = !compareMode;
+      document.getElementById('favGrid').classList.toggle('fv-compare-mode', compareMode);
+      document.getElementById('toggleCompareBtn').classList.toggle('active', compareMode);
+      if (!compareMode) { compareSelection.clear(); updateCompareBar(); }
+    });
+  }
+
+  function updateCompareBar () {
+    const bar = document.getElementById('compareBar');
+    document.getElementById('compareCount').textContent = compareSelection.size;
+    bar.classList.toggle('show', compareSelection.size >= 2);
+  }
+
+  function bindCompareModal () {
+    document.getElementById('openCompareBtn').addEventListener('click', renderCompareModal);
+    document.getElementById('closeCompareModal').addEventListener('click', () => document.getElementById('compareModalOverlay').classList.remove('show'));
+  }
+
+  function renderCompareModal () {
+    const list = Favorites.getAll().filter(p => compareSelection.has(String(p.id)));
+    if (list.length < 2) { Toasts.warning('Select at least 2 properties to compare.'); return; }
+
+    const rows = [
+      ['Price', p => PropertyUtils.formatPrice(p.price)],
+      ['Location', p => p.location || '—'],
+      ['Distance', p => p.distanceKm != null ? window.NyumbaHubMaps.formatDistance(p.distanceKm) : '—'],
+      ['Bedrooms', p => p.bedrooms ?? '—'],
+      ['Bathrooms', p => p.bathrooms ?? '—'],
+      ['Amenities', p => (p.amenities || []).join(', ') || '—'],
+      ['Property Type', p => p.propertyType || '—'],
+      ['Rating', p => p.rating ?? '—'],
+      ['Verified', p => p.verified ? 'Yes' : 'No'],
+    ];
+
+    const table = document.getElementById('compareTable');
+    table.innerHTML = `
+      <thead><tr><th>Property</th>${list.map(p => `<th>${escHTML(p.title)}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(([label, fn]) => `<tr><td>${label}</td>${list.map(p => `<td>${escHTML(String(fn(p)))}</td>`).join('')}</tr>`).join('')}</tbody>
+    `;
+    document.getElementById('compareModalOverlay').classList.add('show');
+  }
+
+  /* ── AI RECOMMENDATIONS ──
+     Frontend structure only — ready for NyumbaHub's existing AI/backend
+     to populate this based on saved properties, viewing history, budget
+     and preferences. No fake AI endpoint is invented here. */
+  function renderRecommendations () {
+    const scroll = document.getElementById('aiRecommendationsScroll');
+    const saved = Favorites.getAll();
+
+    if (!saved.length) {
+      scroll.innerHTML = `<p style="font-size:.82rem;color:var(--text-muted);">Save a few properties and we'll start recommending similar ones here.</p>`;
+      return;
+    }
+
+    // FUTURE BACKEND INTEGRATION:
+    // window.NyumbaHubApp.Api.request('/recommendations', { method: 'POST', body: JSON.stringify({ savedIds: saved.map(p => p.id) }) })
+    //   .then(data => scroll.innerHTML = data.recommendations.map(recommendationCardHTML).join(''))
+    //   .catch(() => { scroll.innerHTML = window.NyumbaHubApp.States.errorHTML('Recommendations are unavailable right now.'); });
+
+    scroll.innerHTML = `<p style="font-size:.82rem;color:var(--text-muted);">Personalised recommendations will appear here once connected to NyumbaHub's recommendation service.</p>`;
+  }
+
+})();
+</script>
+<script>
+document.getElementById('hamburger').addEventListener('click',function(){this.classList.toggle('open');document.getElementById('mobileMenu').classList.toggle('open');});
+</script>
+</body>
+</html>

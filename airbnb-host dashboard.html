@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airbnb Host Dashboard — NyumbaHub</title>
+<link rel="icon" href="static/Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--ah-navy:#081C3A;--ah-navy-light:#0F2A52;--ah-orange:#FF6B00;--ah-sidebar-w:250px;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--off-white);}
+.ah-app{display:flex;min-height:100vh;}
+
+/* ══════════ SIDEBAR ══════════ */
+.ah-sidebar{width:var(--ah-sidebar-w);background:var(--ah-navy);flex-shrink:0;position:fixed;top:0;bottom:0;left:0;z-index:200;display:flex;flex-direction:column;transition:transform .3s ease;}
+.ah-sidebar__logo{display:flex;align-items:center;gap:.6rem;padding:1.4rem 1.4rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.08);}
+.ah-sidebar__logo img{height:36px;width:50px;object-fit:cover;object-position:center top;mix-blend-mode:screen;}
+.ah-sidebar__logo-text{font-size:1rem;font-weight:900;color:#fff;line-height:1.15;}
+.ah-sidebar__logo-text::after{content:"Find. Connect. Live.";display:block;margin-top:.2rem;color:rgba(255,255,255,.7);font-size:.56rem;font-weight:600;letter-spacing:.08em;}
+.ah-sidebar__logo-text em{font-style:normal;color:var(--ah-orange);}
+.ah-sidebar__nav{flex:1;overflow-y:auto;padding:1rem .8rem;}
+.ah-nav-item{display:flex;align-items:center;gap:.8rem;padding:.72rem .9rem;border-radius:var(--radius-md);color:rgba(255,255,255,.65);text-decoration:none;font-size:.83rem;font-weight:600;cursor:pointer;transition:var(--transition);margin-bottom:.15rem;border:none;background:none;width:100%;text-align:left;}
+.ah-nav-item:hover{background:rgba(255,255,255,.06);color:#fff;}
+.ah-nav-item.active{background:rgba(255,107,0,.14);color:#fff;}
+.ah-nav-item.active i{color:var(--ah-orange);}
+.ah-nav-item i{width:18px;text-align:center;font-size:.9rem;}
+.ah-nav-divider{height:1px;background:rgba(255,255,255,.08);margin:.6rem .5rem;}
+.ah-sidebar__footer{padding:1rem .8rem 1.3rem;}
+.ah-sidebar-close{display:none;position:absolute;top:1.2rem;right:1.2rem;background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer;}
+
+/* ══════════ MAIN ══════════ */
+.ah-main{flex:1;margin-left:var(--ah-sidebar-w);min-width:0;}
+.ah-topnav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--grey-100);padding:.9rem 1.6rem;display:flex;align-items:center;gap:1rem;}
+.ah-sidebar-toggle{display:none;background:none;border:none;font-size:1.2rem;color:var(--ah-navy);cursor:pointer;}
+.ah-topnav__search{flex:1;max-width:380px;position:relative;}
+.ah-topnav__search i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--grey-500);font-size:.82rem;}
+.ah-topnav__search input{width:100%;height:42px;padding:0 1rem 0 2.3rem;border:1.5px solid var(--grey-200);border-radius:100px;font-size:.82rem;font-family:var(--font);outline:none;}
+.ah-topnav__actions{display:flex;align-items:center;gap:.6rem;margin-left:auto;}
+.ah-topnav-icon-btn{position:relative;width:40px;height:40px;border-radius:50%;background:var(--off-white);border:none;color:var(--ah-navy);display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;transition:var(--transition);}
+.ah-topnav-icon-btn:hover{background:var(--grey-100);}
+.ah-topnav-badge{position:absolute;top:-2px;right:-2px;background:var(--ah-orange);color:#fff;font-size:.6rem;font-weight:800;min-width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 3px;}
+.ah-profile-wrap{position:relative;}
+.ah-profile-btn{display:flex;align-items:center;gap:.6rem;background:none;border:none;cursor:pointer;padding:.3rem .6rem .3rem .3rem;border-radius:100px;transition:var(--transition);}
+.ah-profile-btn:hover{background:var(--off-white);}
+.ah-profile-btn img{width:36px;height:36px;border-radius:50%;object-fit:cover;}
+.ah-profile-btn__name{font-size:.8rem;font-weight:700;color:var(--ah-navy);}
+.ah-profile-dropdown{display:none;position:absolute;top:52px;right:0;background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-lg);border:1px solid var(--grey-100);min-width:180px;overflow:hidden;z-index:150;}
+.ah-profile-dropdown.show{display:block;}
+.ah-profile-dropdown a,.ah-profile-dropdown button{display:flex;align-items:center;gap:.6rem;width:100%;padding:.75rem 1rem;font-size:.82rem;font-weight:600;color:var(--ah-navy);text-decoration:none;border:none;background:none;cursor:pointer;text-align:left;border-bottom:1px solid var(--grey-100);}
+.ah-profile-dropdown a:last-child,.ah-profile-dropdown button:last-child{border-bottom:none;color:var(--red);}
+
+.ah-content{padding:1.6rem;max-width:1400px;}
+.ah-panel{display:none;}
+.ah-panel.active{display:block;animation:ahFade .3s ease;}
+@keyframes ahFade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+/* WELCOME */
+.ah-welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:1.2rem;flex-wrap:wrap;margin-bottom:1.4rem;}
+.ah-welcome h1{font-size:1.4rem;font-weight:900;color:var(--ah-navy);margin-bottom:.2rem;}
+.ah-welcome p{font-size:.84rem;color:var(--text-muted);}
+.ah-welcome__date{font-size:.72rem;color:var(--grey-500);margin-top:.3rem;}
+.ah-welcome__actions{display:flex;gap:.6rem;flex-wrap:wrap;}
+.ah-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.4rem;border-radius:100px;font-size:.82rem;font-weight:700;cursor:pointer;border:none;text-decoration:none;transition:all .25s ease;font-family:var(--font);}
+.ah-btn-primary{background:var(--ah-navy);color:#fff;}
+.ah-btn-primary:hover{background:var(--ah-navy-light);box-shadow:0 8px 22px rgba(8,28,58,.28);}
+.ah-btn-orange{background:var(--ah-orange);color:#fff;}
+.ah-btn-orange:hover{background:#e05f00;box-shadow:0 8px 22px rgba(255,107,0,.3);}
+.ah-btn-outline{background:#fff;border:1.5px solid var(--grey-200);color:var(--ah-navy);}
+.ah-btn-outline:hover{border-color:var(--ah-navy);}
+.ah-btn-sm{padding:.5rem 1rem;font-size:.74rem;}
+
+/* VERIFICATION BANNER */
+.ah-verify-banner{display:flex;align-items:center;gap:1rem;border-radius:var(--radius-lg);padding:1rem 1.3rem;margin-bottom:1.4rem;flex-wrap:wrap;}
+.ah-verify-banner--verified{background:rgba(22,163,74,.08);border:1.5px solid rgba(22,163,74,.25);}
+.ah-verify-banner--pending{background:rgba(255,107,0,.07);border:1.5px solid rgba(255,107,0,.25);}
+.ah-verify-banner i{font-size:1.3rem;flex-shrink:0;}
+.ah-verify-banner--verified i{color:var(--green);}
+.ah-verify-banner--pending i{color:var(--ah-orange);}
+.ah-verify-banner__text{flex:1;min-width:200px;}
+.ah-verify-banner__title{font-size:.86rem;font-weight:800;color:var(--ah-navy);}
+.ah-verify-banner__sub{font-size:.76rem;color:var(--text-muted);}
+
+/* KPI CARDS */
+.ah-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.6rem;}
+@media(max-width:1100px){.ah-kpi-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.ah-kpi-grid{grid-template-columns:1fr;}}
+.ah-kpi-card{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--grey-100);padding:1.2rem 1.3rem;box-shadow:var(--shadow-xs);}
+.ah-kpi-card__label{font-size:.68rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;display:flex;align-items:center;justify-content:space-between;}
+.ah-kpi-card__label i{color:var(--ah-orange);}
+.ah-kpi-card__val{font-size:1.6rem;font-weight:900;color:var(--ah-navy);margin-top:.3rem;}
+.ah-kpi-card__trend{font-size:.72rem;font-weight:700;color:var(--green);margin-top:.3rem;}
+
+/* GENERIC CARD */
+.ah-card{background:#fff;border-radius:var(--radius-xl);border:1px solid var(--grey-100);box-shadow:var(--shadow-xs);padding:1.5rem 1.6rem;margin-bottom:1.4rem;}
+.ah-card__head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.2rem;flex-wrap:wrap;}
+.ah-card__title{font-size:1rem;font-weight:800;color:var(--ah-navy);display:flex;align-items:center;gap:.5rem;}
+.ah-card__title i{color:var(--ah-orange);}
+.ah-card__link{font-size:.78rem;font-weight:700;color:var(--ah-navy);text-decoration:none;}
+.ah-card__link:hover{text-decoration:underline;}
+
+.ah-range-tabs{display:flex;gap:.4rem;flex-wrap:wrap;}
+.ah-range-tab{padding:.4rem .9rem;border-radius:100px;border:1.5px solid var(--grey-200);background:#fff;font-size:.72rem;font-weight:700;color:var(--text-muted);cursor:pointer;transition:var(--transition);}
+.ah-range-tab.active{background:var(--ah-navy);border-color:var(--ah-navy);color:#fff;}
+
+.ah-2col{display:grid;grid-template-columns:2fr 1fr;gap:1.2rem;}
+@media(max-width:960px){.ah-2col{grid-template-columns:1fr;}}
+.ah-3col{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+@media(max-width:960px){.ah-3col{grid-template-columns:1fr;}}
+
+.ah-chart-wrap{position:relative;height:260px;}
+.ah-chart-wrap--sm{height:200px;}
+
+/* LISTINGS GRID */
+.ah-listings-toolbar{display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap;}
+.ah-status-chip{padding:.4rem .9rem;border-radius:100px;border:1.5px solid var(--grey-200);background:#fff;font-size:.74rem;font-weight:700;color:var(--text-muted);cursor:pointer;transition:var(--transition);}
+.ah-status-chip.active{background:var(--ah-navy);border-color:var(--ah-navy);color:#fff;}
+.ah-listing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+@media(max-width:1100px){.ah-listing-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:680px){.ah-listing-grid{grid-template-columns:1fr;}}
+.ah-listing-card{background:#fff;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--grey-100);box-shadow:var(--shadow-xs);transition:var(--transition);}
+.ah-listing-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);}
+.ah-listing-card__img{position:relative;height:150px;}
+.ah-listing-card__img img{width:100%;height:100%;object-fit:cover;}
+.ah-listing-card__status{position:absolute;top:10px;left:10px;font-size:.62rem;font-weight:800;padding:.25rem .7rem;border-radius:100px;text-transform:uppercase;letter-spacing:.03em;}
+.ah-status--active{background:rgba(22,163,74,.92);color:#fff;}
+.ah-status--pending{background:rgba(234,179,8,.92);color:#fff;}
+.ah-status--draft{background:rgba(100,116,139,.9);color:#fff;}
+.ah-status--paused{background:rgba(220,38,38,.85);color:#fff;}
+.ah-status--unavailable,.ah-status--expired{background:rgba(8,28,58,.88);color:#fff;}
+.ah-listing-card__rating{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92);color:var(--ah-navy);font-size:.68rem;font-weight:800;padding:.25rem .6rem;border-radius:100px;display:flex;align-items:center;gap:.25rem;}
+.ah-listing-card__rating i{color:#f59e0b;}
+.ah-listing-card__body{padding:1rem 1.1rem;}
+.ah-listing-card__price{font-size:.98rem;font-weight:900;color:var(--ah-navy);}
+.ah-listing-card__price span{font-size:.68rem;font-weight:500;color:var(--text-muted);}
+.ah-listing-card__title{font-size:.82rem;font-weight:700;color:var(--text-dark);margin:.25rem 0;}
+.ah-listing-card__loc{font-size:.72rem;color:var(--text-muted);margin-bottom:.7rem;}
+.ah-listing-card__stats{display:flex;gap:.7rem;font-size:.68rem;color:var(--text-muted);margin-bottom:.9rem;flex-wrap:wrap;}
+.ah-listing-card__stats span{display:flex;align-items:center;gap:.3rem;}
+.ah-listing-card__btns{display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem;}
+@media(max-width:380px){.ah-listing-card__btns{gap:.2rem;}.ah-listing-card__btn{font-size:.64rem;}}
+.ah-listing-card__btn{height:32px;border-radius:var(--radius-sm);border:1.5px solid var(--grey-200);background:#fff;color:var(--ah-navy);display:flex;align-items:center;justify-content:center;font-size:.72rem;cursor:pointer;text-decoration:none;transition:var(--transition);}
+.ah-listing-card__btn:hover{border-color:var(--ah-navy);background:var(--off-white);}
+
+/* CONVERSION FUNNEL */
+.ah-funnel{display:flex;justify-content:space-between;gap:.6rem;text-align:center;}
+.ah-funnel-step{flex:1;}
+.ah-funnel-step__val{font-size:1.25rem;font-weight:900;color:var(--ah-navy);}
+.ah-funnel-step__label{font-size:.66rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-top:.2rem;}
+.ah-funnel-step__pct{font-size:.66rem;color:var(--green);font-weight:700;margin-top:.15rem;}
+.ah-funnel-arrow{color:var(--grey-300);align-self:center;font-size:.9rem;}
+@media(max-width:560px){
+  .ah-funnel{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .ah-funnel-arrow{display:none;}
+  .ah-funnel-step{background:var(--off-white);border-radius:var(--radius-md);padding:.8rem .4rem;}
+}
+
+/* RANK LIST */
+.ah-rank-item{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;border-bottom:1px solid var(--grey-100);}
+.ah-rank-item:last-child{border-bottom:none;}
+.ah-rank-num{width:28px;height:28px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.78rem;color:var(--ah-navy);flex-shrink:0;}
+.ah-rank-item:first-child .ah-rank-num{background:var(--ah-orange);color:#fff;}
+.ah-rank-img{width:48px;height:48px;border-radius:var(--radius-sm);object-fit:cover;flex-shrink:0;}
+.ah-rank-info{flex:1;min-width:0;}
+.ah-rank-title{font-size:.82rem;font-weight:700;color:var(--ah-navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ah-rank-meta{font-size:.68rem;color:var(--text-muted);}
+.ah-rank-val{font-size:.78rem;font-weight:800;color:var(--ah-navy);flex-shrink:0;text-align:right;}
+.ah-rank-val small{display:block;font-weight:500;color:var(--text-muted);font-size:.6rem;}
+
+/* LOCATION TABLE */
+.ah-loc-table{width:100%;border-collapse:collapse;font-size:.8rem;}
+.ah-loc-table th{text-align:left;padding:.6rem .5rem;font-size:.66rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;border-bottom:1.5px solid var(--grey-100);white-space:nowrap;}
+.ah-loc-table td{padding:.7rem .5rem;border-bottom:1px solid var(--grey-100);color:var(--text-dark);white-space:nowrap;}
+.ah-loc-table-wrap{overflow-x:auto;}
+
+/* PROMOTE */
+.ah-promote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+@media(max-width:900px){.ah-promote-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.ah-promote-grid{grid-template-columns:1fr;}}
+.ah-promote-card{border:1.5px solid var(--grey-100);border-radius:var(--radius-lg);padding:1.2rem;text-align:center;transition:var(--transition);}
+.ah-promote-card:hover{border-color:var(--ah-orange);box-shadow:var(--shadow-sm);}
+.ah-promote-card i{font-size:1.4rem;color:var(--ah-orange);margin-bottom:.7rem;}
+.ah-promote-card__title{font-size:.86rem;font-weight:800;color:var(--ah-navy);margin-bottom:.3rem;}
+.ah-promote-card__desc{font-size:.72rem;color:var(--text-muted);margin-bottom:.6rem;line-height:1.5;}
+.ah-promote-card__meta{font-size:.68rem;color:var(--ah-navy);font-weight:700;margin-bottom:.9rem;}
+.ah-active-promo{display:flex;align-items:center;gap:1rem;background:var(--off-white);border-radius:var(--radius-lg);padding:1.1rem 1.3rem;margin-bottom:1.2rem;flex-wrap:wrap;}
+.ah-active-promo__badge{background:var(--ah-orange);color:#fff;font-size:.68rem;font-weight:800;padding:.3rem .8rem;border-radius:100px;flex-shrink:0;}
+.ah-active-promo__info{flex:1;min-width:200px;}
+.ah-active-promo__title{font-size:.86rem;font-weight:700;color:var(--ah-navy);}
+.ah-active-promo__meta{font-size:.72rem;color:var(--text-muted);}
+.ah-active-promo__stats{display:flex;gap:1.2rem;font-size:.76rem;font-weight:700;color:var(--ah-navy);flex-wrap:wrap;}
+.ah-active-promo__stats small{display:block;font-weight:500;color:var(--text-muted);font-size:.6rem;}
+
+/* QUALITY SCORE */
+.ah-quality-grid{display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:center;}
+@media(max-width:560px){.ah-quality-grid{grid-template-columns:1fr;justify-items:center;}}
+.ah-quality-ring-wrap{position:relative;width:100px;height:100px;}
+.ah-quality-ring-wrap svg{transform:rotate(-90deg);}
+.ah-quality-ring-bg{fill:none;stroke:var(--grey-100);stroke-width:9;}
+.ah-quality-ring-fill{fill:none;stroke:var(--green);stroke-width:9;stroke-linecap:round;}
+.ah-quality-ring-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:900;color:var(--ah-navy);}
+.ah-quality-checklist{display:flex;flex-direction:column;gap:.4rem;}
+.ah-quality-checklist div{display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:var(--text-dark);}
+.ah-quality-checklist i{color:var(--green);font-size:.8rem;}
+.ah-quality-checklist i.missing{color:var(--red);}
+.ah-quality-tip{background:rgba(255,107,0,.06);border:1px solid rgba(255,107,0,.2);border-radius:var(--radius-sm);padding:.6rem .8rem;font-size:.74rem;color:#9a4c00;margin-top:.7rem;}
+
+/* EARNINGS */
+.ah-earnings-hero{background:linear-gradient(135deg,var(--ah-navy),var(--ah-navy-light));border-radius:var(--radius-xl);padding:1.6rem 1.8rem;color:#fff;margin-bottom:1.4rem;}
+.ah-earnings-hero__label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.6);}
+.ah-earnings-hero__val{font-size:2rem;font-weight:900;margin:.3rem 0;}
+.ah-earnings-hero__trend{font-size:.78rem;color:#4ADE80;font-weight:700;}
+.ah-earn-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;}
+@media(max-width:760px){.ah-earn-breakdown{grid-template-columns:repeat(2,1fr);}}
+.ah-earn-item{background:var(--off-white);border-radius:var(--radius-md);padding:.9rem 1rem;}
+.ah-earn-item__label{font-size:.68rem;color:var(--text-muted);font-weight:700;}
+.ah-earn-item__val{font-size:.95rem;font-weight:800;color:var(--ah-navy);margin-top:.2rem;}
+
+/* CALENDAR */
+.ah-cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+.ah-cal-nav{display:flex;align-items:center;gap:.8rem;}
+.ah-cal-nav-btn{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--grey-200);background:#fff;color:var(--ah-navy);cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.ah-cal-month-label{font-size:.88rem;font-weight:800;color:var(--ah-navy);min-width:130px;text-align:center;}
+.ah-cal-legend{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.68rem;color:var(--text-muted);}
+.ah-cal-legend span{display:flex;align-items:center;gap:.35rem;}
+.ah-cal-dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+.ah-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;margin-top:1rem;}
+.ah-cal-dow{text-align:center;font-size:.66rem;font-weight:800;color:var(--text-muted);text-transform:uppercase;padding-bottom:.4rem;}
+.ah-cal-day{aspect-ratio:1;border-radius:var(--radius-sm);background:var(--off-white);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.76rem;font-weight:700;color:var(--ah-navy);cursor:pointer;position:relative;transition:var(--transition);}
+.ah-cal-day:hover{outline:2px solid var(--ah-navy);}
+.ah-cal-day.empty{background:none;cursor:default;}
+.ah-cal-day.empty:hover{outline:none;}
+.ah-cal-day .dot{position:absolute;bottom:5px;width:6px;height:6px;border-radius:50%;}
+.ah-cal-day--available{background:#fff;border:1.5px solid var(--grey-100);}
+.ah-cal-day--request{background:rgba(234,179,8,.12);}
+.ah-cal-day--confirmed{background:rgba(22,163,74,.14);}
+.ah-cal-day--cancelled{background:rgba(220,38,38,.1);}
+.ah-cal-day--past{background:var(--grey-100);color:var(--grey-500);}
+@media(max-width:560px){.ah-cal-grid{gap:.25rem;}.ah-cal-day{font-size:.66rem;}}
+
+/* LIST ITEMS (bookings/inquiries/messages/notifications/activity) */
+.ah-list-item{display:flex;align-items:center;gap:.9rem;padding:.9rem 0;border-bottom:1px solid var(--grey-100);flex-wrap:wrap;}
+.ah-list-item:last-child{border-bottom:none;}
+.ah-list-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+.ah-list-info{flex:1;min-width:180px;}
+.ah-list-name{font-size:.84rem;font-weight:700;color:var(--ah-navy);}
+.ah-list-sub{font-size:.74rem;color:var(--text-muted);}
+.ah-list-msg{font-size:.76rem;color:var(--text-dark);margin-top:.2rem;}
+.ah-list-time{font-size:.68rem;color:var(--grey-500);flex-shrink:0;}
+.ah-list-status{font-size:.64rem;font-weight:800;padding:.25rem .7rem;border-radius:100px;flex-shrink:0;}
+.ah-list-status--pending{background:rgba(234,179,8,.14);color:#a16207;}
+.ah-list-status--confirmed{background:rgba(22,163,74,.12);color:var(--green);}
+.ah-list-status--declined,.ah-list-status--cancelled{background:rgba(220,38,38,.1);color:var(--red);}
+.ah-list-status--completed{background:rgba(8,28,58,.08);color:var(--ah-navy);}
+.ah-list-btns{display:flex;gap:.4rem;flex-shrink:0;}
+.ah-list-btn{padding:.4rem .8rem;border-radius:var(--radius-sm);border:1.5px solid var(--grey-200);background:#fff;font-size:.7rem;font-weight:700;color:var(--ah-navy);cursor:pointer;transition:var(--transition);text-decoration:none;}
+.ah-list-btn:hover{border-color:var(--ah-navy);}
+.ah-list-btn--accept{background:var(--green);border-color:var(--green);color:#fff;}
+.ah-list-btn--decline{color:var(--red);border-color:rgba(220,38,38,.3);}
+
+/* REVIEWS */
+.ah-rating-summary{display:flex;align-items:center;gap:1.6rem;margin-bottom:1.4rem;padding-bottom:1.4rem;border-bottom:1px solid var(--grey-100);flex-wrap:wrap;}
+.ah-rating-big{text-align:center;}
+.ah-rating-big__num{font-size:2.2rem;font-weight:900;color:var(--ah-navy);line-height:1;}
+.ah-rating-big__stars{color:#f59e0b;font-size:.85rem;margin:.3rem 0;}
+.ah-rating-big__count{font-size:.72rem;color:var(--text-muted);}
+.ah-rating-bar-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem;font-size:.7rem;color:var(--text-muted);}
+.ah-rating-bar-track{flex:1;height:6px;background:var(--grey-100);border-radius:4px;overflow:hidden;min-width:100px;}
+.ah-rating-bar-fill{height:100%;background:#f59e0b;border-radius:4px;}
+.ah-review-item{padding:1rem 0;border-bottom:1px solid var(--grey-100);}
+.ah-review-item:last-child{border-bottom:none;padding-bottom:0;}
+.ah-review-head{display:flex;align-items:center;gap:.7rem;margin-bottom:.5rem;}
+.ah-review-avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+.ah-review-name{font-size:.82rem;font-weight:700;color:var(--ah-navy);}
+.ah-review-meta{font-size:.68rem;color:var(--text-muted);}
+.ah-review-stars{color:#f59e0b;font-size:.74rem;margin-left:auto;flex-shrink:0;}
+.ah-review-text{font-size:.8rem;color:var(--text-dark);line-height:1.6;}
+
+/* DEMAND */
+.ah-demand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+@media(max-width:760px){.ah-demand-grid{grid-template-columns:1fr;}}
+.ah-demand-item{background:var(--off-white);border-radius:var(--radius-lg);padding:1.1rem;text-align:center;}
+.ah-demand-item__label{font-size:.66rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
+.ah-demand-item__val{font-size:1rem;font-weight:900;color:var(--ah-navy);margin-top:.3rem;}
+
+/* INSIGHTS / ACTIVITY */
+.ah-insight-item{display:flex;gap:.7rem;padding:.8rem 0;border-bottom:1px solid var(--grey-100);}
+.ah-insight-item:last-child{border-bottom:none;}
+.ah-insight-item i{color:var(--ah-orange);font-size:.9rem;margin-top:2px;flex-shrink:0;}
+.ah-insight-item p{font-size:.8rem;color:var(--text-dark);line-height:1.55;margin:0;}
+.ah-insight-note{font-size:.66rem;color:var(--grey-500);margin-top:.8rem;font-style:italic;}
+.ah-activity-item{display:flex;gap:.8rem;padding:.75rem 0;border-bottom:1px solid var(--grey-100);}
+.ah-activity-item:last-child{border-bottom:none;}
+.ah-activity-icon{width:34px;height:34px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ah-activity-icon i{color:var(--ah-navy);font-size:.8rem;}
+.ah-activity-text{font-size:.8rem;color:var(--text-dark);}
+.ah-activity-time{font-size:.68rem;color:var(--grey-500);}
+
+/* QUICK ACTIONS */
+.ah-qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;}
+@media(max-width:760px){.ah-qa-grid{grid-template-columns:repeat(2,1fr);}}
+.ah-qa-item{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1rem .5rem;border-radius:var(--radius-lg);border:1.5px solid var(--grey-100);text-decoration:none;text-align:center;cursor:pointer;transition:var(--transition);background:#fff;}
+.ah-qa-item:hover{border-color:var(--ah-navy);background:var(--off-white);}
+.ah-qa-item i{color:var(--ah-navy);font-size:1.05rem;}
+.ah-qa-item span{font-size:.72rem;font-weight:700;color:var(--ah-navy);}
+
+/* MOBILE BOTTOM NAV */
+.ah-bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--grey-100);box-shadow:0 -4px 16px rgba(8,28,58,.08);z-index:150;padding:.5rem 0;}
+.ah-bottom-nav__inner{display:grid;grid-template-columns:repeat(5,1fr);}
+.ah-bottom-nav-item{display:flex;flex-direction:column;align-items:center;gap:.2rem;background:none;border:none;color:var(--text-muted);font-size:.6rem;font-weight:700;cursor:pointer;padding:.3rem;text-decoration:none;}
+.ah-bottom-nav-item.active{color:var(--ah-navy);}
+.ah-bottom-nav-item i{font-size:1rem;}
+
+@media(max-width:900px){
+  .ah-sidebar{transform:translateX(-100%);box-shadow:var(--shadow-2xl);}
+  .ah-sidebar.open{transform:translateX(0);}
+  .ah-sidebar-close{display:block;}
+  .ah-main{margin-left:0;}
+  .ah-sidebar-toggle{display:block;}
+  .ah-bottom-nav{display:block;}
+  .ah-content{padding-bottom:5.5rem;}
+  .ah-topnav__search{display:none;}
+}
+.ah-fade{opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s ease;}
+.ah-fade.visible{opacity:1;transform:none;}
+</style>
+  <link rel="stylesheet" href="dashboard-assistant.css">
+  <link rel="stylesheet" href="dashboard-reference.css">
+</head>
+<body data-dashboard-role="airbnb-host">
+
+<div class="ah-app">
+
+  <!-- ══════════ SIDEBAR ══════════ -->
+  <aside class="ah-sidebar" id="ahSidebar">
+    <button class="ah-sidebar-close" id="ahSidebarClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    <a href="index.html" class="ah-sidebar__logo">
+      <img src="static/Logo-Mark.png" alt="NyumbaHub" onerror="this.style.display='none';">
+      <span class="ah-sidebar__logo-text">nyumba<em>Hub</em></span>
+    </a>
+    <nav class="ah-sidebar__nav" aria-label="Airbnb host dashboard navigation">
+      <button class="ah-nav-item active" data-panel="dashboard"><i class="fa-solid fa-gauge-high"></i> Dashboard</button>
+      <button class="ah-nav-item" data-panel="listings"><i class="fa-solid fa-list"></i> My Listings</button>
+      <a href="upload-property.html?purpose=airbnb" class="ah-nav-item"><i class="fa-solid fa-square-plus"></i> Add Listing</a>
+      <button class="ah-nav-item" data-panel="bookings"><i class="fa-regular fa-calendar-check"></i> Bookings</button>
+      <button class="ah-nav-item" data-panel="inquiries"><i class="fa-regular fa-comment-dots"></i> Guest Inquiries</button>
+      <a href="messages.html" class="ah-nav-item"><i class="fa-regular fa-envelope"></i> Messages</a>
+      <button class="ah-nav-item" data-panel="analytics"><i class="fa-solid fa-chart-line"></i> Analytics</button>
+      <button class="ah-nav-item" data-panel="earnings"><i class="fa-solid fa-sack-dollar"></i> Earnings</button>
+      <button class="ah-nav-item" data-panel="promote"><i class="fa-solid fa-bullhorn"></i> Promote Listing</button>
+      <button class="ah-nav-item" data-panel="reviews"><i class="fa-solid fa-star"></i> Reviews</button>
+      <a href="notifications.html" class="ah-nav-item"><i class="fa-regular fa-bell"></i> Notifications</a>
+      <div class="ah-nav-divider"></div>
+      <a href="profile.html" class="ah-nav-item"><i class="fa-regular fa-user"></i> Profile</a>
+      <a href="settings.html" class="ah-nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+      <a href="help.html" class="ah-nav-item"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
+    </nav>
+    <div class="ah-sidebar__footer">
+      <button class="ah-nav-item" id="logoutBtn" style="color:#fca5a5;"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </aside>
+
+  <!-- ══════════ MAIN ══════════ -->
+  <div class="ah-main">
+    <header class="ah-topnav">
+      <button class="ah-sidebar-toggle" id="ahSidebarToggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="ah-topnav__search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search your listings…" id="dashboardSearchInput" aria-label="Search listings">
+      </div>
+      <div class="ah-topnav__actions">
+        <a href="help.html" class="ah-topnav-icon-btn" aria-label="Help"><i class="fa-regular fa-circle-question"></i></a>
+        <a href="messages.html" class="ah-topnav-icon-btn" aria-label="Messages"><span class="ah-topnav-badge" id="msgBadge">4</span><i class="fa-regular fa-envelope"></i></a>
+        <a href="notifications.html" class="ah-topnav-icon-btn" aria-label="Notifications"><span class="ah-topnav-badge" id="notifBadgeTop">7</span><i class="fa-regular fa-bell"></i></a>
+        <div class="ah-profile-wrap">
+          <button class="ah-profile-btn" id="ahProfileBtn">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Profile">
+            <span class="ah-profile-btn__name" id="hostNameTop">Spencer</span>
+            <i class="fa-solid fa-chevron-down" style="font-size:.7rem;color:var(--text-muted);"></i>
+          </button>
+          <div class="ah-profile-dropdown" id="ahProfileDropdown">
+            <a href="profile.html"><i class="fa-regular fa-user"></i> Profile</a>
+            <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+            <a href="help.html"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
+            <button id="dropdownLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="ah-content">
+
+      <!-- ══════════ PANEL: DASHBOARD ══════════ -->
+      <div class="ah-panel active" data-view="dashboard">
+
+        <div class="ah-welcome ah-fade">
+          <div>
+            <h1 id="welcomeGreeting">Good evening, Spencer.</h1>
+            <p>Here's how your short-stay listings are performing on NyumbaHub.</p>
+            <div class="ah-welcome__date" id="currentDate">—</div>
+          </div>
+          <div class="ah-welcome__actions">
+            <a href="upload-property.html?purpose=airbnb" class="ah-btn ah-btn-primary"><i class="fa-solid fa-plus"></i> Add Listing</a>
+            <button type="button" class="ah-btn ah-btn-orange" data-goto="promote"><i class="fa-solid fa-bullhorn"></i> Promote Listing</button>
+          </div>
+        </div>
+
+        <div class="ah-verify-banner ah-verify-banner--pending ah-fade" id="verifyBanner">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div class="ah-verify-banner__text">
+            <div class="ah-verify-banner__title" id="verifyTitle">Verification Required</div>
+            <div class="ah-verify-banner__sub" id="verifySub">Complete verification to build trust with guests.</div>
+          </div>
+          <button type="button" class="ah-btn ah-btn-outline ah-btn-sm" id="completeVerifyBtn">Complete Verification</button>
+        </div>
+
+        <div class="ah-kpi-grid">
+          <div class="ah-kpi-card ah-fade"><div class="ah-kpi-card__label">Active Listings <i class="fa-solid fa-list"></i></div><div class="ah-kpi-card__val" data-count="8">0</div><div class="ah-kpi-card__trend">+2 this month</div></div>
+          <div class="ah-kpi-card ah-fade"><div class="ah-kpi-card__label">Total Views <i class="fa-regular fa-eye"></i></div><div class="ah-kpi-card__val" data-count="18450">0</div><div class="ah-kpi-card__trend">+21.4%</div></div>
+          <div class="ah-kpi-card ah-fade"><div class="ah-kpi-card__label">Booking Requests <i class="fa-regular fa-calendar-check"></i></div><div class="ah-kpi-card__val" data-count="126">0</div><div class="ah-kpi-card__trend">+14 this week</div></div>
+          <div class="ah-kpi-card ah-fade"><div class="ah-kpi-card__label">Confirmed Bookings <i class="fa-solid fa-circle-check"></i></div><div class="ah-kpi-card__val" data-count="54">0</div><div class="ah-kpi-card__trend">+8 this month</div></div>
+        </div>
+        <div class="ah-kpi-grid">
+          <div class="ah-kpi-card ah-fade"><div class="ah-kpi-card__label">Booking Conversion <i class="fa-solid fa-percent"></i></div><div class="ah-kpi-card__val">43%</div><div class="ah-kpi-card__trend">+3.1% this month</div></div>
+          <div class="ah-kpi-card ah-fade"><div class="ah-kpi-card__label">Average Rating <i class="fa-solid fa-star"></i></div><div class="ah-kpi-card__val">4.8 ★</div><div class="ah-kpi-card__trend">+0.2</div></div>
+          <div class="ah-kpi-card ah-fade"><div class="ah-kpi-card__label">Inquiries <i class="fa-regular fa-comment-dots"></i></div><div class="ah-kpi-card__val" data-count="1250">0</div><div class="ah-kpi-card__trend">+9.4%</div></div>
+          <div class="ah-kpi-card ah-fade"><div class="ah-kpi-card__label">Total Earnings <i class="fa-solid fa-sack-dollar"></i></div><div class="ah-kpi-card__val" id="kpiEarnings">KSh 0</div><div class="ah-kpi-card__trend">+15.6%</div></div>
+        </div>
+
+        <div class="ah-2col">
+          <div>
+            <div class="ah-card ah-fade">
+              <div class="ah-card__head"><div class="ah-card__title"><i class="fa-solid fa-bolt"></i> Quick Actions</div></div>
+              <div class="ah-qa-grid">
+                <a href="upload-property.html?purpose=airbnb" class="ah-qa-item"><i class="fa-solid fa-plus"></i><span>Add Listing</span></a>
+                <button type="button" class="ah-qa-item" data-goto="bookings"><i class="fa-regular fa-calendar-check"></i><span>View Bookings</span></button>
+                <a href="messages.html" class="ah-qa-item"><i class="fa-regular fa-envelope"></i><span>View Messages</span></a>
+                <button type="button" class="ah-qa-item" data-goto="analytics"><i class="fa-solid fa-chart-line"></i><span>View Analytics</span></button>
+                <button type="button" class="ah-qa-item" data-goto="promote"><i class="fa-solid fa-bullhorn"></i><span>Promote Listing</span></button>
+                <button type="button" class="ah-qa-item" data-goto="reviews"><i class="fa-solid fa-star"></i><span>View Reviews</span></button>
+                <button type="button" class="ah-qa-item" id="qaShare"><i class="fa-solid fa-share-nodes"></i><span>Share Listing</span></button>
+                <button type="button" class="ah-qa-item" id="qaVerify"><i class="fa-solid fa-shield-halved"></i><span>Verify Account</span></button>
+              </div>
+            </div>
+
+            <div class="ah-card ah-fade">
+              <div class="ah-card__head"><div class="ah-card__title"><i class="fa-solid fa-lightbulb"></i> NyumbaHub Insights</div></div>
+              <div id="insightsList"></div>
+              <div class="ah-insight-note">Insights are based on current listing data. Personalised AI insights will appear here once connected to NyumbaHub's analytics engine.</div>
+            </div>
+
+            <div class="ah-card ah-fade">
+              <div class="ah-card__head"><div class="ah-card__title"><i class="fa-solid fa-fire"></i> Guest Demand</div></div>
+              <div class="ah-demand-grid">
+                <div class="ah-demand-item"><div class="ah-demand-item__label">Most Searched Location</div><div class="ah-demand-item__val">Kisumu</div></div>
+                <div class="ah-demand-item"><div class="ah-demand-item__label">Most Popular Type</div><div class="ah-demand-item__val">2-Bed Apartment</div></div>
+                <div class="ah-demand-item"><div class="ah-demand-item__label">Popular Nightly Price</div><div class="ah-demand-item__val">KSh 3,000–6,000</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="ah-card ah-fade">
+              <div class="ah-card__head"><div class="ah-card__title"><i class="fa-regular fa-envelope"></i> Messages</div><a href="messages.html" class="ah-card__link">View Messages</a></div>
+              <div id="messagesPreview"></div>
+            </div>
+            <div class="ah-card ah-fade">
+              <div class="ah-card__head"><div class="ah-card__title"><i class="fa-regular fa-bell"></i> Notifications</div><a href="notifications.html" class="ah-card__link">View All</a></div>
+              <div id="notificationsPreview"></div>
+            </div>
+            <div class="ah-card ah-fade">
+              <div class="ah-card__head"><div class="ah-card__title"><i class="fa-regular fa-clock"></i> Recent Activity</div></div>
+              <div id="activityFeed"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: MY LISTINGS ══════════ -->
+      <div class="ah-panel" data-view="listings">
+        <div class="ah-card__head" style="margin-bottom:1rem;">
+          <div class="ah-card__title" style="font-size:1.2rem;"><i class="fa-solid fa-list"></i> My Airbnb Listings</div>
+          <a href="upload-property.html?purpose=airbnb" class="ah-btn ah-btn-primary ah-btn-sm"><i class="fa-solid fa-plus"></i> Add Listing</a>
+        </div>
+        <div class="ah-listings-toolbar" id="listingStatusChips">
+          <div class="ah-status-chip active" data-status="all">All</div>
+          <div class="ah-status-chip" data-status="active">Active</div>
+          <div class="ah-status-chip" data-status="pending">Pending Verification</div>
+          <div class="ah-status-chip" data-status="draft">Draft</div>
+          <div class="ah-status-chip" data-status="paused">Paused</div>
+          <div class="ah-status-chip" data-status="unavailable">Unavailable</div>
+        </div>
+        <div class="ah-listing-grid" id="listingGrid"></div>
+      </div>
+
+
+      <!-- ══════════ PANEL: BOOKINGS + CALENDAR ══════════ -->
+      <div class="ah-panel" data-view="bookings">
+        <div class="ah-card ah-fade">
+          <div class="ah-card__head">
+            <div class="ah-card__title"><i class="fa-regular fa-calendar"></i> Booking Calendar</div>
+            <div class="ah-cal-legend">
+              <span><span class="ah-cal-dot" style="background:var(--grey-100);border:1.5px solid var(--grey-300);"></span>Available</span>
+              <span><span class="ah-cal-dot" style="background:#eab308;"></span>Request</span>
+              <span><span class="ah-cal-dot" style="background:var(--green);"></span>Confirmed</span>
+              <span><span class="ah-cal-dot" style="background:var(--red);"></span>Cancelled</span>
+              <span><span class="ah-cal-dot" style="background:var(--grey-400);"></span>Past</span>
+            </div>
+          </div>
+          <div class="ah-cal-head">
+            <div class="ah-cal-nav">
+              <button class="ah-cal-nav-btn" id="calPrevBtn" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+              <div class="ah-cal-month-label" id="calMonthLabel">—</div>
+              <button class="ah-cal-nav-btn" id="calNextBtn" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="ah-cal-grid" id="calGrid"></div>
+        </div>
+
+        <div class="ah-card ah-fade">
+          <div class="ah-card__head"><div class="ah-card__title"><i class="fa-regular fa-calendar-check"></i> Recent Booking Requests</div></div>
+          <div id="bookingsFullList"></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: GUEST INQUIRIES ══════════ -->
+      <div class="ah-panel" data-view="inquiries">
+        <div class="ah-card">
+          <div class="ah-card__head"><div class="ah-card__title" style="font-size:1.1rem;"><i class="fa-regular fa-comment-dots"></i> Guest Inquiries</div></div>
+          <div id="inquiriesFullList"></div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: ANALYTICS ══════════ -->
+      <div class="ah-panel" data-view="analytics">
+
+        <div class="ah-card ah-fade">
+          <div class="ah-card__head">
+            <div class="ah-card__title"><i class="fa-solid fa-chart-line"></i> Booking Performance</div>
+            <div class="ah-range-tabs" id="perfRangeTabs">
+              <div class="ah-range-tab" data-range="7">7 Days</div>
+              <div class="ah-range-tab active" data-range="30">30 Days</div>
+              <div class="ah-range-tab" data-range="90">90 Days</div>
+              <div class="ah-range-tab" data-range="180">6 Months</div>
+              <div class="ah-range-tab" data-range="365">1 Year</div>
+            </div>
+          </div>
+          <div class="ah-chart-wrap"><canvas id="performanceChart"></canvas></div>
+        </div>
+
+        <div class="ah-2col">
+          <div class="ah-card ah-fade">
+            <div class="ah-card__head"><div class="ah-card__title"><i class="fa-solid fa-filter"></i> Booking Conversion Funnel</div></div>
+            <div class="ah-funnel">
+              <div class="ah-funnel-step"><div class="ah-funnel-step__val">18,500</div><div class="ah-funnel-step__label">Views</div></div>
+              <div class="ah-funnel-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+              <div class="ah-funnel-step"><div class="ah-funnel-step__val">1,250</div><div class="ah-funnel-step__label">Inquiries</div><div class="ah-funnel-step__pct">6.8%</div></div>
+              <div class="ah-funnel-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+              <div class="ah-funnel-step"><div class="ah-funnel-step__val">340</div><div class="ah-funnel-step__label">Requests</div><div class="ah-funnel-step__pct">27.2%</div></div>
+              <div class="ah-funnel-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+              <div class="ah-funnel-step"><div class="ah-funnel-step__val">210</div><div class="ah-funnel-step__label">Confirmed</div><div class="ah-funnel-step__pct">61.8%</div></div>
+            </div>
+            <div style="text-align:center;font-size:.76rem;color:var(--text-muted);margin-top:1rem;">Overall conversion: <strong style="color:var(--green);">1.1%</strong> views-to-booking</div>
+          </div>
+
+          <div class="ah-card ah-fade">
+            <div class="ah-card__head"><div class="ah-card__title"><i class="fa-solid fa-compass"></i> Guest Source</div></div>
+            <div class="ah-chart-wrap ah-chart-wrap--sm"><canvas id="discoveryChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="ah-2col">
+          <div class="ah-card ah-fade">
+            <div class="ah-card__head"><div class="ah-card__title"><i class="fa-solid fa-trophy"></i> Top Performing Listings</div></div>
+            <div id="topPerformingList"></div>
+          </div>
+          <div class="ah-card ah-fade">
+            <div class="ah-card__head"><div class="ah-card__title"><i class="fa-solid fa-gauge"></i> Listing Quality</div></div>
+            <div class="ah-quality-grid">
+              <div class="ah-quality-ring-wrap">
+                <svg width="100" height="100" viewBox="0 0 100 100">
+                  <circle class="ah-quality-ring-bg" cx="50" cy="50" r="42"></circle>
+                  <circle class="ah-quality-ring-fill" id="qualityRingFill" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264"></circle>
+                </svg>
+                <div class="ah-quality-ring-text" id="qualityScoreNum">0%</div>
+              </div>
+              <div>
+                <div class="ah-quality-checklist" id="qualityChecklist"></div>
+              </div>
+            </div>
+            <div class="ah-quality-tip">💡 Add more photos to improve guest engagement on Lake View Apartment.</div>
+          </div>
+        </div>
+
+        <div class="ah-card ah-fade">
+          <div class="ah-card__head"><div class="ah-card__title"><i class="fa-solid fa-map-location-dot"></i> Location Performance</div></div>
+          <div class="ah-loc-table-wrap">
+            <table class="ah-loc-table">
+              <thead><tr><th>Location</th><th>Views</th><th>Inquiries</th><th>Bookings</th><th>Conversion</th><th>Avg. Rating</th></tr></thead>
+              <tbody id="locationTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: EARNINGS ══════════ -->
+      <div class="ah-panel" data-view="earnings">
+        <div class="ah-earnings-hero ah-fade">
+          <div class="ah-earnings-hero__label">Total Marketplace Earnings</div>
+          <div class="ah-earnings-hero__val" id="earningsHeroVal">KSh 0</div>
+          <div class="ah-earnings-hero__trend">↑ 15.6% vs previous period</div>
+        </div>
+
+        <div class="ah-card ah-fade">
+          <div class="ah-card__head">
+            <div class="ah-card__title"><i class="fa-solid fa-chart-column"></i> Earnings Overview</div>
+            <div class="ah-range-tabs" id="earnRangeTabs">
+              <div class="ah-range-tab" data-range="7">7 Days</div>
+              <div class="ah-range-tab active" data-range="30">30 Days</div>
+              <div class="ah-range-tab" data-range="90">90 Days</div>
+              <div class="ah-range-tab" data-range="180">6 Months</div>
+              <div class="ah-range-tab" data-range="365">1 Year</div>
+            </div>
+          </div>
+          <div class="ah-chart-wrap"><canvas id="earningsChart"></canvas></div>
+        </div>
+
+        <div class="ah-3col">
+          <div class="ah-card ah-fade" style="margin-bottom:0;">
+            <div class="ah-card__title" style="margin-bottom:.8rem;">This Period vs Last</div>
+            <div class="ah-earn-item" style="margin-bottom:.6rem;"><div class="ah-earn-item__label">This Month</div><div class="ah-earn-item__val">KSh 185,000</div></div>
+            <div class="ah-earn-item" style="margin-bottom:.6rem;"><div class="ah-earn-item__label">Previous Month</div><div class="ah-earn-item__val">KSh 160,000</div></div>
+            <div class="ah-earn-item"><div class="ah-earn-item__label">Growth</div><div class="ah-earn-item__val" style="color:var(--green);">+15.6%</div></div>
+          </div>
+          <div class="ah-card ah-fade" style="margin-bottom:0;">
+            <div class="ah-card__title" style="margin-bottom:.8rem;">Status</div>
+            <div class="ah-earn-item" style="margin-bottom:.6rem;"><div class="ah-earn-item__label">Completed Earnings</div><div class="ah-earn-item__val" style="color:var(--green);">KSh 162,400</div></div>
+            <div class="ah-earn-item"><div class="ah-earn-item__label">Pending Marketplace Earnings</div><div class="ah-earn-item__val" style="color:#a16207;">KSh 22,600</div></div>
+          </div>
+          <div class="ah-card ah-fade" style="margin-bottom:0;">
+            <div class="ah-card__title" style="margin-bottom:.8rem;">Bookings</div>
+            <div class="ah-earn-item" style="margin-bottom:.6rem;"><div class="ah-earn-item__label">Total Bookings</div><div class="ah-earn-item__val">54</div></div>
+            <div class="ah-earn-item"><div class="ah-earn-item__label">Average Booking Value</div><div class="ah-earn-item__val">KSh 3,425</div></div>
+          </div>
+        </div>
+
+        <div class="ah-card ah-fade">
+          <div class="ah-card__title" style="margin-bottom:.8rem;">Commission Breakdown</div>
+          <div class="ah-earn-breakdown">
+            <div class="ah-earn-item"><div class="ah-earn-item__label">Gross Booking Value</div><div class="ah-earn-item__val">KSh 216,300</div></div>
+            <div class="ah-earn-item"><div class="ah-earn-item__label">NyumbaHub Commission</div><div class="ah-earn-item__val" style="color:var(--red);">− KSh 31,300</div></div>
+            <div class="ah-earn-item"><div class="ah-earn-item__label">Host Net Earnings</div><div class="ah-earn-item__val" style="color:var(--green);">KSh 185,000</div></div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: PROMOTE ══════════ -->
+      <div class="ah-panel" data-view="promote">
+        <div class="ah-card ah-fade">
+          <div class="ah-card__head"><div class="ah-card__title"><i class="fa-solid fa-bullhorn"></i> Boost Your Listing</div></div>
+          <div class="ah-active-promo">
+            <span class="ah-active-promo__badge">Active</span>
+            <div class="ah-active-promo__info">
+              <div class="ah-active-promo__title">Featured Listing — Lake View Apartment</div>
+              <div class="ah-active-promo__meta">12 Aug – 26 Aug 2026 (7 days remaining)</div>
+            </div>
+            <div class="ah-active-promo__stats">
+              <div>2,140<small>Views Gained</small></div>
+              <div>96<small>Inquiries Gained</small></div>
+              <div>18<small>Bookings Gained</small></div>
+            </div>
+          </div>
+          <div class="ah-promote-grid">
+            <div class="ah-promote-card"><i class="fa-solid fa-star"></i><div class="ah-promote-card__title">Featured Listing</div><div class="ah-promote-card__desc">Appear at the top of relevant search results.</div><div class="ah-promote-card__meta">KSh 900 · 10 days</div><button type="button" class="ah-btn ah-btn-outline ah-btn-sm promote-select-btn" data-promo="Featured Listing">Promote Listing</button></div>
+            <div class="ah-promote-card"><i class="fa-solid fa-house-flag"></i><div class="ah-promote-card__title">Homepage Promotion</div><div class="ah-promote-card__desc">Get featured on the NyumbaHub homepage.</div><div class="ah-promote-card__meta">KSh 1,500 · 7 days</div><button type="button" class="ah-btn ah-btn-outline ah-btn-sm promote-select-btn" data-promo="Homepage Promotion">Promote Listing</button></div>
+            <div class="ah-promote-card"><i class="fa-solid fa-magnifying-glass-chart"></i><div class="ah-promote-card__title">Search Boost</div><div class="ah-promote-card__desc">Rank higher for related searches.</div><div class="ah-promote-card__meta">KSh 600 · 5 days</div><button type="button" class="ah-btn ah-btn-outline ah-btn-sm promote-select-btn" data-promo="Search Boost">Promote Listing</button></div>
+            <div class="ah-promote-card"><i class="fa-solid fa-location-dot"></i><div class="ah-promote-card__title">Location Boost</div><div class="ah-promote-card__desc">Stand out to travelers browsing your area.</div><div class="ah-promote-card__meta">KSh 500 · 5 days</div><button type="button" class="ah-btn ah-btn-outline ah-btn-sm promote-select-btn" data-promo="Location Boost">Promote Listing</button></div>
+            <div class="ah-promote-card"><i class="fa-solid fa-thumbs-up"></i><div class="ah-promote-card__title">Recommended Listing</div><div class="ah-promote-card__desc">Show up in "Recommended for You" feeds.</div><div class="ah-promote-card__meta">KSh 700 · 7 days</div><button type="button" class="ah-btn ah-btn-outline ah-btn-sm promote-select-btn" data-promo="Recommended Listing">Promote Listing</button></div>
+            <div class="ah-promote-card"><i class="fa-solid fa-umbrella-beach"></i><div class="ah-promote-card__title">Weekend Promotion</div><div class="ah-promote-card__desc">Extra visibility for Friday–Sunday searches.</div><div class="ah-promote-card__meta">KSh 400 · per weekend</div><button type="button" class="ah-btn ah-btn-outline ah-btn-sm promote-select-btn" data-promo="Weekend Promotion">Promote Listing</button></div>
+            <div class="ah-promote-card"><i class="fa-solid fa-gift"></i><div class="ah-promote-card__title">Holiday Promotion</div><div class="ah-promote-card__desc">Maximum exposure during peak holiday travel.</div><div class="ah-promote-card__meta">KSh 2,000 · 14 days</div><button type="button" class="ah-btn ah-btn-outline ah-btn-sm promote-select-btn" data-promo="Holiday Promotion">Promote Listing</button></div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ══════════ PANEL: REVIEWS ══════════ -->
+      <div class="ah-panel" data-view="reviews">
+        <div class="ah-card ah-fade">
+          <div class="ah-card__head"><div class="ah-card__title"><i class="fa-solid fa-star"></i> Guest Reviews</div></div>
+          <div class="ah-rating-summary">
+            <div class="ah-rating-big">
+              <div class="ah-rating-big__num">4.8</div>
+              <div class="ah-rating-big__stars">★★★★★</div>
+              <div class="ah-rating-big__count">Based on 126 reviews</div>
+            </div>
+            <div style="flex:1;min-width:180px;">
+              <div class="ah-rating-bar-row"><span style="width:38px;">5 ★</span><div class="ah-rating-bar-track"><div class="ah-rating-bar-fill" style="width:78%;"></div></div><span>78%</span></div>
+              <div class="ah-rating-bar-row"><span style="width:38px;">4 ★</span><div class="ah-rating-bar-track"><div class="ah-rating-bar-fill" style="width:15%;"></div></div><span>15%</span></div>
+              <div class="ah-rating-bar-row"><span style="width:38px;">3 ★</span><div class="ah-rating-bar-track"><div class="ah-rating-bar-fill" style="width:5%;"></div></div><span>5%</span></div>
+              <div class="ah-rating-bar-row"><span style="width:38px;">2 ★</span><div class="ah-rating-bar-track"><div class="ah-rating-bar-fill" style="width:1%;"></div></div><span>1%</span></div>
+              <div class="ah-rating-bar-row"><span style="width:38px;">1 ★</span><div class="ah-rating-bar-track"><div class="ah-rating-bar-fill" style="width:1%;"></div></div><span>1%</span></div>
+            </div>
+          </div>
+          <div id="reviewsList"></div>
+          <div style="text-align:center;margin-top:1.2rem;"><button type="button" class="ah-btn ah-btn-outline ah-btn-sm" id="viewAllReviewsBtn">View All Reviews</button></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="ah-bottom-nav" aria-label="Mobile dashboard navigation">
+  <div class="ah-bottom-nav__inner">
+    <button class="ah-bottom-nav-item active" data-panel="bookings"><i class="fa-regular fa-calendar-check"></i>Bookings</button>
+    <a href="messages.html" class="ah-bottom-nav-item"><i class="fa-regular fa-envelope"></i>Messages</a>
+    <button class="ah-bottom-nav-item" data-panel="listings"><i class="fa-solid fa-list"></i>Listings</button>
+    <button class="ah-bottom-nav-item" data-panel="earnings"><i class="fa-solid fa-sack-dollar"></i>Earnings</button>
+    <button class="ah-bottom-nav-item" data-panel="dashboard"><i class="fa-solid fa-gauge-high"></i>Home</button>
+  </div>
+</nav>
+
+<script src="nh-api.js"></script>
+<script src="app.js" defer></script>
+<script src="airbnb-host dashboard.js" defer></script>
+  <script src="owner-bookings-entry.js"></script>
+<script src="dashboard-assistant.js" defer></script>
+</body>
+</html>

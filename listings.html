@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Listings — NyumbaHub</title>
+  <link rel="icon" href="static/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+  /* ============================================================
+     LISTINGS PAGE — page-specific styles
+  ============================================================ */
+
+  /* ── PAGE HERO ── */
+  .ls-hero {
+    position: relative;
+    background: #0A1F44;
+    padding: 120px 0 80px;
+    overflow: hidden;
+  }
+  .ls-hero__bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1400&q=80');
+    background-size: cover; background-position: center 40%;
+    transform: scale(1.04); transition: transform 12s ease;
+  }
+  .ls-hero:hover .ls-hero__bg { transform: scale(1); }
+  .ls-hero__overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10,27,62,.4) 0%, rgba(10,27,62,.3) 40%, rgba(7,14,35,.65) 80%, rgba(7,14,35,.82) 100%);
+  }
+  .ls-hero__inner { position: relative; z-index: 2; }
+  .ls-hero__eye {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .72rem; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--gold-light); margin-bottom: .9rem;
+  }
+  .ls-hero__eye::before { content:''; width:20px; height:2px; background:var(--gold); border-radius:2px; }
+  .ls-hero__title { font-size: clamp(2rem,4.5vw,3.2rem); font-weight:900; color:#fff; letter-spacing:-.03em; line-height:1.1; text-shadow: 0 2px 12px rgba(0,0,0,.45); margin-bottom:.65rem; }
+  .ls-hero__title em { font-style:normal; color:var(--orange); }
+  .ls-hero__sub { font-size:1rem; color:rgba(255,255,255,.88); text-shadow: 0 1px 8px rgba(0,0,0,.4); max-width:520px; line-height:1.75; margin-bottom:2rem; }
+  .ls-hero__stats { display:flex; gap:2.5rem; flex-wrap:wrap; }
+  .ls-hero__stat-num { font-size:1.65rem; font-weight:900; color:#fff; line-height:1; letter-spacing:-.02em; }
+  .ls-hero__stat-num span { color:var(--orange); }
+  .ls-hero__stat-label { font-size:.68rem; font-weight:600; color:rgba(255,255,255,.45); text-transform:uppercase; letter-spacing:.07em; margin-top:3px; }
+
+  /* ── ADVANCED SEARCH CARD ── */
+  .ls-search-wrap {
+    position: relative; z-index: 50;
+    margin-top: -52px;
+    margin-bottom: 2rem;
+  }
+  .ls-search-card {
+    background: rgba(255,255,255,.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: var(--radius-2xl);
+    box-shadow: 0 24px 80px rgba(10,31,68,.22);
+    border: 1px solid rgba(255,255,255,.9);
+    padding: 2rem 2.4rem 1.8rem;
+  }
+  .ls-search-simple {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: .85rem;
+    align-items: end;
+  }
+  .ls-field--grow { min-width: 0; }
+  .ls-more-filters-toggle {
+    display: flex; align-items: center; gap: .5rem;
+    margin-top: 1rem; padding: 0; border: none; background: none;
+    font-family: var(--font); font-size: .8rem; font-weight: 700;
+    color: var(--navy); cursor: pointer; transition: var(--transition);
+  }
+  .ls-more-filters-toggle svg:first-child { width: 15px; height: 15px; }
+  .ls-more-filters-toggle .chevron { width: 13px; height: 13px; transition: transform .25s ease; }
+  .ls-more-filters-toggle:hover { color: var(--orange); }
+  .ls-more-filters-toggle.open .chevron { transform: rotate(180deg); }
+  .ls-more-filters {
+    display: none;
+    grid-template-columns: repeat(4,1fr) auto;
+    gap: .85rem;
+    align-items: end;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--grey-100);
+  }
+  .ls-more-filters.open { display: grid; }
+  .ls-field { display: flex; flex-direction: column; gap: .28rem; }
+  .ls-field label {
+    font-size: .68rem; font-weight: 800; color: var(--navy);
+    letter-spacing: .09em; text-transform: uppercase;
+  }
+  .ls-field select,
+  .ls-field input {
+    height: 44px; padding: 0 1rem;
+    border: 1.5px solid var(--grey-200); border-radius: var(--radius-md);
+    font-size: .84rem; color: var(--text-dark); font-family: var(--font);
+    background: var(--white); outline: none; transition: var(--transition);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A1F44' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right .7rem center; background-size: 14px;
+    padding-right: 2.2rem;
+  }
+  .ls-field input { background-image: none; padding-right: 1rem; }
+  .ls-field select:focus, .ls-field input:focus {
+    border-color: var(--navy); box-shadow: 0 0 0 3px rgba(10,31,68,.09);
+  }
+
+  /* Category tabs inside search */
+  .ls-cat-tabs { display: flex; gap: .45rem; margin-bottom: 1.2rem; }
+  .ls-cat-tab {
+    display: flex; align-items: center; gap: .4rem;
+    padding: .45rem 1rem; border-radius: var(--radius-pill);
+    font-size: .78rem; font-weight: 700; border: 1.5px solid var(--grey-200);
+    background: var(--white); color: var(--text-muted); cursor: pointer;
+    transition: var(--transition);
+  }
+  .ls-cat-tab svg { width:14px; height:14px; }
+  .ls-cat-tab:hover { border-color: var(--navy); color: var(--navy); }
+  .ls-cat-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* Search buttons */
+  .ls-btn-search {
+    height: 44px; padding: 0 1.6rem;
+    background: #0A1F44; color: #fff;
+    border: none; border-radius: var(--radius-md);
+    font-family: var(--font); font-size: .85rem; font-weight: 700;
+    display: flex; align-items: center; gap: .45rem;
+    cursor: pointer; transition: all .28s ease; white-space: nowrap;
+  }
+  .ls-btn-search:hover { background: #132952; box-shadow: 0 6px 24px rgba(10,31,68,.3); transform: translateY(-1px); }
+  .ls-btn-search svg { width:15px; height:15px; }
+  .ls-btn-reset {
+    height: 44px; padding: 0 1.2rem;
+    background: transparent; color: var(--text-muted);
+    border: 1.5px solid var(--grey-200); border-radius: var(--radius-md);
+    font-family: var(--font); font-size: .82rem; font-weight: 600;
+    cursor: pointer; transition: var(--transition); white-space: nowrap;
+    display: flex; align-items: center; gap: .4rem;
+  }
+  .ls-btn-reset:hover { border-color: var(--navy); color: var(--navy); }
+  .ls-btn-reset svg { width:14px; height:14px; }
+
+  /* ── QUICK FILTER CHIPS ── */
+  .ls-filters {
+    background: var(--white); border-bottom: 1px solid var(--grey-100);
+    padding: .85rem 0; position: sticky; top: 72px; z-index: 80;
+    box-shadow: 0 2px 12px rgba(10,31,68,.05);
+  }
+  .ls-filters__inner { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; align-items: center; }
+  .ls-filters__inner::-webkit-scrollbar { display: none; }
+  .ls-chip {
+    display: inline-flex; align-items: center; gap: .35rem;
+    padding: .38rem .9rem; border-radius: var(--radius-pill);
+    font-size: .74rem; font-weight: 700; white-space: nowrap;
+    border: 1.5px solid var(--grey-200); background: var(--white);
+    color: var(--text-muted); cursor: pointer; transition: var(--transition); flex-shrink: 0;
+  }
+  .ls-chip svg { width:12px; height:12px; }
+  .ls-chip:hover { border-color: var(--navy); color: var(--navy); background: rgba(10,31,68,.03); }
+  .ls-chip.active { background: var(--navy); color: #fff; border-color: var(--navy); transform: scale(1.04); }
+  .ls-chip.active svg { color: var(--gold-light); }
+  .ls-filter-divider { width: 1px; height: 20px; background: var(--grey-200); flex-shrink: 0; margin: 0 .3rem; }
+
+  /* ── RESULTS BAR ── */
+  .ls-results-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; flex-wrap: wrap; }
+  .ls-results-text { font-size: .88rem; font-weight: 600; color: var(--navy); }
+  .ls-results-text span { color: var(--text-muted); font-weight: 400; }
+  .ls-view-toggle { display: flex; gap: .35rem; }
+  .ls-view-btn {
+    width:36px; height:36px; border-radius:var(--radius-sm);
+    border:1.5px solid var(--grey-200); background:var(--white);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; transition:var(--transition); color:var(--text-muted);
+  }
+  .ls-view-btn svg { width:15px; height:15px; }
+  .ls-view-btn.active, .ls-view-btn:hover { background:var(--navy); border-color:var(--navy); color:#fff; }
+
+  /* ── PROPERTY GRID ── */
+  .ls-section { padding: 48px 0 64px; background: var(--off-white); }
+  .ls-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.6rem; }
+  .ls-grid.list-view { grid-template-columns: 1fr; }
+
+  /* ── PROPERTY CARD ── */
+  .prop-card {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--grey-100);
+    transition: var(--transition);
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .prop-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-xl); }
+
+  /* Image */
+  .prop-card__img-wrap {
+    position: relative; overflow: hidden;
+    aspect-ratio: 16/9; flex-shrink: 0;
+  }
+  .prop-card__img {
+    width:100%; height:100%; object-fit:cover;
+    transition: transform .5s ease; display:block;
+  }
+  .prop-card:hover .prop-card__img { transform: scale(1.06); }
+
+  /* Image count indicator */
+  .prop-card__img-count {
+    position:absolute; bottom:10px; right:10px;
+    background: rgba(0,0,0,.55); color:#fff;
+    font-size:.65rem; font-weight:700; padding:3px 8px;
+    border-radius:var(--radius-pill); backdrop-filter:blur(6px);
+    display:flex; align-items:center; gap:.3rem;
+  }
+  .prop-card__img-count svg { width:11px; height:11px; }
+
+  /* Badges */
+  .prop-card__badges { position:absolute; top:12px; left:12px; display:flex; flex-direction:column; gap:.35rem; }
+  .prop-badge {
+    display:inline-flex; align-items:center; gap:.3rem;
+    padding:.25rem .65rem; border-radius:var(--radius-pill);
+    font-size:.58rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  }
+  .prop-badge svg { width:10px; height:10px; }
+  .prop-badge--verified { background:rgba(22,163,74,.9); color:#fff; }
+  .prop-badge--featured { background:rgba(255,122,0,.9); color:#fff; }
+  .prop-badge--new { background:rgba(10,31,68,.88); color:var(--gold-light); }
+  .prop-badge--platinum { background:linear-gradient(135deg,#a855f7,#7c3aed); color:#fff; }
+  .prop-badge--gold     { background:linear-gradient(135deg,#C9A84C,#E8C97A); color:#1a1400; }
+  .prop-badge--silver   { background:linear-gradient(135deg,#94a3b8,#cbd5e1); color:#1a1a2e; }
+
+  /* Plan badge top-right */
+  .prop-card__plan {
+    position:absolute; top:12px; right:12px;
+  }
+
+  /* Favourite */
+  .prop-card__fav {
+    position:absolute; bottom:12px; left:12px;
+    width:34px; height:34px;
+    background:rgba(255,255,255,.92); border:none; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; transition:var(--transition); backdrop-filter:blur(8px);
+    color:var(--grey-500);
+  }
+  .prop-card__fav svg { width:16px; height:16px; }
+  .prop-card__fav:hover { transform:scale(1.12); }
+  .prop-card__fav.saved { color:#DC2626; }
+  .prop-card__fav.saved svg { fill:#DC2626; }
+
+  /* Availability pill */
+  .prop-card__avail {
+    position:absolute; bottom:12px; right:12px;
+    padding:.25rem .7rem; border-radius:var(--radius-pill);
+    font-size:.62rem; font-weight:800; backdrop-filter:blur(8px); letter-spacing:.03em;
+  }
+  .prop-card__avail--available { background:rgba(22,163,74,.88); color:#fff; }
+  .prop-card__avail--reserved  { background:rgba(234,179,8,.9); color:#1a1000; }
+  .prop-card__avail--booked    { background:rgba(220,38,38,.85); color:#fff; }
+
+  /* Body */
+  .prop-card__body { padding:1.2rem 1.4rem; display:flex; flex-direction:column; flex:1; }
+  .prop-card__price-row { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:.4rem; }
+  .prop-card__price { font-size:1.2rem; font-weight:900; color:var(--navy); letter-spacing:-.02em; }
+  .prop-card__price span { font-size:.74rem; font-weight:500; color:var(--text-muted); }
+  .prop-card__ref { font-size:.65rem; color:var(--text-muted); font-weight:600; }
+  .prop-card__title { font-size:.96rem; font-weight:700; color:var(--navy); margin-bottom:.35rem; line-height:1.3; max-height:2.6em; overflow:hidden; }
+  .prop-card__loc { display:flex; align-items:center; gap:.3rem; font-size:.75rem; color:var(--text-muted); margin-bottom:.75rem; }
+  .prop-card__loc svg { width:12px; height:12px; color:var(--navy); flex-shrink:0; }
+  .prop-card__type { display:inline-flex; align-items:center; gap:.3rem; font-size:.65rem; font-weight:700; color:var(--navy); background:rgba(10,31,68,.07); padding:3px 9px; border-radius:var(--radius-pill); margin-bottom:.75rem; }
+
+  /* Specs row */
+  .prop-card__specs { display:flex; gap:.9rem; flex-wrap:wrap; padding:.65rem 0; border-top:1px solid var(--grey-100); border-bottom:1px solid var(--grey-100); margin-bottom:.75rem; }
+  .prop-spec { display:flex; align-items:center; gap:.28rem; font-size:.72rem; color:var(--text-muted); font-weight:500; }
+  .prop-spec svg { width:12px; height:12px; color:var(--navy); flex-shrink:0; }
+
+  /* Owner row */
+  .prop-card__owner { display:flex; align-items:center; gap:.55rem; margin-bottom:.9rem; }
+  .prop-card__owner img { width:28px; height:28px; border-radius:50%; object-fit:cover; border:2px solid var(--grey-200); flex-shrink:0; }
+  .prop-card__owner-name { font-size:.74rem; font-weight:600; color:var(--navy); }
+  .prop-card__owner-date { font-size:.64rem; color:var(--text-muted); }
+
+  /* CTA buttons */
+  .prop-card__ctas { display:grid; grid-template-columns:1fr 1fr; gap:.45rem; margin-top:auto; }
+  .prop-card__ctas .btn-primary-sm {
+    grid-column:1/-1; background:#0A1F44; color:#fff;
+    border:none; border-radius:var(--radius-pill); padding:.6rem 1rem;
+    font-size:.8rem; font-weight:700; cursor:pointer; font-family:var(--font);
+    display:flex; align-items:center; justify-content:center; gap:.4rem;
+    transition:all .28s ease;
+  }
+  .prop-card__ctas .btn-primary-sm:hover { background:#132952; box-shadow:0 6px 20px rgba(10,31,68,.3); transform:translateY(-1px); }
+  .prop-card__ctas .btn-primary-sm svg { width:13px; height:13px; }
+  .prop-card__cta-sec {
+    background:var(--white); color:var(--navy);
+    border:1.5px solid var(--grey-200); border-radius:var(--radius-pill);
+    padding:.52rem .7rem; font-size:.75rem; font-weight:600; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:.32rem;
+    transition:var(--transition); font-family:var(--font);
+  }
+  .prop-card__cta-sec:hover { border-color:var(--navy); background:rgba(10,31,68,.04); }
+  .prop-card__cta-sec svg { width:12px; height:12px; }
+
+  /* ── EMPTY STATE ── */
+  .ls-empty { text-align:center; padding:100px 28px; grid-column:1/-1; }
+  .ls-empty__icon { width:90px; height:90px; background:var(--off-white); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.8rem; border:2px dashed var(--grey-300); }
+  .ls-empty__icon svg { width:40px; height:40px; color:var(--grey-500); }
+  .ls-empty h3 { font-size:1.4rem; margin-bottom:.55rem; }
+  .ls-empty p { font-size:.9rem; color:var(--text-muted); max-width:400px; margin:0 auto 2rem; line-height:1.7; }
+  .ls-empty__btns { display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; }
+
+  /* ── SECTION HEADER ── */
+  .ls-section-head { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:1.8rem; gap:1rem; flex-wrap:wrap; }
+  .ls-section-head .see-all { font-size:.8rem; font-weight:700; color:var(--navy); display:flex; align-items:center; gap:.3rem; transition:var(--transition); }
+  .ls-section-head .see-all:hover { color:var(--orange); }
+
+  /* ── SKELETON LOADING ── */
+  .prop-skeleton { background:var(--white); border-radius:var(--radius-xl); overflow:hidden; box-shadow:var(--shadow-md); border:1px solid var(--grey-100); }
+  .skel-img { aspect-ratio:16/9; background:linear-gradient(90deg,var(--grey-100) 25%,var(--grey-200) 50%,var(--grey-100) 75%); background-size:400% 100%; animation:shimmer 1.4s infinite; }
+  .skel-body { padding:1.2rem 1.4rem; }
+  .skel-line { height:14px; border-radius:8px; background:linear-gradient(90deg,var(--grey-100) 25%,var(--grey-200) 50%,var(--grey-100) 75%); background-size:400% 100%; animation:shimmer 1.4s infinite; margin-bottom:.7rem; }
+  .skel-line--short { width:55%; }
+  .skel-line--xs { width:35%; }
+  @keyframes shimmer { 0% { background-position:200% 0; } 100% { background-position:-200% 0; } }
+
+  /* ── PLAN SECTION (Featured / Gold / Silver) ── */
+  .ls-plan-section { padding:56px 0; background:var(--white); }
+  .ls-plan-section--alt { background:var(--off-white); }
+
+  /* ── PAGINATION ── */
+  .ls-pagination { display:flex; align-items:center; justify-content:center; gap:.4rem; padding:2.4rem 0 0; }
+  .ls-page-btn {
+    width:40px; height:40px; border-radius:var(--radius-sm);
+    border:1.5px solid var(--grey-200); background:var(--white);
+    display:flex; align-items:center; justify-content:center;
+    font-size:.85rem; font-weight:600; color:var(--text-muted);
+    cursor:pointer; transition:var(--transition); font-family:var(--font);
+  }
+  .ls-page-btn:hover { border-color:var(--navy); color:var(--navy); }
+  .ls-page-btn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .ls-page-btn.prev, .ls-page-btn.next { width:auto; padding:0 1rem; gap:.4rem; display:flex; align-items:center; }
+  .ls-page-btn.prev svg, .ls-page-btn.next svg { width:14px; height:14px; }
+  .ls-page-dots { color:var(--text-muted); font-size:.9rem; padding:0 .3rem; }
+
+  /* ── WHY NYUMBAHUB ── */
+  .ls-why { padding:72px 0; background:var(--white); }
+  .ls-why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem; }
+  .ls-why-card {
+    padding:2rem 1.8rem; border-radius:var(--radius-xl);
+    border:1.5px solid var(--grey-100); background:var(--white);
+    transition:var(--transition); position:relative; overflow:hidden;
+  }
+  .ls-why-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background:var(--navy); transform:scaleX(0); transition:transform .35s ease; transform-origin:left;
+  }
+  .ls-why-card:hover { box-shadow:var(--shadow-lg); transform:translateY(-4px); }
+  .ls-why-card:hover::before { transform:scaleX(1); }
+  .ls-why-icon { width:52px; height:52px; background:rgba(10,31,68,.07); border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; margin-bottom:1.2rem; }
+  .ls-why-icon svg { width:24px; height:24px; color:var(--navy); }
+  .ls-why-card h4 { font-size:.98rem; font-weight:800; color:var(--navy); margin-bottom:.5rem; }
+  .ls-why-card p { font-size:.82rem; line-height:1.65; }
+
+  /* ── CTA BANNER ── */
+  .ls-cta { padding:80px 0; background:#0A1F44; position:relative; overflow:hidden; }
+  .ls-cta::before { content:''; position:absolute; top:-40%; right:-8%; width:600px; height:600px; background:radial-gradient(circle,rgba(255,122,0,.1) 0%,transparent 65%); pointer-events:none; }
+  .ls-cta__inner { position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:2rem; flex-wrap:wrap; }
+  .ls-cta__title { font-size:clamp(1.6rem,3vw,2.4rem); font-weight:900; color:#fff; letter-spacing:-.02em; margin-bottom:.5rem; }
+  .ls-cta__title em { font-style:normal; color:var(--orange); }
+  .ls-cta__sub { font-size:.9rem; color:rgba(255,255,255,.55); line-height:1.7; max-width:440px; }
+  .ls-cta__btns { display:flex; gap:.8rem; flex-wrap:wrap; }
+  .btn-orange-lg {
+    display:inline-flex; align-items:center; gap:.55rem;
+    padding:.85rem 2rem; border-radius:var(--radius-pill);
+    background:var(--orange); color:#fff;
+    font-family:var(--font); font-size:.95rem; font-weight:700;
+    transition:all .28s ease; white-space:nowrap;
+  }
+  .btn-orange-lg:hover { background:#e06a00; box-shadow:0 8px 28px rgba(255,122,0,.4); transform:translateY(-2px); }
+  .btn-outline-light {
+    display:inline-flex; align-items:center; gap:.55rem;
+    padding:.85rem 2rem; border-radius:var(--radius-pill);
+    background:transparent; color:#fff; border:2px solid rgba(255,255,255,.3);
+    font-family:var(--font); font-size:.95rem; font-weight:700;
+    transition:var(--transition); white-space:nowrap;
+  }
+  .btn-outline-light:hover { border-color:#fff; background:rgba(255,255,255,.08); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity:0; transform:translateY(22px); transition:opacity .55s ease,transform .55s ease; }
+  .reveal.visible { opacity:1; transform:none; }
+  .delay-1 { transition-delay:.08s; }
+  .delay-2 { transition-delay:.16s; }
+  .delay-3 { transition-delay:.24s; }
+  .delay-4 { transition-delay:.32s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width:1100px) {
+    .ls-grid { grid-template-columns:repeat(2,1fr); }
+    .ls-search-simple { grid-template-columns:1fr 1fr; }
+    .ls-more-filters { grid-template-columns:repeat(2,1fr); }
+    .ls-why-grid { grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width:768px) {
+    .ls-hero { padding:100px 0 60px; }
+    .ls-grid { grid-template-columns:1fr; gap:1.2rem; }
+    .ls-search-simple { grid-template-columns:1fr; }
+    .ls-more-filters { grid-template-columns:1fr 1fr; }
+    .ls-why-grid { grid-template-columns:1fr; }
+    .ls-cta__inner { flex-direction:column; text-align:center; }
+    .ls-cta__btns { justify-content:center; }
+  }
+  @media (max-width:520px) {
+    .ls-search-card { padding:1.4rem; }
+    .ls-search-simple, .ls-more-filters { grid-template-columns:1fr; }
+    .ls-cat-tabs { flex-wrap:wrap; }
+    .ls-hero__stats { gap:1.4rem; }
+  }
+  </style>
+  <script src="nh-api.js"></script>
+<script src="app.js"></script>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+        </a>
+        <nav class="navbar__links">
+          <a href="index.html">Home</a>
+          <a href="listings.html" class="active">Listings</a>
+          <a href="airbnb.html">Airbnb</a>
+        </nav>
+        <div class="navbar__actions">
+          <a href="notifications.html" class="notif-btn" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+          </a>
+          <a href="login.html" class="btn-nav-login">Login</a>
+          <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="listings.html">Listings</a>
+      <a href="airbnb.html">Airbnb</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Sign Up</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       PAGE HERO
+  ============================================================ -->
+  <section class="ls-hero">
+    <div class="ls-hero__bg"></div>
+    <div class="ls-hero__overlay"></div>
+    <div class="container">
+      <div class="ls-hero__inner">
+        <div class="ls-hero__eye">Verified Property Listings</div>
+        <h1 class="ls-hero__title">
+          Find Your Next<br><em>Home in Kenya.</em>
+        </h1>
+        <p class="ls-hero__sub">
+          Discover verified rental homes, houses for sale and commercial properties across Kenya — all with secure M-Pesa payments.
+        </p>
+        <div class="ls-hero__stats">
+          <div>
+            <div class="ls-hero__stat-num">120<span>+</span></div>
+            <div class="ls-hero__stat-label">Properties Listed</div>
+          </div>
+          <div>
+            <div class="ls-hero__stat-num">300<span>+</span></div>
+            <div class="ls-hero__stat-label">Happy Tenants</div>
+          </div>
+          <div>
+            <div class="ls-hero__stat-num">40<span>+</span></div>
+            <div class="ls-hero__stat-label">Verified Owners</div>
+          </div>
+          <div>
+            <div class="ls-hero__stat-num">8<span>+</span></div>
+            <div class="ls-hero__stat-label">Counties</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ADVANCED SEARCH
+  ============================================================ -->
+  <div class="container">
+    <div class="ls-search-wrap">
+      <div class="ls-search-card">
+
+        <!-- Category tabs -->
+        <div class="ls-cat-tabs">
+          <button class="ls-cat-tab active" data-cat="all">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            All
+          </button>
+          <button class="ls-cat-tab" data-cat="rental">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Rental
+          </button>
+          <button class="ls-cat-tab" data-cat="house">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            House for Sale
+          </button>
+          <button class="ls-cat-tab" data-cat="commercial">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            Commercial
+          </button>
+          <button class="ls-cat-tab" data-cat="hostel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+            Student Hostels
+          </button>
+        </div>
+
+        <!-- Simple search row — easy for everyone, no clutter -->
+        <div class="ls-search-simple">
+          <div class="ls-field ls-field--grow">
+            <label>Where are you looking?</label>
+            <input type="text" id="sTown" placeholder="e.g. Kilimani, Nakuru, Mombasa…">
+          </div>
+          <div class="ls-field">
+            <label>House Type</label>
+            <select id="sPropType">
+              <option value="">Any Type</option>
+              <option>Bedsitter</option><option>Studio</option>
+              <option>1 Bedroom</option><option>2 Bedroom</option>
+              <option>3 Bedroom</option><option>Bungalow</option>
+              <option>Maisonette</option><option>Apartment</option>
+              <option>Office</option><option>Shop</option>
+            </select>
+          </div>
+          <div class="ls-field">
+            <label>Your Budget (KSh/mo)</label>
+            <select id="sBudget">
+              <option value="">Any Budget</option>
+              <option value="0-10000">Under 10,000</option>
+              <option value="10000-25000">10,000 – 25,000</option>
+              <option value="25000-50000">25,000 – 50,000</option>
+              <option value="50000-100000">50,000 – 100,000</option>
+              <option value="100000-999999999">Above 100,000</option>
+            </select>
+          </div>
+          <button class="ls-btn-search" id="searchBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Search
+          </button>
+        </div>
+
+        <!-- More filters — tucked away, optional for people who want detail -->
+        <button class="ls-more-filters-toggle" id="moreFiltersToggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+          More filters
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+
+        <div class="ls-more-filters" id="moreFilters">
+          <div class="ls-field">
+            <label>County</label>
+            <select id="sCounty">
+              <option value="">All Counties</option>
+              <option>Nairobi</option><option>Mombasa</option><option>Kisumu</option>
+              <option>Nakuru</option><option>Kiambu</option><option>Kwale</option>
+              <option>Kilifi</option><option>Kajiado</option><option>Machakos</option>
+              <option>Uasin Gishu</option>
+            </select>
+          </div>
+          <div class="ls-field">
+            <label>Bedrooms</label>
+            <select id="sBeds">
+              <option value="">Any</option>
+              <option>Bedsitter</option><option>Studio</option>
+              <option>1</option><option>2</option><option>3</option>
+              <option>4</option><option>5</option><option>6+</option>
+            </select>
+          </div>
+          <div class="ls-field">
+            <label>Availability</label>
+            <select id="sAvail">
+              <option value="">Any Status</option>
+              <option value="available">Available</option>
+              <option value="reserved">Reserved</option>
+              <option value="booked">Booked</option>
+            </select>
+          </div>
+          <div class="ls-field">
+            <label>Sort By</label>
+            <select id="sSort">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="price_asc">Lowest Price</option>
+              <option value="price_desc">Highest Price</option>
+              <option value="popular">Most Popular</option>
+              <option value="featured">Featured</option>
+            </select>
+          </div>
+          <button class="ls-btn-reset" id="resetBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3"/></svg>
+            Reset All
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       QUICK FILTER CHIPS
+  ============================================================ -->
+  <div class="ls-filters">
+    <div class="container">
+      <div class="ls-filters__inner">
+
+        <div class="ls-chip active" data-filter="all">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          All
+        </div>
+        <div class="ls-filter-divider"></div>
+        <div class="ls-chip" data-filter="verified">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Verified
+        </div>
+        <div class="ls-chip" data-filter="featured">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Featured
+        </div>
+        <div class="ls-chip" data-filter="new">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          New Listings
+        </div>
+        <div class="ls-chip" data-filter="luxury">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Luxury
+        </div>
+        <div class="ls-chip" data-filter="affordable">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Affordable
+        </div>
+        <div class="ls-chip" data-filter="furnished">🛋️ Furnished</div>
+        <div class="ls-chip" data-filter="pet_friendly">🐾 Pet Friendly</div>
+        <div class="ls-chip" data-filter="pool">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+          Pool
+        </div>
+        <div class="ls-chip" data-filter="parking">🅿️ Parking</div>
+        <div class="ls-chip" data-filter="wifi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          Wi-Fi
+        </div>
+        <div class="ls-chip" data-filter="garden">🌿 Garden</div>
+        <div class="ls-chip" data-filter="balcony">🏙️ Balcony</div>
+        <div class="ls-chip" data-filter="commercial">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Commercial
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       MAIN LISTINGS GRID
+  ============================================================ -->
+  <section class="ls-section" id="listingsSection">
+    <div class="container">
+
+      <!-- Results bar -->
+      <div class="ls-results-bar">
+        <div class="ls-results-text">
+          <span id="resultsText">Loading properties…</span>
+        </div>
+        <div style="display:flex;gap:.8rem;align-items:center;">
+          <div class="ls-view-toggle">
+            <button class="ls-view-btn active" id="gridViewBtn" title="Grid view">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </button>
+            <button class="ls-view-btn" id="listViewBtn" title="List view">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skeleton loading cards -->
+      <div class="ls-grid" id="skeletonGrid" style="display:none;">
+        <div class="prop-skeleton"><div class="skel-img"></div><div class="skel-body"><div class="skel-line"></div><div class="skel-line skel-line--short"></div><div class="skel-line skel-line--xs"></div></div></div>
+        <div class="prop-skeleton"><div class="skel-img"></div><div class="skel-body"><div class="skel-line"></div><div class="skel-line skel-line--short"></div><div class="skel-line skel-line--xs"></div></div></div>
+        <div class="prop-skeleton"><div class="skel-img"></div><div class="skel-body"><div class="skel-line"></div><div class="skel-line skel-line--short"></div><div class="skel-line skel-line--xs"></div></div></div>
+        <div class="prop-skeleton"><div class="skel-img"></div><div class="skel-body"><div class="skel-line"></div><div class="skel-line skel-line--short"></div><div class="skel-line skel-line--xs"></div></div></div>
+        <div class="prop-skeleton"><div class="skel-img"></div><div class="skel-body"><div class="skel-line"></div><div class="skel-line skel-line--short"></div><div class="skel-line skel-line--xs"></div></div></div>
+        <div class="prop-skeleton"><div class="skel-img"></div><div class="skel-body"><div class="skel-line"></div><div class="skel-line skel-line--short"></div><div class="skel-line skel-line--xs"></div></div></div>
+      </div>
+
+      <!-- Vision houses — shown for reference until property owners begin listing. Replaced automatically by real listings via listings.js -->
+      <div class="ls-grid" id="mainGrid">
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=700&q=80" alt="Cosy Bedsitter, South B" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 7,500<span>/mo</span></div><div class="prop-card__ref">Ref: NH-BS0041</div></div>
+            <h3 class="prop-card__title">Cosy Bedsitter, South B</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>South B, Nairobi</div>
+            <div class="prop-card__type">Bedsitter</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>Bedsitter</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>1 Bath</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>0 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>22 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="Peter O.">
+              <div><div class="prop-card__owner-name">Peter O.</div><div class="prop-card__owner-date">Listed 12 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=v1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=v1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-v1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=700&q=80" alt="Modern Studio Near CBD" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 12,000<span>/mo</span></div><div class="prop-card__ref">Ref: NH-ST0058</div></div>
+            <h3 class="prop-card__title">Modern Studio Near CBD</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Ngara, Nairobi</div>
+            <div class="prop-card__type">Studio</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>Studio</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>1 Bath</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>0 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>28 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&q=80" alt="Lisa A.">
+              <div><div class="prop-card__owner-name">Lisa A.</div><div class="prop-card__owner-date">Listed 10 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=v2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=v2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-v2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=700&q=80" alt="Bright 1 Bedroom Apartment" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span><span class="prop-badge prop-badge--featured"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Featured</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 18,000<span>/mo</span></div><div class="prop-card__ref">Ref: NH-1B0072</div></div>
+            <h3 class="prop-card__title">Bright 1 Bedroom Apartment</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Kilimani, Nairobi</div>
+            <div class="prop-card__type">1 Bedroom</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>1 Bed</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>1 Bath</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>1 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>45 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="James N.">
+              <div><div class="prop-card__owner-name">James N.</div><div class="prop-card__owner-date">Listed 9 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=v3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=v3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-v3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&q=80" alt="Spacious 2 Bedroom, Family Friendly" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 35,000<span>/mo</span></div><div class="prop-card__ref">Ref: NH-2B0089</div></div>
+            <h3 class="prop-card__title">Spacious 2 Bedroom, Family Friendly</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Kileleshwa, Nairobi</div>
+            <div class="prop-card__type">2 Bedroom</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>2 Beds</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>2 Baths</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>1 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>72 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=60&q=80" alt="Grace W.">
+              <div><div class="prop-card__owner-name">Grace W.</div><div class="prop-card__owner-date">Listed 7 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=v4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=v4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-v4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=80" alt="Family 3 Bedroom Bungalow" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 40,000<span>/mo</span></div><div class="prop-card__ref">Ref: NH-3B0104</div></div>
+            <h3 class="prop-card__title">Family 3 Bedroom Bungalow</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Ruaka, Kiambu</div>
+            <div class="prop-card__type">3 Bedroom</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>3 Beds</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>2 Baths</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>2 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>110 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="David M.">
+              <div><div class="prop-card__owner-name">David M.</div><div class="prop-card__owner-date">Listed 5 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=v5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=v5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-v5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=700&q=80" alt="Affordable Maisonette, Gated Community" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 32,000<span>/mo</span></div><div class="prop-card__ref">Ref: NH-MZ0115</div></div>
+            <h3 class="prop-card__title">Affordable Maisonette, Gated Community</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Ruiru, Kiambu</div>
+            <div class="prop-card__type">Maisonette</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>3 Beds</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>2 Baths</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>2 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>130 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&q=80" alt="Caroline M.">
+              <div><div class="prop-card__owner-name">Caroline M.</div><div class="prop-card__owner-date">Listed 2 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=v6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=v6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-v6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Pagination -->
+      <div class="ls-pagination" id="pagination" style="display:none;">
+        <button class="ls-page-btn prev" id="prevPage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Prev
+        </button>
+        <div id="pageNumbers" style="display:flex;gap:.4rem;"></div>
+        <button class="ls-page-btn next" id="nextPage">
+          Next
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FEATURED LISTINGS (Platinum / Gold / Silver / Bronze)
+  ============================================================ -->
+  <section class="ls-plan-section" id="featuredSection">
+    <div class="container">
+      <div class="ls-section-head reveal">
+        <div>
+          <span class="section-eyebrow">Premium Listings</span>
+          <h2 class="section-title">Featured Properties</h2>
+        </div>
+        <a href="#listingsSection" class="see-all">
+          View all
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <!-- Featured demo cards — real Kenyan property photos. Replaced/supplemented by backend data via listings.js -->
+      <div class="ls-grid" id="featuredGrid">
+
+        <article class="prop-card reveal delay-1">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=700&q=80" alt="Modern Villa Karen Nairobi" loading="lazy">
+            <div class="prop-card__img-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>8 photos</div>
+            <div class="prop-card__badges">
+              <span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span>
+              <span class="prop-badge prop-badge--featured"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Featured</span>
+            </div>
+            <div class="prop-card__plan"><span class="prop-badge prop-badge--platinum">⭐ Platinum</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 120,000<span>/mo</span></div><div class="prop-card__ref">Ref: NH-PL0231</div></div>
+            <h3 class="prop-card__title">Modern 4BR Villa with Garden, Karen</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Karen, Nairobi</div>
+            <div class="prop-card__type">Villa</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>4 Beds</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>3 Baths</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>2 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>320 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="Brian K.">
+              <div><div class="prop-card__owner-name">Brian K.</div><div class="prop-card__owner-date">Listed 3 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=pl-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=pl-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-pl1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="prop-card reveal delay-2">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1613977257592-4871e5fcd7c4?w=700&q=80" alt="Estate Runda Nairobi" loading="lazy">
+            <div class="prop-card__badges">
+              <span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span>
+              <span class="prop-badge prop-badge--featured"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Featured</span>
+            </div>
+            <div class="prop-card__plan"><span class="prop-badge prop-badge--gold">🥇 Gold</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 95,000<span>/mo</span></div><div class="prop-card__ref">Ref: NH-GD0178</div></div>
+            <h3 class="prop-card__title">Executive 5BR Estate, Runda</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Runda, Nairobi</div>
+            <div class="prop-card__type">Villa</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>5 Beds</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>4 Baths</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>3 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>410 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&q=80" alt="Patricia N.">
+              <div><div class="prop-card__owner-name">Patricia N.</div><div class="prop-card__owner-date">Listed 28 Jun 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=gd-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=gd-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-gd1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="prop-card reveal delay-3">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=700&q=80" alt="Apartment Kilimani Nairobi" loading="lazy">
+            <div class="prop-card__badges">
+              <span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span>
+            </div>
+            <div class="prop-card__plan"><span class="prop-badge prop-badge--silver">🥈 Silver</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 65,000<span>/mo</span></div><div class="prop-card__ref">Ref: NH-SV0092</div></div>
+            <h3 class="prop-card__title">Spacious 3BR Apartment, Kilimani</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Kilimani, Nairobi</div>
+            <div class="prop-card__type">Apartment</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>3 Beds</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>2 Baths</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>1 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>145 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=60&q=80" alt="Faith M.">
+              <div><div class="prop-card__owner-name">Faith M.</div><div class="prop-card__owner-date">Listed 10 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=sv-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=sv-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-sv1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       NEWLY LISTED (last 7 days)
+  ============================================================ -->
+  <section class="ls-plan-section ls-plan-section--alt" id="newSection">
+    <div class="container">
+      <div class="ls-section-head reveal">
+        <div>
+          <span class="section-eyebrow">Just Added</span>
+          <h2 class="section-title">Newly Listed</h2>
+        </div>
+        <a href="#listingsSection" class="see-all">
+          View all new
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="ls-grid" id="newGrid">
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1613977257592-4871e5fcd7c4?w=700&q=80" alt="Just Listed: 4BR Villa, Kitengela" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span><span class="prop-badge prop-badge--new">🆕 New</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="prop-card__avail prop-card__avail--available">Available</div>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 48,000<span>/mo</span></div><div class="prop-card__ref">Ref: NH-NW0201</div></div>
+            <h3 class="prop-card__title">Just Listed: 4BR Villa, Kitengela</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Kitengela, Kajiado</div>
+            <div class="prop-card__type">Villa</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>4 Beds</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>3 Baths</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>2 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>180 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="Samuel T.">
+              <div><div class="prop-card__owner-name">Samuel T.</div><div class="prop-card__owner-date">Listed 16 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=n1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=n1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-n1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=700&q=80" alt="New 2BR Apartment, Ruaka" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span><span class="prop-badge prop-badge--new">🆕 New</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="prop-card__avail prop-card__avail--available">Available</div>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 28,000<span>/mo</span></div><div class="prop-card__ref">Ref: NH-NW0202</div></div>
+            <h3 class="prop-card__title">New 2BR Apartment, Ruaka</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Ruaka, Kiambu</div>
+            <div class="prop-card__type">Apartment</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>2 Beds</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>2 Baths</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>1 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>68 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=60&q=80" alt="Grace W.">
+              <div><div class="prop-card__owner-name">Grace W.</div><div class="prop-card__owner-date">Listed 15 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=n2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=n2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-n2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=700&q=80" alt="Fresh Listing: 1BR Studio, Roysambu" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span><span class="prop-badge prop-badge--new">🆕 New</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="prop-card__avail prop-card__avail--available">Available</div>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 15,000<span>/mo</span></div><div class="prop-card__ref">Ref: NH-NW0203</div></div>
+            <h3 class="prop-card__title">Fresh Listing: 1BR Studio, Roysambu</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Roysambu, Nairobi</div>
+            <div class="prop-card__type">Studio</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>Studio</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>1 Bath</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>0 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>32 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="James N.">
+              <div><div class="prop-card__owner-name">James N.</div><div class="prop-card__owner-date">Listed 14 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=n3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=n3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-n3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       LUXURY COLLECTION
+  ============================================================ -->
+  <section class="ls-plan-section" id="luxurySection">
+    <div class="container">
+      <div class="ls-section-head reveal">
+        <div>
+          <span class="section-eyebrow">Premium Living</span>
+          <h2 class="section-title">Luxury Collection</h2>
+        </div>
+        <a href="#listingsSection" class="see-all">
+          Explore luxury
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="ls-grid" id="luxuryGrid">
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=700&q=80" alt="Palatial 6BR Villa, Runda" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span><span class="prop-badge prop-badge--featured"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Featured</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 180,000<span>/mo</span></div><div class="prop-card__ref">Ref: NH-LX0301</div></div>
+            <h3 class="prop-card__title">Palatial 6BR Villa, Runda</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Runda, Nairobi</div>
+            <div class="prop-card__type">Villa</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>6 Beds</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>5 Baths</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>3 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>420 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&q=80" alt="Patricia N.">
+              <div><div class="prop-card__owner-name">Patricia N.</div><div class="prop-card__owner-date">Listed 8 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=lx1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=lx1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-lx1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=700&q=80" alt="Modern Penthouse with City Views, Westlands" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span><span class="prop-badge prop-badge--featured"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Featured</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 150,000<span>/mo</span></div><div class="prop-card__ref">Ref: NH-LX0302</div></div>
+            <h3 class="prop-card__title">Modern Penthouse with City Views, Westlands</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Westlands, Nairobi</div>
+            <div class="prop-card__type">Penthouse</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>4 Beds</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>4 Baths</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>2 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>260 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="Michael O.">
+              <div><div class="prop-card__owner-name">Michael O.</div><div class="prop-card__owner-date">Listed 6 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=lx2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=lx2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-lx2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=700&q=80" alt="Luxury Mansion on the Lake, Naivasha" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span><span class="prop-badge prop-badge--featured"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Featured</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 220,000<span>/mo</span></div><div class="prop-card__ref">Ref: NH-LX0303</div></div>
+            <h3 class="prop-card__title">Luxury Mansion on the Lake, Naivasha</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Naivasha, Nakuru</div>
+            <div class="prop-card__type">Mansion</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>7 Beds</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>6 Baths</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>4 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>560 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=60&q=80" alt="Sandra K.">
+              <div><div class="prop-card__owner-name">Sandra K.</div><div class="prop-card__owner-date">Listed 3 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=lx3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=lx3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-lx3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       AFFORDABLE HOMES
+  ============================================================ -->
+  <section class="ls-plan-section ls-plan-section--alt" id="affordableSection">
+    <div class="container">
+      <div class="ls-section-head reveal">
+        <div>
+          <span class="section-eyebrow">Budget Friendly</span>
+          <h2 class="section-title">Affordable Homes</h2>
+        </div>
+        <a href="#listingsSection" class="see-all">
+          View affordable
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="ls-grid" id="affordableGrid">
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=700&q=80" alt="Neat Bedsitter, Umoja" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 6,500<span>/mo</span></div><div class="prop-card__ref">Ref: NH-AF0401</div></div>
+            <h3 class="prop-card__title">Neat Bedsitter, Umoja</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Umoja, Nairobi</div>
+            <div class="prop-card__type">Bedsitter</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>Bedsitter</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>1 Bath</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>0 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>20 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="Peter O.">
+              <div><div class="prop-card__owner-name">Peter O.</div><div class="prop-card__owner-date">Listed 11 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=af1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=af1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-af1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=700&q=80" alt="Affordable Studio, Kasarani" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 9,500<span>/mo</span></div><div class="prop-card__ref">Ref: NH-AF0402</div></div>
+            <h3 class="prop-card__title">Affordable Studio, Kasarani</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Kasarani, Nairobi</div>
+            <div class="prop-card__type">Studio</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>Studio</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>1 Bath</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>0 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>25 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&q=80" alt="Lisa A.">
+              <div><div class="prop-card__owner-name">Lisa A.</div><div class="prop-card__owner-date">Listed 9 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=af2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=af2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-af2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=700&q=80" alt="Budget 1 Bedroom, Pipeline" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 13,000<span>/mo</span></div><div class="prop-card__ref">Ref: NH-AF0403</div></div>
+            <h3 class="prop-card__title">Budget 1 Bedroom, Pipeline</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Pipeline, Nairobi</div>
+            <div class="prop-card__type">1 Bedroom</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>1 Bed</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>1 Bath</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>0 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>38 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=60&q=80" alt="Faith M.">
+              <div><div class="prop-card__owner-name">Faith M.</div><div class="prop-card__owner-date">Listed 6 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=af3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=af3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-af3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       COMMERCIAL PROPERTIES
+  ============================================================ -->
+  <section class="ls-plan-section" id="commercialSection">
+    <div class="container">
+      <div class="ls-section-head reveal">
+        <div>
+          <span class="section-eyebrow">Business Spaces</span>
+          <h2 class="section-title">Commercial Properties</h2>
+        </div>
+        <a href="#listingsSection" class="see-all">
+          View commercial
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="ls-grid" id="commercialGrid">
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80" alt="Modern Office Space, Upper Hill" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 85,000<span>/mo</span></div><div class="prop-card__ref">Ref: NH-CM0501</div></div>
+            <h3 class="prop-card__title">Modern Office Space, Upper Hill</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Upper Hill, Nairobi</div>
+            <div class="prop-card__type">Office</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>Open Plan</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>2 Baths</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>4 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>150 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="David M.">
+              <div><div class="prop-card__owner-name">David M.</div><div class="prop-card__owner-date">Listed 7 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=cm1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=cm1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-cm1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700&q=80" alt="Retail Shop, Moi Avenue" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 35,000<span>/mo</span></div><div class="prop-card__ref">Ref: NH-CM0502</div></div>
+            <h3 class="prop-card__title">Retail Shop, Moi Avenue</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Moi Avenue, Mombasa</div>
+            <div class="prop-card__type">Shop</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>Ground Fl.</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>1 Bath</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>0 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>45 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&q=80" alt="Omar S.">
+              <div><div class="prop-card__owner-name">Omar S.</div><div class="prop-card__owner-date">Listed 4 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=cm2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=cm2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-cm2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=700&q=80" alt="Spacious Warehouse, Industrial Area" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 150,000<span>/mo</span></div><div class="prop-card__ref">Ref: NH-CM0503</div></div>
+            <h3 class="prop-card__title">Spacious Warehouse, Industrial Area</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Industrial Area, Nairobi</div>
+            <div class="prop-card__type">Warehouse</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>Open Bay</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>2 Baths</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>6 Parking</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>800 m²</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=60&q=80" alt="Caroline M.">
+              <div><div class="prop-card__owner-name">Caroline M.</div><div class="prop-card__owner-date">Listed 1 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=cm3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=cm3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-cm3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       STUDENT HOSTELS
+  ============================================================ -->
+  <section class="ls-plan-section ls-plan-section--alt" id="hostelSection">
+    <div class="container">
+      <div class="ls-section-head reveal">
+        <div>
+          <span class="section-eyebrow">For Students</span>
+          <h2 class="section-title">Student Hostels</h2>
+        </div>
+        <a href="#listingsSection" class="see-all">
+          View hostels
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="ls-grid" id="hostelGrid">
+
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=700&q=80" alt="University Hostel, Chiromo Campus" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 8,000<span>/mo per bed</span></div><div class="prop-card__ref">Ref: NH-HS0601</div></div>
+            <h3 class="prop-card__title">Chiromo View Hostel, Near UoN Campus</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Chiromo, Nairobi</div>
+            <div class="prop-card__type">Student Hostel</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>Shared Room</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>Shared Bath</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>Wi-Fi</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>24/7 Security</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="James N.">
+              <div><div class="prop-card__owner-name">James N.</div><div class="prop-card__owner-date">Listed 12 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=hs1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=hs1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-hs1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=700&q=80" alt="College Hostel, JKUAT Juja" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 6,500<span>/mo per bed</span></div><div class="prop-card__ref">Ref: NH-HS0602</div></div>
+            <h3 class="prop-card__title">JKUAT Student Lodge, Juja</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Juja, Kiambu</div>
+            <div class="prop-card__type">Student Hostel</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>Single Room</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>Shared Bath</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>Wi-Fi</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg>Kitchenette</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=60&q=80" alt="Faith M.">
+              <div><div class="prop-card__owner-name">Faith M.</div><div class="prop-card__owner-date">Listed 9 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=hs2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=hs2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-hs2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="prop-card reveal">
+          <div class="prop-card__img-wrap">
+            <img class="prop-card__img" src="https://images.unsplash.com/photo-1522204523234-8729aa6e3d5f?w=700&q=80" alt="Girls Hostel, Egerton University" loading="lazy">
+            <div class="prop-card__badges"><span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></div>
+            <button class="prop-card__fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+          <div class="prop-card__body">
+            <div class="prop-card__price-row"><div class="prop-card__price">KSh 7,000<span>/mo per bed</span></div><div class="prop-card__ref">Ref: NH-HS0603</div></div>
+            <h3 class="prop-card__title">Egerton Girls Hostel, Njoro</h3>
+            <div class="prop-card__loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Njoro, Nakuru</div>
+            <div class="prop-card__type">Student Hostel</div>
+            <div class="prop-card__specs">
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>Shared Room</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>Shared Bath</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>CCTV</span>
+              <span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>Wi-Fi</span>
+            </div>
+            <div class="prop-card__owner">
+              <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&q=80" alt="Grace W.">
+              <div><div class="prop-card__owner-name">Grace W.</div><div class="prop-card__owner-date">Listed 6 Jul 2026</div></div>
+            </div>
+            <div class="prop-card__ctas">
+              <a class="btn-primary-sm" href="property-details.html?id=hs3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details</a>
+              <a class="prop-card__cta-sec" href="booking.html?id=hs3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Viewing</a>
+              <a class="prop-card__cta-sec" href="messages.html?to=host-hs3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+              <button class="prop-card__cta-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+  <!-- ============================================================
+       WHY NYUMBAHUB
+  ============================================================ -->
+  <section class="ls-why">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:2.8rem;">
+        <span class="section-eyebrow">Why Choose Us</span>
+        <h2 class="section-title">Why NyumbaHub?</h2>
+        <p class="section-sub" style="margin:0 auto;">Kenya's most trusted real estate marketplace — built for landlords and tenants alike.</p>
+      </div>
+      <div class="ls-why-grid">
+
+        <div class="ls-why-card reveal delay-1">
+          <div class="ls-why-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h4>Verified Listings</h4>
+          <p>Every property is verified by our team before going live — no fake listings, no misleading photos.</p>
+        </div>
+
+        <div class="ls-why-card reveal delay-2">
+          <div class="ls-why-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h4>Verified Property Owners</h4>
+          <p>All landlords and agents are ID-verified. You deal with real, trusted property owners across Kenya.</p>
+        </div>
+
+        <div class="ls-why-card reveal delay-3">
+          <div class="ls-why-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <h4>Secure M-Pesa Payments</h4>
+          <p>Pay deposits, booking fees and rent securely via Safaricom's M-Pesa Daraja API — instant and safe.</p>
+        </div>
+
+        <div class="ls-why-card reveal delay-1">
+          <div class="ls-why-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </div>
+          <h4>Fast Property Search</h4>
+          <p>Filter by county, price, bedrooms, amenities and more — find your perfect property in seconds.</p>
+        </div>
+
+        <div class="ls-why-card reveal delay-2">
+          <div class="ls-why-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 6a6 6 0 0 1 6 6"/><path d="M12 10a2 2 0 0 1 2 2"/><circle cx="12" cy="12" r="1"/></svg>
+          </div>
+          <h4>AI Smart Recommendations</h4>
+          <p>Our AI learns your preferences and surfaces the most relevant properties personalised for you.</p>
+        </div>
+
+        <div class="ls-why-card reveal delay-3">
+          <div class="ls-why-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h4>Trusted Marketplace</h4>
+          <p>300+ happy tenants, 40+ verified landlords and growing. Kenya's fastest-growing property platform.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CTA BANNER
+  ============================================================ -->
+  <section class="ls-cta">
+    <div class="container">
+      <div class="ls-cta__inner">
+        <div>
+          <h2 class="ls-cta__title">
+            Own Property?<br>
+            <em>Reach Thousands of Seekers Today.</em>
+          </h2>
+          <p class="ls-cta__sub">
+            List your rental, house for sale or commercial space on NyumbaHub and connect with thousands of verified property seekers across Kenya.
+          </p>
+        </div>
+        <div class="ls-cta__btns">
+          <a href="upload-property.html" class="btn-orange-lg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Upload Property
+          </a>
+          <a href="pricing.html" class="btn-outline-light">
+            View Pricing
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+          <p class="footer__tagline">Kenya's trusted marketplace for rentals, property sales and Airbnb stays. Find. Connect. Live.</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" class="footer__social-btn" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg></a>
+            <a href="#" class="footer__social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="footer__social-btn" aria-label="Twitter / X"><svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Quick Links</div>
+          <div class="footer__links">
+            <a href="index.html">Home</a>
+            <a href="listings.html">All Listings</a>
+            <a href="airbnb.html">Airbnb Stays</a>
+            <a href="upload-property.html">List Your Property</a>
+            <a href="pricing.html">Pricing Plans</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Company</div>
+          <div class="footer__links">
+            <a href="about.html">About Us</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="refunds.html">Refund Policy</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <div class="footer__links">
+            <a href="messages.html">Send a Message</a>
+            <a href="tel:+254742125812">+254 742 125 812</a>
+            <a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 NyumbaHub. Find • Connect • Live. All rights reserved.</p>
+        <div class="footer__bottom-links">
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="refunds.html">Refunds</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       listings.js
+  ============================================================ -->
+  <script src="listings.js"></script>
+
+  <script>
+  /* ── Hamburger ── */
+  document.getElementById('hamburger').addEventListener('click', function () {
+    this.classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  /* ── Notification badge ── */
+  (function () {
+    const badge = document.getElementById('notifBadge');
+    const count = 0; /* replace with real API count */
+    if (count > 0) { badge.textContent = count > 9 ? '9+' : count; badge.style.display = 'flex'; }
+  })();
+
+  /* ── Scroll reveal ── */
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  /* ── Category tabs in search ── */
+  document.querySelectorAll('.ls-cat-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.ls-cat-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (window.ListingsPage) window.ListingsPage.setCategory(btn.dataset.cat);
+    });
+  });
+
+  /* ── Quick filter chips ── */
+  document.querySelectorAll('.ls-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      if (chip.dataset.filter === 'all') {
+        document.querySelectorAll('.ls-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      } else {
+        document.querySelector('.ls-chip[data-filter="all"]').classList.remove('active');
+        chip.classList.toggle('active');
+      }
+      if (window.ListingsPage) window.ListingsPage.applyChipFilters();
+    });
+  });
+
+  /* ── More filters toggle ── */
+  document.getElementById('moreFiltersToggle').addEventListener('click', function () {
+    this.classList.toggle('open');
+    document.getElementById('moreFilters').classList.toggle('open');
+  });
+
+  /* ── Search / Reset ── */
+  document.getElementById('searchBtn').addEventListener('click', () => {
+    if (window.ListingsPage) window.ListingsPage.search();
+  });
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    ['sCounty','sTown','sPropType','sAvail','sBeds','sBudget'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    document.querySelectorAll('.ls-cat-tab').forEach(b => b.classList.remove('active'));
+    document.querySelector('.ls-cat-tab[data-cat="all"]').classList.add('active');
+    document.querySelectorAll('.ls-chip').forEach(c => c.classList.remove('active'));
+    document.querySelector('.ls-chip[data-filter="all"]').classList.add('active');
+    if (window.ListingsPage) window.ListingsPage.reset();
+  });
+
+  /* ── Grid / List view toggle ── */
+  document.getElementById('gridViewBtn').addEventListener('click', function () {
+    this.classList.add('active');
+    document.getElementById('listViewBtn').classList.remove('active');
+    document.getElementById('mainGrid').classList.remove('list-view');
+  });
+  document.getElementById('listViewBtn').addEventListener('click', function () {
+    this.classList.add('active');
+    document.getElementById('gridViewBtn').classList.remove('active');
+    document.getElementById('mainGrid').classList.add('list-view');
+  });
+
+  /* ── Card renderer — called by listings.js ── */
+  window.renderPropertyCard = function (p) {
+    const isNew = p.createdAt && (Date.now() - new Date(p.createdAt).getTime()) < 7*24*60*60*1000;
+    const isSaved = window.NyumbaHubApp?.Favorites?.isSaved(p.id) || false;
+    const planBadge = p.plan === 'platinum' ? '<span class="prop-badge prop-badge--platinum">⭐ Platinum</span>'
+                    : p.plan === 'gold'     ? '<span class="prop-badge prop-badge--gold">🥇 Gold</span>'
+                    : p.plan === 'silver'   ? '<span class="prop-badge prop-badge--silver">🥈 Silver</span>' : '';
+    const price = p.category === 'house' ? `KSh ${Number(p.price||0).toLocaleString()}` : `KSh ${Number(p.price||0).toLocaleString()}/mo`;
+
+    return `
+    <article class="prop-card reveal">
+      <div class="prop-card__img-wrap">
+        <img class="prop-card__img"
+             src="${p.images?.[0] || 'images/placeholder-property.jpg'}"
+             alt="${p.title||'Property'}" loading="lazy"
+             onerror="this.src='images/placeholder-property.jpg'">
+        ${p.images?.length > 1 ? `<div class="prop-card__img-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>${p.images.length} photos</div>` : ''}
+        <div class="prop-card__badges">
+          ${p.verified ? '<span class="prop-badge prop-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified</span>' : ''}
+          ${p.featured ? '<span class="prop-badge prop-badge--featured"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Featured</span>' : ''}
+          ${isNew ? '<span class="prop-badge prop-badge--new">🆕 New</span>' : ''}
+        </div>
+        ${planBadge ? `<div class="prop-card__plan">${planBadge}</div>` : ''}
+        <button class="prop-card__fav${isSaved ? ' saved' : ''}" onclick="window.ListingsPage?.toggleFav('${p.id}')" aria-label="Save property">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        ${isNew ? '<div class="prop-card__avail prop-card__avail--available">Available</div>' : ''}
+      </div>
+      <div class="prop-card__body">
+        <div class="prop-card__price-row">
+          <div class="prop-card__price">${price}</div>
+          <div class="prop-card__ref">Ref: ${p.reference || 'NH-' + (p.id||'').slice(-6).toUpperCase()}</div>
+        </div>
+        <h3 class="prop-card__title">${p.title||'Property'}</h3>
+        <div class="prop-card__loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          ${p.town||p.location||''}${p.county ? ', ' + p.county : ''}
+        </div>
+        <div class="prop-card__type">${p.propertyType||p.category||'Rental'}</div>
+        <div class="prop-card__specs">
+          ${p.bedrooms !== undefined ? `<span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>${p.bedrooms} Bed${p.bedrooms!==1?'s':''}</span>` : ''}
+          ${p.bathrooms !== undefined ? `<span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>${p.bathrooms} Bath${p.bathrooms!==1?'s':''}</span>` : ''}
+          ${p.parking !== undefined ? `<span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>${p.parking} Parking</span>` : ''}
+          ${p.size ? `<span class="prop-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>${p.size} m²</span>` : ''}
+        </div>
+        <div class="prop-card__owner">
+          <img src="${p.owner?.avatar||'images/placeholder-avatar.jpg'}" alt="${p.owner?.name||'Owner'}"
+               onerror="this.src='images/placeholder-avatar.jpg'">
+          <div>
+            <div class="prop-card__owner-name">${p.owner?.name||'Property Owner'}</div>
+            <div class="prop-card__owner-date">Listed ${p.createdAt ? new Date(p.createdAt).toLocaleDateString('en-KE',{day:'numeric',month:'short',year:'numeric'}) : 'Recently'}</div>
+          </div>
+        </div>
+        <div class="prop-card__ctas">
+          <a class="btn-primary-sm" href="property-details.html?id=${p.id}&type=${p.category}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            View Details
+          </a>
+          <a class="prop-card__cta-sec" href="booking.html?id=${p.id}&type=${p.category}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Book Viewing
+          </a>
+          <a class="prop-card__cta-sec" href="messages.html?to=${p.owner?.id||p.ownerId||''}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Contact
+          </a>
+          <button class="prop-card__cta-sec" onclick="window.ListingsPage?.share('${p.id}')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            Share
+          </button>
+        </div>
+      </div>
+    </article>`;
+  };
+
+  /* ── Empty state ── */
+  window.renderListingsEmpty = function () {
+    return `
+    <div class="ls-empty">
+      <div class="ls-empty__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h3>No Verified Properties Available</h3>
+      <p>No properties match your current filters. Try adjusting your search or clearing the filters.</p>
+      <div class="ls-empty__btns">
+        <button class="btn-primary-sm" onclick="window.ListingsPage?.reset()" style="width:auto;padding:0 1.4rem;height:44px;">Clear Filters</button>
+        <a href="index.html" class="prop-card__cta-sec" style="height:44px;padding:0 1.4rem;">Return Home</a>
+        <button class="prop-card__cta-sec" onclick="window.ListingsPage?.refresh()" style="height:44px;padding:0 1.4rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3"/></svg>
+          Refresh
+        </button>
+      </div>
+    </div>`;
+  };
+
+  /* ── Update results text ── */
+  window.updateListingsUI = function ({ total, page, perPage, filters }) {
+    const start = ((page - 1) * perPage) + 1;
+    const end   = Math.min(page * perPage, total);
+    const filterText = filters ? ` · ${filters}` : '';
+    document.getElementById('resultsText').innerHTML =
+      total > 0
+        ? `Showing <strong>${start}–${end}</strong> of <strong>${total}</strong> Properties${filterText}`
+        : 'No properties found';
+    document.getElementById('skeletonGrid').style.display = 'none';
+    document.getElementById('mainGrid').style.display = '';
+    if (total > perPage) {
+      document.getElementById('pagination').style.display = 'flex';
+    }
+    /* Re-observe new cards */
+    document.querySelectorAll('#mainGrid .reveal:not(.visible)').forEach(el => ro.observe(el));
+  };
+
+  /* ── Render paginator ── */
+  window.renderPagination = function ({ page, totalPages }) {
+    const nums  = document.getElementById('pageNumbers');
+    const prev  = document.getElementById('prevPage');
+    const next  = document.getElementById('nextPage');
+    nums.innerHTML = '';
+
+    prev.disabled = page <= 1;
+    next.disabled = page >= totalPages;
+
+    prev.onclick = () => window.ListingsPage?.goToPage(page - 1);
+    next.onclick = () => window.ListingsPage?.goToPage(page + 1);
+
+    const pages = [];
+    if (totalPages <= 7) {
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
+    } else {
+      pages.push(1);
+      if (page > 3) pages.push('…');
+      for (let i = Math.max(2, page - 1); i <= Math.min(totalPages - 1, page + 1); i++) pages.push(i);
+      if (page < totalPages - 2) pages.push('…');
+      pages.push(totalPages);
+    }
+
+    pages.forEach(p => {
+      if (p === '…') {
+        nums.insertAdjacentHTML('beforeend', '<span class="ls-page-dots">…</span>');
+      } else {
+        const btn = document.createElement('button');
+        btn.className = `ls-page-btn${p === page ? ' active' : ''}`;
+        btn.textContent = p;
+        btn.onclick = () => window.ListingsPage?.goToPage(p);
+        nums.appendChild(btn);
+      }
+    });
+  };
+  </script>
+
+</body>
+</html>

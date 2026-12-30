@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NyumbaHub — Find Your Perfect Place To Call Home</title>
+  <link rel="icon" type="image/png" href="static/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="nh-api.js"></script>
+<script src="app.js" defer></script>
+  <style>
+    /* ── Animated category card icons ── */
+    .type-card__scene {
+      position: relative;
+      width: 88px; height: 88px;
+      margin: 0 auto 1.4rem;
+    }
+    .type-card__scene svg.scene-svg {
+      width: 100%; height: 100%;
+      border-radius: var(--radius-xl);
+    }
+    /* window flicker on Rental icon */
+    @keyframes winFlicker {
+      0%,90%,100%{ opacity:.8 } 92%,98%{ opacity:.2 }
+    }
+    .win-flicker { animation: winFlicker 4s infinite; }
+    /* roof pulse on Houses icon */
+    @keyframes roofPulse {
+      0%,100%{ transform:scaleY(1) } 50%{ transform:scaleY(1.06) }
+    }
+    .roof-pulse { transform-origin: bottom center; animation: roofPulse 2.8s ease-in-out infinite; }
+    /* tower rise on Commercial */
+    @keyframes towerGlow {
+      0%,100%{ filter:drop-shadow(0 0 0 rgba(255,255,255,0)) }
+      50%    { filter:drop-shadow(0 0 6px rgba(255,255,255,.35)) }
+    }
+    .tower-glow { animation: towerGlow 3s ease-in-out infinite; }
+    /* waves on Airbnb icon */
+    @keyframes wave {
+      0%{ transform:translateX(0) } 100%{ transform:translateX(-50%) }
+    }
+    .wave-anim { animation: wave 3s linear infinite; }
+    /* sun spin on Airbnb */
+    @keyframes spinSlow { from{ transform:rotate(0deg) } to{ transform:rotate(360deg) } }
+    .sun-spin { transform-origin:42px 10px; animation: spinSlow 8s linear infinite; }
+    /* icon float on hover */
+    .type-card:hover .type-card__scene { animation: iconFloat 1.6s ease-in-out infinite; }
+    @keyframes iconFloat {
+      0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-7px) }
+    }
+  </style>
+<style id="nh-promo-fix">
+.promo-banner__image .promo-image-overlay{background:linear-gradient(to right,rgba(10,31,68,.35) 0%,transparent 14%)!important}
+.promo-banner__image img{object-position:center 28%;transition:none!important}.promo-banner:hover .promo-banner__image img{transform:none!important}
+.promo-banner .promo-floating-tag-top{background:#16A34A!important;border-color:rgba(255,255,255,.4)!important;color:#fff!important;font-size:.86rem!important;padding:.55rem 1.3rem!important}
+.promo-rate{display:inline-flex;align-items:baseline;gap:.4rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:100px;padding:.35rem .95rem;font-size:.8rem;font-weight:700;color:#fff}
+.promo-rate b{font-size:1.18rem;font-weight:900;color:#4ADE80}
+@media(max-width:1024px){.promo-banner__image .promo-image-overlay{background:linear-gradient(to top,rgba(10,31,68,.35) 0%,transparent 30%)!important}}
+</style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR — solid dark navy, no white background
+  ============================================================ -->
+  <header class="navbar navbar--home" id="navbar">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo" aria-label="NyumbaHub home">
+          <img src="static/Logo-Mark.png" alt="" class="logo" aria-hidden="true">
+          <div class="navbar__logo-text">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+        </a>
+        <nav class="navbar__links">
+          <a href="index.html" class="active">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="airbnb.html">Airbnb</a>
+        </nav>
+        <div class="navbar__actions">
+          <a href="login.html" class="btn-nav-login">Login</a>
+          <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+          <a href="notifications.html" class="notif-btn" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+          </a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="listings.html">Listings</a>
+      <a href="airbnb.html">Airbnb</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Sign Up</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       HERO — full-viewport, banner image fills behind navy navbar
+  ============================================================ -->
+  <section class="hero">
+    <div class="hero__bg" style="background-image: url('static/homepage-banner.jpg');"></div>
+    <div class="container">
+      <div class="hero__content animate-fade-in-up">
+        <div class="hero__tag">
+          <span></span>Kenya's Premier Property Marketplace
+        </div>
+        <h1 class="hero__title">
+          Find Your Perfect<br>Place To Call <em>Home</em>
+        </h1>
+        <p class="hero__subtitle">
+          Discover verified Rentals, Houses, Commercial Properties and Airbnb stays in Kenya.
+          Pata nyumba bila stress.
+        </p>
+        <div class="hero__cta">
+          <a href="listings.html" class="btn btn-primary btn-lg">Browse Listings</a>
+          <a href="airbnb.html" class="btn btn-ghost-light btn-lg">Explore Airbnb</a>
+        </div>
+        <div class="hero__stats">
+          <div class="hero__stat-item">
+            <span class="hero__stat-num">120+</span>
+            <span class="hero__stat-label">Properties Listed</span>
+          </div>
+          <div class="hero__stat-divider"></div>
+          <div class="hero__stat-item">
+            <span class="hero__stat-num">300+</span>
+            <span class="hero__stat-label">Happy Customers</span>
+          </div>
+          <div class="hero__stat-divider"></div>
+          <div class="hero__stat-item">
+            <span class="hero__stat-num">80+</span>
+            <span class="hero__stat-label">Bookings Completed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SEARCH PANEL
+  ============================================================ -->
+  <div class="search-section">
+    <div class="container">
+      <form class="search-card" id="searchForm">
+        <div class="search-card__title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          Search Properties Across Kenya
+        </div>
+        <div class="search-form">
+          <div class="search-field search-field--location">
+            <label for="searchLocation">Location / Town</label>
+            <input type="text" id="searchLocation" placeholder="e.g. Kilimani, Westlands, Karen…">
+          </div>
+          <div class="search-field">
+            <label for="searchCounty">County</label>
+            <select id="searchCounty">
+              <option value="">All Counties</option>
+              <option>Nairobi</option><option>Mombasa</option><option>Kiambu</option>
+              <option>Kajiado</option><option>Nakuru</option><option>Kisumu</option>
+              <option>Machakos</option><option>Murang'a</option><option>Nyeri</option>
+              <option>Uasin Gishu</option><option>Kwale</option><option>Kilifi</option>
+              <option>Meru</option><option>Embu</option><option>Laikipia</option>
+            </select>
+          </div>
+          <button type="submit" class="search-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            Search
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       30-DAY FREE TRIAL PROMO BANNER
+  ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="promo-banner reveal">
+        <div class="promo-banner__content">
+          <div class="promo-badge">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            New to NyumbaHub? List Free
+          </div>
+          <div class="promo-discount" style="line-height:1;letter-spacing:-.025em;margin:.2rem 0 1rem"><span style="display:block;color:#fff;font-size:clamp(4.6rem,10vw,8.6rem);font-weight:900;text-transform:uppercase">Zero</span><span style="display:block;color:#FFD54F;font-size:clamp(2.2rem,5vw,4.1rem);font-weight:900;margin-top:.12em">listing fees</span></div>
+          <h2 class="promo-headline">List Free. Pay Only When You Earn.</h2>
+          <p class="promo-sub" style="max-width:520px">List your Rental, House, Commercial Property, Student Hostel or Airbnb for free. No monthly plans — NyumbaHub earns only when money is paid, and viewings are always free.</p>
+        <div class="promo-rates" style="display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1.4rem">
+          <span class="promo-rate"><b>10%</b> Residential</span><span class="promo-rate"><b>10%</b> Commercial</span><span class="promo-rate"><b>10%</b> Student hostels</span><span class="promo-rate"><b>12%</b> Airbnb stays</span>
+        </div>
+          <div class="promo-bullets">
+            <div class="promo-bullet">
+              <div class="promo-bullet-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Verified marketplace with thousands of active property seekers
+            </div>
+            <div class="promo-bullet">
+              <div class="promo-bullet-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Manage everything from your phone, anywhere in Kenya
+            </div>
+            <div class="promo-bullet">
+              <div class="promo-bullet-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Your property goes live in under 10 minutes
+            </div>
+            <div class="promo-bullet">
+              <div class="promo-bullet-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Viewings are free — no one may charge a viewing fee
+            </div>
+          </div>
+          <a href="upload-property.html" class="btn btn-gold btn-lg" style="margin-top:1.2rem; width:fit-content;">
+            List My Property Free &rarr;
+          </a>
+        </div>
+        <div class="promo-banner__image">
+          <img src="images/landlord-tenant-keys.jpg" data-alt="https://images.pexels.com/photos/8470840/pexels-photo-8470840.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=1000&amp;h=1100" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDEwMDAiIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIHNsaWNlIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkEgc21pbGluZyBLZW55YW4gbGFuZGxvcmQgaGFuZHMgYSBzbWlsaW5nIHRlbmFudCB0aGUga2V5cyBpbiBmcm9udCBvZiBhIEtlbnlhbiBob21lIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2RUM2RjIiLz48c3RvcCBvZmZzZXQ9Ii42NSIgc3RvcC1jb2xvcj0iI0NGRUVGRiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0VBRjhGRiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJyb29mIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQzQ0NDNBIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOUUyRjI3Ii8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9IndhbGwiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkYzRDYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGM0REQjAiLz48L2xpbmVhckdyYWRpZW50PgogIDxyYWRpYWxHcmFkaWVudCBpZD0ic2tpbkEiIGN4PSIuNDIiIGN5PSIuMzgiIHI9Ii44Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5QjYzM0IiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2RTQyMjYiLz48L3JhZGlhbEdyYWRpZW50PgogIDxyYWRpYWxHcmFkaWVudCBpZD0ic2tpbkIiIGN4PSIuNDIiIGN5PSIuMzgiIHI9Ii44Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4QTU1MzAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1RTM2MUMiLz48L3JhZGlhbEdyYWRpZW50PgogIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9Ii41IiBjeT0iLjUiIHI9Ii41Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkUwODIiIHN0b3Atb3BhY2l0eT0iLjkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRkUwODIiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgPHBhdHRlcm4gaWQ9ImtpdDEiIHdpZHRoPSI0NiIgaGVpZ2h0PSI0NiIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHJlY3Qgd2lkdGg9IjQ2IiBoZWlnaHQ9IjQ2IiBmaWxsPSIjRjU5RTBCIi8+PGNpcmNsZSBjeD0iMjMiIGN5PSIyMyIgcj0iMTQiIGZpbGw9IiMwRjc2NkUiLz48Y2lyY2xlIGN4PSIyMyIgY3k9IjIzIiByPSI3IiBmaWxsPSIjRkRFNjhBIi8+PHBhdGggZD0iTTAgMEwxMiAxMk00NiAwTDM0IDEyTTAgNDZMMTIgMzRNNDYgNDZMMzQgMzQiIHN0cm9rZT0iIzdDMkQxMiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PC9wYXR0ZXJuPgogIDxwYXR0ZXJuIGlkPSJraXQyIiB3aWR0aD0iNTIiIGhlaWdodD0iNTIiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxyZWN0IHdpZHRoPSI1MiIgaGVpZ2h0PSI1MiIgZmlsbD0iIzE1ODAzRCIvPjxwYXRoIGQ9Ik0yNiA0TDQ4IDI2TDI2IDQ4TDQgMjZaIiBmaWxsPSIjRkRFMDQ3Ii8+PHBhdGggZD0iTTI2IDE0TDM4IDI2TDI2IDM4TDE0IDI2WiIgZmlsbD0iI0I5MUMxQyIvPjxjaXJjbGUgY3g9IjI2IiBjeT0iMjYiIHI9IjQiIGZpbGw9IiNmZmYiLz48L3BhdHRlcm4+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjEwMDAiIGhlaWdodD0iMTAwMCIgZmlsbD0idXJsKCNza3kpIi8+CjxjaXJjbGUgY3g9IjE1MCIgY3k9IjEzMCIgcj0iNzAiIGZpbGw9IiNGRkU5QTgiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMzAiIHI9IjExMCIgZmlsbD0iI0ZGRTlBOCIgb3BhY2l0eT0iLjM1Ii8+CjxnIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii45Ij48ZWxsaXBzZSBjeD0iNjIwIiBjeT0iMTEwIiByeD0iMTEwIiByeT0iMzAiLz48ZWxsaXBzZSBjeD0iNjkwIiBjeT0iOTUiIHJ4PSI3MCIgcnk9IjI2Ii8+PGVsbGlwc2UgY3g9IjMwMCIgY3k9IjIwMCIgcng9IjkwIiByeT0iMjIiLz48L2c+CjwhLS0gZGlzdGFudCBoaWxscyAtLT4KPHBhdGggZD0iTTAgNTIwIFExNTAgNDMwIDMwMCA1MDAgVDYyMCA0ODAgVDEwMDAgNTAwIEwxMDAwIDcwMCBMMCA3MDBaIiBmaWxsPSIjOUNDQjhGIi8+PHBhdGggZD0iTTAgNTYwIFEyMDAgNTAwIDQyMCA1NjAgVDEwMDAgNTQwIEwxMDAwIDcwMCBMMCA3MDBaIiBmaWxsPSIjN0ZCODcyIi8+CjwhLS0gYWNhY2lhIHRyZWUgLS0+CjxnPjxyZWN0IHg9Ijg0MiIgeT0iNDAwIiB3aWR0aD0iMTYiIGhlaWdodD0iMTcwIiBmaWxsPSIjNUIzQTIyIi8+PHBhdGggZD0iTTg1MCA0MjAgUTgyMCAzODAgNzkwIDM2MCIgc3Ryb2tlPSIjNUIzQTIyIiBzdHJva2Utd2lkdGg9IjEwIiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTg1MCA0MzAgUTg5MCAzOTAgOTMwIDM3MiIgc3Ryb2tlPSIjNUIzQTIyIiBzdHJva2Utd2lkdGg9IjEwIiBmaWxsPSJub25lIi8+CjxlbGxpcHNlIGN4PSI4NDAiIGN5PSIzNTIiIHJ4PSIxNTAiIHJ5PSIzNCIgZmlsbD0iIzRDOEMzQSIvPjxlbGxpcHNlIGN4PSI5MDAiIGN5PSIzMzAiIHJ4PSIxMDAiIHJ5PSIyNiIgZmlsbD0iIzVGQTM0NiIvPjxlbGxpcHNlIGN4PSI3ODAiIGN5PSIzMzYiIHJ4PSI4MCIgcnk9IjIyIiBmaWxsPSIjM0Y3QTMxIi8+PC9nPgo8IS0tIEhPVVNFOiBLZW55YW4gYnVuZ2Fsb3cg4oCUIHJlZCBtYWJhdGkgcm9vZiwgc3RvbmUgYmFzZSwgcG9yY2gsIGdyaWxsZWQgd2luZG93cyAtLT4KPGc+CiAgPHJlY3QgeD0iMTIwIiB5PSIzNjAiIHdpZHRoPSI3NjAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI3dhbGwpIi8+CiAgPHJlY3QgeD0iMTIwIiB5PSI2MTAiIHdpZHRoPSI3NjAiIGhlaWdodD0iNzAiIGZpbGw9IiNBODk0NkYiLz4KICA8ZyBzdHJva2U9IiM4Qjc4NTUiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTEyMCA2MzJIODgwTTEyMCA2NTVIODgwIi8+PHBhdGggZD0iTTE3MCA2MTB2MjJNMjUwIDYzMnYyM00zMzAgNjEwdjIyTTQxMCA2MzJ2MjNNNDkwIDYxMHYyMk01NzAgNjMydjIzTTY1MCA2MTB2MjJNNzMwIDYzMnYyM004MTAgNjEwdjIyIi8+PC9nPgogIDxwb2x5Z29uIHBvaW50cz0iOTAsMzcyIDI1MCwxOTYgNzUwLDE5NiA5MTAsMzcyIiBmaWxsPSJ1cmwoI3Jvb2YpIi8+CiAgPGcgc3Ryb2tlPSIjN0UyMzFEIiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9Ii41NSI+PHBhdGggZD0iTTE1MCAzNzJMMjc2IDE5Nk0yMDAgMzcyTDMxNCAxOTZNMjUwIDM3MkwzNTIgMTk2TTMwMCAzNzJMMzkwIDE5Nk0zNTAgMzcyTDQyOCAxOTZNNDAwIDM3Mkw0NjYgMTk2TTQ1MCAzNzJMNTA0IDE5Nk01MDAgMzcyTDU0MiAxOTZNNTUwIDM3Mkw1ODAgMTk2TTYwMCAzNzJMNjE4IDE5Nk02NTAgMzcyTDY1NiAxOTZNNzAwIDM3Mkw2OTQgMTk2TTc1MCAzNzJMNzMyIDE5Nk04MDAgMzcyTDc1MCAyMjBNODUwIDM3Mkw3ODAgMjUwIi8+PC9nPgogIDxyZWN0IHg9IjkwIiB5PSIzNjgiIHdpZHRoPSI4MjAiIGhlaWdodD0iMTIiIGZpbGw9IiM3RTIzMUQiLz4KICA8IS0tIHBvcmNoIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMzUwLDM4MCA1MDAsMjYyIDY1MCwzODAiIGZpbGw9IiNCODNBMzEiLz48cG9seWdvbiBwb2ludHM9IjM1MCwzODAgNTAwLDI2MiA2NTAsMzgwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3RTIzMUQiIHN0cm9rZS13aWR0aD0iNSIvPgogIDxyZWN0IHg9IjM1MCIgeT0iMzc4IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE0IiBmaWxsPSIjN0UyMzFEIi8+CiAgPHJlY3QgeD0iMzY4IiB5PSIzOTIiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNjgiIGZpbGw9IiNGRkZGRkYiLz48cmVjdCB4PSI2MDgiIHk9IjM5MiIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI2OCIgZmlsbD0iI0ZGRkZGRiIvPgogIDxwYXRoIGQ9Ik0zOTIgMzkyUTUwMCA0NzAgNjA4IDM5MiIgZmlsbD0iI0YzRERCMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8cmVjdCB4PSI0NDAiIHk9IjQ0MCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIyMjIiIHJ4PSI4IiBmaWxsPSIjMkY3RDNBIiBzdHJva2U9IiMxRTVBMjgiIHN0cm9rZS13aWR0aD0iNSIvPjxyZWN0IHg9IjQ1OCIgeT0iNDYwIiB3aWR0aD0iODQiIGhlaWdodD0iNzAiIHJ4PSI2IiBmaWxsPSIjQkZFNkZGIi8+PGxpbmUgeDE9IjUwMCIgeTE9IjQ2MCIgeDI9IjUwMCIgeTI9IjUzMCIgc3Ryb2tlPSIjMUU1QTI4IiBzdHJva2Utd2lkdGg9IjQiLz48Y2lyY2xlIGN4PSI1MzgiIGN5PSI2MDAiIHI9IjciIGZpbGw9IiNGRkQ1NEYiLz4KICA8cmVjdCB4PSIzODAiIHk9IjY2MCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzlFOUU5RSIvPjxyZWN0IHg9IjM5NiIgeT0iNjgyIiB3aWR0aD0iMjA4IiBoZWlnaHQ9IjE4IiBmaWxsPSIjQjVCNUI1Ii8+CiAgPCEtLSB3aW5kb3dzIHdpdGggYnVyZ2xhciBiYXJzIC0tPgogIDxnPjxyZWN0IHg9IjE2MCIgeT0iNDQwIiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYiLz48cmVjdCB4PSIxNjgiIHk9IjQ0OCIgd2lkdGg9IjEyNCIgaGVpZ2h0PSIxMDQiIGZpbGw9IiNCRkU2RkYiLz48ZyBzdHJva2U9IiM0NTVBNjQiIHN0cm9rZS13aWR0aD0iNSI+PHBhdGggZD0iTTE5OSA0NDh2MTA0TTIzMCA0NDh2MTA0TTI2MSA0NDh2MTA0TTE2OCA0NzhoMTI0TTE2OCA1MDhoMTI0Ii8+PC9nPjwvZz4KICA8Zz48cmVjdCB4PSI3MDAiIHk9IjQ0MCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxMjAiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI2Ii8+PHJlY3QgeD0iNzA4IiB5PSI0NDgiIHdpZHRoPSIxMjQiIGhlaWdodD0iMTA0IiBmaWxsPSIjQkZFNkZGIi8+PGcgc3Ryb2tlPSIjNDU1QTY0IiBzdHJva2Utd2lkdGg9IjUiPjxwYXRoIGQ9Ik03MzkgNDQ4djEwNE03NzAgNDQ4djEwNE04MDEgNDQ4djEwNE03MDggNDc4aDEyNE03MDggNTA4aDEyNCIvPjwvZz48L2c+CiAgPCEtLSBLZW55YW4gZmxhZyAtLT4KICA8cmVjdCB4PSI4ODAiIHk9IjEzMCIgd2lkdGg9IjUiIGhlaWdodD0iMTIwIiBmaWxsPSIjNTU1Ii8+PGc+PHJlY3QgeD0iODg1IiB5PSIxMzIiIHdpZHRoPSI2NCIgaGVpZ2h0PSIxMiIgZmlsbD0iIzExMSIvPjxyZWN0IHg9Ijg4NSIgeT0iMTQ0IiB3aWR0aD0iNjQiIGhlaWdodD0iMyIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9Ijg4NSIgeT0iMTQ3IiB3aWR0aD0iNjQiIGhlaWdodD0iMTIiIGZpbGw9IiNCQjAwMDAiLz48cmVjdCB4PSI4ODUiIHk9IjE1OSIgd2lkdGg9IjY0IiBoZWlnaHQ9IjMiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4ODUiIHk9IjE2MiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjEyIiBmaWxsPSIjMDA2NjAwIi8+PGVsbGlwc2UgY3g9IjkxNyIgY3k9IjE1MyIgcng9IjciIHJ5PSIxMyIgZmlsbD0iI0JCMDAwMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiLz48L2c+CjwvZz4KPCEtLSBib3VnYWludmlsbGVhIC0tPgo8Zz48cGF0aCBkPSJNMCA1NjBRNjAgNTIwIDEzMCA1NjBMMTMwIDcwMEgwWiIgZmlsbD0iIzJGN0QzQSIvPjxnIGZpbGw9IiNENjMzNkMiPjxjaXJjbGUgY3g9IjMwIiBjeT0iNTYwIiByPSIyMCIvPjxjaXJjbGUgY3g9IjcwIiBjeT0iNTQ1IiByPSIyMiIvPjxjaXJjbGUgY3g9IjEwNSIgY3k9IjU3MCIgcj0iMTgiLz48Y2lyY2xlIGN4PSI1MCIgY3k9IjU5NSIgcj0iMjAiLz48L2c+PGcgZmlsbD0iI0YwNjU5NSI+PGNpcmNsZSBjeD0iNDUiIGN5PSI1NzAiIHI9IjEyIi8+PGNpcmNsZSBjeD0iOTAiIGN5PSI1NjAiIHI9IjEyIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSI2MDAiIHI9IjEyIi8+PC9nPjwvZz4KPCEtLSBsYXduICsgbXVycmFtIHBhdGggLS0+CjxwYXRoIGQ9Ik0wIDY5MEgxMDAwVjEwMDBIMFoiIGZpbGw9IiM2REIzNUEiLz48cGF0aCBkPSJNMzMwIDY5MEg2NzBMOTAwIDEwMDBIMTAwWiIgZmlsbD0iI0M5OEI1QSIvPjxwYXRoIGQ9Ik00MjAgNjkwSDU4MEw3MDAgMTAwMEgzMDBaIiBmaWxsPSIjRDlBMDZGIi8+CjxjaXJjbGUgY3g9IjUwNSIgY3k9IjgxNSIgcj0iMTUwIiBmaWxsPSJ1cmwoI2dsb3cpIi8+Cgo8IS0tID09PT09PT09PT09PSBURU5BTlQgKGxlZnQpIOKAlCB5b3VuZyBLZW55YW4gd29tYW4gPT09PT09PT09PT09IC0tPgo8Zz4KICA8IS0tIHRvcnNvOiBncmVlbiBraXRlbmdlIHRvcCAtLT4KICA8cGF0aCBkPSJNMTc1IDEwMDAgUTE2OCA3OTAgMjQ1IDY5MCBRMzMwIDY0MCA0MTUgNjkwIFE0OTAgNzkwIDQ4NSAxMDAwWiIgZmlsbD0idXJsKCNraXQyKSIvPgogIDxwYXRoIGQ9Ik0yOTAgNjYwIFEzMzAgNzA1IDM3MiA2NjAgUTM1MiA2OTAgMzMwIDY5NSBRMzA4IDY5MCAyOTAgNjYwWiIgZmlsbD0iIzVFMzYxQyIvPgogIDxyZWN0IHg9IjMwMiIgeT0iNTkwIiB3aWR0aD0iNTYiIGhlaWdodD0iODYiIHJ4PSIyMiIgZmlsbD0idXJsKCNza2luQikiLz4KICA8IS0tIG5lYXIgYXJtIHJlYWNoaW5nIHRvIHRoZSBrZXkgLS0+CiAgPHBhdGggZD0iTTQyMCA3MDAgUTQ3MCA3NjAgNDkyIDgyNiIgc3Ryb2tlPSIjMTU4MDNEIiBzdHJva2Utd2lkdGg9IjY0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8ZWxsaXBzZSBjeD0iNTA1IiBjeT0iODQyIiByeD0iMzQiIHJ5PSIyMSIgZmlsbD0iIzhBNTUzMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTE4IDUwNSA4NDIpIi8+CiAgPCEtLSBoYWlyOiBuYXR1cmFsIGFmcm8gKyBwdWZmcyAtLT4KICA8Y2lyY2xlIGN4PSIzMzAiIGN5PSI0MjUiIHI9IjExOCIgZmlsbD0iIzE3MTEwRiIvPjxjaXJjbGUgY3g9IjIzOCIgY3k9IjQ0MCIgcj0iNDIiIGZpbGw9IiMxNzExMEYiLz48Y2lyY2xlIGN4PSI0MjIiIGN5PSI0NDAiIHI9IjQyIiBmaWxsPSIjMTcxMTBGIi8+CiAgPCEtLSBmYWNlIC0tPgogIDxlbGxpcHNlIGN4PSIzMzAiIGN5PSI0NzAiIHJ4PSI5MiIgcnk9IjEwNCIgZmlsbD0idXJsKCNza2luQikiLz4KICA8ZWxsaXBzZSBjeD0iMjM4IiBjeT0iNDc4IiByeD0iMTMiIHJ5PSIyMSIgZmlsbD0iIzc0NDUxRiIvPjxlbGxpcHNlIGN4PSI0MjIiIGN5PSI0NzgiIHJ4PSIxMyIgcnk9IjIxIiBmaWxsPSIjNzQ0NTFGIi8+CiAgPGNpcmNsZSBjeD0iMjM2IiBjeT0iNTA2IiByPSI5IiBmaWxsPSIjRkZDMTA3Ii8+PGNpcmNsZSBjeD0iNDI0IiBjeT0iNTA2IiByPSI5IiBmaWxsPSIjRkZDMTA3Ii8+CiAgPHBhdGggZD0iTTI0NCA0MjAgUTMzMCAzNDAgNDE2IDQyMCBRMzk2IDM3MiAzMzAgMzY2IFEyNjQgMzcyIDI0NCA0MjBaIiBmaWxsPSIjMTcxMTBGIi8+CiAgPCEtLSBleWVzIC0tPgogIDxlbGxpcHNlIGN4PSIyOTIiIGN5PSI0NjYiIHJ4PSIxNyIgcnk9IjEyIiBmaWxsPSIjZmZmIi8+PGVsbGlwc2UgY3g9IjM2OCIgY3k9IjQ2NiIgcng9IjE3IiByeT0iMTIiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSIyOTQiIGN5PSI0NjciIHI9IjkiIGZpbGw9IiMyQjFBMTIiLz48Y2lyY2xlIGN4PSIzNjYiIGN5PSI0NjciIHI9IjkiIGZpbGw9IiMyQjFBMTIiLz48Y2lyY2xlIGN4PSIyOTciIGN5PSI0NjMiIHI9IjMiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIzNjkiIGN5PSI0NjMiIHI9IjMiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJNMjcwIDQ0NCBRMjkyIDQzMCAzMTQgNDQyIiBzdHJva2U9IiMxNzExMEYiIHN0cm9rZS13aWR0aD0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTM0NiA0NDIgUTM2OCA0MzAgMzkwIDQ0NCIgc3Ryb2tlPSIjMTcxMTBGIiBzdHJva2Utd2lkdGg9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0zMzAgNDcwIFEzMjAgNTA1IDMzNCA1MTIgUTM0NiA1MTAgMzQwIDQ5NiIgc3Ryb2tlPSIjNUUzNjFDIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjI3MiIgY3k9IjUwOCIgcj0iMTQiIGZpbGw9IiNFODhBNkIiIG9wYWNpdHk9Ii40Ii8+PGNpcmNsZSBjeD0iMzg4IiBjeT0iNTA4IiByPSIxNCIgZmlsbD0iI0U4OEE2QiIgb3BhY2l0eT0iLjQiLz4KICA8cGF0aCBkPSJNMjgzIDUyNCBRMzMwIDU4MCAzNzcgNTI0IFEzMzAgNTQwIDI4MyA1MjRaIiBmaWxsPSIjN0ExRjJCIi8+PHBhdGggZD0iTTI5MCA1MjYgUTMzMCA1NjYgMzcwIDUyNiBRMzMwIDUzOCAyOTAgNTI2WiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yODMgNTI0IFEzMzAgNTgwIDM3NyA1MjQiIHN0cm9rZT0iIzVCMTYyMCIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KCjwhLS0gPT09PT09PT09PT09IExBTkRMT1JEIChyaWdodCkg4oCUIEtlbnlhbiBtYW4sIGtpdGVuZ2Ugc2hpcnQgPT09PT09PT09PT09IC0tPgo8Zz4KICA8cGF0aCBkPSJNNTIwIDEwMDAgUTUxNSA3OTAgNTkwIDY5MCBRNjc1IDY0MCA3NjAgNjkwIFE4MzUgNzkwIDgzMCAxMDAwWiIgZmlsbD0idXJsKCNraXQxKSIvPgogIDxwYXRoIGQ9Ik02MzAgNjY0IEw2NzYgNzQwIEw3MjIgNjY0IFE2NzYgNjk0IDYzMCA2NjRaIiBmaWxsPSIjNUIzQTIyIi8+PHBhdGggZD0iTTYyMCA2NjggTDY3NiA3NDggTDczMiA2NjgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIi8+CiAgPHJlY3QgeD0iNjQ4IiB5PSI1OTAiIHdpZHRoPSI1OCIgaGVpZ2h0PSI5MiIgcng9IjIyIiBmaWxsPSJ1cmwoI3NraW5BKSIvPgogIDwhLS0gbmVhciBhcm0gZ2l2aW5nIHRoZSBrZXkgLS0+CiAgPHBhdGggZD0iTTYwMCA3MDAgUTU0NSA3NjAgNTIwIDgyMiIgc3Ryb2tlPSIjRjU5RTBCIiBzdHJva2Utd2lkdGg9IjY2IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNjAwIDcwMCBRNTQ1IDc2MCA1MjAgODIyIiBzdHJva2U9IiMwRjc2NkUiIHN0cm9rZS13aWR0aD0iMjAiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iMiAzNCIvPgogIDxjaXJjbGUgY3g9IjUwNiIgY3k9IjgzNiIgcj0iMjciIGZpbGw9IiM2RTQyMjYiLz4KICA8IS0tIGtleSAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NzAgODI2KSByb3RhdGUoLTE2KSI+PGNpcmNsZSBjeD0iLTE2IiBjeT0iMCIgcj0iMTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGQzEwNyIgc3Ryb2tlLXdpZHRoPSIxMCIvPjxjaXJjbGUgY3g9Ii0xNiIgY3k9IjAiIHI9IjE5IiBmaWxsPSJub25lIiBzdHJva2U9IiNCODg2MEIiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjIiIHk9Ii02IiB3aWR0aD0iNjYiIGhlaWdodD0iMTIiIHJ4PSI1IiBmaWxsPSIjRkZDMTA3Ii8+PHJlY3QgeD0iNDIiIHk9IjQiIHdpZHRoPSI5IiBoZWlnaHQ9IjE3IiByeD0iMiIgZmlsbD0iI0ZGQzEwNyIvPjxyZWN0IHg9IjU2IiB5PSI0IiB3aWR0aD0iOSIgaGVpZ2h0PSIxMiIgcng9IjIiIGZpbGw9IiNGRkMxMDciLz48cGF0aCBkPSJNLTE2IDE5cS0xMiAyOCA0IDM4IiBzdHJva2U9IiMwQTFGNDQiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIvPjxyZWN0IHg9Ii0zNiIgeT0iNTQiIHdpZHRoPSI0MCIgaGVpZ2h0PSIyMiIgcng9IjUiIGZpbGw9IiMxNkEzNEEiLz48dGV4dCB4PSItMTYiIHk9IjcwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPktFWVM8L3RleHQ+PC9nPgogIDwhLS0gZmFjZSAtLT4KICA8ZWxsaXBzZSBjeD0iNjc2IiBjeT0iNDcwIiByeD0iOTQiIHJ5PSIxMDYiIGZpbGw9InVybCgjc2tpbkEpIi8+CiAgPGVsbGlwc2UgY3g9IjU4MiIgY3k9IjQ3OCIgcng9IjEzIiByeT0iMjIiIGZpbGw9IiM1RTM2MUMiLz48ZWxsaXBzZSBjeD0iNzcwIiBjeT0iNDc4IiByeD0iMTMiIHJ5PSIyMiIgZmlsbD0iIzVFMzYxQyIvPgogIDxwYXRoIGQ9Ik01ODYgNDQwIFE2NzYgMzQwIDc2NiA0NDAgUTc1NCAzOTIgNjc2IDM4MCBRNTk4IDM5MiA1ODYgNDQwWiIgZmlsbD0iIzE3MTEwRiIvPgogIDxwYXRoIGQ9Ik01OTAgNDIwIFE1OTYgMzk2IDYxNiAzOTJNNzYyIDQyMCBRNzU2IDM5NiA3MzYgMzkyIiBzdHJva2U9IiM5QUEwQTYiIHN0cm9rZS13aWR0aD0iOCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGVsbGlwc2UgY3g9IjYzOCIgY3k9IjQ2NiIgcng9IjE3IiByeT0iMTIiIGZpbGw9IiNmZmYiLz48ZWxsaXBzZSBjeD0iNzE0IiBjeT0iNDY2IiByeD0iMTciIHJ5PSIxMiIgZmlsbD0iI2ZmZiIvPgogIDxjaXJjbGUgY3g9IjYzNiIgY3k9IjQ2NyIgcj0iOSIgZmlsbD0iIzJCMUExMiIvPjxjaXJjbGUgY3g9IjcxMiIgY3k9IjQ2NyIgcj0iOSIgZmlsbD0iIzJCMUExMiIvPjxjaXJjbGUgY3g9IjYzOSIgY3k9IjQ2MyIgcj0iMyIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjcxNSIgY3k9IjQ2MyIgcj0iMyIgZmlsbD0iI2ZmZiIvPgogIDxwYXRoIGQ9Ik02MTQgNDQ0IFE2MzggNDMwIDY2MCA0NDIiIHN0cm9rZT0iIzE3MTEwRiIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNjkyIDQ0MiBRNzE0IDQzMCA3MzggNDQ0IiBzdHJva2U9IiMxNzExMEYiIHN0cm9rZS13aWR0aD0iNyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTY3NiA0NzAgUTY2NCA1MDYgNjgwIDUxNCBRNjk0IDUxMiA2ODggNDk2IiBzdHJva2U9IiM0QTJBMTQiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iNjE4IiBjeT0iNTA4IiByPSIxNCIgZmlsbD0iI0MwNkI0RiIgb3BhY2l0eT0iLjM1Ii8+PGNpcmNsZSBjeD0iNzM0IiBjeT0iNTA4IiByPSIxNCIgZmlsbD0iI0MwNkI0RiIgb3BhY2l0eT0iLjM1Ii8+CiAgPHBhdGggZD0iTTYwNiA1MTIgUTY3NiA1MjIgNzQ2IDUxMiBRNzQ0IDU1MiA2NzYgNTY2IFE2MDggNTUyIDYwNiA1MTJaIiBmaWxsPSIjOEY4Qjg1IiBvcGFjaXR5PSIuODUiLz4KICA8cGF0aCBkPSJNNjI4IDUyNiBRNjc2IDU4NiA3MjQgNTI2IFE2NzYgNTQyIDYyOCA1MjZaIiBmaWxsPSIjN0ExRjJCIi8+PHBhdGggZD0iTTYzNiA1MjggUTY3NiA1NzAgNzE2IDUyOCBRNjc2IDU0MCA2MzYgNTI4WiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik02MjggNTI2IFE2NzYgNTg2IDcyNCA1MjYiIHN0cm9rZT0iIzVCMTYyMCIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIi8+CiAgPHBhdGggZD0iTTYzMCA1MDYgUTY3NiA0OTYgNzIyIDUwNiIgc3Ryb2tlPSIjMTcxMTBGIiBzdHJva2Utd2lkdGg9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L2c+CjwhLS0gc3BhcmtsZXMgLS0+CjxnIGZpbGw9IiNGRkMxMDciPjxwYXRoIGQ9Ik01MDggNzcwIGw3IDE4IDE4IDcgLTE4IDcgLTcgMTggLTcgLTE4IC0xOCAtNyAxOCAtN3oiLz48cGF0aCBkPSJNNTcwIDg1MCBsNSAxMiAxMiA1IC0xMiA1IC01IDEyIC01IC0xMiAtMTIgLTUgMTIgLTV6Ii8+PHBhdGggZD0iTTQzMCA4NjAgbDUgMTIgMTIgNSAtMTIgNSAtNSAxMiAtNSAtMTIgLTEyIC01IDEyIC01eiIvPjwvZz4KPC9zdmc+Cg==" onerror="var s=this.dataset;if(s.alt){var a=s.alt;s.alt='';this.src=a}else if(s.fallback){var f=s.fallback;s.fallback='';this.src=f}" alt="A smiling couple holding the keys to their new home, standing in front of the house" style="object-position:center 28%">
+          <div class="promo-image-overlay"></div>
+          <div class="promo-floating-tag-top">Zero listing fees</div>
+          <div class="promo-floating-tag">
+            <div class="promo-float-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Pay Only When You Earn</strong>
+              <span>No monthly plans · viewings always free</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PROPERTY TYPE CARDS — animated realistic SVG illustrations
+  ============================================================ -->
+  <section class="section section--warm">
+    <div class="container">
+      <div class="text-center reveal">
+        <span class="section-eyebrow">Browse by Category</span>
+        <h2 class="section-title">What Are You Looking For?</h2>
+        <p class="section-sub">Explore verified properties across every category — from long-term rentals to weekend Airbnb stays.</p>
+      </div>
+
+      <div class="property-types" style="margin-top:2.5rem;">
+
+        <!-- RENTAL — bright apartment interior, natural light -->
+        <a href="listings.html?category=rental" class="type-card reveal delay-1">
+          <div class="type-card__scene" style="overflow:hidden; border-radius:var(--radius-xl); width:100%; height:160px; margin-bottom:1.2rem;">
+            <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=500&q=80"
+                 alt="Bright modern rental apartment interior" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-xl);display:block;transition:transform .4s ease;">
+          </div>
+          <div class="type-card__label">Rental</div>
+          <div class="type-card__count">120+ listings</div>
+        </a>
+
+        <!-- HOUSES — warm bright luxury interior, open-plan living -->
+        <a href="listings.html?category=house" class="type-card reveal delay-2">
+          <div class="type-card__scene" style="overflow:hidden; border-radius:var(--radius-xl); width:100%; height:160px; margin-bottom:1.2rem;">
+            <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=500&q=80"
+                 alt="Luxury house interior living room" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-xl);display:block;transition:transform .4s ease;">
+          </div>
+          <div class="type-card__label">Houses</div>
+          <div class="type-card__count">60+ listings</div>
+        </a>
+
+        <!-- COMMERCIAL — bright open-plan modern office interior -->
+        <a href="listings.html?category=commercial" class="type-card reveal delay-3">
+          <div class="type-card__scene" style="overflow:hidden; border-radius:var(--radius-xl); width:100%; height:160px; margin-bottom:1.2rem;">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=500&q=80"
+                 alt="Bright modern office interior" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-xl);display:block;transition:transform .4s ease;">
+          </div>
+          <div class="type-card__label">Commercial</div>
+          <div class="type-card__count">30+ listings</div>
+        </a>
+
+        <!-- AIRBNB — bright Kenyan coastal Airbnb interior, open-plan with tropical feel -->
+        <a href="airbnb.html" class="type-card reveal delay-4">
+          <div class="type-card__scene" style="overflow:hidden; border-radius:var(--radius-xl); width:100%; height:160px; margin-bottom:1.2rem;">
+            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=500&q=80"
+                 alt="Kenyan coastal Airbnb bright open interior" style="width:100%;height:100%;object-fit:cover;object-position:center 40%;border-radius:var(--radius-xl);display:block;transition:transform .4s ease;">
+          </div>
+          <div class="type-card__label">Airbnb</div>
+          <div class="type-card__count">40+ stays</div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FEATURED LOCATIONS — Unsplash images for Diani, Kilimani, Kileleshwa
+  ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center reveal">
+        <span class="section-eyebrow">Trending Areas</span>
+        <h2 class="section-title">Featured Locations</h2>
+        <p class="section-sub">From the coast to the capital — explore Kenya's most sought-after neighbourhoods.</p>
+      </div>
+      <div class="locations-grid">
+
+        <!-- Diani — beach aerial -->
+        <a href="listings.html?location=Diani" class="location-card reveal delay-1">
+          <img class="location-card__img"
+               src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?w=800&q=80"
+               alt="Diani Beach, Kwale County">
+          <div class="location-card__overlay"></div>
+          <div class="location-card__info">
+            <div class="location-card__name">Diani</div>
+            <div class="location-card__count">86 listings available</div>
+          </div>
+        </a>
+
+        <!-- Kilimani — modern Nairobi apartments -->
+        <a href="listings.html?location=Kilimani" class="location-card reveal delay-2">
+          <img class="location-card__img"
+               src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80"
+               alt="Kilimani, Nairobi">
+          <div class="location-card__overlay"></div>
+          <div class="location-card__info">
+            <div class="location-card__name">Kilimani</div>
+            <div class="location-card__count">214 listings available</div>
+          </div>
+        </a>
+
+        <!-- Kileleshwa — leafy Nairobi suburb -->
+        <a href="listings.html?location=Kileleshwa" class="location-card reveal delay-3">
+          <img class="location-card__img"
+               src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80"
+               alt="Kileleshwa, Nairobi">
+          <div class="location-card__overlay"></div>
+          <div class="location-card__info">
+            <div class="location-card__name">Kileleshwa</div>
+            <div class="location-card__count">157 listings available</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FEATURED PROPERTIES — green Featured badge, navy stars
+  ============================================================ -->
+  <section class="section section--warm">
+    <div class="container">
+      <div class="flex items-center" style="justify-content:space-between; margin-bottom:2.5rem;">
+        <div class="reveal">
+          <span class="section-eyebrow">Handpicked For You</span>
+          <h2 class="section-title" style="margin-bottom:0;">Featured Properties</h2>
+        </div>
+        <a href="listings.html" class="btn btn-secondary btn-sm reveal">View All &rarr;</a>
+      </div>
+
+      <div class="properties-grid">
+
+        <!-- Card 1 — Modern apartment Kilimani -->
+        <article class="property-card reveal delay-1">
+          <div class="property-card__img-wrap">
+            <span class="property-card__badge property-card__badge--featured">⭐ Featured</span>
+            <div class="property-card__actions">
+              <button class="property-card__action-btn fav" aria-label="Save" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="property-card__action-btn" aria-label="Share" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              </button>
+            </div>
+            <img class="property-card__img"
+                 src="https://images.unsplash.com/photo-1551361415-69c87624334f?w=700&q=80"
+                 alt="Modern 2BR Apartment, Kilimani">
+          </div>
+          <div class="property-card__body">
+            <div class="property-card__price">KSh 65,000 <span>/ month</span></div>
+            <div class="property-card__title">Modern 2BR Apartment, Kilimani</div>
+            <div class="property-card__location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Kilimani, Nairobi
+            </div>
+            <div class="property-card__meta">
+              <div class="property-card__meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Apartment</div>
+              <div class="property-card__meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>2 Beds</div>
+              <div class="property-card__meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>2 Baths</div>
+            </div>
+            <div style="display:flex; gap:.75rem; margin-top:1rem;">
+              <a href="property-details.html?id=1" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center;">View Details</a>
+              <a href="booking.html?bookingType=viewing&id=1" class="btn btn-primary btn-sm" style="flex:1; justify-content:center;">Book Viewing</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 — Luxury villa Karen -->
+        <article class="property-card reveal delay-2">
+          <div class="property-card__img-wrap">
+            <span class="property-card__badge property-card__badge--featured">⭐ Featured</span>
+            <div class="property-card__actions">
+              <button class="property-card__action-btn fav" aria-label="Save" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="property-card__action-btn" aria-label="Share" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              </button>
+            </div>
+            <img class="property-card__img"
+                 src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=700&q=80"
+                 alt="Luxury 5BR Villa with Pool, Karen">
+          </div>
+          <div class="property-card__body">
+            <div class="property-card__price">KSh 220,000 <span>/ month</span></div>
+            <div class="property-card__title">Luxury 5BR Villa with Pool, Karen</div>
+            <div class="property-card__location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Karen, Nairobi
+            </div>
+            <div class="property-card__meta">
+              <div class="property-card__meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Villa</div>
+              <div class="property-card__meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>5 Beds</div>
+              <div class="property-card__meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>4 Baths</div>
+            </div>
+            <div style="display:flex; gap:.75rem; margin-top:1rem;">
+              <a href="property-details.html?id=2" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center;">View Details</a>
+              <a href="booking.html?bookingType=viewing&id=2" class="btn btn-primary btn-sm" style="flex:1; justify-content:center;">Book Viewing</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 — Maisonette Ongata Rongai -->
+        <article class="property-card reveal delay-3">
+          <div class="property-card__img-wrap">
+            <span class="property-card__badge property-card__badge--new">New</span>
+            <div class="property-card__actions">
+              <button class="property-card__action-btn fav" aria-label="Save" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="property-card__action-btn" aria-label="Share" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              </button>
+            </div>
+            <img class="property-card__img"
+                 src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=700&q=80"
+                 alt="3BR Family Maisonette, Ongata Rongai">
+          </div>
+          <div class="property-card__body">
+            <div class="property-card__price">KSh 58,000 <span>/ month</span></div>
+            <div class="property-card__title">3BR Family Maisonette, Ongata Rongai</div>
+            <div class="property-card__location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Ongata Rongai, Kajiado
+            </div>
+            <div class="property-card__meta">
+              <div class="property-card__meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Maisonette</div>
+              <div class="property-card__meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>3 Beds</div>
+              <div class="property-card__meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>3 Baths</div>
+            </div>
+            <div style="display:flex; gap:.75rem; margin-top:1rem;">
+              <a href="property-details.html?id=3" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center;">View Details</a>
+              <a href="booking.html?bookingType=viewing&id=3" class="btn btn-primary btn-sm" style="flex:1; justify-content:center;">Book Viewing</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 — Airbnb Penthouse Westlands — navy stars rating -->
+        <article class="property-card reveal delay-4">
+          <div class="property-card__img-wrap">
+            <span class="property-card__badge property-card__badge--airbnb">🏖️ Airbnb</span>
+            <div class="property-card__actions">
+              <button class="property-card__action-btn fav" aria-label="Save" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="property-card__action-btn" aria-label="Share" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              </button>
+            </div>
+            <img class="property-card__img"
+                 src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=700&q=80"
+                 alt="Penthouse Airbnb, Westlands">
+          </div>
+          <div class="property-card__body">
+            <div class="property-card__price">KSh 9,500 <span>/ night</span></div>
+            <div class="property-card__title">Penthouse Airbnb, Westlands</div>
+            <div class="property-card__location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Westlands, Nairobi &nbsp;·&nbsp;
+              <span class="property-card__rating">★★★★★ 4.9</span>
+            </div>
+            <div class="property-card__meta">
+              <div class="property-card__meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Penthouse</div>
+              <div class="property-card__meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>2 Beds</div>
+              <div class="property-card__meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>2 Baths</div>
+            </div>
+            <div style="display:flex; gap:.75rem; margin-top:1rem;">
+              <a href="property-details.html?id=4&type=airbnb" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center;">View Details</a>
+              <a href="booking.html?bookingType=airbnb&id=4" class="btn btn-primary btn-sm" style="flex:1; justify-content:center;">Book Now</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5 — Office Westlands -->
+        <article class="property-card reveal delay-1">
+          <div class="property-card__img-wrap">
+            <span class="property-card__badge property-card__badge--featured">⭐ Featured</span>
+            <div class="property-card__actions">
+              <button class="property-card__action-btn fav" aria-label="Save" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="property-card__action-btn" aria-label="Share" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              </button>
+            </div>
+            <img class="property-card__img"
+                 src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80"
+                 alt="Prime Office Space, Westlands">
+          </div>
+          <div class="property-card__body">
+            <div class="property-card__price">KSh 180,000 <span>/ month</span></div>
+            <div class="property-card__title">Prime Office Space, Westlands</div>
+            <div class="property-card__location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Westlands, Nairobi
+            </div>
+            <div class="property-card__meta">
+              <div class="property-card__meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Office</div>
+              <div class="property-card__meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>250 sqm</div>
+              <div class="property-card__meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>3rd Floor</div>
+            </div>
+            <div style="display:flex; gap:.75rem; margin-top:1rem;">
+              <a href="property-details.html?id=5" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center;">View Details</a>
+              <a href="booking.html?bookingType=viewing&id=5" class="btn btn-primary btn-sm" style="flex:1; justify-content:center;">Book Viewing</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6 — Airbnb Diani Beach — navy stars rating -->
+        <article class="property-card reveal delay-2">
+          <div class="property-card__img-wrap">
+            <span class="property-card__badge property-card__badge--airbnb">🏖️ Airbnb</span>
+            <div class="property-card__actions">
+              <button class="property-card__action-btn fav" aria-label="Save" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="property-card__action-btn" aria-label="Share" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              </button>
+            </div>
+            <img class="property-card__img"
+                 src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=700&q=80"
+                 alt="Beachfront Villa, Diani">
+          </div>
+          <div class="property-card__body">
+            <div class="property-card__price">KSh 14,000 <span>/ night</span></div>
+            <div class="property-card__title">Beachfront Villa, Diani</div>
+            <div class="property-card__location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Diani, Kwale &nbsp;·&nbsp;
+              <span class="property-card__rating">★★★★★ 4.8</span>
+            </div>
+            <div class="property-card__meta">
+              <div class="property-card__meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Villa</div>
+              <div class="property-card__meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>3 Beds</div>
+              <div class="property-card__meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>3 Baths</div>
+            </div>
+            <div style="display:flex; gap:.75rem; margin-top:1rem;">
+              <a href="property-details.html?id=6&type=airbnb" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center;">View Details</a>
+              <a href="booking.html?bookingType=airbnb&id=6" class="btn btn-primary btn-sm" style="flex:1; justify-content:center;">Book Now</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       WHY NYUMBAHUB
+  ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center reveal">
+        <span class="section-eyebrow">Why Choose Us</span>
+        <h2 class="section-title">Why NyumbaHub</h2>
+        <p class="section-sub">Built for Kenya. Trusted by thousands of landlords, tenants and Airbnb hosts every month.</p>
+      </div>
+      <div class="property-types" style="margin-top:2.5rem; grid-template-columns:repeat(3,1fr);">
+
+        <!-- Verified Listings — real photo of a verified/inspected property -->
+        <div class="type-card reveal delay-1">
+          <div class="type-card__scene" style="overflow:hidden; border-radius:var(--radius-xl); width:100%; height:140px; margin-bottom:1.2rem;">
+            <img src="https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?w=500&q=80"
+                 alt="Verified property listing"
+                 style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-xl);display:block;">
+          </div>
+          <div class="type-card__label">Verified Listings</div>
+          <p style="font-size:.82rem; color:var(--text-muted); margin-top:.4rem; line-height:1.7;">Every property is reviewed by our team before going live.</p>
+        </div>
+
+        <!-- Verified Owners — real handshake / identity verification photo -->
+        <div class="type-card reveal delay-2">
+          <div class="type-card__scene" style="overflow:hidden; border-radius:var(--radius-xl); width:100%; height:140px; margin-bottom:1.2rem;">
+            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=500&q=80"
+                 alt="Verified property owners handshake"
+                 style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-xl);display:block;">
+          </div>
+          <div class="type-card__label">Verified Owners</div>
+          <p style="font-size:.82rem; color:var(--text-muted); margin-top:.4rem; line-height:1.7;">Landlords and sellers are ID-verified at signup.</p>
+        </div>
+
+        <!-- M-Pesa Payments — phone screen showing mobile payment being made -->
+        <div class="type-card reveal delay-3">
+          <div class="type-card__scene" style="overflow:hidden; border-radius:var(--radius-xl); width:100%; height:140px; margin-bottom:1.2rem;">
+            <img src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=500&q=80"
+                 alt="Phone screen showing mobile payment M-Pesa"
+                 style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:var(--radius-xl);display:block;">
+          </div>
+          <div class="type-card__label">M-Pesa Payments</div>
+          <p style="font-size:.82rem; color:var(--text-muted); margin-top:.4rem; line-height:1.7;">Secured via the Safaricom Daraja API — fast and safe.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       HOW IT WORKS
+  ============================================================ -->
+  <section class="section section--warm">
+    <div class="container">
+      <div class="text-center reveal">
+        <span class="section-eyebrow">Simple Process</span>
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-sub">From search to move-in in four simple steps.</p>
+      </div>
+      <div class="how-grid">
+        <div class="how-step reveal delay-1">
+          <div class="how-step__num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+          <div class="how-step__title">Search</div>
+          <p class="how-step__desc">Browse verified listings by location and price across Kenya.</p>
+        </div>
+        <div class="how-step reveal delay-2">
+          <div class="how-step__num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="how-step__title">Connect</div>
+          <p class="how-step__desc">Message the landlord or host directly — no middlemen.</p>
+        </div>
+        <div class="how-step reveal delay-3">
+          <div class="how-step__num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <div class="how-step__title">Book a Viewing</div>
+          <p class="how-step__desc">Schedule a free property viewing at your convenience.</p>
+        </div>
+        <div class="how-step reveal delay-4">
+          <div class="how-step__num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <div class="how-step__title">Move In</div>
+          <p class="how-step__desc">Confirm via M-Pesa and collect your keys.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       STATISTICS
+  ============================================================ -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal delay-1"><span class="stat-number" data-target="120">0</span><span class="stat-label">Properties Listed</span></div>
+        <div class="stat-item reveal delay-2"><span class="stat-number" data-target="300">0</span><span class="stat-label">Happy Customers</span></div>
+        <div class="stat-item reveal delay-3"><span class="stat-number" data-target="40">0</span><span class="stat-label">Airbnb Stays</span></div>
+        <div class="stat-item reveal delay-4"><span class="stat-number" data-target="80">0</span><span class="stat-label">Bookings Completed</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       TESTIMONIALS
+  ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center reveal">
+        <span class="section-eyebrow">Trusted by Kenyans</span>
+        <h2 class="section-title">What Our Users Say</h2>
+        <p class="section-sub">Real experiences from landlords, tenants and Airbnb guests across Kenya.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal delay-1">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">I found my apartment in Kilimani within two days. Searching, chatting with the landlord, and booking a viewing was incredibly smooth from start to finish.</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=120&q=80" alt="Achieng O.">
+            <div><span class="testimonial-name">Achieng O.</span><span class="testimonial-role">Tenant — Nairobi</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal delay-2">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">As a landlord, listing my units on NyumbaHub got me serious tenants fast. No more endless calls from people who were never going to rent.</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&q=80" alt="Brian K.">
+            <div><span class="testimonial-name">Brian K.</span><span class="testimonial-role">Landlord — Nakuru</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal delay-3">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">Booked a beachfront Airbnb in Diani for the weekend — every detail matched the photos exactly. Will absolutely use NyumbaHub again.</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=120&q=80" alt="Faith M.">
+            <div><span class="testimonial-name">Faith M.</span><span class="testimonial-role">Airbnb Guest — Mombasa</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       MARKETING SECTION — Kenyan imagery
+  ============================================================ -->
+  <section class="app-section">
+    <div class="container">
+      <div class="app-section__inner">
+        <div class="app-section__content reveal">
+          <span class="section-eyebrow">Built For Kenya</span>
+          <h2 class="app-section__title">Your Property Journey Starts Here</h2>
+          <p class="app-section__sub">Search properties, message landlords, and book viewings from anywhere. NyumbaHub is fast, clean, and built for the way Kenyans find homes.</p>
+          <div class="app-section__features">
+            <div class="app-feature">
+              <div class="app-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+              <div class="app-feature-text"><strong>Smart Property Search</strong><span>Filter by location, price and property type in seconds.</span></div>
+            </div>
+            <div class="app-feature">
+              <div class="app-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <div class="app-feature-text"><strong>Direct Messaging</strong><span>Chat with landlords and hosts without leaving the platform.</span></div>
+            </div>
+            <div class="app-feature">
+              <div class="app-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <div class="app-feature-text"><strong>Instant Booking</strong><span>Book viewings and pay securely via M-Pesa in one step.</span></div>
+            </div>
+          </div>
+          <div class="app-cta-group">
+            <a href="signup.html" class="app-cta-btn app-cta-btn--primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Get Started Free
+            </a>
+            <a href="listings.html" class="app-cta-btn app-cta-btn--outline">Browse Listings</a>
+          </div>
+        </div>
+
+        <!-- Kenyan imagery collage -->
+        <div class="app-section__image reveal delay-2">
+          <div class="kenya-img-collage">
+            <!-- Top: Nairobi skyline at dusk -->
+            <div class="kenya-img-top">
+              <img src="https://images.unsplash.com/photo-1611348524140-53c9a25263d6?w=700&q=85"
+                   alt="Nairobi city skyline at dusk">
+              <div class="kenya-img-label">Nairobi, Kenya</div>
+            </div>
+            <!-- Bottom row: two smaller images -->
+            <div class="kenya-img-row">
+              <!-- Kenyan family / couple in a beautiful home -->
+              <div class="kenya-img-small">
+                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=80"
+                     alt="Family in modern home">
+              </div>
+              <!-- Luxury apartment interior with African décor feel -->
+              <div class="kenya-img-small">
+                <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=400&q=80"
+                     alt="Modern Kenyan interior">
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FINAL CTA — Kenyan property imagery mosaic
+  ============================================================ -->
+  <section class="final-cta-section">
+    <!-- Background mosaic of Kenyan-feel properties -->
+    <div class="final-cta-mosaic">
+      <div class="fcm-img" style="background-image:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80');"></div>
+      <div class="fcm-img" style="background-image:url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80');"></div>
+      <div class="fcm-img" style="background-image:url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80');"></div>
+      <div class="fcm-img" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80');"></div>
+    </div>
+    <div class="final-cta-overlay"></div>
+    <div class="container" style="position:relative; z-index:2;">
+      <div class="text-center reveal">
+        <span class="section-eyebrow" style="color:var(--gold-light); border-bottom-color:var(--gold);">Ready to Start?</span>
+        <h2 style="color:#fff; margin-bottom:1rem; margin-top:.5rem; font-size:clamp(2rem,4vw,3rem);">List Your Property Today</h2>
+        <p style="color:rgba(255,255,255,.72); margin:0 auto 2.5rem; max-width:520px; font-size:1rem; line-height:1.75;">Join landlords and hosts across Kenya who trust NyumbaHub to connect them with the right people.</p>
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+          <a href="upload-property.html" class="btn btn-orange btn-xl">List a Property</a>
+          <a href="signup.html" class="btn btn-ghost-light btn-xl">Become an Airbnb Host</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__brand-logo">
+            <img src="static/Logo-Mark.png" alt="" aria-hidden="true">
+            <div class="footer__brand-lockup">
+              <span class="footer__brand-name">nyumba<em>Hub</em></span>
+              <span class="footer__brand-tagline-text"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+            </div>
+          </div>
+          <p class="footer__tagline">Kenya's trusted marketplace for rentals, property sales and Airbnb stays. Find. Connect. Live.</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-btn" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="footer__social-btn" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+            </a>
+            <a href="#" class="footer__social-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="footer__social-btn" aria-label="Twitter / X">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Quick Links</div>
+          <div class="footer__links">
+            <a href="about.html">About Us</a>
+            <a href="messages.html">Contact</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="refunds.html">Refund Policy</a><a href="payment-policy.html">Payment Policy</a><a href="anti-circumvention.html">Case and Appeal Policy</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Explore</div>
+          <div class="footer__links">
+            <a href="listings.html">All Listings</a>
+            <a href="airbnb.html">Airbnb Stays</a>
+            <a href="upload-property.html">List Your Property</a>
+            <a href="ads-section.html">Advertise With Us</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Newsletter</div>
+          <p style="font-size:.83rem; color:rgba(255,255,255,.5); margin-bottom:1.1rem; line-height:1.75;">Get new listings, property tips and exclusive offers in your inbox.</p>
+          <form id="newsletterForm" style="display:flex; gap:.5rem;">
+            <input type="email" placeholder="your@email.com" required
+                   style="flex:1; height:44px; border-radius:var(--radius-pill); border:1.5px solid rgba(255,255,255,.15); background:rgba(255,255,255,.06); color:#fff; padding:0 1rem; font-size:.88rem; font-family:var(--font);"
+                   aria-label="Email for newsletter">
+            <button type="submit" class="btn btn-primary btn-sm">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 NyumbaHub. Find • Connect • Live.</p>
+        <div class="footer__bottom-links">
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="refunds.html">Refunds</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script>
+    /* Hamburger */
+    document.getElementById('hamburger').addEventListener('click', function() {
+      this.classList.toggle('open');
+      document.getElementById('mobileMenu').classList.toggle('open');
+    });
+
+    /* Scroll reveal */
+    const ro = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+    /* Notification badge — hidden unless real notifications exist */
+    (function () {
+      const badge = document.getElementById('notifBadge');
+      if (!badge) return;
+      // Replace this fetch with your real API call e.g:
+      // fetch('/api/notifications/unread-count').then(r=>r.json()).then(data => { ... })
+      const unreadCount = 0; // Set to real count from your backend
+      if (unreadCount > 0) {
+        badge.textContent = unreadCount > 9 ? '9+' : unreadCount;
+        badge.style.display = 'flex';
+      }
+    })();
+    const co = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = +el.dataset.target;
+        let current = 0;
+        const step = target / (1800 / 16);
+        const tick = () => {
+          current = Math.min(current + step, target);
+          el.textContent = current >= 1000 ? (current / 1000).toFixed(1) + 'K+' : Math.floor(current) + '+';
+          if (current < target) requestAnimationFrame(tick);
+        };
+        tick();
+        co.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.stat-number[data-target]').forEach(el => co.observe(el));
+  </script>
+<script data-nh>!function(){"use strict";const e={viewing:"Book a Viewing",crib:"Book a Crib",stay:"Book a Stay"};function t(t){document.querySelectorAll('a[href*="booking.html"], #bookViewingBtn, #stickyBookBtn').forEach(o=>{const i=o.getAttribute("href")||"",n=/bookingType=([a-z_]+)/i.exec(i),r=t||(a=n&&n[1],{airbnb:"stay",hostel:"crib",student:"crib",student_hostel:"crib"}[String(a||"").toLowerCase()]||(e[a]?a:"viewing")),s=e[r];var a;for(const e of o.childNodes)if(3===e.nodeType&&/book|reserve/i.test(e.nodeValue)&&e.nodeValue.trim().length<40){e.nodeValue.trim()!==s&&(e.nodeValue=e.nodeValue.replace(/\S[\s\S]*\S|\S/,s));break}if("A"===o.tagName&&i&&/booking\.html/.test(i)&&!/[?&](id|propertyId|property)=/.test(i)){const e=new URLSearchParams(location.search).get("id")||new URLSearchParams(location.search).get("propertyId");e&&o.setAttribute("href",i+(i.indexOf("?")>-1?"&":"?")+"propertyId="+encodeURIComponent(e)+"&id="+encodeURIComponent(e))}if(t&&"A"===o.tagName&&o.getAttribute("href")){const e=o.getAttribute("href"),t="bookingType="+("stay"===r?"airbnb":r);if(e.indexOf(t)<0){const i=e.replace(/([?&])bookingType=[a-z_]+&?/i,"$1").replace(/[?&]$/,"");o.setAttribute("href",i+(i.indexOf("?")>-1?"&":"?")+t)}}})}const o={viewing:["Viewing is FREE","No viewing fee, ever — if anyone asks you to pay to view, refuse and report them. If you book, the payment deadline starts when NyumbaHub locks the unit after any required owner approval. Refundable deposits are recorded separately. You pay KES 0 in platform fees."],crib:["Book a Crib — you pay KES 0 platform fees","Any required booking payment is made through NyumbaHub checkout. The 48-hour payment deadline starts when NyumbaHub locks the selected unit after owner approval where required. The 10% student commission is paid by the landlord on one month's rent, never by you. Viewing is free."],stay:["Book a Stay — you pay KES 0 platform fees","Your payment is made through NyumbaHub checkout. The 48-hour payment deadline starts when NyumbaHub locks the selected dates after owner approval where required. The 12% commission is paid by the host, never by you."]},i={viewing:"10% of first month’s rent for residential rentals · 10% of first month’s rent for commercial rentals",crib:"10% of one month’s rent for student accommodation",stay:"12% of gross booking value"};function n(){const e=((document.getElementById("propTypePill")||{}).textContent||"")+" "+(new URLSearchParams(location.search).get("type")||"");return/airbnb|stay|short/i.test(e)?"stay":/hostel|student|crib/i.test(e)?"crib":"viewing"}function r(){const e=document.querySelector(".pd-price-grid");if(!e)return!1;let r=document.getElementById("nhDetailsNote");r||(r=document.createElement("div"),r.id="nhDetailsNote",r.style.cssText="margin-top:1rem;border:2px solid #16A34A;background:#F0FDF4;border-radius:14px;padding:.95rem 1.1rem;font-family:inherit",e.parentNode.insertBefore(r,e.nextSibling));const s=n(),a=o[s];return r.innerHTML=`<div style="font-weight:800;color:#0A1F44;font-size:.95rem">🛡️ ${a[0]}</div><div style="font-size:.8rem;color:#166534;line-height:1.65;margin-top:.25rem">${a[1]}</div><div style="font-size:.74rem;color:#5A4A32;margin-top:.45rem">Owner pays NyumbaHub <strong style="color:#16A34A;font-weight:900">${i[s]}</strong> — when the stated commission base is earned.</div>`,t(s),!0}function s(){let e;document.getElementById("propTypePill")&&(r(),new MutationObserver(()=>r()).observe(document.getElementById("propTypePill"),{childList:!0,characterData:!0,subtree:!0})),t(),new MutationObserver(()=>{clearTimeout(e),e=setTimeout(()=>t(document.getElementById("propTypePill")?n():null),150)}).observe(document.body,{childList:!0,subtree:!0})}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",s):s()}();
+</script>
+</body>
+</html>

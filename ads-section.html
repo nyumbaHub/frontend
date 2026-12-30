@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advertise on NyumbaHub — Ads Center</title>
+<link rel="icon" href="static/Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--ad-navy:#081C3A;--ad-navy-light:#0F2A52;--ad-orange:#FF6B00;}
+.ad-page{background:var(--off-white);}
+
+/* HERO */
+.ad-hero{position:relative;background:var(--ad-navy);padding:150px 0 100px;overflow:hidden;text-align:center;}
+.ad-hero__blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.32;animation:adFloat 14s ease-in-out infinite;}
+.ad-hero__blob--1{width:380px;height:380px;background:var(--ad-orange);top:-120px;left:-80px;}
+.ad-hero__blob--2{width:320px;height:320px;background:#2563EB;bottom:-100px;right:-60px;animation-delay:3s;}
+.ad-hero__blob--3{width:260px;height:260px;background:#9333EA;top:40%;left:60%;animation-delay:6s;}
+@keyframes adFloat{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(30px,-40px) scale(1.08);}66%{transform:translate(-20px,30px) scale(.95);}}
+.ad-float-icon{position:absolute;color:rgba(255,255,255,.18);animation:adBob 5s ease-in-out infinite;}
+.ad-float-icon i{font-size:2.2rem;}
+.ad-float-icon--1{top:18%;left:8%;animation-delay:0s;}
+.ad-float-icon--2{top:65%;left:14%;animation-delay:1.2s;}
+.ad-float-icon--3{top:22%;right:10%;animation-delay:2.4s;}
+.ad-float-icon--4{top:70%;right:16%;animation-delay:.6s;}
+@keyframes adBob{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-14px) rotate(6deg);}}
+.ad-hero__inner{position:relative;z-index:2;max-width:720px;margin:0 auto;}
+.ad-hero__eye{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ffb98a;margin-bottom:1rem;}
+.ad-hero__title{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1.12;margin-bottom:.9rem;}
+.ad-hero__title em{font-style:normal;color:var(--ad-orange);}
+.ad-hero__sub{font-size:1rem;color:rgba(255,255,255,.68);line-height:1.75;margin-bottom:2rem;}
+.ad-hero__btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;}
+
+/* Real photo showcase strip */
+.ad-hero__showcase{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;max-width:920px;margin:2.6rem auto 0;position:relative;z-index:2;}
+.ad-showcase-item{border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:1/1;box-shadow:0 12px 32px rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.12);transition:transform .3s ease;}
+.ad-showcase-item--tall{aspect-ratio:3/4;}
+.ad-showcase-item:hover{transform:translateY(-6px);}
+.ad-showcase-item img{width:100%;height:100%;object-fit:cover;display:block;}
+@media(max-width:760px){.ad-hero__showcase{grid-template-columns:repeat(3,1fr);}.ad-showcase-item--tall:nth-child(5){display:none;}}
+@media(max-width:480px){.ad-hero__showcase{grid-template-columns:repeat(2,1fr);gap:.6rem;}.ad-showcase-item--tall{aspect-ratio:1/1;}}
+.btn-ad-orange{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.8rem;border-radius:100px;background:var(--ad-orange);color:#fff;font-weight:700;font-size:.9rem;text-decoration:none;transition:.25s;border:none;cursor:pointer;font-family:var(--font);}
+.btn-ad-orange:hover{background:#e05f00;transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,107,0,.35);}
+.btn-ad-green{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.8rem;border-radius:100px;background:var(--green);color:#fff;font-weight:700;font-size:.9rem;text-decoration:none;transition:.25s;border:none;cursor:pointer;font-family:var(--font);}
+.btn-ad-green:hover{background:#128a3e;transform:translateY(-2px);box-shadow:0 10px 26px rgba(22,163,74,.35);}
+.btn-ad-white{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.8rem;border-radius:100px;background:#fff;color:var(--ad-navy);font-weight:700;font-size:.9rem;text-decoration:none;transition:.25s;border:none;cursor:pointer;font-family:var(--font);}
+.btn-ad-white:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.2);}
+.btn-ad-ghost{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.8rem;border-radius:100px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);color:#fff;font-weight:700;font-size:.9rem;text-decoration:none;transition:.25s;cursor:pointer;font-family:var(--font);}
+.btn-ad-ghost:hover{background:rgba(255,255,255,.18);}
+
+/* SECTION SHELL */
+.ad-section{padding:70px 0;}
+.ad-section--alt{background:#fff;}
+.ad-section__head{text-align:center;max-width:680px;margin:0 auto 2.6rem;}
+
+/* WHY ADVERTISE */
+.ad-benefits-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+@media(max-width:900px){.ad-benefits-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.ad-benefits-grid{grid-template-columns:1fr;}}
+.ad-benefit-card{background:#fff;border:1.5px solid var(--grey-100);border-radius:var(--radius-lg);padding:1.3rem 1.2rem;transition:.25s;text-align:center;}
+.ad-benefit-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--green);}
+.ad-benefit-icon{width:46px;height:46px;border-radius:50%;background:rgba(8,28,58,.06);display:flex;align-items:center;justify-content:center;margin:0 auto .7rem;}
+.ad-benefit-icon i{color:var(--ad-navy);font-size:1.1rem;}
+.ad-benefit-card__title{font-size:.8rem;font-weight:700;color:var(--ad-navy);line-height:1.4;}
+
+/* AD TYPES */
+/* WHO CAN ADVERTISE — PHOTO GALLERY */
+.ad-who-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+@media(max-width:860px){.ad-who-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:600px){.ad-who-grid{grid-template-columns:repeat(2,1fr);}}
+.ad-who-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow-sm);transition:.3s;cursor:default;}
+.ad-who-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);}
+.ad-who-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}
+.ad-who-card:hover img{transform:scale(1.08);}
+.ad-who-card__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,28,58,.85) 0%,rgba(8,28,58,.1) 55%,transparent 100%);display:flex;align-items:flex-end;padding:1rem;}
+.ad-who-card__overlay span{color:#fff;font-size:.82rem;font-weight:800;line-height:1.3;}
+.ad-who-note{text-align:center;font-size:.82rem;color:var(--text-muted);margin-top:1.6rem;}
+.ad-who-note a{color:var(--green);font-weight:700;text-decoration:underline;}
+
+.ad-types-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.8rem;}
+@media(max-width:900px){.ad-types-grid{grid-template-columns:repeat(4,1fr);}}
+@media(max-width:600px){.ad-types-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:420px){.ad-types-grid{grid-template-columns:repeat(2,1fr);}}
+.ad-type-chip{background:var(--off-white);border-radius:var(--radius-md);padding:1rem .6rem;text-align:center;transition:.25s;}
+.ad-type-chip:hover{background:rgba(255,107,0,.08);transform:translateY(-3px);}
+.ad-type-chip i{color:var(--green);font-size:1.15rem;margin-bottom:.5rem;display:block;}
+.ad-type-chip span{font-size:.7rem;font-weight:700;color:var(--ad-navy);}
+
+/* MEDIA UPLOAD */
+.ad-upload-zone{border:2.5px dashed var(--grey-300);border-radius:var(--radius-xl);padding:3rem 2rem;text-align:center;cursor:pointer;transition:.25s;background:var(--off-white);position:relative;margin-bottom:1.2rem;}
+.ad-upload-zone.dragover,.ad-upload-zone:hover{border-color:var(--green);background:rgba(22,163,74,.04);}
+.ad-upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.ad-upload-icon{width:70px;height:70px;border-radius:50%;background:rgba(8,28,58,.06);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;animation:adUploadFloat 3s ease-in-out infinite;}
+@keyframes adUploadFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.ad-upload-icon i{font-size:1.8rem;color:var(--ad-navy);}
+.ad-upload-zone__title{font-size:1rem;font-weight:800;color:var(--ad-navy);margin-bottom:.4rem;}
+.ad-upload-zone__sub{font-size:.8rem;color:var(--text-muted);}
+.ad-upload-formats{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;}
+.ad-format-pill{font-size:.65rem;font-weight:700;background:#fff;border:1px solid var(--grey-200);color:var(--text-muted);padding:.25rem .7rem;border-radius:100px;}
+.ad-upload-limits{text-align:center;font-size:.76rem;color:var(--text-muted);margin-bottom:1.2rem;}
+.ad-preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.8rem;}
+.ad-preview-item{position:relative;border-radius:var(--radius-md);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow-xs);}
+.ad-preview-item img,.ad-preview-item video{width:100%;height:100%;object-fit:cover;}
+.ad-preview-item__del{position:absolute;top:6px;right:6px;width:24px;height:24px;background:rgba(220,38,38,.9);border:none;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.ad-progress-wrap{height:6px;background:var(--grey-100);border-radius:4px;overflow:hidden;margin-bottom:1rem;display:none;}
+.ad-progress-fill{height:100%;background:var(--green);width:0%;transition:width .3s;}
+
+/* 3D PREVIEW */
+.ad-preview3d-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+@media(max-width:860px){.ad-preview3d-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.ad-preview3d-grid{grid-template-columns:1fr;}}
+.ad-preview3d-card{background:#fff;border-radius:var(--radius-xl);border:1.5px solid var(--grey-100);padding:1.4rem;text-align:center;transition:.3s;}
+.ad-preview3d-card:hover{transform:translateY(-6px) rotateX(2deg);box-shadow:var(--shadow-lg);}
+.ad-preview3d-mockup{height:130px;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--ad-navy),var(--ad-navy-light));display:flex;align-items:center;justify-content:center;margin-bottom:1rem;position:relative;overflow:hidden;}
+.ad-preview3d-mockup i{font-size:2rem;color:rgba(255,255,255,.35);}
+.ad-preview3d-mockup .ad-mockup-ad{position:absolute;bottom:10px;left:10px;right:10px;background:var(--green);border-radius:6px;padding:.4rem .6rem;font-size:.6rem;font-weight:800;color:#fff;text-align:left;}
+.ad-preview3d-card__title{font-size:.86rem;font-weight:800;color:var(--ad-navy);}
+
+/* PLACEMENTS */
+.ad-placements-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;}
+@media(max-width:860px){.ad-placements-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:600px){.ad-placements-grid{grid-template-columns:repeat(2,1fr);}}
+.ad-placement-card{background:var(--off-white);border-radius:var(--radius-lg);padding:1.2rem 1rem;text-align:center;transition:.25s;}
+.ad-placement-card:hover{background:#fff;box-shadow:var(--shadow-md);}
+.ad-placement-card i{color:var(--ad-navy);font-size:1.2rem;margin-bottom:.6rem;display:block;}
+.ad-placement-card span{font-size:.78rem;font-weight:700;color:var(--ad-navy);}
+
+/* TARGET AUDIENCE */
+.ad-audience-grid{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;}
+.ad-audience-chip{display:flex;align-items:center;gap:.5rem;padding:.7rem 1.2rem;border-radius:100px;border:1.5px solid var(--grey-200);background:#fff;font-size:.82rem;font-weight:700;color:var(--ad-navy);cursor:pointer;transition:.2s;}
+.ad-audience-chip:hover{border-color:var(--green);}
+.ad-audience-chip.selected{background:var(--ad-navy);border-color:var(--ad-navy);color:#fff;}
+.ad-audience-chip i{font-size:.85rem;}
+
+/* PRICING TABS + CARDS */
+.ad-price-tabs{display:flex;justify-content:center;gap:.5rem;margin-bottom:2.2rem;flex-wrap:wrap;}
+.ad-price-tab{padding:.6rem 1.4rem;border-radius:100px;border:1.5px solid var(--grey-200);background:#fff;font-size:.84rem;font-weight:700;color:var(--text-muted);cursor:pointer;transition:.2s;}
+.ad-price-tab.active{background:var(--ad-navy);border-color:var(--ad-navy);color:#fff;}
+.ad-price-panel{display:none;}
+.ad-price-panel.active{display:block;}
+.ad-price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+@media(max-width:860px){.ad-price-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.ad-price-grid{grid-template-columns:1fr;}}
+.ad-price-grid--4{grid-template-columns:repeat(4,1fr);}
+@media(max-width:900px){.ad-price-grid--4{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.ad-price-grid--4{grid-template-columns:1fr;}}
+.ad-price-card{background:#fff;border-radius:var(--radius-xl);border:1.5px solid var(--grey-100);padding:1.8rem 1.5rem;position:relative;transition:.25s;}
+.ad-price-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--green);}
+.ad-price-card--best{border-color:var(--green);box-shadow:0 8px 28px rgba(22,163,74,.15);}
+.ad-price-ribbon{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:.62rem;font-weight:800;padding:.28rem .9rem;border-radius:100px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;}
+.ad-price-card__name{font-size:1rem;font-weight:800;color:var(--ad-navy);margin-bottom:.4rem;}
+.ad-price-card__price{font-size:1.6rem;font-weight:900;color:var(--ad-navy);margin-bottom:1rem;}
+.ad-price-card__price span{font-size:.72rem;font-weight:500;color:var(--text-muted);}
+.ad-price-card__list{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.3rem;}
+.ad-price-card__list li{display:flex;align-items:flex-start;gap:.5rem;font-size:.78rem;color:var(--text-dark);list-style:none;line-height:1.5;}
+.ad-price-card__list i{color:var(--green);font-size:.72rem;margin-top:3px;flex-shrink:0;}
+.ad-price-card__cta{display:block;text-align:center;padding:.7rem;border-radius:100px;background:var(--off-white);color:var(--ad-navy);font-weight:700;font-size:.82rem;text-decoration:none;transition:.2s;}
+.ad-price-card__cta:hover{background:var(--ad-navy);color:#fff;}
+.ad-price-card--best .ad-price-card__cta{background:var(--ad-navy);color:#fff;}
+.ad-price-card--best .ad-price-card__cta:hover{background:var(--green);}
+.ad-save-badge{display:inline-block;background:rgba(22,163,74,.12);color:var(--green);font-size:.68rem;font-weight:800;padding:.2rem .7rem;border-radius:100px;margin-bottom:.8rem;}
+.ad-contract-includes{font-size:.72rem;font-weight:800;color:var(--ad-navy);text-transform:uppercase;letter-spacing:.05em;margin:1.4rem auto .8rem;text-align:center;}
+
+/* WHY OUR PRICES */
+.ad-why-price{max-width:760px;margin:0 auto;text-align:center;background:linear-gradient(135deg,rgba(8,28,58,.05),rgba(255,107,0,.04));border:1.5px solid rgba(8,28,58,.1);border-radius:var(--radius-xl);padding:2rem 2.4rem;}
+.ad-why-price p{font-size:.9rem;color:var(--ad-navy);line-height:1.8;font-weight:600;}
+
+/* DASHBOARD */
+.ad-dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.4rem;}
+@media(max-width:860px){.ad-dash-grid{grid-template-columns:repeat(2,1fr);}}
+.ad-dash-card{background:#fff;border-radius:var(--radius-lg);border:1.5px solid var(--grey-100);padding:1.3rem;}
+.ad-dash-card__label{font-size:.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem;}
+.ad-dash-card__val{font-size:1.5rem;font-weight:900;color:var(--ad-navy);}
+.ad-dash-card__trend{font-size:.72rem;font-weight:700;color:var(--green);margin-top:.3rem;}
+.ad-dash-secondary{display:grid;grid-template-columns:2fr 1fr;gap:1rem;}
+@media(max-width:760px){.ad-dash-secondary{grid-template-columns:1fr;}}
+.ad-dash-panel{background:#fff;border-radius:var(--radius-lg);border:1.5px solid var(--grey-100);padding:1.4rem;}
+.ad-dash-panel__title{font-size:.86rem;font-weight:800;color:var(--ad-navy);margin-bottom:1rem;}
+.ad-bar-row{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem;font-size:.76rem;}
+.ad-bar-track{flex:1;height:8px;background:var(--grey-100);border-radius:4px;overflow:hidden;}
+.ad-bar-fill{height:100%;background:var(--ad-navy);border-radius:4px;}
+.ad-top-ad-row{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--grey-100);font-size:.78rem;}
+.ad-top-ad-row:last-child{border-bottom:none;}
+
+/* AI RECOMMENDATIONS */
+.ad-ai-card{display:flex;gap:1.2rem;background:linear-gradient(135deg,rgba(8,28,58,.05),rgba(255,107,0,.04));border:1.5px solid rgba(8,28,58,.12);border-radius:var(--radius-xl);padding:1.8rem 2rem;}
+@media(max-width:600px){.ad-ai-card{flex-direction:column;}}
+.ad-ai-icon{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--ad-navy),var(--ad-navy-light));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ad-ai-icon i{color:#fff;font-size:1.3rem;}
+.ad-ai-tips{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.9rem;}
+@media(max-width:560px){.ad-ai-tips{grid-template-columns:1fr;}}
+.ad-ai-tip{display:flex;gap:.5rem;font-size:.8rem;color:var(--ad-navy);font-weight:600;}
+.ad-ai-tip i{color:var(--green);margin-top:2px;}
+
+/* VERIFICATION */
+.ad-verify-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+@media(max-width:760px){.ad-verify-grid{grid-template-columns:repeat(2,1fr);}}
+.ad-verify-card{text-align:center;padding:1.3rem 1rem;background:var(--off-white);border-radius:var(--radius-lg);}
+.ad-verify-card i{color:var(--ad-navy);font-size:1.3rem;margin-bottom:.6rem;display:block;}
+.ad-verify-card span{font-size:.78rem;font-weight:700;color:var(--ad-navy);}
+
+/* LEGAL */
+.ad-legal-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+@media(max-width:700px){.ad-legal-grid{grid-template-columns:1fr;}}
+.ad-legal-card{background:#fff;border:1.5px solid var(--grey-100);border-radius:var(--radius-lg);padding:1.3rem 1.4rem;}
+.ad-legal-card__title{font-size:.86rem;font-weight:800;color:var(--ad-navy);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem;}
+.ad-legal-card__title i{color:var(--green);}
+.ad-legal-list{display:flex;flex-direction:column;gap:.4rem;}
+.ad-legal-list li{display:flex;gap:.5rem;font-size:.76rem;color:var(--text-dark);list-style:none;line-height:1.5;}
+.ad-legal-list.bad i{color:var(--red);}
+.ad-legal-list.good i{color:var(--green);}
+
+/* TERMS */
+.ad-terms-list{display:flex;flex-direction:column;gap:.6rem;max-width:800px;margin:0 auto;}
+.ad-terms-list li{display:flex;gap:.6rem;font-size:.84rem;color:var(--text-dark);line-height:1.7;list-style:none;}
+.ad-terms-list i{color:var(--ad-navy);margin-top:3px;flex-shrink:0;}
+
+/* FAQ */
+.ad-faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:.7rem;}
+.ad-faq-item{background:#fff;border:1.5px solid var(--grey-100);border-radius:var(--radius-lg);overflow:hidden;transition:.2s;}
+.ad-faq-item.open{border-color:var(--green);}
+.ad-faq-q{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.3rem;cursor:pointer;font-weight:700;font-size:.88rem;color:var(--ad-navy);}
+.ad-faq-q i{transition:.25s;color:var(--text-muted);}
+.ad-faq-item.open .ad-faq-q i{transform:rotate(180deg);color:var(--green);}
+.ad-faq-a{max-height:0;overflow:hidden;transition:max-height .3s;}
+.ad-faq-item.open .ad-faq-a{max-height:200px;}
+.ad-faq-a p{padding:0 1.3rem 1.1rem;font-size:.82rem;color:var(--text-muted);line-height:1.6;}
+
+/* CONTACT SALES */
+.ad-contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+@media(max-width:860px){.ad-contact-grid{grid-template-columns:repeat(2,1fr);}}
+.ad-contact-card{background:#fff;border:1.5px solid var(--grey-100);border-radius:var(--radius-lg);padding:1.3rem;text-align:center;transition:.25s;}
+.ad-contact-card:hover{border-color:var(--ad-navy);transform:translateY(-3px);}
+.ad-contact-card i{font-size:1.3rem;color:var(--ad-navy);margin-bottom:.7rem;}
+.ad-contact-card a,.ad-contact-card span{font-size:.82rem;font-weight:700;color:var(--ad-navy);text-decoration:none;}
+
+/* MODAL / TOAST */
+.ad-modal-overlay{display:none;position:fixed;inset:0;background:rgba(8,28,58,.6);backdrop-filter:blur(6px);z-index:600;align-items:center;justify-content:center;padding:20px;}
+.ad-modal-overlay.show{display:flex;}
+.ad-modal{background:#fff;border-radius:var(--radius-xl);max-width:560px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:var(--shadow-2xl);}
+.ad-modal__head{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.6rem;border-bottom:1px solid var(--grey-100);}
+.ad-modal__title{font-size:1.02rem;font-weight:800;color:var(--ad-navy);}
+.ad-modal__close{width:32px;height:32px;border-radius:50%;border:none;background:var(--off-white);color:var(--ad-navy);cursor:pointer;}
+.ad-modal__body{padding:1.5rem 1.6rem;}
+.ad-fgroup{margin-bottom:1rem;}
+.ad-fgroup label{display:block;font-size:.72rem;font-weight:700;color:var(--ad-navy);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.35rem;}
+.ad-fgroup input,.ad-fgroup select,.ad-fgroup textarea{width:100%;height:46px;padding:0 .9rem;border:1.5px solid var(--grey-200);border-radius:var(--radius-md);font-family:var(--font);font-size:.85rem;outline:none;}
+.ad-fgroup textarea{height:auto;padding:.7rem .9rem;resize:vertical;}
+
+.ad-fade{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s;}
+.ad-fade.visible{opacity:1;transform:none;}
+body.ad-dark{background:#0B1526;}
+body.ad-dark .ad-section--alt{background:#0F1C33;}
+body.ad-dark .ad-benefit-card,.ad-dark .ad-price-card,.ad-dark .ad-dash-card{background:#12203A;border-color:#1E3050;}
+</style>
+  <script src="nh-api.js"></script>
+</head>
+<body class="ad-page">
+
+<header class="navbar" id="navbar" style="--navy:#081C3A;">
+  <div class="container">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <img src="static/Logo-Mark.png" alt="NyumbaHub" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" style="height:52px;width:auto;object-fit:contain;">
+        <div class="navbar__logo-text" style="display:none;"><span class="navbar__logo-name">nyumba<em>Hub</em></span><span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span></div>
+      </a>
+      <nav class="navbar__links">
+        <a href="index.html">Home</a>
+        <a href="listings.html">Listings</a>
+        <a href="airbnb.html">Airbnb</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="ads-section.html" class="active">Advertise</a>
+      </nav>
+      <div class="navbar__actions">
+        <a href="notifications.html" class="notif-btn" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="notif-badge" id="notifBadge" style="display:none;">0</span></a>
+        <a href="login.html" class="btn-nav-login">Login</a>
+        <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a><a href="listings.html">Listings</a><a href="airbnb.html">Airbnb</a>
+    <a href="pricing.html">Pricing</a><a href="ads-section.html">Advertise</a>
+    <a href="login.html">Login</a><a href="signup.html">Sign Up</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="ad-hero">
+  <div class="ad-hero__blob ad-hero__blob--1"></div>
+  <div class="ad-hero__blob ad-hero__blob--2"></div>
+  <div class="ad-hero__blob ad-hero__blob--3"></div>
+  <div class="ad-float-icon ad-float-icon--1"><i class="fa-solid fa-bullhorn"></i></div>
+  <div class="ad-float-icon ad-float-icon--2"><i class="fa-solid fa-chart-line"></i></div>
+  <div class="ad-float-icon ad-float-icon--3"><i class="fa-solid fa-arrow-trend-up"></i></div>
+  <div class="ad-float-icon ad-float-icon--4"><i class="fa-solid fa-display"></i></div>
+  <div class="container">
+    <div class="ad-hero__inner">
+      <div class="ad-hero__eye">NyumbaHub Ads Center</div>
+      <h1 class="ad-hero__title">Advertise on <em>NyumbaHub</em></h1>
+      <p class="ad-hero__sub">Reach thousands of verified tenants, students, landlords and homeowners across Kenya — with targeted, measurable, affordable advertising built for real results.</p>
+      <div class="ad-hero__btns">
+        <a href="signup.html?advertiser=1" class="btn-ad-green"><i class="fa-solid fa-rocket"></i> Start Advertising</a>
+        <a href="#pricing" class="btn-ad-white"><i class="fa-solid fa-tag"></i> View Pricing</a>
+        <a href="about.html" class="btn-ad-ghost"><i class="fa-solid fa-circle-play"></i> Watch Demo</a>
+      </div>
+    </div>
+
+    <!-- Real product / advertiser photo showcase -->
+    <div class="ad-hero__showcase">
+      <div class="ad-showcase-item ad-showcase-item--tall">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500&q=80" alt="Retail shop advertising">
+      </div>
+      <div class="ad-showcase-item">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" alt="Sales representative">
+      </div>
+      <div class="ad-showcase-item">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=500&q=80" alt="Business office space">
+      </div>
+      <div class="ad-showcase-item">
+        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=500&q=80" alt="Moving and logistics services">
+      </div>
+      <div class="ad-showcase-item ad-showcase-item--tall">
+        <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=500&q=80" alt="Property developer listing">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ADVERTISE -->
+<section class="ad-section">
+  <div class="container">
+    <div class="ad-section__head ad-fade">
+      <span class="section-eyebrow">The NyumbaHub Advantage</span>
+      <h2 class="section-title">Why Advertise on NyumbaHub</h2>
+    </div>
+    <div class="ad-benefits-grid">
+      <div class="ad-benefit-card ad-fade"><div class="ad-benefit-icon"><i class="fa-solid fa-bullseye"></i></div><div class="ad-benefit-card__title">Target Verified Property Seekers</div></div>
+      <div class="ad-benefit-card ad-fade"><div class="ad-benefit-icon"><i class="fa-solid fa-graduation-cap"></i></div><div class="ad-benefit-card__title">Reach Students Near Universities</div></div>
+      <div class="ad-benefit-card ad-fade"><div class="ad-benefit-icon"><i class="fa-solid fa-house-user"></i></div><div class="ad-benefit-card__title">Reach Homeowners</div></div>
+      <div class="ad-benefit-card ad-fade"><div class="ad-benefit-icon"><i class="fa-solid fa-key"></i></div><div class="ad-benefit-card__title">Reach Landlords</div></div>
+      <div class="ad-benefit-card ad-fade"><div class="ad-benefit-icon"><i class="fa-solid fa-sack-dollar"></i></div><div class="ad-benefit-card__title">Affordable vs Facebook Ads</div></div>
+      <div class="ad-benefit-card ad-fade"><div class="ad-benefit-icon"><i class="fa-solid fa-arrow-trend-up"></i></div><div class="ad-benefit-card__title">High Conversion Rate</div></div>
+      <div class="ad-benefit-card ad-fade"><div class="ad-benefit-icon"><i class="fa-solid fa-star"></i></div><div class="ad-benefit-card__title">Premium Visibility</div></div>
+      <div class="ad-benefit-card ad-fade"><div class="ad-benefit-icon"><i class="fa-solid fa-location-dot"></i></div><div class="ad-benefit-card__title">Location Targeting</div></div>
+      <div class="ad-benefit-card ad-fade"><div class="ad-benefit-icon"><i class="fa-solid fa-chart-simple"></i></div><div class="ad-benefit-card__title">Business Analytics</div></div>
+      <div class="ad-benefit-card ad-fade"><div class="ad-benefit-icon"><i class="fa-solid fa-shield-halved"></i></div><div class="ad-benefit-card__title">Trusted Platform</div></div>
+      <div class="ad-benefit-card ad-fade"><div class="ad-benefit-icon"><i class="fa-solid fa-headset"></i></div><div class="ad-benefit-card__title">Professional Support</div></div>
+      <div class="ad-benefit-card ad-fade"><div class="ad-benefit-icon"><i class="fa-solid fa-lock"></i></div><div class="ad-benefit-card__title">Secure Advertising</div></div>
+      <div class="ad-benefit-card ad-fade"><div class="ad-benefit-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div><div class="ad-benefit-card__title">AI Audience Recommendations</div></div>
+      <div class="ad-benefit-card ad-fade"><div class="ad-benefit-icon"><i class="fa-solid fa-user-shield"></i></div><div class="ad-benefit-card__title">Fraud Protection</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO CAN ADVERTISE — PHOTO GALLERY -->
+<section class="ad-section ad-section--alt">
+  <div class="container">
+    <div class="ad-section__head ad-fade">
+      <span class="section-eyebrow">Open To Everyone</span>
+      <h2 class="section-title">Every Business Is Welcome</h2>
+      <p class="section-sub" style="margin:0 auto;">From neighbourhood shops to national brands — if you have something to offer Kenyan households, NyumbaHub has an audience for you.</p>
+    </div>
+    <div class="ad-who-grid">
+      <div class="ad-who-card ad-fade">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500&q=80" alt="Supermarkets and retail shops">
+        <div class="ad-who-card__overlay"><span>Supermarkets &amp; Shops</span></div>
+      </div>
+      <div class="ad-who-card ad-fade">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=500&q=80" alt="Banks, SACCOs and insurance companies">
+        <div class="ad-who-card__overlay"><span>Banks &amp; SACCOs</span></div>
+      </div>
+      <div class="ad-who-card ad-fade">
+        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=500&q=80" alt="Moving and logistics companies">
+        <div class="ad-who-card__overlay"><span>Moving Companies</span></div>
+      </div>
+      <div class="ad-who-card ad-fade">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" alt="SMEs and independent sales professionals">
+        <div class="ad-who-card__overlay"><span>SMEs &amp; Startups</span></div>
+      </div>
+      <div class="ad-who-card ad-fade">
+        <img src="https://images.unsplash.com/photo-1522204523234-8729aa6e3d5f?w=500&q=80" alt="Schools, colleges and universities">
+        <div class="ad-who-card__overlay"><span>Schools &amp; Universities</span></div>
+      </div>
+      <div class="ad-who-card ad-fade">
+        <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=500&q=80" alt="Property developers and real estate agencies">
+        <div class="ad-who-card__overlay"><span>Property Developers</span></div>
+      </div>
+      <div class="ad-who-card ad-fade">
+        <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=500&q=80" alt="Restaurants and food businesses">
+        <div class="ad-who-card__overlay"><span>Restaurants &amp; Cafés</span></div>
+      </div>
+      <div class="ad-who-card ad-fade">
+        <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=500&q=80" alt="Internet providers, insurance agents and NGOs">
+        <div class="ad-who-card__overlay"><span>Internet Providers &amp; NGOs</span></div>
+      </div>
+    </div>
+    <p class="ad-who-note">Don't see your industry listed? <a href="#" id="notListedLink">We still want to work with you</a> — NyumbaHub welcomes businesses of every size and category.</p>
+  </div>
+</section>
+
+<!-- AD TYPES -->
+<section class="ad-section">
+  <div class="container">
+    <div class="ad-section__head ad-fade"><span class="section-eyebrow">Flexible Formats</span><h2 class="section-title">Supported Ad Types</h2></div>
+    <div class="ad-types-grid">
+      <div class="ad-type-chip"><i class="fa-regular fa-image"></i><span>Image Ads</span></div>
+      <div class="ad-type-chip"><i class="fa-solid fa-video"></i><span>Video Ads</span></div>
+      <div class="ad-type-chip"><i class="fa-solid fa-images"></i><span>Carousel Ads</span></div>
+      <div class="ad-type-chip"><i class="fa-solid fa-briefcase"></i><span>Business Promos</span></div>
+      <div class="ad-type-chip"><i class="fa-solid fa-utensils"></i><span>Restaurant Promos</span></div>
+      <div class="ad-type-chip"><i class="fa-solid fa-couch"></i><span>Furniture Promos</span></div>
+      <div class="ad-type-chip"><i class="fa-solid fa-truck-moving"></i><span>Moving Services</span></div>
+      <div class="ad-type-chip"><i class="fa-solid fa-broom"></i><span>Cleaning Services</span></div>
+      <div class="ad-type-chip"><i class="fa-solid fa-wifi"></i><span>Internet Providers</span></div>
+      <div class="ad-type-chip"><i class="fa-solid fa-building-columns"></i><span>Banks</span></div>
+      <div class="ad-type-chip"><i class="fa-solid fa-umbrella"></i><span>Insurance</span></div>
+      <div class="ad-type-chip"><i class="fa-solid fa-graduation-cap"></i><span>Universities</span></div>
+      <div class="ad-type-chip"><i class="fa-solid fa-hotel"></i><span>Hotels</span></div>
+      <div class="ad-type-chip"><i class="fa-solid fa-calendar-days"></i><span>Events</span></div>
+      <div class="ad-type-chip"><i class="fa-solid fa-hand-holding-heart"></i><span>NGOs</span></div>
+      <div class="ad-type-chip"><i class="fa-solid fa-city"></i><span>Commercial Promos</span></div>
+      <div class="ad-type-chip"><i class="fa-solid fa-building"></i><span>Apartment Promos</span></div>
+      <div class="ad-type-chip"><i class="fa-solid fa-user-tie"></i><span>Property Developers</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIA UPLOAD -->
+<section class="ad-section ad-section--alt">
+  <div class="container">
+    <div class="ad-section__head ad-fade"><span class="section-eyebrow">Get Started</span><h2 class="section-title">Upload Your Ad Media</h2></div>
+    <div class="ad-upload-limits">Images up to <strong>10MB</strong> · Videos up to <strong>100MB</strong></div>
+    <div class="ad-upload-zone" id="adUploadZone">
+      <input type="file" id="adMediaInput" accept="image/png,image/jpeg,image/webp,video/mp4,video/quicktime,video/x-msvideo" multiple>
+      <div class="ad-upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+      <div class="ad-upload-zone__title">Drag &amp; drop your ad files here</div>
+      <div class="ad-upload-zone__sub">or tap to browse from your device</div>
+      <div class="ad-upload-formats">
+        <span class="ad-format-pill">PNG</span><span class="ad-format-pill">JPEG</span><span class="ad-format-pill">WEBP</span>
+        <span class="ad-format-pill">MP4</span><span class="ad-format-pill">MOV</span><span class="ad-format-pill">AVI</span>
+      </div>
+    </div>
+    <div class="ad-progress-wrap" id="adProgressWrap"><div class="ad-progress-fill" id="adProgressFill"></div></div>
+    <div class="ad-preview-grid" id="adPreviewGrid"></div>
+  </div>
+</section>
+
+<!-- 3D PREVIEW -->
+<section class="ad-section">
+  <div class="container">
+    <div class="ad-section__head ad-fade"><span class="section-eyebrow">See It Live</span><h2 class="section-title">3D Ad Preview</h2></div>
+    <div class="ad-preview3d-grid">
+      <div class="ad-preview3d-card ad-fade"><div class="ad-preview3d-mockup"><i class="fa-solid fa-mobile-screen"></i><div class="ad-mockup-ad">Your Ad Here</div></div><div class="ad-preview3d-card__title">Phone Preview</div></div>
+      <div class="ad-preview3d-card ad-fade"><div class="ad-preview3d-mockup"><i class="fa-solid fa-laptop"></i><div class="ad-mockup-ad">Your Ad Here</div></div><div class="ad-preview3d-card__title">Laptop Preview</div></div>
+      <div class="ad-preview3d-card ad-fade"><div class="ad-preview3d-mockup"><i class="fa-solid fa-panorama"></i><div class="ad-mockup-ad">Your Ad Here</div></div><div class="ad-preview3d-card__title">Homepage Banner</div></div>
+      <div class="ad-preview3d-card ad-fade"><div class="ad-preview3d-mockup"><i class="fa-solid fa-table-columns"></i><div class="ad-mockup-ad">Your Ad Here</div></div><div class="ad-preview3d-card__title">Sidebar Preview</div></div>
+      <div class="ad-preview3d-card ad-fade"><div class="ad-preview3d-mockup"><i class="fa-solid fa-list"></i><div class="ad-mockup-ad">Your Ad Here</div></div><div class="ad-preview3d-card__title">Listing Preview</div></div>
+      <div class="ad-preview3d-card ad-fade"><div class="ad-preview3d-mockup"><i class="fa-solid fa-house"></i><div class="ad-mockup-ad">Your Ad Here</div></div><div class="ad-preview3d-card__title">Property Details Preview</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLACEMENTS -->
+<section class="ad-section ad-section--alt">
+  <div class="container">
+    <div class="ad-section__head ad-fade"><span class="section-eyebrow">Where You'll Appear</span><h2 class="section-title">Ad Placements</h2></div>
+    <div class="ad-placements-grid">
+      <div class="ad-placement-card"><i class="fa-solid fa-panorama"></i><span>Homepage Hero Banner</span></div>
+      <div class="ad-placement-card"><i class="fa-solid fa-rectangle-ad"></i><span>Homepage Middle Banner</span></div>
+      <div class="ad-placement-card"><i class="fa-solid fa-list"></i><span>Listings Page</span></div>
+      <div class="ad-placement-card"><i class="fa-solid fa-house"></i><span>Property Details Page</span></div>
+      <div class="ad-placement-card"><i class="fa-solid fa-magnifying-glass"></i><span>Search Results</span></div>
+      <div class="ad-placement-card"><i class="fa-solid fa-suitcase-rolling"></i><span>Airbnb Section</span></div>
+      <div class="ad-placement-card"><i class="fa-solid fa-building-columns"></i><span>Student Hostel Section</span></div>
+      <div class="ad-placement-card"><i class="fa-solid fa-city"></i><span>Commercial Listings</span></div>
+      <div class="ad-placement-card"><i class="fa-solid fa-shoe-prints"></i><span>Footer Banner</span></div>
+      <div class="ad-placement-card"><i class="fa-solid fa-window-restore"></i><span>Popup Campaign</span></div>
+      <div class="ad-placement-card"><i class="fa-solid fa-star"></i><span>Sponsored Listings</span></div>
+      <div class="ad-placement-card"><i class="fa-regular fa-bell"></i><span>Notification Banner</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TARGET AUDIENCE -->
+<section class="ad-section">
+  <div class="container">
+    <div class="ad-section__head ad-fade"><span class="section-eyebrow">Precision Targeting</span><h2 class="section-title">Choose Your Target Audience</h2><p class="section-sub" style="margin:0 auto;">Select who should see your ad — you can combine multiple options.</p></div>
+    <div class="ad-audience-grid" id="audienceGrid">
+      <div class="ad-audience-chip" data-a="students"><i class="fa-solid fa-graduation-cap"></i> Students</div>
+      <div class="ad-audience-chip" data-a="families"><i class="fa-solid fa-people-roof"></i> Families</div>
+      <div class="ad-audience-chip" data-a="professionals"><i class="fa-solid fa-briefcase"></i> Young Professionals</div>
+      <div class="ad-audience-chip" data-a="landlords"><i class="fa-solid fa-key"></i> Landlords</div>
+      <div class="ad-audience-chip" data-a="agents"><i class="fa-solid fa-handshake"></i> Agents</div>
+      <div class="ad-audience-chip" data-a="guests"><i class="fa-solid fa-suitcase-rolling"></i> Airbnb Guests</div>
+      <div class="ad-audience-chip" data-a="businesses"><i class="fa-solid fa-building"></i> Businesses</div>
+      <div class="ad-audience-chip" data-a="homeowners"><i class="fa-solid fa-house-user"></i> Homeowners</div>
+      <div class="ad-audience-chip" data-a="investors"><i class="fa-solid fa-chart-line"></i> Commercial Investors</div>
+      <div class="ad-audience-chip" data-a="kenya"><i class="fa-solid fa-flag"></i> Entire Kenya</div>
+      <div class="ad-audience-chip" data-a="county"><i class="fa-solid fa-map"></i> Specific County</div>
+      <div class="ad-audience-chip" data-a="town"><i class="fa-solid fa-location-dot"></i> Specific Town</div>
+      <div class="ad-audience-chip" data-a="university"><i class="fa-solid fa-school"></i> Specific University</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="ad-section ad-section--alt" id="pricing">
+  <div class="container">
+    <div class="ad-section__head ad-fade"><span class="section-eyebrow">Affordable but Profitable</span><h2 class="section-title">Ad Pricing</h2></div>
+
+    <div class="ad-price-tabs" id="priceTabs">
+      <div class="ad-price-tab active" data-tab="daily">Daily Ads</div>
+      <div class="ad-price-tab" data-tab="monthly">Monthly Ads</div>
+      <div class="ad-price-tab" data-tab="contract">Contract Advertising</div>
+    </div>
+
+    <div class="ad-price-panel active" id="panel-daily">
+      <div class="ad-price-grid">
+        <div class="ad-price-card">
+          <div class="ad-price-card__name">Starter</div>
+          <div class="ad-price-card__price">KES 300<span>/day</span></div>
+          <ul class="ad-price-card__list">
+            <li><i class="fa-solid fa-check"></i>Displayed in search results</li>
+            <li><i class="fa-solid fa-check"></i>Up to 2,000 impressions/day</li>
+            <li><i class="fa-solid fa-check"></i>Small business friendly</li>
+          </ul>
+          <a href="signup.html?advertiser=1&plan=starter-daily" class="ad-price-card__cta">Choose Starter</a>
+        </div>
+        <div class="ad-price-card ad-price-card--best">
+          <div class="ad-price-ribbon">Most Popular</div>
+          <div class="ad-price-card__name">Growth</div>
+          <div class="ad-price-card__price">KES 600<span>/day</span></div>
+          <ul class="ad-price-card__list">
+            <li><i class="fa-solid fa-check"></i>Homepage placement rotation</li>
+            <li><i class="fa-solid fa-check"></i>Priority search placement</li>
+            <li><i class="fa-solid fa-check"></i>~5,000 impressions/day</li>
+          </ul>
+          <a href="signup.html?advertiser=1&plan=growth-daily" class="ad-price-card__cta">Choose Growth</a>
+        </div>
+        <div class="ad-price-card">
+          <div class="ad-price-card__name">Premium</div>
+          <div class="ad-price-card__price">KES 1,000<span>/day</span></div>
+          <ul class="ad-price-card__list">
+            <li><i class="fa-solid fa-check"></i>Homepage banner</li>
+            <li><i class="fa-solid fa-check"></i>Sponsored placement</li>
+            <li><i class="fa-solid fa-check"></i>Highest visibility</li>
+            <li><i class="fa-solid fa-check"></i>~10,000+ impressions/day</li>
+          </ul>
+          <a href="signup.html?advertiser=1&plan=premium-daily" class="ad-price-card__cta">Choose Premium</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-price-panel" id="panel-monthly">
+      <div class="ad-price-grid ad-price-grid--4">
+        <div class="ad-price-card">
+          <div class="ad-price-card__name">Bronze</div>
+          <div class="ad-price-card__price">KES 6,000<span>/mo</span></div>
+          <ul class="ad-price-card__list">
+            <li><i class="fa-solid fa-check"></i>Suitable for SMEs</li>
+            <li><i class="fa-solid fa-check"></i>Image ads</li>
+            <li><i class="fa-solid fa-check"></i>Analytics dashboard</li>
+          </ul>
+          <a href="signup.html?advertiser=1&plan=bronze-monthly" class="ad-price-card__cta">Choose Bronze</a>
+        </div>
+        <div class="ad-price-card">
+          <div class="ad-price-card__name">Silver</div>
+          <div class="ad-price-card__price">KES 12,000<span>/mo</span></div>
+          <ul class="ad-price-card__list">
+            <li><i class="fa-solid fa-check"></i>Video ads</li>
+            <li><i class="fa-solid fa-check"></i>Homepage placement</li>
+            <li><i class="fa-solid fa-check"></i>Priority support</li>
+            <li><i class="fa-solid fa-check"></i>Audience targeting</li>
+          </ul>
+          <a href="signup.html?advertiser=1&plan=silver-monthly" class="ad-price-card__cta">Choose Silver</a>
+        </div>
+        <div class="ad-price-card ad-price-card--best">
+          <div class="ad-price-ribbon">Most Popular</div>
+          <div class="ad-price-card__name">Gold</div>
+          <div class="ad-price-card__price">KES 20,000<span>/mo</span></div>
+          <ul class="ad-price-card__list">
+            <li><i class="fa-solid fa-check"></i>Premium homepage</li>
+            <li><i class="fa-solid fa-check"></i>Sponsored listings</li>
+            <li><i class="fa-solid fa-check"></i>Video support</li>
+            <li><i class="fa-solid fa-check"></i>Business profile</li>
+            <li><i class="fa-solid fa-check"></i>AI recommendations</li>
+            <li><i class="fa-solid fa-check"></i>Analytics</li>
+          </ul>
+          <a href="signup.html?advertiser=1&plan=gold-monthly" class="ad-price-card__cta">Choose Gold</a>
+        </div>
+        <div class="ad-price-card">
+          <div class="ad-price-card__name">Platinum</div>
+          <div class="ad-price-card__price">KES 35,000<span>/mo</span></div>
+          <ul class="ad-price-card__list">
+            <li><i class="fa-solid fa-check"></i>Maximum visibility</li>
+            <li><i class="fa-solid fa-check"></i>Priority everywhere</li>
+            <li><i class="fa-solid fa-check"></i>Dedicated Account Manager</li>
+            <li><i class="fa-solid fa-check"></i>Unlimited campaigns</li>
+            <li><i class="fa-solid fa-check"></i>Premium analytics</li>
+            <li><i class="fa-solid fa-check"></i>Homepage hero rotation</li>
+          </ul>
+          <a href="signup.html?advertiser=1&plan=platinum-monthly" class="ad-price-card__cta">Choose Platinum</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-price-panel" id="panel-contract">
+      <div class="ad-price-grid">
+        <div class="ad-price-card">
+          <div class="ad-save-badge">Save 15%</div>
+          <div class="ad-price-card__name">3 Months</div>
+          <div class="ad-price-card__price">KES 50,000</div>
+          <a href="signup.html?advertiser=1&plan=contract-3mo" class="ad-price-card__cta">Get Started</a>
+        </div>
+        <div class="ad-price-card ad-price-card--best">
+          <div class="ad-price-ribbon">Best Value</div>
+          <div class="ad-save-badge">Save 25%</div>
+          <div class="ad-price-card__name">6 Months</div>
+          <div class="ad-price-card__price">KES 90,000</div>
+          <a href="signup.html?advertiser=1&plan=contract-6mo" class="ad-price-card__cta">Get Started</a>
+        </div>
+        <div class="ad-price-card">
+          <div class="ad-save-badge">Save 35%</div>
+          <div class="ad-price-card__name">12 Months</div>
+          <div class="ad-price-card__price">KES 160,000</div>
+          <a href="signup.html?advertiser=1&plan=contract-12mo" class="ad-price-card__cta">Get Started</a>
+        </div>
+      </div>
+      <div class="ad-contract-includes">All Contract Plans Include</div>
+      <div class="ad-benefits-grid">
+        <div class="ad-benefit-card"><div class="ad-benefit-icon"><i class="fa-solid fa-headset"></i></div><div class="ad-benefit-card__title">Dedicated Support</div></div>
+        <div class="ad-benefit-card"><div class="ad-benefit-icon"><i class="fa-solid fa-star"></i></div><div class="ad-benefit-card__title">Premium Placement</div></div>
+        <div class="ad-benefit-card"><div class="ad-benefit-icon"><i class="fa-solid fa-pen"></i></div><div class="ad-benefit-card__title">Unlimited Updates</div></div>
+        <div class="ad-benefit-card"><div class="ad-benefit-icon"><i class="fa-solid fa-bolt"></i></div><div class="ad-benefit-card__title">Priority Review</div></div>
+        <div class="ad-benefit-card"><div class="ad-benefit-icon"><i class="fa-solid fa-circle-check"></i></div><div class="ad-benefit-card__title">Business Verification Badge</div></div>
+        <div class="ad-benefit-card"><div class="ad-benefit-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div><div class="ad-benefit-card__title">AI Audience Optimization</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY OUR PRICES -->
+<section class="ad-section">
+  <div class="container">
+    <div class="ad-why-price ad-fade">
+      <p>NyumbaHub focuses on <strong>targeted property seekers</strong> instead of a broad, general audience — giving your business higher-quality leads at a fraction of what generic social ad platforms charge, so every shilling works harder for you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="ad-section ad-section--alt">
+  <div class="container">
+    <div class="ad-section__head ad-fade"><span class="section-eyebrow">Measurable Results</span><h2 class="section-title">Ad Performance Dashboard</h2></div>
+    <div class="ad-dash-grid">
+      <div class="ad-dash-card ad-fade"><div class="ad-dash-card__label">Campaign Views</div><div class="ad-dash-card__val" data-count="48200">0</div><div class="ad-dash-card__trend">↑ 12% this week</div></div>
+      <div class="ad-dash-card ad-fade"><div class="ad-dash-card__label">Clicks</div><div class="ad-dash-card__val" data-count="3640">0</div><div class="ad-dash-card__trend">↑ 8% this week</div></div>
+      <div class="ad-dash-card ad-fade"><div class="ad-dash-card__label">CTR</div><div class="ad-dash-card__val" data-count="7" data-suffix=".5%">0%</div></div>
+      <div class="ad-dash-card ad-fade"><div class="ad-dash-card__label">Conversions</div><div class="ad-dash-card__val" data-count="512">0</div></div>
+    </div>
+    <div class="ad-dash-secondary">
+      <div class="ad-dash-panel ad-fade">
+        <div class="ad-dash-panel__title">Audience Breakdown</div>
+        <div class="ad-bar-row"><span style="width:90px;">Students</span><div class="ad-bar-track"><div class="ad-bar-fill" style="width:42%;"></div></div><span>42%</span></div>
+        <div class="ad-bar-row"><span style="width:90px;">Families</span><div class="ad-bar-track"><div class="ad-bar-fill" style="width:28%;"></div></div><span>28%</span></div>
+        <div class="ad-bar-row"><span style="width:90px;">Landlords</span><div class="ad-bar-track"><div class="ad-bar-fill" style="width:18%;"></div></div><span>18%</span></div>
+        <div class="ad-bar-row"><span style="width:90px;">Businesses</span><div class="ad-bar-track"><div class="ad-bar-fill" style="width:12%;"></div></div><span>12%</span></div>
+        <div class="ad-dash-panel__title" style="margin-top:1.2rem;">Reach</div>
+        <div class="ad-bar-row"><span style="width:90px;">Counties</span><div class="ad-bar-track"><div class="ad-bar-fill" style="width:70%;background:var(--green);"></div></div><span>32 reached</span></div>
+        <div class="ad-bar-row"><span style="width:90px;">Universities</span><div class="ad-bar-track"><div class="ad-bar-fill" style="width:55%;background:var(--green);"></div></div><span>14 reached</span></div>
+      </div>
+      <div class="ad-dash-panel ad-fade">
+        <div class="ad-dash-panel__title">Top Performing Ads</div>
+        <div class="ad-top-ad-row"><span>Kilimani Apartments Promo</span><strong>2,140 clicks</strong></div>
+        <div class="ad-top-ad-row"><span>Campus Movers Ltd</span><strong>1,860 clicks</strong></div>
+        <div class="ad-top-ad-row"><span>QuickNet Internet</span><strong>1,205 clicks</strong></div>
+        <div class="ad-top-ad-row"><span>Homestyle Furniture</span><strong>980 clicks</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI RECOMMENDATIONS -->
+<section class="ad-section">
+  <div class="container">
+    <div class="ad-ai-card ad-fade">
+      <div class="ad-ai-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <div>
+        <div style="font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ad-orange);margin-bottom:.4rem;">AI Smart Ad Recommendations</div>
+        <div style="font-size:.95rem;font-weight:700;color:var(--ad-navy);">Personalised tips to help your campaign perform better</div>
+        <div class="ad-ai-tips">
+          <div class="ad-ai-tip"><i class="fa-solid fa-clock"></i> Best posting time: <strong>6–9 PM weekdays</strong></div>
+          <div class="ad-ai-tip"><i class="fa-solid fa-users"></i> Best audience: <strong>Students, 18–26</strong></div>
+          <div class="ad-ai-tip"><i class="fa-solid fa-wallet"></i> Suggested budget: <strong>KES 600/day</strong></div>
+          <div class="ad-ai-tip"><i class="fa-solid fa-location-dot"></i> Recommended location: <strong>Nairobi, Kisumu</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERIFICATION -->
+<section class="ad-section ad-section--alt">
+  <div class="container">
+    <div class="ad-section__head ad-fade"><span class="section-eyebrow">Build Trust</span><h2 class="section-title">Business Verification</h2></div>
+    <div class="ad-verify-grid">
+      <div class="ad-verify-card"><i class="fa-solid fa-circle-check"></i><span>Verified Business Badge</span></div>
+      <div class="ad-verify-card"><i class="fa-solid fa-file-contract"></i><span>Business License</span></div>
+      <div class="ad-verify-card"><i class="fa-solid fa-id-card"></i><span>KRA PIN</span></div>
+      <div class="ad-verify-card"><i class="fa-solid fa-certificate"></i><span>Certificate of Registration</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEGAL -->
+<section class="ad-section">
+  <div class="container">
+    <div class="ad-section__head ad-fade"><span class="section-eyebrow">Compliance</span><h2 class="section-title">Legal Requirements</h2><p class="section-sub" style="margin:0 auto;">All advertising on NyumbaHub must comply with the following.</p></div>
+    <div class="ad-legal-grid">
+      <div class="ad-legal-card">
+        <div class="ad-legal-card__title"><i class="fa-solid fa-scale-balanced"></i> Must Comply With</div>
+        <ul class="ad-legal-list good">
+          <li><i class="fa-solid fa-check"></i>Kenyan laws</li>
+          <li><i class="fa-solid fa-check"></i>Consumer Protection Act</li>
+          <li><i class="fa-solid fa-check"></i>Data Protection Act</li>
+          <li><i class="fa-solid fa-check"></i>Copyright laws</li>
+          <li><i class="fa-solid fa-check"></i>Advertising Standards</li>
+          <li><i class="fa-solid fa-check"></i>Google Ads best practices</li>
+          <li><i class="fa-solid fa-check"></i>Meta advertising policies</li>
+        </ul>
+      </div>
+      <div class="ad-legal-card">
+        <div class="ad-legal-card__title"><i class="fa-solid fa-ban"></i> Strictly Prohibited</div>
+        <ul class="ad-legal-list bad">
+          <li><i class="fa-solid fa-xmark"></i>Misleading information</li>
+          <li><i class="fa-solid fa-xmark"></i>Scams &amp; fake products</li>
+          <li><i class="fa-solid fa-xmark"></i>Adult content &amp; gambling</li>
+          <li><i class="fa-solid fa-xmark"></i>Hate speech &amp; discrimination</li>
+          <li><i class="fa-solid fa-xmark"></i>Counterfeit or illegal goods/services</li>
+          <li><i class="fa-solid fa-xmark"></i>Misleading financial promises or fake discounts</li>
+          <li><i class="fa-solid fa-xmark"></i>Malware &amp; phishing</li>
+        </ul>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:.8rem;color:var(--text-muted);margin-top:1.4rem;">NyumbaHub reserves the right to reject or remove any advertisement that violates these rules.</p>
+  </div>
+</section>
+
+<!-- AD TERMS -->
+<section class="ad-section ad-section--alt">
+  <div class="container">
+    <div class="ad-section__head ad-fade"><span class="section-eyebrow">Legal</span><h2 class="section-title">Advertisement Terms &amp; Conditions</h2></div>
+    <ul class="ad-terms-list ad-fade">
+      <li><i class="fa-solid fa-circle-check"></i>The advertiser owns all uploaded content.</li>
+      <li><i class="fa-solid fa-circle-check"></i>The advertiser grants NyumbaHub permission to display the advertisement across the platform.</li>
+      <li><i class="fa-solid fa-circle-check"></i>The advertiser is fully responsible for any claims made within their advertisement.</li>
+      <li><i class="fa-solid fa-circle-check"></i>Advertisements may be rejected if they violate Kenyan law or NyumbaHub policies.</li>
+      <li><i class="fa-solid fa-circle-check"></i>Payments are non-refundable once a campaign is approved and goes live, unless NyumbaHub fails to deliver the purchased service.</li>
+      <li><i class="fa-solid fa-circle-check"></i>NyumbaHub may suspend campaigns that receive verified complaints.</li>
+      <li><i class="fa-solid fa-circle-check"></i>Advertisers may edit their campaigns while active.</li>
+      <li><i class="fa-solid fa-circle-check"></i>Campaign statistics are estimates and may vary depending on audience activity.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="ad-section">
+  <div class="container">
+    <div class="ad-section__head ad-fade"><span class="section-eyebrow">Questions</span><h2 class="section-title">Frequently Asked Questions</h2></div>
+    <div class="ad-faq-list">
+      <div class="ad-faq-item open"><div class="ad-faq-q"><span>Can I advertise videos?</span><i class="fa-solid fa-chevron-down"></i></div><div class="ad-faq-a"><p>Yes — video ads are supported on Silver plans and above, as well as all Contract advertising tiers.</p></div></div>
+      <div class="ad-faq-item"><div class="ad-faq-q"><span>Can I advertise my restaurant?</span><i class="fa-solid fa-chevron-down"></i></div><div class="ad-faq-a"><p>Absolutely — restaurants, supermarkets, cyber cafés and most local businesses are welcome to advertise on NyumbaHub.</p></div></div>
+      <div class="ad-faq-item"><div class="ad-faq-q"><span>Can I target students only?</span><i class="fa-solid fa-chevron-down"></i></div><div class="ad-faq-a"><p>Yes — select "Students" and optionally a specific university under Target Audience above to reach that group specifically.</p></div></div>
+      <div class="ad-faq-item"><div class="ad-faq-q"><span>Can I stop my campaign?</span><i class="fa-solid fa-chevron-down"></i></div><div class="ad-faq-a"><p>Yes, you can pause or stop an active campaign anytime from your Ads Dashboard. Refunds follow our standard advertising terms.</p></div></div>
+      <div class="ad-faq-item"><div class="ad-faq-q"><span>Can I renew automatically?</span><i class="fa-solid fa-chevron-down"></i></div><div class="ad-faq-a"><p>Yes — auto-renewal can be enabled for Monthly and Contract plans from your Ads Dashboard settings.</p></div></div>
+      <div class="ad-faq-item"><div class="ad-faq-q"><span>How long does approval take?</span><i class="fa-solid fa-chevron-down"></i></div><div class="ad-faq-a"><p>Most campaigns are reviewed and approved within 24 hours. Contract advertisers receive priority review.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SALES -->
+<section class="ad-section ad-section--alt">
+  <div class="container">
+    <div class="ad-section__head ad-fade"><span class="section-eyebrow">Talk to Us</span><h2 class="section-title">Contact Sales</h2></div>
+    <div class="ad-contact-grid">
+      <div class="ad-contact-card ad-fade"><i class="fa-solid fa-user-tie"></i><br><a href="mailto:ads@nyumbahub.co.ke">Sales Team</a></div>
+      <div class="ad-contact-card ad-fade"><i class="fa-regular fa-envelope"></i><br><a href="mailto:ads@nyumbahub.co.ke">ads@nyumbahub.co.ke</a></div>
+      <div class="ad-contact-card ad-fade"><i class="fa-solid fa-phone"></i><br><a href="tel:+254742125812">+254 742 125 812</a></div>
+      <div class="ad-contact-card ad-fade"><i class="fa-brands fa-whatsapp"></i><br><a href="https://wa.me/254742125812" target="_blank" rel="noopener">WhatsApp Us</a></div>
+    </div>
+    <div style="text-align:center;margin-top:1.6rem;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-ad-green" id="bookConsultBtn"><i class="fa-regular fa-calendar-check"></i> Book Consultation</button>
+      <button class="ad-price-card__cta" id="customQuoteBtn" style="background:#fff;border:1.5px solid var(--grey-200);padding:.85rem 1.8rem;">Request Custom Quote</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="static/Logo-Mark.png" alt="NyumbaHub" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" style="height:52px;width:auto;object-fit:contain;">
+        <div class="navbar__logo-text" style="display:none;"><span class="navbar__logo-name">nyumba<em>Hub</em></span><span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span></div>
+        <p class="footer__tagline">Kenya's trusted marketplace for rentals, property sales and Airbnb stays. Find. Connect. Live.</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="footer__social-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" class="footer__social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="footer__social-btn" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div><div class="footer__col-title">Company</div><div class="footer__links"><a href="about.html">About Us</a><a href="listings.html">All Listings</a><a href="pricing.html">Pricing Plans</a></div></div>
+      <div><div class="footer__col-title">Support</div><div class="footer__links"><a href="help.html">Help Centre</a><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="refunds.html">Refund Policy</a></div></div>
+      <div><div class="footer__col-title">Contact</div><div class="footer__links"><a href="messages.html">Send a Message</a><a href="tel:+254742125812">+254 742 125 812</a><a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a></div></div>
+    </div>
+    <div class="footer__bottom"><p>© 2026 NyumbaHub. Find • Connect • Live. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<!-- QUOTE / CONSULT MODAL -->
+<div class="ad-modal-overlay" id="quoteModalOverlay">
+  <div class="ad-modal">
+    <div class="ad-modal__head"><div class="ad-modal__title" id="quoteModalTitle">Request a Custom Quote</div><button class="ad-modal__close" id="closeQuoteModal"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="ad-modal__body">
+      <form id="quoteForm">
+        <div class="ad-fgroup"><label>Business Name</label><input type="text" id="qBusinessName" required></div>
+        <div class="ad-fgroup"><label>Contact Email</label><input type="email" id="qEmail" required></div>
+        <div class="ad-fgroup"><label>Phone</label><input type="tel" id="qPhone" required></div>
+        <div class="ad-fgroup"><label>What are you looking to advertise?</label><textarea rows="3" id="qDetails" required></textarea></div>
+        <button type="submit" class="btn-ad-green" style="width:100%;justify-content:center;">Submit Request</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="ads-section.js"></script>
+<script>
+document.getElementById('hamburger').addEventListener('click',function(){this.classList.toggle('open');document.getElementById('mobileMenu').classList.toggle('open');});
+(function(){const b=document.getElementById('notifBadge');const c=0;if(c>0){b.textContent=c>9?'9+':c;b.style.display='flex';}})();
+const adRO=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.08});
+document.querySelectorAll('.ad-fade').forEach(el=>adRO.observe(el));
+</script>
+</body>
+</html>

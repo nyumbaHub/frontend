@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — NyumbaHub</title>
+  <link rel="icon" href="static/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+  /* ============================================================
+     PROFILE PAGE — theme override + styles
+  ============================================================ */
+  :root {
+    --pr-navy: #081C3A;
+    --pr-navy-light: #0F2A52;
+    --pr-orange: #FF6B00;
+  }
+  .pr-page { background: var(--off-white); }
+  .pr-main { padding-top: 72px; padding-bottom: 60px; }
+
+  /* ── COVER + PROFILE HEADER ── */
+  .pr-cover-wrap { position: relative; height: 260px; overflow: hidden; }
+  .pr-cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pr-cover-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,28,58,.15) 0%, rgba(8,28,58,.55) 100%); }
+  .pr-cover-edit-btn {
+    position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,.92); border: none;
+    padding: .5rem 1.1rem; border-radius: var(--radius-pill); font-size: .78rem; font-weight: 700;
+    color: var(--pr-navy); cursor: pointer; display: flex; align-items: center; gap: .4rem; transition: var(--transition);
+  }
+  .pr-cover-edit-btn:hover { background: #fff; }
+
+  .pr-header-row { position: relative; margin-top: -70px; padding: 0 1rem; display: flex; align-items: flex-end; gap: 1.4rem; flex-wrap: wrap; }
+  .pr-avatar-wrap { position: relative; flex-shrink: 0; }
+  .pr-avatar { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 5px solid #fff; box-shadow: var(--shadow-lg); }
+  .pr-avatar-edit-btn {
+    position: absolute; bottom: 8px; right: 8px; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--pr-orange); border: 3px solid #fff; color: #fff; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: var(--transition); font-size: .85rem;
+  }
+  .pr-avatar-edit-btn:hover { background: #e05f00; transform: scale(1.08); }
+
+  .pr-header-info { flex: 1; min-width: 220px; padding-bottom: .6rem; }
+  .pr-header-name { font-size: 1.5rem; font-weight: 900; color: var(--pr-navy); display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+  .pr-header-name i.fa-circle-check { color: var(--green); font-size: 1.1rem; }
+  .pr-occupation-badge { display: inline-flex; align-items: center; gap: .35rem; background: rgba(8,28,58,.08); color: var(--pr-navy); font-size: .7rem; font-weight: 700; padding: .3rem .8rem; border-radius: var(--radius-pill); text-transform: uppercase; letter-spacing: .04em; margin-top: .4rem; }
+  .pr-header-meta { font-size: .8rem; color: var(--text-muted); margin-top: .4rem; }
+
+  .pr-header-actions { display: flex; gap: .6rem; padding-bottom: .6rem; flex-shrink: 0; }
+  .pr-btn-edit { display: flex; align-items: center; gap: .5rem; padding: .7rem 1.4rem; border-radius: var(--radius-pill); border: none; background: var(--pr-navy); color: #fff; font-family: var(--font); font-size: .84rem; font-weight: 700; cursor: pointer; transition: all .28s ease; }
+  .pr-btn-edit:hover { background: var(--pr-navy-light); box-shadow: 0 8px 24px rgba(8,28,58,.28); }
+
+  /* ── LAYOUT ── */
+  .pr-layout { display: grid; grid-template-columns: 340px 1fr; gap: 1.6rem; margin-top: 1.6rem; align-items: start; }
+  @media (max-width: 980px) { .pr-layout { grid-template-columns: 1fr; } }
+
+  .pr-card { background: #fff; border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); border: 1px solid var(--grey-100); padding: 1.6rem 1.8rem; margin-bottom: 1.4rem; transition: box-shadow .3s ease; }
+  .pr-card:hover { box-shadow: var(--shadow-md); }
+  @media (max-width: 600px) { .pr-card { padding: 1.3rem 1.2rem; } }
+  .pr-section-title { font-size: .95rem; font-weight: 800; color: var(--pr-navy); margin-bottom: 1.1rem; display: flex; align-items: center; gap: .55rem; }
+  .pr-section-title i { color: var(--pr-orange); }
+
+  /* ── USER CARD (bio/contact) ── */
+  .pr-bio-text { font-size: .84rem; color: var(--text-dark); line-height: 1.7; margin-bottom: 1.2rem; }
+  .pr-contact-list { display: flex; flex-direction: column; gap: .7rem; }
+  .pr-contact-row { display: flex; align-items: center; gap: .7rem; font-size: .82rem; color: var(--text-dark); }
+  .pr-contact-row i { width: 20px; text-align: center; color: var(--pr-navy); flex-shrink: 0; }
+
+  /* ── STATISTICS ── */
+  .pr-stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: .8rem; }
+  @media (max-width: 480px) { .pr-stats-grid { grid-template-columns: repeat(2,1fr); } }
+  .pr-stat-item { text-align: center; background: var(--off-white); border-radius: var(--radius-md); padding: 1rem .6rem; transition: var(--transition); }
+  .pr-stat-item:hover { background: rgba(8,28,58,.06); transform: translateY(-3px); }
+  .pr-stat-num { font-size: 1.5rem; font-weight: 900; color: var(--pr-navy); }
+  .pr-stat-label { font-size: .68rem; color: var(--text-muted); font-weight: 600; margin-top: .2rem; }
+
+  /* ── VERIFICATION ── */
+  .pr-verify-list { display: flex; flex-direction: column; gap: .7rem; margin-bottom: 1.2rem; }
+  .pr-verify-row { display: flex; align-items: center; gap: .7rem; font-size: .84rem; color: var(--text-dark); font-weight: 600; }
+  .pr-verify-icon { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: .8rem; }
+  .pr-verify-icon.verified { background: rgba(22,163,74,.12); color: var(--green); }
+  .pr-verify-icon.pending { background: rgba(234,179,8,.14); color: #a16207; }
+  .pr-verify-status { margin-left: auto; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+  .pr-verify-status.verified { color: var(--green); }
+  .pr-verify-status.pending { color: #a16207; }
+
+  .pr-trust-score { text-align: center; padding-top: 1.1rem; border-top: 1px solid var(--grey-100); }
+  .pr-trust-ring-wrap { position: relative; width: 110px; height: 110px; margin: 0 auto .7rem; }
+  .pr-trust-ring-wrap svg { transform: rotate(-90deg); }
+  .pr-trust-ring-bg { fill: none; stroke: var(--grey-100); stroke-width: 9; }
+  .pr-trust-ring-fill { fill: none; stroke: var(--pr-orange); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset 1.2s ease; }
+  .pr-trust-ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .pr-trust-ring-num { font-size: 1.3rem; font-weight: 900; color: var(--pr-navy); }
+  .pr-trust-ring-label { font-size: .58rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+  .pr-trust-title { font-size: .8rem; font-weight: 700; color: var(--pr-navy); }
+
+  /* ── QUICK ACTIONS ── */
+  .pr-actions-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: .8rem; }
+  @media (max-width: 560px) { .pr-actions-grid { grid-template-columns: repeat(2,1fr); } }
+  .pr-action-item {
+    display: flex; flex-direction: column; align-items: center; gap: .6rem; text-align: center;
+    padding: 1.1rem .6rem; border-radius: var(--radius-lg); border: 1.5px solid var(--grey-100);
+    cursor: pointer; transition: var(--transition); background: #fff; text-decoration: none;
+  }
+  .pr-action-item:hover { border-color: var(--pr-navy); background: var(--off-white); transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+  .pr-action-icon { width: 44px; height: 44px; border-radius: 50%; background: rgba(8,28,58,.07); display: flex; align-items: center; justify-content: center; }
+  .pr-action-icon i { color: var(--pr-navy); font-size: 1.1rem; }
+  .pr-action-item.pr-action-danger .pr-action-icon { background: rgba(220,38,38,.09); }
+  .pr-action-item.pr-action-danger .pr-action-icon i { color: var(--red); }
+  .pr-action-item.pr-action-danger:hover { border-color: var(--red); }
+  .pr-action-label { font-size: .76rem; font-weight: 700; color: var(--text-dark); }
+
+  /* ── ACTIVITY TIMELINE ── */
+  .pr-timeline-filters { display: flex; gap: .4rem; margin-bottom: 1.2rem; overflow-x: auto; scrollbar-width: none; }
+  .pr-timeline-filters::-webkit-scrollbar { display: none; }
+  .pr-tl-chip { flex-shrink: 0; padding: .4rem .9rem; border-radius: var(--radius-pill); border: 1.5px solid var(--grey-200); background: #fff; font-size: .74rem; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: var(--transition); }
+  .pr-tl-chip:hover { border-color: var(--pr-navy); }
+  .pr-tl-chip.active { background: var(--pr-navy); border-color: var(--pr-navy); color: #fff; }
+
+  .pr-timeline { position: relative; padding-left: 2rem; }
+  .pr-timeline::before { content: ''; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px; background: var(--grey-100); }
+  .pr-tl-item { position: relative; padding-bottom: 1.4rem; }
+  .pr-tl-item:last-child { padding-bottom: 0; }
+  .pr-tl-dot { position: absolute; left: -2rem; top: 2px; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #fff; border: 2px solid var(--pr-navy); z-index: 1; }
+  .pr-tl-dot i { font-size: .68rem; color: var(--pr-navy); }
+  .pr-tl-title { font-size: .84rem; font-weight: 700; color: var(--pr-navy); }
+  .pr-tl-desc { font-size: .78rem; color: var(--text-muted); margin-top: .15rem; }
+  .pr-tl-time { font-size: .68rem; color: var(--grey-500); margin-top: .3rem; }
+
+  /* ── PAYMENTS ── */
+  .pr-payment-tabs { display: flex; gap: .5rem; margin-bottom: 1.1rem; }
+  .pr-payment-tab { padding: .5rem 1.1rem; border-radius: var(--radius-pill); border: 1.5px solid var(--grey-200); background: #fff; font-size: .78rem; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: var(--transition); }
+  .pr-payment-tab.active { background: var(--pr-navy); border-color: var(--pr-navy); color: #fff; }
+  .pr-payment-row { display: flex; justify-content: space-between; align-items: center; padding: .8rem 0; border-bottom: 1px solid var(--grey-100); }
+  .pr-payment-row:last-child { border-bottom: none; }
+  .pr-payment-left { display: flex; align-items: center; gap: .7rem; }
+  .pr-payment-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(8,28,58,.07); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .pr-payment-icon i { color: var(--pr-navy); font-size: .85rem; }
+  .pr-payment-desc { font-size: .82rem; font-weight: 700; color: var(--pr-navy); }
+  .pr-payment-date { font-size: .7rem; color: var(--text-muted); }
+  .pr-payment-amount { font-size: .88rem; font-weight: 800; color: var(--pr-navy); text-align: right; }
+  .pr-payment-status { font-size: .64rem; font-weight: 700; text-transform: uppercase; }
+  .pr-payment-status.paid { color: var(--green); }
+  .pr-payment-status.pending { color: #a16207; }
+
+  /* ── ACHIEVEMENTS ── */
+  .pr-achievements-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: .9rem; }
+  @media (max-width: 700px) { .pr-achievements-grid { grid-template-columns: repeat(2,1fr); } }
+  .pr-achievement { text-align: center; padding: 1.2rem .6rem; border-radius: var(--radius-lg); background: var(--off-white); transition: var(--transition); position: relative; }
+  .pr-achievement.locked { opacity: .4; filter: grayscale(1); }
+  .pr-achievement:hover:not(.locked) { transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+  .pr-achievement-icon { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto .7rem; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--pr-orange), #ffab5c); box-shadow: 0 6px 16px rgba(255,107,0,.3); }
+  .pr-achievement-icon i { color: #fff; font-size: 1.3rem; }
+  .pr-achievement-name { font-size: .78rem; font-weight: 700; color: var(--pr-navy); }
+
+  /* ── FADE-IN ── */
+  .pr-fade { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+  .pr-fade.visible { opacity: 1; transform: none; }
+
+  /* ── DARK MODE READY ── */
+  body.pr-dark { background: #0B1526; }
+  body.pr-dark .pr-card { background: #12203A; border-color: #1E3050; }
+  body.pr-dark .pr-header-name, body.pr-dark .pr-section-title, body.pr-dark .pr-stat-num { color: #fff; }
+  body.pr-dark .pr-stat-item, body.pr-dark .pr-action-item { background: #1A2B4A; }
+
+  @media (max-width: 600px) {
+    .pr-cover-wrap { height: 180px; }
+    .pr-avatar { width: 100px; height: 100px; }
+    .pr-header-row { margin-top: -50px; }
+  }
+  </style>
+  <script src="nh-api.js"></script>
+</head>
+<body class="pr-page">
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar" style="--navy:#081C3A;">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+        </a>
+        <nav class="navbar__links">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="airbnb.html">Airbnb</a>
+          <a href="pricing.html">Pricing</a>
+        </nav>
+        <div class="navbar__actions">
+          <a href="notifications.html" class="notif-btn" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+          </a>
+          <div style="position:relative;">
+            <button id="profileBtn" style="display:flex;align-items:center;gap:.5rem;background:none;border:none;cursor:pointer;font-family:var(--font);">
+              <img id="navProfileAvatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="Profile" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--grey-200);">
+            </button>
+            <div id="profileDropdown" style="display:none;position:absolute;top:48px;right:0;background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-lg);border:1px solid var(--grey-100);min-width:170px;overflow:hidden;z-index:200;">
+              <a href="profile.html" style="display:block;padding:.7rem 1rem;font-size:.82rem;font-weight:600;color:var(--pr-navy);border-bottom:1px solid var(--grey-100);">Profile</a>
+              <a href="settings.html" style="display:block;padding:.7rem 1rem;font-size:.82rem;font-weight:600;color:var(--pr-navy);border-bottom:1px solid var(--grey-100);">Settings</a>
+              <a href="login.html" id="navLogoutLink" style="display:block;padding:.7rem 1rem;font-size:.82rem;font-weight:600;color:var(--red);">Logout</a>
+            </div>
+          </div>
+          <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="listings.html">Listings</a>
+      <a href="airbnb.html">Airbnb</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="profile.html">Profile</a>
+      <a href="settings.html">Settings</a>
+      <a href="login.html" id="mobileLogoutLink">Logout</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       MAIN
+  ============================================================ -->
+  <main class="pr-main">
+
+    <!-- ══════════ COVER + AVATAR ══════════ -->
+    <div class="pr-cover-wrap">
+      <img class="pr-cover-img" id="coverImg" src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1600&q=80" alt="Cover photo">
+      <div class="pr-cover-overlay"></div>
+      <button class="pr-cover-edit-btn" id="editCoverBtn"><i class="fa-solid fa-camera"></i> Edit Cover</button>
+      <input type="file" id="coverInput" accept="image/*" style="display:none;">
+    </div>
+
+    <div class="container">
+      <div class="pr-header-row">
+        <div class="pr-avatar-wrap">
+          <img class="pr-avatar" id="avatarImg" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt="Profile picture">
+          <button class="pr-avatar-edit-btn" id="editAvatarBtn" aria-label="Edit profile picture"><i class="fa-solid fa-camera"></i></button>
+          <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+        </div>
+        <div class="pr-header-info">
+          <div class="pr-header-name">
+            <span id="profileName">Loading…</span>
+            <i class="fa-solid fa-circle-check" id="profileVerifiedIcon" style="display:none;"></i>
+          </div>
+          <div class="pr-occupation-badge" id="occupationBadge"><i class="fa-solid fa-user"></i> <span id="occupationText">—</span></div>
+          <div class="pr-header-meta"><i class="fa-solid fa-location-dot"></i> <span id="profileLocation">—</span> &nbsp;·&nbsp; Member since <span id="memberSince">—</span></div>
+        </div>
+        <div class="pr-header-actions">
+          <a href="#" class="pr-btn-edit" id="editProfileBtn"><i class="fa-solid fa-pen"></i> Edit Profile</a>
+        </div>
+      </div>
+
+      <!-- ══════════ LAYOUT ══════════ -->
+      <div class="pr-layout">
+
+        <!-- ══════════ LEFT COLUMN ══════════ -->
+        <div>
+
+          <!-- User card / bio -->
+          <div class="pr-card pr-fade">
+            <div class="pr-section-title"><i class="fa-solid fa-address-card"></i> About</div>
+            <p class="pr-bio-text" id="profileBio">Loading bio…</p>
+            <div class="pr-contact-list">
+              <div class="pr-contact-row"><i class="fa-solid fa-phone"></i> <span id="profilePhone">—</span></div>
+              <div class="pr-contact-row"><i class="fa-solid fa-envelope"></i> <span id="profileEmail">—</span></div>
+              <div class="pr-contact-row"><i class="fa-solid fa-location-dot"></i> <span id="profileLocation2">—</span></div>
+            </div>
+          </div>
+
+          <!-- Verification -->
+          <div class="pr-card pr-fade">
+            <div class="pr-section-title"><i class="fa-solid fa-shield-halved"></i> Verification</div>
+            <div class="pr-verify-list" id="verifyList"><!-- injected by profile.js --></div>
+            <div class="pr-trust-score">
+              <div class="pr-trust-ring-wrap">
+                <svg width="110" height="110" viewBox="0 0 110 110">
+                  <circle class="pr-trust-ring-bg" cx="55" cy="55" r="47"></circle>
+                  <circle class="pr-trust-ring-fill" id="trustRingFill" cx="55" cy="55" r="47" stroke-dasharray="295" stroke-dashoffset="295"></circle>
+                </svg>
+                <div class="pr-trust-ring-text">
+                  <div class="pr-trust-ring-num" id="trustScoreNum">0</div>
+                  <div class="pr-trust-ring-label">Score</div>
+                </div>
+              </div>
+              <div class="pr-trust-title">AI Trust Score</div>
+            </div>
+          </div>
+
+          <!-- Achievements -->
+          <div class="pr-card pr-fade">
+            <div class="pr-section-title"><i class="fa-solid fa-trophy"></i> Achievements</div>
+            <div class="pr-achievements-grid" id="achievementsGrid"><!-- injected by profile.js --></div>
+          </div>
+
+        </div>
+
+
+        <!-- ══════════ RIGHT COLUMN ══════════ -->
+        <div>
+
+          <!-- Statistics -->
+          <div class="pr-card pr-fade">
+            <div class="pr-section-title"><i class="fa-solid fa-chart-simple"></i> Statistics</div>
+            <div class="pr-stats-grid" id="statsGrid"><!-- injected by profile.js --></div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="pr-card pr-fade">
+            <div class="pr-section-title"><i class="fa-solid fa-bolt"></i> Quick Actions</div>
+            <div class="pr-actions-grid">
+              <a href="#" class="pr-action-item" id="qaEditProfile"><div class="pr-action-icon"><i class="fa-solid fa-pen"></i></div><div class="pr-action-label">Edit Profile</div></a>
+              <a href="upload-property.html" class="pr-action-item"><div class="pr-action-icon"><i class="fa-solid fa-house-circle-plus"></i></div><div class="pr-action-label">Upload Property</div></a>
+              <a href="#" class="pr-action-item" id="qaBookings"><div class="pr-action-icon"><i class="fa-regular fa-calendar-check"></i></div><div class="pr-action-label">Bookings</div></a>
+              <a href="listings.html?saved=1" class="pr-action-item"><div class="pr-action-icon"><i class="fa-regular fa-heart"></i></div><div class="pr-action-label">Saved Houses</div></a>
+              <a href="#" class="pr-action-item" id="qaPayments"><div class="pr-action-icon"><i class="fa-solid fa-credit-card"></i></div><div class="pr-action-label">Payments</div></a>
+              <a href="messages.html" class="pr-action-item"><div class="pr-action-icon"><i class="fa-regular fa-comment-dots"></i></div><div class="pr-action-label">Messages</div></a>
+              <a href="notifications.html" class="pr-action-item"><div class="pr-action-icon"><i class="fa-regular fa-bell"></i></div><div class="pr-action-label">Notifications</div></a>
+              <a href="help.html" class="pr-action-item"><div class="pr-action-icon"><i class="fa-regular fa-circle-question"></i></div><div class="pr-action-label">Support</div></a>
+              <a href="#" class="pr-action-item pr-action-danger" id="qaLogout"><div class="pr-action-icon"><i class="fa-solid fa-right-from-bracket"></i></div><div class="pr-action-label">Logout</div></a>
+            </div>
+          </div>
+
+          <!-- Activity Timeline -->
+          <div class="pr-card pr-fade">
+            <div class="pr-section-title"><i class="fa-solid fa-clock-rotate-left"></i> Activity Timeline</div>
+            <div class="pr-timeline-filters" id="timelineFilters">
+              <div class="pr-tl-chip active" data-filter="all">All</div>
+              <div class="pr-tl-chip" data-filter="booking">Bookings</div>
+              <div class="pr-tl-chip" data-filter="viewed">Viewed Houses</div>
+              <div class="pr-tl-chip" data-filter="saved">Saved Houses</div>
+              <div class="pr-tl-chip" data-filter="chat">Chats</div>
+              <div class="pr-tl-chip" data-filter="review">Reviews</div>
+            </div>
+            <div class="pr-timeline" id="activityTimeline"><!-- injected by profile.js --></div>
+          </div>
+
+          <!-- Payments -->
+          <div class="pr-card pr-fade">
+            <div class="pr-section-title"><i class="fa-solid fa-file-invoice-dollar"></i> Payment History</div>
+            <div class="pr-payment-tabs" id="paymentTabs">
+              <div class="pr-payment-tab active" data-tab="transactions">Transactions</div>
+              <div class="pr-payment-tab" data-tab="invoices">Invoices</div>
+              <div class="pr-payment-tab" data-tab="receipts">Receipts</div>
+            </div>
+            <div id="paymentsList"><!-- injected by profile.js --></div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+          <p class="footer__tagline">Kenya's trusted marketplace for rentals, property sales and Airbnb stays. Find. Connect. Live.</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Company</div>
+          <div class="footer__links">
+            <a href="about.html">About Us</a>
+            <a href="listings.html">All Listings</a>
+            <a href="pricing.html">Pricing Plans</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Support</div>
+          <div class="footer__links">
+            <a href="help.html">Help Centre</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="privacy.html">Privacy Policy</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <div class="footer__links">
+            <a href="messages.html">Send a Message</a>
+            <a href="tel:+254742125812">+254 742 125 812</a>
+            <a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 NyumbaHub. Find • Connect • Live. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       profile.js
+  ============================================================ -->
+  <script src="profile.js"></script>
+
+  <script>
+  /* ── Hamburger ── */
+  document.getElementById('hamburger').addEventListener('click', function () {
+    this.classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  /* ── Notification badge ── */
+  (function () {
+    const badge = document.getElementById('notifBadge');
+    const count = 0;
+    if (count > 0) { badge.textContent = count > 9 ? '9+' : count; badge.style.display = 'flex'; }
+  })();
+
+  /* ── Profile dropdown ── */
+  const profileBtn = document.getElementById('profileBtn');
+  const profileDropdown = document.getElementById('profileDropdown');
+  profileBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    profileDropdown.style.display = profileDropdown.style.display === 'block' ? 'none' : 'block';
+  });
+  document.addEventListener('click', () => { profileDropdown.style.display = 'none'; });
+
+  /* ── Fade-in on scroll ── */
+  const prRO = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.pr-fade').forEach(el => prRO.observe(el));
+  </script>
+
+</body>
+</html>

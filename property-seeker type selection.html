@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Are You Looking For Property? — NyumbaHub</title>
+<link rel="icon" href="static/Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--sk-navy:#081C3A;--sk-navy-light:#0F2A52;--sk-orange:#FF6B00;}
+.sk-page{background:var(--off-white);}
+.sk-main{min-height:100vh;display:flex;align-items:center;padding:100px 0 60px;}
+.sk-head{text-align:center;max-width:600px;margin:0 auto 2.6rem;}
+.sk-head .step{font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sk-orange);margin-bottom:.8rem;}
+.sk-head h1{font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:900;color:var(--sk-navy);margin-bottom:.5rem;}
+.sk-head p{font-size:.88rem;color:var(--text-muted);}
+
+.sk-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.1rem;max-width:1180px;margin:0 auto;}
+@media(max-width:1050px){.sk-grid{grid-template-columns:repeat(3,1fr);max-width:760px;}}
+@media(max-width:640px){.sk-grid{grid-template-columns:repeat(2,1fr);max-width:520px;}}
+@media(max-width:420px){.sk-grid{grid-template-columns:1fr;}}
+
+.sk-card{background:#fff;border:2px solid var(--grey-100);border-radius:var(--radius-xl);padding:1.8rem 1.4rem;text-align:center;cursor:pointer;transition:all .25s ease;position:relative;}
+.sk-card:hover{border-color:var(--sk-navy);transform:translateY(-5px);box-shadow:var(--shadow-md);}
+.sk-card.selected{border-color:var(--green);background:rgba(22,163,74,.05);box-shadow:0 0 0 4px rgba(22,163,74,.12);}
+.sk-card__check{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;display:none;align-items:center;justify-content:center;font-size:.7rem;}
+.sk-card.selected .sk-card__check{display:flex;}
+.sk-card__icon{width:64px;height:64px;border-radius:50%;background:rgba(8,28,58,.06);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;transition:var(--transition);}
+.sk-card.selected .sk-card__icon{background:rgba(22,163,74,.12);}
+.sk-card__icon i{font-size:1.6rem;color:var(--sk-navy);}
+.sk-card.selected .sk-card__icon i{color:var(--green);}
+.sk-card__title{font-size:.98rem;font-weight:800;color:var(--sk-navy);margin-bottom:.4rem;}
+.sk-card__desc{font-size:.78rem;color:var(--text-muted);line-height:1.5;margin-bottom:1.2rem;}
+.sk-card__btn{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.2rem;border-radius:100px;border:1.5px solid var(--grey-200);background:#fff;color:var(--sk-navy);font-size:.76rem;font-weight:700;font-family:var(--font);cursor:pointer;transition:var(--transition);}
+.sk-card.selected .sk-card__btn{background:var(--green);border-color:var(--green);color:#fff;}
+
+.sk-continue-wrap{text-align:center;margin-top:2.2rem;}
+.sk-continue-btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 2.2rem;border-radius:100px;border:none;background:var(--sk-navy);color:#fff;font-family:var(--font);font-size:.9rem;font-weight:700;cursor:pointer;transition:all .25s ease;}
+.sk-continue-btn:hover:not(:disabled){background:var(--sk-navy-light);box-shadow:0 8px 24px rgba(8,28,58,.3);}
+.sk-continue-btn:disabled{opacity:.4;cursor:not-allowed;}
+.sk-skip-note{font-size:.74rem;color:var(--grey-500);margin-top:.9rem;}
+.sk-skip-note a{color:var(--sk-navy);font-weight:700;text-decoration:underline;}
+</style>
+</head>
+<body class="sk-page">
+
+<header class="navbar" id="navbar" style="--navy:#081C3A;">
+  <div class="container">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <img src="static/Logo-Mark.png" alt="NyumbaHub" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" style="height:52px;width:auto;object-fit:contain;">
+        <div class="navbar__logo-text" style="display:none;"><span class="navbar__logo-name">nyumba<em>Hub</em></span><span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="sk-main">
+  <div class="container">
+    <div class="sk-head">
+      <div class="step">Step 2 of 2 — Property Seeker</div>
+      <h1>How are you looking for property?</h1>
+      <p>This helps us personalise your NyumbaHub dashboard and recommendations.</p>
+    </div>
+
+    <div class="sk-grid" id="seekerTypeGrid" role="radiogroup" aria-label="Choose how you are looking for property">
+      <div class="sk-card" data-type="tenant" role="radio" aria-checked="false" tabindex="0">
+        <div class="sk-card__check"><i class="fa-solid fa-check"></i></div>
+        <div class="sk-card__icon"><i class="fa-solid fa-house"></i></div>
+        <div class="sk-card__title">Tenant</div>
+        <div class="sk-card__desc">Find a home to rent</div>
+        <div class="sk-card__btn">Select</div>
+      </div>
+      <div class="sk-card" data-type="airbnb_guest" role="radio" aria-checked="false" tabindex="0">
+        <div class="sk-card__check"><i class="fa-solid fa-check"></i></div>
+        <div class="sk-card__icon"><i class="fa-solid fa-bed"></i></div>
+        <div class="sk-card__title">Airbnb Guest</div>
+        <div class="sk-card__desc">Find short-term accommodation</div>
+        <div class="sk-card__btn">Select</div>
+      </div>
+      <div class="sk-card" data-type="commercial_seeker" role="radio" aria-checked="false" tabindex="0">
+        <div class="sk-card__check"><i class="fa-solid fa-check"></i></div>
+        <div class="sk-card__icon"><i class="fa-solid fa-building"></i></div>
+        <div class="sk-card__title">Commercial Seeker</div>
+        <div class="sk-card__desc">Find property for your business</div>
+        <div class="sk-card__btn">Select</div>
+      </div>
+      <div class="sk-card" data-type="property_buyer" role="radio" aria-checked="false" tabindex="0">
+        <div class="sk-card__check"><i class="fa-solid fa-check"></i></div>
+        <div class="sk-card__icon"><i class="fa-solid fa-house-flag"></i></div>
+        <div class="sk-card__title">Property Buyer</div>
+        <div class="sk-card__desc">Find property to purchase</div>
+        <div class="sk-card__btn">Select</div>
+      </div>
+      <div class="sk-card" data-type="student_hostel" role="radio" aria-checked="false" tabindex="0">
+        <div class="sk-card__check"><i class="fa-solid fa-check"></i></div>
+        <div class="sk-card__icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="sk-card__title">Student Hostel</div>
+        <div class="sk-card__desc">Find housing near your campus</div>
+        <div class="sk-card__btn">Select</div>
+      </div>
+    </div>
+
+    <div class="sk-continue-wrap">
+      <button type="button" class="sk-continue-btn" id="continueBtn" disabled>Continue to Dashboard <i class="fa-solid fa-arrow-right"></i></button>
+      <div class="sk-skip-note">Not sure yet? <a href="property-seeker dashboard.html">Skip for now</a> — you can change this anytime in Settings.</div>
+    </div>
+  </div>
+</main>
+
+<script src="nh-api.js"></script>
+<script src="app.js"></script>
+<script>
+/**
+ * Saves the selected seekerType to the shared NyumbaHub user record
+ * (localStorage key `nyumbahub_user`, same one app.js's Session module
+ * reads) and routes to the single adaptive property-seeker-dashboard.html.
+ *
+ * FUTURE BACKEND INTEGRATION:
+ *   PATCH /api/users/me { seekerType }
+ * should replace the localStorage write below once the endpoint exists —
+ * the field name `seekerType` is chosen to match that future payload.
+ */
+(function () {
+  let navigating = false; // guards against a double-fire (e.g. Enter key + click, or a fast double-tap)
+  const cards = document.querySelectorAll('.sk-card');
+  const continueBtn = document.getElementById('continueBtn');
+
+  async function chooseSeekerType (card) {
+    if (navigating) return;
+    navigating = true;
+
+    cards.forEach(c => { c.classList.remove('selected'); c.setAttribute('aria-checked', 'false'); });
+    card.classList.add('selected');
+    card.setAttribute('aria-checked', 'true');
+
+    const seekerType = card.dataset.type;
+    let user = {};
+    try { user = JSON.parse((localStorage.getItem('nyumbahub_user') || sessionStorage.getItem('nyumbahub_user')) || '{}'); } catch { user = {}; }
+    const token = (localStorage.getItem('nyumbahub_token') || sessionStorage.getItem('nyumbahub_token'));
+    if (token) {
+      try {
+        const res = await fetch((window.NYUMBAHUB_API_BASE || '/api') + '/users/me', {
+          method: 'PATCH',
+          headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ seekerType }),
+        });
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || !result.success) throw new Error(result.message || 'Could not save your preference.');
+        user = result.user || user;
+      } catch (err) {
+        navigating = false;
+        continueBtn.disabled = false;
+        continueBtn.textContent = 'Save preference and continue';
+        if (window.NyumbaHubApp) window.NyumbaHubApp.Toasts.error(err.message);
+        return;
+      }
+    }
+    user.seekerType = seekerType;
+    user.accountType = 'property_seeker';
+    localStorage.setItem('nyumbahub_user', JSON.stringify(user));
+
+    continueBtn.disabled = false;
+    continueBtn.innerHTML = 'Taking you to your dashboard <i class="fa-solid fa-spinner fa-spin"></i>';
+    if (window.NyumbaHubApp) window.NyumbaHubApp.Toasts.success('Preference saved — personalising your dashboard…');
+
+    // Brief pause so the green selected state is visibly confirmed before
+    // navigating away — long enough to register, short enough to feel instant.
+    setTimeout(() => { window.location.href = 'property-seeker dashboard.html'; }, 450);
+  }
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => chooseSeekerType(card));
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chooseSeekerType(card); } });
+  });
+
+  // The Continue button remains as a manual fallback for anyone who prefers
+  // to select first and confirm separately (e.g. via keyboard tab order).
+  continueBtn.addEventListener('click', () => {
+    const selectedCard = document.querySelector('.sk-card.selected');
+    if (selectedCard) chooseSeekerType(selectedCard);
+  });
+})();
+</script>
+</body>
+</html>

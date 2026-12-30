@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>List Your Property — NyumbaHub</title>
+<link rel="icon" type="image/png" href="static/Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--up-navy:#081C3A;--up-navy-light:#0F2A52;--up-orange:#FF6B00;}
+.up-page{background:var(--off-white);}
+.up-main{padding-top:72px;padding-bottom:120px;}
+
+.up-head{padding:2.2rem 0 1.6rem;text-align:center;}
+.up-head h1{font-size:clamp(1.5rem,3vw,2rem);font-weight:900;color:var(--up-navy);margin-bottom:.3rem;}
+.up-head p{font-size:.88rem;color:var(--text-muted);}
+.up-save-status{display:inline-flex;align-items:center;gap:.4rem;margin-top:.5rem;font-size:.72rem;color:var(--text-muted);}
+.up-save-status i{color:var(--green);}
+.up-upload-status{display:none;margin:1rem 0;padding:.85rem 1rem;background:#F3F7FC;border:1px solid #DCE6F2;border-radius:var(--radius-md);}
+.up-upload-status.show{display:block;}
+.up-upload-status__label{display:flex;justify-content:space-between;gap:.8rem;font-size:.76rem;color:var(--up-navy);font-weight:700;margin-bottom:.55rem;}
+.up-upload-status__track{height:7px;border-radius:100px;background:#DCE6F2;overflow:hidden;}
+.up-upload-status__fill{height:100%;width:0;background:var(--green);transition:width .2s ease;}
+.up-media-retry{display:none;margin:.9rem 0;padding:.85rem 1rem;background:#FFF7ED;border:1px solid #FED7AA;border-radius:var(--radius-md);text-align:left;}
+.up-media-retry.show{display:block;}
+.up-media-retry p{font-size:.78rem;color:#7C2D12;margin:0 0 .65rem;}
+
+/* STEP PROGRESS */
+.up-progress-wrap{max-width:760px;margin:0 auto 2rem;padding:0 1rem;}
+.up-progress-track{display:flex;justify-content:space-between;position:relative;}
+.up-progress-track::before{content:'';position:absolute;top:17px;left:5%;right:5%;height:2px;background:var(--grey-200);z-index:0;}
+.up-progress-bar{position:absolute;top:17px;left:5%;height:2px;background:var(--up-orange);z-index:1;transition:width .4s ease;width:0%;}
+.up-step-dot{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.4rem;flex:1;}
+.up-step-dot__circle{width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid var(--grey-200);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:var(--grey-500);transition:var(--transition);}
+.up-step-dot.active .up-step-dot__circle{border-color:var(--up-navy);background:var(--up-navy);color:#fff;}
+.up-step-dot.done .up-step-dot__circle{border-color:var(--green);background:var(--green);color:#fff;}
+.up-step-dot__label{font-size:.64rem;font-weight:700;color:var(--text-muted);text-align:center;display:none;}
+.up-step-dot.active .up-step-dot__label{color:var(--up-navy);}
+@media(min-width:700px){.up-step-dot__label{display:block;}}
+
+/* WIZARD CARD */
+.up-wizard{max-width:760px;margin:0 auto;padding:0 1rem;}
+.up-step-panel{display:none;background:#fff;border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);border:1px solid var(--grey-100);padding:2rem 2.2rem;}
+.up-step-panel.active{display:block;animation:upFadeIn .35s ease;}
+@keyframes upFadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+@media(max-width:600px){.up-step-panel{padding:1.4rem 1.3rem;}}
+.up-step-title{font-size:1.15rem;font-weight:800;color:var(--up-navy);margin-bottom:.3rem;}
+.up-step-hint{font-size:.82rem;color:var(--text-muted);margin-bottom:1.5rem;line-height:1.6;}
+
+/* GENERIC FORM ELEMENTS */
+.up-group{display:flex;flex-direction:column;gap:.32rem;margin-bottom:1.1rem;}
+.up-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.up-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+@media(max-width:560px){.up-row,.up-row3{grid-template-columns:1fr;}}
+.up-group label{font-size:.72rem;font-weight:700;color:var(--up-navy);text-transform:uppercase;letter-spacing:.05em;}
+.up-group label .req{color:var(--red);}
+.up-group label .opt{color:var(--grey-500);font-weight:400;text-transform:none;letter-spacing:0;}
+.up-group input,.up-group select,.up-group textarea{height:48px;padding:0 1rem;border:1.5px solid var(--grey-200);border-radius:var(--radius-md);font-size:.87rem;color:var(--text-dark);font-family:var(--font);outline:none;transition:var(--transition);}
+.up-group textarea{height:auto;padding:.8rem 1rem;resize:vertical;}
+.up-group input:focus,.up-group select:focus,.up-group textarea:focus{border-color:var(--up-navy);box-shadow:0 0 0 3px rgba(8,28,58,.08);}
+.up-group.error input,.up-group.error select,.up-group.error textarea{border-color:var(--red);}
+.up-error-msg{display:none;font-size:.72rem;color:var(--red);font-weight:600;}
+.up-group.error .up-error-msg{display:block;}
+.up-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23081C3A' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .8rem center;background-size:15px;padding-right:2.4rem;}
+.up-char-count{text-align:right;font-size:.72rem;color:var(--text-muted);}
+.up-char-count.warn{color:#a16207;font-weight:700;}
+.up-char-count.error{color:var(--red);font-weight:700;}
+
+/* STEP 1 — PROPERTY TYPE CARDS */
+.up-type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-bottom:1.6rem;}
+@media(max-width:700px){.up-type-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:480px){.up-type-grid{grid-template-columns:repeat(2,1fr);}}
+.up-type-card{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1rem .5rem;border:1.5px solid var(--grey-200);border-radius:var(--radius-lg);cursor:pointer;transition:var(--transition);text-align:center;background:#fff;}
+.up-type-card:hover{border-color:var(--up-navy);}
+.up-type-card.selected{border-color:var(--up-navy);background:rgba(8,28,58,.05);box-shadow:0 0 0 3px rgba(8,28,58,.08);}
+.up-type-card i{font-size:1.2rem;color:var(--up-navy);}
+.up-type-card span{font-size:.72rem;font-weight:700;color:var(--up-navy);line-height:1.3;}
+
+.up-purpose-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;}
+@media(max-width:560px){.up-purpose-grid{grid-template-columns:repeat(2,1fr);}}
+.up-purpose-card{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1.1rem .6rem;border:1.5px solid var(--grey-200);border-radius:var(--radius-lg);cursor:pointer;transition:var(--transition);text-align:center;}
+.up-purpose-card:hover{border-color:var(--up-orange);}
+.up-purpose-card.selected{border-color:var(--up-orange);background:rgba(255,107,0,.05);box-shadow:0 0 0 3px rgba(255,107,0,.08);}
+.up-purpose-card i{font-size:1.2rem;color:var(--up-orange);}
+.up-purpose-card span{font-size:.76rem;font-weight:700;color:var(--up-navy);}
+
+/* CONDITION / AVAILABILITY CHIPS */
+.up-chip-row{display:flex;gap:.6rem;flex-wrap:wrap;}
+.up-chip{padding:.6rem 1.1rem;border-radius:100px;border:1.5px solid var(--grey-200);background:#fff;font-size:.8rem;font-weight:700;color:var(--text-muted);cursor:pointer;transition:var(--transition);}
+.up-chip:hover{border-color:var(--up-navy);}
+.up-chip.selected{background:var(--up-navy);border-color:var(--up-navy);color:#fff;}
+
+/* LOCATION */
+.up-map-card{height:180px;border-radius:var(--radius-lg);background:linear-gradient(135deg,#E7E9F2,#C7CEDE);position:relative;overflow:hidden;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;}
+.up-map-card i{font-size:2rem;color:var(--up-orange);}
+.up-map-card__label{font-size:.78rem;font-weight:700;color:var(--up-navy);text-align:center;padding:0 1rem;}
+.up-map-card__note{font-size:.68rem;color:var(--text-muted);text-align:center;padding:0 1rem;}
+.up-geo-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.3rem;border-radius:100px;border:1.5px solid var(--up-navy);background:#fff;color:var(--up-navy);font-family:var(--font);font-weight:700;font-size:.82rem;cursor:pointer;transition:var(--transition);margin-bottom:1.2rem;}
+.up-geo-btn:hover{background:var(--up-navy);color:#fff;}
+.up-geo-status{font-size:.76rem;color:var(--text-muted);margin-top:.5rem;}
+
+/* STEP 4 — TOGGLE FEATURE GRID */
+.up-feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:1.4rem;}
+@media(max-width:600px){.up-feature-grid{grid-template-columns:repeat(2,1fr);}}
+.up-feature-toggle{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.7rem .9rem;border:1.5px solid var(--grey-200);border-radius:var(--radius-md);cursor:pointer;transition:var(--transition);}
+.up-feature-toggle.on{border-color:var(--green);background:rgba(22,163,74,.05);}
+.up-feature-toggle span{font-size:.78rem;font-weight:600;color:var(--up-navy);}
+.up-feature-toggle .up-switch{width:36px;height:20px;border-radius:100px;background:var(--grey-200);position:relative;flex-shrink:0;transition:var(--transition);}
+.up-feature-toggle.on .up-switch{background:var(--green);}
+.up-feature-toggle .up-switch::before{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px;transition:var(--transition);}
+.up-feature-toggle.on .up-switch::before{transform:translateX(16px);}
+
+.up-subsection-title{font-size:.78rem;font-weight:800;color:var(--up-navy);text-transform:uppercase;letter-spacing:.05em;margin:1.4rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--grey-100);}
+.up-subsection-title:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+/* COST CALCULATOR */
+.up-cost-card{background:linear-gradient(135deg,var(--up-navy),var(--up-navy-light));border-radius:var(--radius-lg);padding:1.3rem 1.5rem;color:#fff;margin-top:1rem;}
+.up-cost-row{display:flex;justify-content:space-between;font-size:.82rem;padding:.35rem 0;color:rgba(255,255,255,.75);}
+.up-cost-row.total{border-top:1px solid rgba(255,255,255,.2);margin-top:.5rem;padding-top:.7rem;font-weight:800;font-size:.95rem;color:#fff;}
+.up-cost-row.total span:last-child{color:var(--up-orange);}
+
+/* STEP 5 — AMENITIES ICON GRID */
+.up-amenity-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem;}
+@media(max-width:700px){.up-amenity-grid{grid-template-columns:repeat(4,1fr);}}
+@media(max-width:480px){.up-amenity-grid{grid-template-columns:repeat(3,1fr);}}
+.up-amenity-item{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:.9rem .4rem;border:1.5px solid var(--grey-200);border-radius:var(--radius-md);cursor:pointer;transition:var(--transition);text-align:center;}
+.up-amenity-item:hover{border-color:var(--up-navy);}
+.up-amenity-item.selected{border-color:var(--up-navy);background:rgba(8,28,58,.05);}
+.up-amenity-item i{font-size:1.1rem;color:var(--up-navy);}
+.up-amenity-item span{font-size:.68rem;font-weight:700;color:var(--up-navy);line-height:1.25;}
+.up-amenity-item.selected i,.up-amenity-item.selected span{color:var(--up-navy);}
+.up-amenity-count{text-align:center;font-size:.78rem;color:var(--text-muted);margin-top:1rem;}
+.up-amenity-count strong{color:var(--up-navy);}
+
+/* STEP 6 — MEDIA UPLOAD */
+.up-media-tabs{display:flex;gap:.5rem;margin-bottom:1.2rem;}
+.up-media-tab{padding:.6rem 1.3rem;border-radius:100px;border:1.5px solid var(--grey-200);background:#fff;font-size:.82rem;font-weight:700;color:var(--text-muted);cursor:pointer;transition:var(--transition);}
+.up-media-tab.active{background:var(--up-navy);border-color:var(--up-navy);color:#fff;}
+.up-media-panel{display:none;}
+.up-media-panel.active{display:block;}
+.up-media-counter{font-size:.8rem;font-weight:700;color:var(--up-navy);margin-bottom:.8rem;}
+.up-dropzone{border:2px dashed var(--grey-300);border-radius:var(--radius-lg);padding:2.2rem 1.5rem;text-align:center;cursor:pointer;transition:var(--transition);background:var(--off-white);position:relative;margin-bottom:1.2rem;}
+.up-dropzone.dragover,.up-dropzone:hover{border-color:var(--up-navy);background:rgba(8,28,58,.03);}
+.up-dropzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.up-dropzone i{font-size:1.8rem;color:var(--up-navy);margin-bottom:.6rem;display:block;}
+.up-dropzone__title{font-size:.9rem;font-weight:700;color:var(--up-navy);}
+.up-dropzone__sub{font-size:.76rem;color:var(--text-muted);margin-top:.2rem;}
+
+.up-media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.8rem;}
+.up-media-card{position:relative;border-radius:var(--radius-md);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow-xs);cursor:grab;border:1.5px solid var(--grey-100);}
+.up-media-card:active{cursor:grabbing;}
+.up-media-card.dragging{opacity:.4;}
+.up-media-card img,.up-media-card video{width:100%;height:100%;object-fit:cover;display:block;}
+.up-media-card__cover-badge{position:absolute;top:6px;left:6px;background:var(--up-orange);color:#fff;font-size:.6rem;font-weight:800;padding:2px 8px;border-radius:100px;z-index:2;}
+.up-media-card__del{position:absolute;top:6px;right:6px;width:24px;height:24px;background:rgba(220,38,38,.9);border:none;border-radius:50%;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;}
+.up-media-card__setcover{position:absolute;bottom:0;left:0;right:0;background:rgba(8,28,58,.85);color:#fff;font-size:.62rem;font-weight:700;padding:.35rem;text-align:center;cursor:pointer;opacity:0;transition:var(--transition);}
+.up-media-card:hover .up-media-card__setcover{opacity:1;}
+.up-media-card__progress{position:absolute;bottom:0;left:0;right:0;height:4px;background:rgba(255,255,255,.3);}
+.up-media-card__progress-fill{height:100%;background:var(--green);width:0%;transition:width .3s;}
+.up-media-card__status{position:absolute;right:6px;bottom:6px;z-index:2;max-width:calc(100% - 12px);padding:.2rem .4rem;border-radius:100px;background:rgba(8,28,58,.82);color:#fff;font-size:.58rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* Step nav / sticky bottom bar */
+.up-step-actions{display:flex;justify-content:space-between;gap:.8rem;margin-top:1.6rem;flex-wrap:wrap;}
+.up-btn{height:48px;padding:0 1.6rem;border-radius:100px;font-family:var(--font);font-size:.85rem;font-weight:700;cursor:pointer;transition:all .25s ease;display:inline-flex;align-items:center;gap:.5rem;border:none;}
+.up-btn-primary{background:var(--up-navy);color:#fff;}
+.up-btn-primary:hover{background:var(--up-navy-light);box-shadow:0 8px 22px rgba(8,28,58,.28);}
+.up-btn-orange{background:var(--up-orange);color:#fff;}
+.up-btn-orange:hover{background:#e05f00;box-shadow:0 8px 22px rgba(255,107,0,.3);}
+.up-btn-outline{background:#fff;border:1.5px solid var(--grey-200);color:var(--up-navy);}
+.up-btn-outline:hover{border-color:var(--up-navy);}
+.up-btn:disabled{opacity:.45;cursor:not-allowed;}
+
+/* Review */
+.up-review-section{margin-bottom:1.4rem;padding-bottom:1.4rem;border-bottom:1px solid var(--grey-100);}
+.up-review-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.up-review-section__title{font-size:.78rem;font-weight:800;color:var(--up-navy);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.6rem;}
+.up-review-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1rem;}
+@media(max-width:480px){.up-review-grid{grid-template-columns:1fr;}}
+.up-review-item{font-size:.82rem;color:var(--text-dark);}
+.up-review-item strong{color:var(--up-navy);}
+.up-review-images{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:.5rem;}
+.up-review-images img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--radius-sm);}
+
+/* Landlord info card */
+.up-landlord-card{display:flex;align-items:center;gap:.9rem;background:var(--off-white);border-radius:var(--radius-lg);padding:1rem 1.2rem;margin-bottom:1.2rem;}
+.up-landlord-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+.up-landlord-name{font-size:.9rem;font-weight:800;color:var(--up-navy);display:flex;align-items:center;gap:.4rem;}
+.up-landlord-name i{color:var(--green);font-size:.8rem;}
+.up-landlord-meta{font-size:.76rem;color:var(--text-muted);}
+
+/* Terms */
+.up-terms-row{display:flex;align-items:flex-start;gap:.7rem;background:var(--off-white);border-radius:var(--radius-md);padding:1rem 1.1rem;margin-top:1.2rem;}
+.up-terms-row input{width:18px;height:18px;margin-top:2px;accent-color:var(--up-navy);cursor:pointer;flex-shrink:0;}
+.up-terms-row label{font-size:.8rem;color:var(--text-dark);line-height:1.6;cursor:pointer;}
+.up-terms-row a{color:var(--up-navy);font-weight:700;text-decoration:underline;}
+
+/* AI placeholder buttons */
+.up-ai-btn{display:inline-flex;align-items:center;gap:.4rem;font-size:.72rem;font-weight:700;color:var(--up-orange);background:rgba(255,107,0,.08);border:1.5px solid rgba(255,107,0,.25);padding:.4rem .8rem;border-radius:100px;cursor:pointer;transition:var(--transition);}
+.up-ai-btn:hover{background:rgba(255,107,0,.14);}
+
+/* Toast */
+.up-toast-wrap{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;}
+
+/* Success screen */
+.up-success-overlay{display:none;position:fixed;inset:0;background:rgba(8,28,58,.7);backdrop-filter:blur(8px);z-index:700;align-items:center;justify-content:center;padding:20px;overflow-y:auto;}
+.up-success-overlay.show{display:flex;}
+.up-success-card{background:#fff;border-radius:var(--radius-xl);max-width:480px;width:100%;padding:2.4rem 2rem;text-align:center;box-shadow:var(--shadow-2xl);margin:auto;}
+.up-success-emoji{font-size:3rem;margin-bottom:.8rem;}
+.up-success-title{font-size:1.3rem;font-weight:900;color:var(--up-navy);margin-bottom:.5rem;}
+.up-success-desc{font-size:.86rem;color:var(--text-muted);margin-bottom:1.4rem;}
+.up-success-id-card{background:var(--off-white);border-radius:var(--radius-md);padding:1rem;margin-bottom:.6rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;}
+.up-success-id-card span{font-weight:800;color:var(--up-navy);font-size:.92rem;word-break:break-all;}
+.up-success-id-card button{flex-shrink:0;background:var(--up-navy);color:#fff;border:none;border-radius:var(--radius-sm);padding:.5rem .8rem;font-size:.72rem;font-weight:700;cursor:pointer;}
+.up-success-note{font-size:.68rem;color:var(--grey-500);margin-bottom:1.4rem;line-height:1.5;}
+.up-success-actions{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;}
+.up-success-actions .up-btn{width:100%;justify-content:center;font-size:.78rem;height:44px;}
+.up-share-row{display:flex;gap:.5rem;justify-content:center;margin-top:1.2rem;}
+.up-share-btn{width:38px;height:38px;border-radius:50%;background:var(--off-white);border:none;color:var(--up-navy);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);}
+.up-share-btn:hover{background:var(--up-navy);color:#fff;}
+
+/* Draft banner */
+.up-draft-banner{display:none;max-width:760px;margin:0 auto 1.2rem;padding:0 1rem;}
+.up-draft-banner.show{display:block;}
+.up-draft-banner__inner{display:flex;align-items:center;gap:.8rem;background:rgba(255,107,0,.08);border:1.5px solid rgba(255,107,0,.25);border-radius:var(--radius-lg);padding:.9rem 1.2rem;}
+.up-draft-banner i{color:var(--up-orange);font-size:1rem;flex-shrink:0;}
+.up-draft-banner p{font-size:.82rem;color:var(--up-navy);font-weight:600;flex:1;margin:0;}
+.up-draft-banner button{background:none;border:none;color:var(--up-navy);font-weight:700;font-size:.78rem;cursor:pointer;text-decoration:underline;}
+
+.up-fade{opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease;}
+.up-fade.visible{opacity:1;transform:none;}
+</style>
+<link rel="stylesheet" href="quicklist.css">
+  <script src="nh-api.js"></script>
+</head>
+<body class="up-page">
+
+<header class="navbar" id="navbar" style="--navy:#081C3A;">
+  <div class="container">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <img src="static/Logo-Mark.png" alt="NyumbaHub" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" style="height:52px;width:auto;object-fit:contain;">
+        <div class="navbar__logo-text" style="display:none;"><span class="navbar__logo-name">nyumba<em>Hub</em></span><span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span></div>
+      </a>
+      <nav class="navbar__links">
+        <a href="index.html">Home</a>
+        <a href="listings.html">Listings</a>
+        <a href="airbnb.html">Airbnb</a>
+        <a href="listings.html#hostels">Hostels</a>
+        <a href="messages.html">Messages</a>
+      </nav>
+      <div class="navbar__actions">
+        <a href="notifications.html" class="notif-btn" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="notif-badge" id="notifBadge" style="display:none;">0</span></a>
+        <a href="profile.html" class="btn-nav-login">Profile</a>
+        <a href="profile.html" class="btn-nav-signup">Dashboard</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a><a href="listings.html">Listings</a><a href="airbnb.html">Airbnb</a>
+    <a href="listings.html#hostels">Hostels</a><a href="messages.html">Messages</a>
+    <a href="notifications.html">Notifications</a><a href="profile.html">Profile</a><a href="profile.html">Dashboard</a>
+  </nav>
+</header>
+
+<main class="up-main">
+  <div class="up-head">
+    <h1>List Your Property</h1>
+    <p>QuickList: publish the essentials in under a minute. Extra details can be added later, and your draft saves automatically.</p>
+    <div class="up-save-status" id="autoSaveStatus" aria-live="polite"><i class="fa-solid fa-cloud-check"></i><span>Draft saves on this device as you go</span></div>
+  </div>
+
+  <div class="up-draft-banner" id="draftBanner">
+    <div class="container">
+      <div class="up-draft-banner__inner">
+        <i class="fa-regular fa-clock"></i>
+        <p>Your listing details were saved on this device. Resume where you left off; photos may need to be selected again.</p>
+        <button type="button" id="resumeDraftBtn">Resume Draft</button>
+        <button type="button" id="discardDraftBtn">Discard</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="up-progress-wrap">
+    <div class="up-progress-track">
+      <div class="up-progress-bar" id="progressBar"></div>
+      <div class="up-step-dot active" data-step="1"><div class="up-step-dot__circle">1</div><div class="up-step-dot__label">Basics</div></div>
+      <div class="up-step-dot" data-step="2"><div class="up-step-dot__circle">2</div><div class="up-step-dot__label">Location &amp; price</div></div>
+      <div class="up-step-dot" data-step="3"><div class="up-step-dot__circle">3</div><div class="up-step-dot__label">Photos</div></div>
+      <div class="up-step-dot" data-step="4"><div class="up-step-dot__circle">4</div><div class="up-step-dot__label">Publish</div></div>
+    </div>
+  </div>
+
+  <div class="up-wizard">
+    <form id="propertyForm" novalidate>
+
+      <!-- STEP 1 — PROPERTY TYPE -->
+      <div class="up-step-panel active" data-panel="1">
+        <div class="up-step-title">What type of property is this?</div>
+        <div class="up-step-hint">Great start! Pick the option that best describes your property.</div>
+        <div class="up-type-grid" id="typeGrid">
+          <div class="up-type-card" data-type="Single Room"><i class="fa-solid fa-door-closed"></i><span>Single Room</span></div>
+          <div class="up-type-card" data-type="Bedsitter"><i class="fa-solid fa-bed"></i><span>Bedsitter</span></div>
+          <div class="up-type-card" data-type="Studio"><i class="fa-solid fa-house-chimney"></i><span>Studio</span></div>
+          <div class="up-type-card" data-type="One Bedroom"><i class="fa-solid fa-door-open"></i><span>One Bedroom</span></div>
+          <div class="up-type-card" data-type="Two Bedroom"><i class="fa-solid fa-house"></i><span>Two Bedroom</span></div>
+          <div class="up-type-card" data-type="Three Bedroom"><i class="fa-solid fa-house"></i><span>Three Bedroom</span></div>
+          <div class="up-type-card" data-type="Four Bedroom"><i class="fa-solid fa-house"></i><span>Four Bedroom</span></div>
+          <div class="up-type-card" data-type="Five+ Bedroom"><i class="fa-solid fa-house-chimney-window"></i><span>Five+ Bedroom</span></div>
+          <div class="up-type-card" data-type="Apartment"><i class="fa-solid fa-building"></i><span>Apartment</span></div>
+          <div class="up-type-card" data-type="Maisonette"><i class="fa-solid fa-house-flag"></i><span>Maisonette</span></div>
+          <div class="up-type-card" data-type="Bungalow"><i class="fa-solid fa-house-user"></i><span>Bungalow</span></div>
+          <div class="up-type-card" data-type="Villa"><i class="fa-solid fa-hotel"></i><span>Villa</span></div>
+          <div class="up-type-card" data-type="Townhouse"><i class="fa-solid fa-city"></i><span>Townhouse</span></div>
+          <div class="up-type-card" data-type="Student Hostel"><i class="fa-solid fa-building-columns"></i><span>Student Hostel</span></div>
+          <div class="up-type-card" data-type="Airbnb"><i class="fa-solid fa-suitcase-rolling"></i><span>Airbnb</span></div>
+          <div class="up-type-card" data-type="Office"><i class="fa-solid fa-briefcase"></i><span>Office</span></div>
+          <div class="up-type-card" data-type="Shop"><i class="fa-solid fa-store"></i><span>Shop</span></div>
+          <div class="up-type-card" data-type="Warehouse"><i class="fa-solid fa-warehouse"></i><span>Warehouse</span></div>
+          <div class="up-type-card" data-type="Commercial Property"><i class="fa-solid fa-building-user"></i><span>Commercial</span></div>
+          <div class="up-type-card" data-type="Other"><i class="fa-solid fa-ellipsis"></i><span>Other</span></div>
+        </div>
+        <div class="up-group error" id="typeError"><div class="up-error-msg">Please select a property type to continue.</div></div>
+
+        <div class="up-subsection-title">Listing Purpose</div>
+        <div class="up-purpose-grid" id="purposeGrid">
+          <div class="up-purpose-card" data-purpose="rent"><i class="fa-solid fa-key"></i><span>For Rent</span></div>
+          <div class="up-purpose-card" data-purpose="sale"><i class="fa-solid fa-tag"></i><span>For Sale</span></div>
+          <div class="up-purpose-card" data-purpose="airbnb"><i class="fa-solid fa-suitcase-rolling"></i><span>Airbnb</span></div>
+          <div class="up-purpose-card" data-purpose="student"><i class="fa-solid fa-graduation-cap"></i><span>Student Accommodation</span></div>
+        </div>
+        <div class="up-group error" id="purposeError"><div class="up-error-msg">Please select a listing purpose to continue.</div></div>
+
+        <div class="up-step-actions"><span></span><button type="button" class="up-btn up-btn-primary" id="next1">Next <i class="fa-solid fa-arrow-right"></i></button></div>
+      </div>
+
+      <!-- STEP 2 — PROPERTY INFORMATION -->
+      <div class="up-step-panel" data-panel="2">
+        <div class="up-step-title">Tell us about your property</div>
+        <div class="up-step-hint">Now tell us a little more about the property.</div>
+
+        <div class="up-group" id="grp_title"><label>Property Title <span class="req">*</span></label><input type="text" id="propTitle" placeholder="e.g. Modern 2 Bedroom Apartment in Maseno" maxlength="100"><div class="up-error-msg">Please give your property a title.</div></div>
+
+        <div class="up-group" id="grp_description">
+          <label>Description <span class="opt">(optional)</span></label>
+          <textarea id="propDescription" rows="4" maxlength="2000" placeholder="Add a short description if you have time."></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <button type="button" class="up-ai-btn" id="aiDescBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> Create quick description</button>
+            <div class="up-char-count" id="descCharCount">0 / 2,000 characters</div>
+          </div>
+          <div class="up-error-msg">Please add a short description.</div>
+        </div>
+
+        <div class="up-subsection-title">Property Condition</div>
+        <div class="up-chip-row" id="conditionChips">
+          <div class="up-chip" data-val="New">New</div>
+          <div class="up-chip" data-val="Newly Renovated">Newly Renovated</div>
+          <div class="up-chip" data-val="Good Condition">Good Condition</div>
+          <div class="up-chip" data-val="Needs Renovation">Needs Renovation</div>
+        </div>
+
+        <div class="up-subsection-title">Availability</div>
+        <div class="up-chip-row" id="availabilityChips">
+          <div class="up-chip" data-val="Available Now">Available Now</div>
+          <div class="up-chip" data-val="Available Soon">Available Soon</div>
+          <div class="up-chip" data-val="Available From Date">Available From Date</div>
+        </div>
+        <div class="up-group" id="availFromDateGroup" style="display:none;margin-top:.8rem;"><label>Available From</label><input type="date" id="availableFromDate"></div>
+
+        <div class="up-step-actions">
+          <button type="button" class="up-btn up-btn-outline" id="prev2"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+          <div style="display:flex;gap:.6rem;"><button type="button" class="up-btn up-btn-outline" id="saveDraft2"><i class="fa-regular fa-floppy-disk"></i> Save Draft</button><button type="button" class="up-btn up-btn-primary" id="next2">Next <i class="fa-solid fa-arrow-right"></i></button></div>
+        </div>
+      </div>
+
+      <!-- STEP 3 — LOCATION -->
+      <div class="up-step-panel" data-panel="3">
+        <div class="up-step-title">Where is the property located?</div>
+        <div class="up-step-hint">Accurate location helps the right tenants find you.</div>
+
+        <div class="up-map-card">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <div class="up-map-card__label">Map preview will appear here</div>
+          <div class="up-map-card__note">Ready for future Google Maps integration</div>
+        </div>
+        <button type="button" class="up-geo-btn" id="useLocationBtn"><i class="fa-solid fa-location-crosshairs"></i> Use My Current Location</button>
+        <div class="up-geo-status" id="geoStatus"></div>
+
+        <div class="up-row">
+          <div class="up-group" id="grp_county"><label>County <span class="req">*</span></label>
+            <select id="propCounty"><option value="">Select county…</option><option>Nairobi</option><option>Kisumu</option><option>Mombasa</option><option>Nakuru</option><option>Kiambu</option><option>Uasin Gishu</option><option>Machakos</option><option>Kajiado</option><option>Other</option></select>
+            <div class="up-error-msg">Please select a county.</div>
+          </div>
+          <div class="up-group" id="grp_town"><label>Town / City <span class="req">*</span></label><input type="text" id="propTown" placeholder="e.g. Maseno"><div class="up-error-msg">Please enter a town or city.</div></div>
+        </div>
+        <div class="up-row">
+          <div class="up-group"><label>Estate / Area</label><input type="text" id="propArea" placeholder="e.g. Kilimani"></div>
+          <div class="up-group"><label>Street</label><input type="text" id="propStreet" placeholder="e.g. Argwings Kodhek Rd"></div>
+        </div>
+        <div class="up-row">
+          <div class="up-group"><label>Nearby Landmark</label><input type="text" id="propLandmark" placeholder="e.g. Near Maseno University Gate B"></div>
+          <div class="up-group"><label>Building Name</label><input type="text" id="propBuilding" placeholder="e.g. Riverside Apartments"></div>
+        </div>
+
+        <div class="up-step-actions">
+          <button type="button" class="up-btn up-btn-outline" id="prev3"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+          <div style="display:flex;gap:.6rem;"><button type="button" class="up-btn up-btn-outline" id="saveDraft3"><i class="fa-regular fa-floppy-disk"></i> Save Draft</button><button type="button" class="up-btn up-btn-primary" id="next3">Next <i class="fa-solid fa-arrow-right"></i></button></div>
+        </div>
+      </div>
+
+      <!-- STEP 4 — PROPERTY DETAILS (dynamic) -->
+      <div class="up-step-panel" data-panel="4">
+        <div class="up-step-title">Property details</div>
+        <div class="up-step-hint" id="step4Hint">Add specifics so tenants know exactly what they're getting.</div>
+
+        <!-- Residential base fields -->
+        <div id="residentialFields">
+          <div class="up-row3">
+            <div class="up-group"><label>Bedrooms</label><input type="number" id="detBedrooms" min="0"></div>
+            <div class="up-group"><label>Bathrooms</label><input type="number" id="detBathrooms" min="0"></div>
+            <div class="up-group"><label>Toilets</label><input type="number" id="detToilets" min="0"></div>
+          </div>
+          <div class="up-row3">
+            <div class="up-group"><label>Kitchen</label><select id="detKitchen"><option value="">Select…</option><option>Yes</option><option>No</option><option>Shared</option></select></div>
+            <div class="up-group"><label>Living Room</label><select id="detLivingRoom"><option value="">Select…</option><option>Yes</option><option>No</option></select></div>
+            <div class="up-group"><label>Floor</label><input type="number" id="detFloor" min="0"></div>
+          </div>
+          <div class="up-row3">
+            <div class="up-group"><label>Total Floors</label><input type="number" id="detTotalFloors" min="0"></div>
+            <div class="up-group"><label>Parking Spaces</label><input type="number" id="detParking" min="0"></div>
+            <div class="up-group"><label>Furnished</label><select id="detFurnished"><option value="">Select…</option><option>Fully Furnished</option><option>Semi Furnished</option><option>Unfurnished</option></select></div>
+          </div>
+
+          <div class="up-subsection-title">Features</div>
+          <div class="up-feature-grid" id="featureGrid">
+            <div class="up-feature-toggle" data-f="Balcony"><span>Balcony</span><div class="up-switch"></div></div>
+            <div class="up-feature-toggle" data-f="Wardrobes"><span>Wardrobes</span><div class="up-switch"></div></div>
+            <div class="up-feature-toggle" data-f="Water"><span>Water</span><div class="up-switch"></div></div>
+            <div class="up-feature-toggle" data-f="Electricity"><span>Electricity</span><div class="up-switch"></div></div>
+            <div class="up-feature-toggle" data-f="Security"><span>Security</span><div class="up-switch"></div></div>
+            <div class="up-feature-toggle" data-f="CCTV"><span>CCTV</span><div class="up-switch"></div></div>
+            <div class="up-feature-toggle" data-f="WiFi"><span>WiFi</span><div class="up-switch"></div></div>
+            <div class="up-feature-toggle" data-f="Hot Shower"><span>Hot Shower</span><div class="up-switch"></div></div>
+            <div class="up-feature-toggle" data-f="Laundry"><span>Laundry</span><div class="up-switch"></div></div>
+            <div class="up-feature-toggle" data-f="Garden"><span>Garden</span><div class="up-switch"></div></div>
+            <div class="up-feature-toggle" data-f="Backup Power"><span>Backup Power</span><div class="up-switch"></div></div>
+            <div class="up-feature-toggle" data-f="Borehole"><span>Borehole</span><div class="up-switch"></div></div>
+            <div class="up-feature-toggle" data-f="Pet Friendly"><span>Pet Friendly</span><div class="up-switch"></div></div>
+            <div class="up-feature-toggle" data-f="Gated Community"><span>Gated Community</span><div class="up-switch"></div></div>
+            <div class="up-feature-toggle" data-f="Elevator"><span>Elevator</span><div class="up-switch"></div></div>
+            <div class="up-feature-toggle" data-f="Swimming Pool"><span>Swimming Pool</span><div class="up-switch"></div></div>
+            <div class="up-feature-toggle" data-f="Gym"><span>Gym</span><div class="up-switch"></div></div>
+          </div>
+        </div>
+
+        <!-- RENTAL DETAILS -->
+        <div id="rentalFields" style="display:none;">
+          <div class="up-subsection-title">Rental Details</div>
+          <div class="up-row">
+            <div class="up-group"><label>Monthly Rent (KSh) <span class="req">*</span></label><input type="number" id="rentAmount" min="0" placeholder="e.g. 15000"></div>
+            <div class="up-group"><label>Security Deposit (KSh)</label><input type="number" id="rentDeposit" min="0" placeholder="e.g. 15000"></div>
+          </div>
+          <div class="up-row">
+            <div class="up-group"><label>Service Charge (KSh)</label><input type="number" id="rentServiceCharge" min="0" placeholder="e.g. 1000"></div>
+            <div class="up-group"><label>Lease Duration</label><select id="rentLeaseDuration"><option value="">Select…</option><option>Month to Month</option><option>6 Months</option><option>1 Year</option><option>2 Years</option></select></div>
+          </div>
+          <div class="up-row">
+            <div class="up-group"><label>Available From</label><input type="date" id="rentAvailableFrom"></div>
+            <div class="up-group"><label>Payment Frequency</label><select id="rentPaymentFrequency"><option value="">Select…</option><option>Monthly</option><option>Quarterly</option><option>Annually</option></select></div>
+          </div>
+          <div class="up-cost-card">
+            <div class="up-cost-row"><span>Rent</span><span id="calcRent">KSh 0</span></div>
+            <div class="up-cost-row"><span>Deposit</span><span id="calcDeposit">KSh 0</span></div>
+            <div class="up-cost-row"><span>Service Charge</span><span id="calcService">KSh 0</span></div>
+            <div class="up-cost-row total"><span>Estimated Initial Cost</span><span id="calcTotal">KSh 0</span></div>
+          </div>
+        </div>
+
+        <!-- SALE DETAILS -->
+        <div id="saleFields" style="display:none;">
+          <div class="up-subsection-title">Sale Details</div>
+          <div class="up-row">
+            <div class="up-group"><label>Selling Price (KSh) <span class="req">*</span></label><input type="number" id="salePrice" min="0" placeholder="e.g. 8500000"></div>
+            <div class="up-group"><label>Negotiable</label><select id="saleNegotiable"><option value="">Select…</option><option>Yes</option><option>No</option></select></div>
+          </div>
+          <div class="up-row">
+            <div class="up-group"><label>Property Size (sq ft)</label><input type="number" id="salePropertySize" min="0" placeholder="e.g. 1800"></div>
+            <div class="up-group"><label>Title Deed</label><select id="saleTitleDeed"><option value="">Select…</option><option>Available</option><option>In Process</option><option>Not Available</option></select></div>
+          </div>
+          <div class="up-row">
+            <div class="up-group"><label>Ownership Type</label><select id="saleOwnershipType"><option value="">Select…</option><option>Freehold</option><option>Leasehold</option></select></div>
+            <div class="up-group"><label>Development Status</label><select id="saleDevStatus"><option value="">Select…</option><option>Completed</option><option>Under Construction</option><option>Off-Plan</option></select></div>
+          </div>
+        </div>
+
+        <!-- HOSTEL DETAILS -->
+        <div id="hostelFields" style="display:none;">
+          <div class="up-subsection-title">Student Hostel Details</div>
+          <div class="up-row">
+            <div class="up-group"><label>Hostel Name</label><input type="text" id="hostelName" placeholder="e.g. Cedar Hostel"></div>
+            <div class="up-group"><label>University</label><input type="text" id="hostelUniversity" placeholder="e.g. Maseno University"></div>
+          </div>
+          <div class="up-row">
+            <div class="up-group"><label>Distance From Campus</label><input type="text" id="hostelDistance" placeholder="e.g. 5 min walk"></div>
+            <div class="up-group"><label>Room Type</label><select id="hostelRoomType"><option value="">Select…</option><option>Single</option><option>Double</option><option>Shared (3+)</option></select></div>
+          </div>
+          <div class="up-row">
+            <div class="up-group"><label>Monthly Price (KSh)</label><input type="number" id="hostelMonthlyPrice" min="0"></div>
+            <div class="up-group"><label>Semester Price (KSh)</label><input type="number" id="hostelSemesterPrice" min="0"></div>
+          </div>
+          <div class="up-row">
+            <div class="up-group"><label>Available Beds</label><input type="number" id="hostelAvailableBeds" min="0"></div>
+            <div class="up-group"><label>Room Capacity</label><input type="number" id="hostelCapacity" min="0"></div>
+          </div>
+          <div class="up-group"><label>Gender</label>
+            <div class="up-chip-row" id="hostelGenderChips">
+              <div class="up-chip" data-val="Male">Male</div><div class="up-chip" data-val="Female">Female</div><div class="up-chip" data-val="Mixed">Mixed</div>
+            </div>
+          </div>
+          <div class="up-subsection-title">Hostel Amenities</div>
+          <div class="up-chip-row" id="hostelAmenityChips">
+            <div class="up-chip" data-val="WiFi">WiFi</div><div class="up-chip" data-val="Study Area">Study Area</div><div class="up-chip" data-val="Laundry">Laundry</div>
+            <div class="up-chip" data-val="Kitchen">Kitchen</div><div class="up-chip" data-val="Security">Security</div><div class="up-chip" data-val="Water">Water</div>
+            <div class="up-chip" data-val="Electricity">Electricity</div><div class="up-chip" data-val="Curfew">Curfew</div>
+          </div>
+        </div>
+
+        <!-- AIRBNB DETAILS -->
+        <div id="airbnbFields" style="display:none;">
+          <div class="up-subsection-title">Airbnb Details</div>
+          <div class="up-row3">
+            <div class="up-group"><label>Nightly Price (KSh)</label><input type="number" id="airbnbNightly" min="0"></div>
+            <div class="up-group"><label>Weekend Price (KSh)</label><input type="number" id="airbnbWeekend" min="0"></div>
+            <div class="up-group"><label>Cleaning Fee (KSh)</label><input type="number" id="airbnbCleaningFee" min="0"></div>
+          </div>
+          <div class="up-row3">
+            <div class="up-group"><label>Maximum Guests</label><input type="number" id="airbnbMaxGuests" min="1"></div>
+            <div class="up-group"><label>Minimum Nights</label><input type="number" id="airbnbMinNights" min="1"></div>
+            <div class="up-group"><label>Maximum Nights</label><input type="number" id="airbnbMaxNights" min="1"></div>
+          </div>
+          <div class="up-row">
+            <div class="up-group"><label>Check-in Time</label><input type="time" id="airbnbCheckin"></div>
+            <div class="up-group"><label>Check-out Time</label><input type="time" id="airbnbCheckout"></div>
+          </div>
+          <div class="up-group"><label>House Rules</label><textarea id="airbnbHouseRules" rows="3" placeholder="e.g. No smoking, no parties, quiet hours after 10pm"></textarea></div>
+          <div class="up-group"><label>Cancellation Policy</label><select id="airbnbCancellation"><option value="">Select…</option><option>Flexible</option><option>Moderate</option><option>Strict</option></select></div>
+        </div>
+
+        <div class="up-step-actions">
+          <button type="button" class="up-btn up-btn-outline" id="prev4"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap;"><button type="button" class="up-btn up-btn-outline" id="saveDraft4"><i class="fa-regular fa-floppy-disk"></i> Save Draft</button><button type="button" class="up-btn up-btn-outline" id="goAmenities">Add amenities</button><button type="button" class="up-btn up-btn-primary" id="next4">Next: Add photos <i class="fa-solid fa-arrow-right"></i></button></div>
+        </div>
+      </div>
+
+      <!-- STEP 5 — AMENITIES -->
+      <div class="up-step-panel" data-panel="5">
+        <div class="up-step-title">Add amenities (optional)</div>
+        <div class="up-step-hint">Skip this step to publish faster. You can add these details later.</div>
+        <div class="up-amenity-grid" id="amenityGrid">
+          <div class="up-amenity-item" data-a="WiFi"><i class="fa-solid fa-wifi"></i><span>WiFi</span></div>
+          <div class="up-amenity-item" data-a="Water"><i class="fa-solid fa-faucet"></i><span>Water</span></div>
+          <div class="up-amenity-item" data-a="Electricity"><i class="fa-solid fa-bolt"></i><span>Electricity</span></div>
+          <div class="up-amenity-item" data-a="Parking"><i class="fa-solid fa-square-parking"></i><span>Parking</span></div>
+          <div class="up-amenity-item" data-a="Security"><i class="fa-solid fa-shield-halved"></i><span>Security</span></div>
+          <div class="up-amenity-item" data-a="CCTV"><i class="fa-solid fa-video"></i><span>CCTV</span></div>
+          <div class="up-amenity-item" data-a="Kitchen"><i class="fa-solid fa-kitchen-set"></i><span>Kitchen</span></div>
+          <div class="up-amenity-item" data-a="Hot Shower"><i class="fa-solid fa-shower"></i><span>Hot Shower</span></div>
+          <div class="up-amenity-item" data-a="Laundry"><i class="fa-solid fa-soap"></i><span>Laundry</span></div>
+          <div class="up-amenity-item" data-a="Balcony"><i class="fa-solid fa-building"></i><span>Balcony</span></div>
+          <div class="up-amenity-item" data-a="Garden"><i class="fa-solid fa-seedling"></i><span>Garden</span></div>
+          <div class="up-amenity-item" data-a="Swimming Pool"><i class="fa-solid fa-person-swimming"></i><span>Swimming Pool</span></div>
+          <div class="up-amenity-item" data-a="Gym"><i class="fa-solid fa-dumbbell"></i><span>Gym</span></div>
+          <div class="up-amenity-item" data-a="Internet"><i class="fa-solid fa-globe"></i><span>Internet</span></div>
+          <div class="up-amenity-item" data-a="Backup Generator"><i class="fa-solid fa-plug-circle-bolt"></i><span>Generator</span></div>
+          <div class="up-amenity-item" data-a="Borehole"><i class="fa-solid fa-water"></i><span>Borehole</span></div>
+          <div class="up-amenity-item" data-a="Furnished"><i class="fa-solid fa-couch"></i><span>Furnished</span></div>
+          <div class="up-amenity-item" data-a="Pet Friendly"><i class="fa-solid fa-paw"></i><span>Pet Friendly</span></div>
+          <div class="up-amenity-item" data-a="Gated Community"><i class="fa-solid fa-gopuram"></i><span>Gated</span></div>
+          <div class="up-amenity-item" data-a="Elevator"><i class="fa-solid fa-elevator"></i><span>Elevator</span></div>
+        </div>
+        <div class="up-amenity-count"><strong id="amenityCount">0</strong> amenities selected</div>
+
+        <div class="up-step-actions">
+          <button type="button" class="up-btn up-btn-outline" id="prev5"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+          <div style="display:flex;gap:.6rem;"><button type="button" class="up-btn up-btn-outline" id="saveDraft5"><i class="fa-regular fa-floppy-disk"></i> Save Draft</button><button type="button" class="up-btn up-btn-primary" id="next5">Next <i class="fa-solid fa-arrow-right"></i></button></div>
+        </div>
+      </div>
+
+      <!-- STEP 6 — MEDIA UPLOAD -->
+      <div class="up-step-panel" data-panel="6">
+        <div class="up-step-title">Add photos and videos</div>
+        <div class="up-step-hint">Add clear photos so potential tenants can see your property better.</div>
+
+        <div class="up-media-tabs">
+          <div class="up-media-tab active" data-mt="images">Images</div>
+          <div class="up-media-tab" data-mt="videos">Videos</div>
+        </div>
+
+        <div class="up-media-panel active" id="imagesPanel">
+          <div class="up-media-counter"><span id="imageCounter">0 / 20</span> Images</div>
+          <div class="up-dropzone" id="imageDropzone">
+            <input type="file" id="imageInput" accept="image/jpeg,image/jpg,image/png,image/webp" multiple aria-label="Upload property images">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <div class="up-dropzone__title">Drag &amp; drop images here, or tap to browse</div>
+          <div class="up-dropzone__sub">JPG, PNG or WEBP · photos are optimized before upload · first photo is the cover</div>
+          </div>
+          <div class="up-media-grid" id="imageGrid"></div>
+        </div>
+
+        <div class="up-media-panel" id="videosPanel">
+          <div class="up-media-counter"><span id="videoCounter">0 / 3</span> Videos</div>
+          <div class="up-dropzone" id="videoDropzone">
+            <input type="file" id="videoInput" accept="video/mp4,video/webm,video/quicktime" multiple aria-label="Upload property videos">
+            <i class="fa-solid fa-video"></i>
+            <div class="up-dropzone__title">Drag &amp; drop videos here, or tap to browse</div>
+            <div class="up-dropzone__sub">MP4, WEBM or MOV</div>
+          </div>
+          <div class="up-media-grid" id="videoGrid"></div>
+        </div>
+
+        <div class="up-step-actions">
+          <button type="button" class="up-btn up-btn-outline" id="prev6"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+          <div style="display:flex;gap:.6rem;"><button type="button" class="up-btn up-btn-outline" id="saveDraft6"><i class="fa-regular fa-floppy-disk"></i> Save Draft</button><button type="button" class="up-btn up-btn-primary" id="next6">Review Property <i class="fa-solid fa-arrow-right"></i></button></div>
+        </div>
+      </div>
+
+      <!-- STEP 7 — REVIEW -->
+      <div class="up-step-panel" data-panel="7">
+        <div class="up-step-title">Review your listing</div>
+        <div class="up-step-hint">You're almost ready to publish! Check everything looks right below.</div>
+
+        <div class="up-landlord-card">
+          <img class="up-landlord-avatar" id="reviewLandlordAvatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Your profile">
+          <div>
+            <div class="up-landlord-name"><span id="reviewLandlordName">—</span><i class="fa-solid fa-circle-check" id="reviewLandlordVerified" style="display:none;"></i></div>
+            <div class="up-landlord-meta" id="reviewLandlordContact">—</div>
+          </div>
+        </div>
+
+        <div id="reviewContent"></div>
+
+        <div class="up-terms-row" style="margin-bottom:1rem">
+          <input type="checkbox" id="requiresOwnerApproval" checked>
+          <label for="requiresOwnerApproval">Require owner approval before a customer reservation starts its 48-hour payment timer.</label>
+        </div>
+        <div class="up-terms-row">
+          <input type="checkbox" id="termsCheckbox">
+          <label for="termsCheckbox">I confirm that the information and media provided are accurate and that I have the authority to list this property on NyumbaHub. I agree to the <a href="terms.html" target="_blank">Terms &amp; Conditions</a>, <a href="privacy.html" target="_blank">Privacy Policy</a> and <a href="#" id="listingPolicyLink">Listing Policy</a>.</label>
+        </div>
+
+        <div class="up-upload-status" id="mediaUploadStatus" aria-live="polite">
+          <div class="up-upload-status__label"><span id="mediaUploadLabel">Preparing photos…</span><span id="mediaUploadPercent">0%</span></div>
+          <div class="up-upload-status__track" role="progressbar" aria-label="Photo upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="up-upload-status__fill" id="mediaUploadProgress"></div></div>
+        </div>
+
+        <div class="up-step-actions">
+          <button type="button" class="up-btn up-btn-outline" id="prev7"><i class="fa-solid fa-arrow-left"></i> Edit Property</button>
+          <button type="button" class="up-btn up-btn-orange" id="publishBtn"><i class="fa-solid fa-rocket"></i> Publish Property</button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="static/Logo-Mark.png" alt="NyumbaHub" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" style="height:52px;width:auto;object-fit:contain;">
+        <div class="navbar__logo-text" style="display:none;"><span class="navbar__logo-name">nyumba<em>Hub</em></span></div>
+        <p class="footer__tagline">Pata Nyumba Bila Stress.</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#" class="footer__social-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" class="footer__social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="footer__social-btn" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div><div class="footer__col-title">Company</div><div class="footer__links"><a href="index.html">Home</a><a href="listings.html">Listings</a><a href="airbnb.html">Airbnb</a></div></div>
+      <div><div class="footer__col-title">Support</div><div class="footer__links"><a href="help.html">Help</a><a href="report-abuse.html">Report Abuse</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div></div>
+    </div>
+    <div class="footer__bottom"><p>© 2026 NyumbaHub. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<!-- SUCCESS SCREEN -->
+<div class="up-success-overlay" id="successOverlay">
+  <div class="up-success-card">
+    <div class="up-success-emoji">🎉</div>
+    <div class="up-success-title">Property Successfully Listed!</div>
+    <div class="up-success-desc">Your property has been added to your NyumbaHub listings.</div>
+    <div class="up-media-retry" id="mediaRetryNotice" aria-live="polite">
+      <p id="mediaRetryMessage">Your listing is saved. The photos still need to finish uploading.</p>
+      <button type="button" class="up-btn up-btn-outline" id="retryMediaBtn"><i class="fa-solid fa-rotate-right"></i> Retry photo upload</button>
+    </div>
+    <div class="up-success-id-card"><span id="successPropertyId">NH-TEMP-2026-000001</span><button type="button" id="copyIdBtn">Copy</button></div>
+    <div class="up-success-note">This is a temporary frontend Property ID. It will be replaced by an official NyumbaHub ID once your listing is processed by our backend.</div>
+    <div class="up-success-actions">
+      <a href="#" class="up-btn up-btn-outline" id="viewPropertyBtn">View Property</a>
+      <button type="button" class="up-btn up-btn-outline" id="editPropertyBtn">Edit Property</button>
+      <button type="button" class="up-btn up-btn-outline" id="uploadAnotherBtn">Upload Another</button>
+      <a href="profile.html" class="up-btn up-btn-primary">Go to Dashboard</a>
+    </div>
+    <div class="up-share-row">
+      <button type="button" class="up-share-btn" id="shareCopyBtn" aria-label="Copy link"><i class="fa-solid fa-link"></i></button>
+      <button type="button" class="up-share-btn" id="shareWaBtn" aria-label="Share on WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+      <button type="button" class="up-share-btn" id="shareFbBtn" aria-label="Share on Facebook"><i class="fa-brands fa-facebook-f"></i></button>
+      <button type="button" class="up-share-btn" id="shareXBtn" aria-label="Share on X"><i class="fa-brands fa-x-twitter"></i></button>
+      <button type="button" class="up-share-btn" id="shareEmailBtn" aria-label="Share via email"><i class="fa-regular fa-envelope"></i></button>
+    </div>
+  </div>
+</div>
+
+<div class="up-toast-wrap" id="toastWrap"></div>
+
+<script src="upload-manager.js"></script>
+<script src="agreements.js"></script>
+<script src="upload-property.js"></script>
+<script>
+document.getElementById('hamburger').addEventListener('click',function(){this.classList.toggle('open');document.getElementById('mobileMenu').classList.toggle('open');});
+(function(){const b=document.getElementById('notifBadge');const c=0;if(c>0){b.textContent=c>9?'9+':c;b.style.display='flex';}})();
+</script>
+<script data-nh>!function(){"use strict";const e={residential:{pct:10,name:"Residential commission model",who:"tenants",ex:6e4,exName:"a KES 60,000 first month's rent",field:"residential_first_month_rent_10"},commercial:{pct:10,name:"Commercial commission model",who:"businesses",ex:1e5,exName:"a KES 100,000 first month's rent",field:"commercial_first_month_rent_10"},student:{pct:10,name:"Student hostel commission model",who:"students",ex:2e4,exName:"a KES 20,000 one month's rent",field:"student_one_month_rent_10"},airbnb:{pct:12,name:"Airbnb commission model",who:"guests",ex:15e3,exName:"a KES 15,000 gross booking value",field:"airbnb_gross_booking_value_12"},sale:{pct:2.4,name:"Property sale commission model",who:"buyers and sellers",ex:1e7,exName:"a KES 10,000,000 gross purchase price",field:"sale_gross_purchase_price_2_4"}},n=e=>"KES "+Math.round(e).toLocaleString("en-KE"),o=e=>document.querySelector(e);!function(){const e=document.createElement("style");e.textContent="\n.nhpo{font-family:var(--font,'Poppins',sans-serif);margin:1.4rem 0;border:2.5px solid #16A34A;border-radius:20px;background:#fff;position:relative;overflow:hidden;box-shadow:0 10px 36px rgba(22,163,74,.18)}\n.nhpo--soft{border:1.5px solid #E8DCC8;box-shadow:0 4px 16px rgba(10,31,68,.08)}\n.nhpo__rib{position:absolute;top:0;right:0;background:linear-gradient(135deg,#22C55E,#15803D);color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.4rem 1.1rem;border-radius:0 0 0 14px}\n.nhpo__top{display:flex;gap:1.4rem;align-items:center;padding:1.3rem 1.5rem;background:linear-gradient(120deg,#0A1F44,#132952);color:#fff;flex-wrap:wrap}\n.nhpo__pct{font-size:4.6rem;font-weight:900;line-height:1;letter-spacing:-.04em;color:#4ADE80}\n.nhpo__h{font-size:1.05rem;font-weight:800;margin:0 0 .25rem;color:#fff}.nhpo__s{font-size:.8rem;color:rgba(255,255,255,.78);margin:0;max-width:440px;line-height:1.55}\n.nhpo__body{padding:1.1rem 1.5rem 1.3rem}\n.nhpo__ul{list-style:none;margin:0 0 .9rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.5rem 1rem}\n.nhpo__ul li{font-size:.82rem;font-weight:600;color:#0A1F44;display:flex;gap:.5rem}.nhpo__ul li:before{content:'✓';color:#16A34A;font-weight:900}\n.nhpo__ex{font-size:.8rem;color:#5A4A32;background:#F0FDF4;border-radius:12px;padding:.7rem .95rem;line-height:1.6}.nhpo__ex b{color:#16A34A}\n.nhpo__fine{font-size:.7rem;color:#7A6A52;margin-top:.8rem;line-height:1.55}\n.nhpo__duo{display:flex;gap:1.6rem;flex-wrap:wrap}.nhpo__duo .nhpo__pct{font-size:3rem}\n@media(max-width:640px){.nhpo__pct{font-size:3.4rem}}",document.head.appendChild(e)}();const i=[];function t(e,n){if(!e)return;const o=document.createElement("div");o.className="nh-po-mount",e.parentNode.insertBefore(o,e),i.push([o,n])}function s(){const t=function(){const e=((o(".up-type-card.selected")||{}).dataset||{}).type||"",n=((o(".up-purpose-card.selected")||{}).dataset||{}).purpose||"";return"sale"===n?"sale":"airbnb"===n||/airbnb/i.test(e)?"airbnb":"student"===n||/hostel/i.test(e)?"student":/office|shop|warehouse|commercial/i.test(e)?"commercial":e||n?"residential":""}();i.forEach(([o,i])=>{o.innerHTML=function(o,i){const t=e[o];if(!t)return'<div class="nhpo nhpo--soft"><span class="nhpo__rib">Free to list</span><div class="nhpo__top"><div class="nhpo__duo"><div><div class="nhpo__pct">10%</div><p class="nhpo__s">Residential</p></div><div><div class="nhpo__pct">10%</div><p class="nhpo__s">Commercial</p></div><div><div class="nhpo__pct">10%</div><p class="nhpo__s">Student hostels</p></div><div><div class="nhpo__pct">12%</div><p class="nhpo__s">Airbnb</p></div></div><div><h4 class="nhpo__h">List free. Pay only when you earn.</h4><p class="nhpo__s">Pick your property type and purpose to see your commission option. Viewings are always free.</p></div></div></div>';const s=Math.round(t.ex*t.pct/100);return`<div class="nhpo" role="group" aria-label="Pricing option"><span class="nhpo__rib">Your pricing option · Free to list</span>\n      <div class="nhpo__top"><div class="nhpo__pct">${t.pct}%</div><div><h4 class="nhpo__h">${t.name}</h4><p class="nhpo__s">${"airbnb"===o?"Free to list. Commission is "+t.pct+"% of gross booking value":"sale"===o?"Free to list. Commission is "+t.pct+"% of gross purchase price":"Free to list. Commission is "+t.pct+"% of "+("student"===o?"one month's rent":"the first month's rent")+". Refundable deposits are separate"}. The remaining ${100-t.pct}% is allocated before provider processing.</p></div></div>\n      <div class="nhpo__body"><ul class="nhpo__ul"><li>No monthly plan, no listing limit</li><li>${t.who[0].toUpperCase()+t.who.slice(1)} pay no platform fee</li><li>Payments are confirmed by the approved provider</li><li>For residential, commercial, student and stay bookings, the 48-hour payment deadline starts when NyumbaHub locks inventory, after owner approval where required</li><li>Viewings stay free — no viewing fee, ever</li></ul>\n      <div class="nhpo__ex">Example: on ${t.exName}, NyumbaHub earns <b>${n(s)}</b> (${t.pct}%) and you receive <b>${n(t.ex-s)}</b> (${100-t.pct}%).</div>\n      ${i?`<input type="hidden" name="pricingModel" value="${t.field}">`:""}\n      <p class="nhpo__fine">By publishing, you accept this commission. Tax duties (rental income tax, tourism levy where applicable) remain yours. See the Terms &amp; Conditions on the booking page.</p></div></div>`}(t,i)}),window.dispatchEvent(new CustomEvent("nh:pricing-model",{detail:{category:t,field:(e[t]||{}).field||null}}))}function a(){t(o("#next1")&&o("#next1").closest(".up-step-actions"),!0),t(o(".up-terms-row"),!1),s(),document.addEventListener("click",e=>{e.target.closest(".up-type-card, .up-purpose-card")&&setTimeout(s,0)});const e=o('[data-panel="7"]');e&&new MutationObserver(s).observe(e,{attributes:!0,attributeFilter:["class"]})}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",a):a()}();
+</script>
+</body>
+</html>

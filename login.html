@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — NyumbaHub</title>
+  <link rel="icon" href="static/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+  /* ─────────────────────────────────────────────────────
+     SPLIT-SCREEN WRAPPER  (matches signup.html exactly)
+  ───────────────────────────────────────────────────── */
+  html, body { height: 100%; overflow: hidden; }
+
+  .sp-page {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    font-family: var(--font);
+  }
+
+  /* ═══════════════════════════════════
+     LEFT PANEL
+  ═══════════════════════════════════ */
+  .sp-left {
+    position: relative;
+    width: 46%;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .sp-left__bg {
+    position: absolute;
+    inset: 0;
+    /* Different photo from signup — luxury Karen/Runda villa at dusk */
+    background-image: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=85');
+    background-size: cover;
+    background-position: center 40%;
+    transform: scale(1.04);
+    transition: transform 12s ease;
+  }
+  .sp-left:hover .sp-left__bg { transform: scale(1); }
+
+  .sp-left__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      165deg,
+      rgba(7,14,35,.50)  0%,
+      rgba(7,14,35,.60)  38%,
+      rgba(7,14,35,.86)  72%,
+      rgba(7,14,35,.97) 100%
+    );
+    z-index: 1;
+  }
+  .sp-left__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 2.2rem 2.4rem;
+  }
+
+  /* Logo */
+  .sp-logo {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    margin-bottom: auto;
+  }
+  .sp-logo img { height: 50px; width: 70px; object-fit: cover; object-position: center top; mix-blend-mode: screen; }
+  .sp-logo-fallback { display: flex !important; flex-direction: column; gap: .25rem; }
+  .sp-logo-fallback-name {
+    font-size: 1.15rem; font-weight: 800; color: #fff; line-height: 1.1;
+  }
+  .sp-logo-fallback-name em { font-style: normal; color: var(--orange); }
+  .sp-logo-fallback-tag {
+    font-size: .59rem; font-weight: 600; color: rgba(255,255,255,.78);
+    letter-spacing: .09em; margin-top: 0;
+  }
+
+  /* Main text block */
+  .sp-left__main { margin-top: auto; }
+
+  .sp-tagline {
+    font-size: .7rem; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--orange); margin-bottom: .9rem;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .sp-tagline::before {
+    content:''; display: block; width: 22px; height: 2px;
+    background: var(--orange); border-radius: 2px; flex-shrink: 0;
+  }
+  .sp-headline {
+    font-size: clamp(1.6rem, 2.4vw, 2.3rem); font-weight: 800;
+    color: #fff; line-height: 1.2; letter-spacing: -.02em; margin-bottom: .7rem;
+  }
+  .sp-headline em { font-style: normal; color: var(--orange); }
+  .sp-sub {
+    font-size: .85rem; color: rgba(255,255,255,.6);
+    line-height: 1.7; max-width: 320px; margin-bottom: 1.6rem;
+  }
+
+  /* Stats row — replaces location cards for login */
+  .sp-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .7rem;
+    margin-bottom: 1.8rem;
+  }
+  .sp-stat-card {
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 14px;
+    padding: .85rem 1rem;
+    transition: var(--transition);
+  }
+  .sp-stat-card:hover {
+    background: rgba(255,255,255,.13);
+    transform: translateY(-3px);
+  }
+  .sp-stat-card__num {
+    font-size: 1.4rem; font-weight: 900; color: #fff;
+    letter-spacing: -.02em; line-height: 1; margin-bottom: .2rem;
+  }
+  .sp-stat-card__num span { color: var(--orange); }
+  .sp-stat-card__label {
+    font-size: .62rem; font-weight: 600;
+    color: rgba(255,255,255,.45); line-height: 1.3;
+  }
+
+  /* Feature strip */
+  .sp-features {
+    background: rgba(255,255,255,.07);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 14px;
+    padding: .85rem 1rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: .5rem;
+  }
+  .sp-feat {
+    display: flex; flex-direction: column;
+    align-items: center; text-align: center; gap: .35rem;
+  }
+  .sp-feat__icon {
+    width: 30px; height: 30px;
+    background: rgba(255,122,0,.15);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sp-feat__icon svg { width: 15px; height: 15px; color: var(--orange); }
+  .sp-feat__label {
+    font-size: .58rem; font-weight: 600;
+    color: rgba(255,255,255,.65); line-height: 1.3;
+  }
+
+  /* Floating badges */
+  .sp-badge {
+    position: absolute; z-index: 3;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-radius: 14px; display: flex; align-items: center;
+    gap: .55rem; padding: .65rem .9rem;
+    animation: badgeFloat 5s ease-in-out infinite;
+  }
+  .sp-badge--welcome {
+    top: 16%; right: 18px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.18);
+    min-width: 195px;
+    animation-delay: 0s;
+  }
+  .sp-badge--active {
+    top: 38%; left: 18px;
+    background: rgba(22,163,74,.14);
+    border: 1px solid rgba(74,222,128,.22);
+    animation-delay: 1.8s;
+  }
+  .sp-badge--booking {
+    top: 54%; right: 18px;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.15);
+    animation-delay: 3.2s;
+  }
+  @keyframes badgeFloat {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+
+  /* Welcome back badge */
+  .sp-badge__avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    object-fit: cover; object-position: center top; flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,.3);
+  }
+  .sp-badge__kicker { font-size: .58rem; color: rgba(255,255,255,.45); display: block; margin-bottom: 1px; }
+  .sp-badge__title  { font-size: .78rem; font-weight: 700; color: #fff; line-height: 1.2; }
+  .sp-badge__sub    { font-size: .64rem; color: rgba(255,255,255,.5); display: block; margin-top: 2px; }
+
+  /* Active users badge */
+  .sp-badge__dot {
+    width: 9px; height: 9px; background: #4ADE80;
+    border-radius: 50%; flex-shrink: 0;
+    animation: dotPulse 2s ease-in-out infinite;
+  }
+  @keyframes dotPulse {
+    0%,100% { box-shadow: 0 0 0 3px rgba(74,222,128,.18); }
+    50%      { box-shadow: 0 0 0 7px rgba(74,222,128,.35); }
+  }
+  .sp-badge__active-text {
+    font-size: .72rem; font-weight: 700; color: #4ADE80;
+  }
+
+  /* Booking badge */
+  .sp-badge__emoji { font-size: 1.3rem; line-height:1; flex-shrink:0; }
+  .sp-badge__book-label { font-size: .6rem; color: rgba(255,255,255,.42); display: block; }
+  .sp-badge__book-val   { font-size: .82rem; font-weight: 800; color: var(--gold-light); display: block; }
+
+  /* ═══════════════════════════════════
+     RIGHT PANEL
+  ═══════════════════════════════════ */
+  .sp-right {
+    flex: 1;
+    overflow-y: auto;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+  }
+  .sp-right::-webkit-scrollbar { width: 4px; }
+  .sp-right::-webkit-scrollbar-track { background: var(--off-white); }
+  .sp-right::-webkit-scrollbar-thumb { background: var(--grey-300); border-radius: 4px; }
+
+  .sp-right__inner {
+    padding: 0 3.2rem;
+    max-width: 480px;
+    width: 100%;
+    margin: auto;            /* vertically centre — login form is short */
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Top bar */
+  .sp-right__topbar {
+    display: flex; justify-content: flex-end; align-items: center;
+    margin-bottom: 2.6rem; font-size: .85rem;
+    color: var(--text-muted); gap: .4rem;
+  }
+  .sp-right__topbar a {
+    color: var(--navy); font-weight: 700;
+    transition: var(--transition); position: relative;
+  }
+  .sp-right__topbar a::after {
+    content:''; position: absolute; left:0; bottom:-1px;
+    width:0; height:1.5px; background: var(--navy); transition: var(--transition);
+  }
+  .sp-right__topbar a:hover::after { width: 100%; }
+  .sp-right__topbar a:hover { color: var(--navy-light); }
+
+  /* Heading */
+  .sp-form-heading {
+    font-size: clamp(1.7rem, 2.8vw, 2.3rem); font-weight: 800;
+    color: var(--navy); letter-spacing: -.02em;
+    line-height: 1.15; margin-bottom: .45rem;
+  }
+  .sp-form-sub {
+    font-size: .88rem; color: var(--text-muted);
+    margin-bottom: 2rem; line-height: 1.6;
+  }
+
+  /* Alerts */
+  .sp-alert {
+    display: none; padding: .82rem 1.1rem;
+    border-radius: var(--radius-md); font-size: .85rem;
+    font-weight: 500; margin-bottom: 1.2rem; line-height: 1.5;
+    align-items: flex-start; gap: .55rem;
+  }
+  .sp-alert.show { display: flex; }
+  .sp-alert--error  { background: rgba(220,38,38,.07);  border: 1.5px solid rgba(220,38,38,.2);  color: #B91C1C; }
+  .sp-alert--success{ background: rgba(22,163,74,.07);  border: 1.5px solid rgba(22,163,74,.2);  color: #15803D; }
+  .sp-alert svg { flex-shrink:0; margin-top:1px; }
+
+  /* Form fields */
+  .sp-field {
+    display: flex; flex-direction: column;
+    gap: .32rem; margin-bottom: 1rem;
+  }
+  .sp-field label {
+    font-size: .72rem; font-weight: 700;
+    color: var(--navy); letter-spacing: .07em; text-transform: uppercase;
+  }
+  .sp-field__wrap { position: relative; }
+  .sp-field__icon {
+    position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+    color: var(--grey-500); pointer-events: none;
+    transition: var(--transition); display: flex;
+  }
+  .sp-field__icon svg { width:16px; height:16px; }
+  .sp-field input {
+    width: 100%; height: 52px;
+    padding: 0 1rem 0 2.6rem;
+    border: 1.5px solid var(--grey-200);
+    border-radius: var(--radius-md);
+    font-size: .92rem; color: var(--text-dark);
+    background: var(--white); font-family: var(--font);
+    transition: var(--transition); outline: none;
+  }
+  .sp-field input::placeholder { color: var(--grey-500); font-size: .86rem; }
+  .sp-field input:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(10,31,68,.1);
+  }
+  .sp-field__wrap:focus-within .sp-field__icon { color: var(--navy); }
+
+  /* Password toggle */
+  .sp-pwd-toggle {
+    position: absolute; right: 0; top:0; bottom:0; width: 46px;
+    display: flex; align-items:center; justify-content:center;
+    background: none; border: none; cursor: pointer;
+    color: var(--grey-500); transition: var(--transition); font-size: .9rem;
+  }
+  .sp-pwd-toggle:hover { color: var(--navy); }
+
+  /* Forgot password row */
+  .sp-forgot-row {
+    display: flex; justify-content: flex-end;
+    margin-top: -.4rem; margin-bottom: 1.4rem;
+  }
+  .sp-forgot-row a {
+    font-size: .78rem; font-weight: 600; color: var(--navy);
+    transition: var(--transition); text-underline-offset: 2px;
+  }
+  .sp-forgot-row a:hover { text-decoration: underline; color: var(--navy-light); }
+
+  /* Remember me row */
+  .sp-remember-row {
+    display: flex; align-items: center; gap: .6rem; margin-bottom: 1.4rem;
+  }
+  .sp-remember-row input[type="checkbox"] {
+    width: 16px; height: 16px; accent-color: var(--navy); cursor: pointer;
+  }
+  .sp-remember-row label {
+    font-size: .82rem; color: var(--text-muted); cursor: pointer;
+  }
+
+  /* Submit button */
+  .sp-submit {
+    width: 100%;
+    height: 54px;
+    background: #0A1F44;
+    color: #ffffff;
+    border: none;
+    border-radius: 100px;
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    transition: all .28s ease;
+    box-shadow: 0 4px 20px rgba(10,31,68,.25);
+    margin-top: .25rem;
+  }
+  .sp-submit:hover {
+    background: #132952;
+    box-shadow: 0 10px 36px rgba(10,31,68,.35);
+    transform: translateY(-2px);
+  }
+  .sp-submit:active { transform: translateY(0); box-shadow: 0 2px 10px rgba(10,31,68,.2); }
+  .sp-submit:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+  .sp-submit svg { width:18px; height:18px; flex-shrink:0; }
+
+  /* Divider */
+  .sp-divider {
+    display: flex; align-items: center; gap: .8rem;
+    margin: 1.5rem 0 1.2rem;
+    font-size: .7rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--grey-500);
+  }
+  .sp-divider::before, .sp-divider::after {
+    content:''; flex:1; height: 1px; background: var(--grey-100);
+  }
+
+  /* Quick access — role cards for login */
+  .sp-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .55rem;
+    margin-bottom: 1.6rem;
+  }
+  .sp-quick-card {
+    display: flex; flex-direction: column;
+    align-items: center; text-align: center; gap: .4rem;
+    padding: .8rem .5rem .7rem;
+    border: 1.5px solid var(--grey-100);
+    border-radius: var(--radius-md);
+    background: var(--off-white);
+    cursor: pointer; transition: var(--transition);
+    user-select: none;
+  }
+  .sp-quick-card:hover {
+    border-color: var(--navy); background: rgba(10,31,68,.04);
+    transform: translateY(-2px); box-shadow: var(--shadow-sm);
+  }
+  .sp-quick-card__icon { font-size: 1.35rem; line-height:1; }
+  .sp-quick-card__label { font-size: .68rem; font-weight: 600; color: var(--navy); }
+
+  /* Bottom sign up prompt */
+  .sp-signup-prompt {
+    text-align: center; margin-top: 1.6rem;
+    font-size: .83rem; color: var(--text-muted);
+  }
+  .sp-signup-prompt a {
+    color: var(--navy); font-weight: 700;
+    transition: var(--transition); position: relative;
+    text-underline-offset: 2px;
+  }
+  .sp-signup-prompt a:hover { text-decoration: underline; color: var(--navy-light); }
+
+  /* Security note */
+  .sp-security {
+    display: flex; align-items: center; justify-content: center;
+    gap: .5rem; font-size: .72rem; color: var(--grey-500);
+    text-align: center; margin-top: 1.2rem;
+  }
+  .sp-security svg { width:13px; height:13px; color: var(--green); flex-shrink:0; }
+
+  /* ═══════════════════════════════════
+     RESPONSIVE
+  ═══════════════════════════════════ */
+  @media (max-width: 900px) {
+    html, body { overflow: auto; height: auto; }
+    .sp-page  { flex-direction: column; height: auto; }
+    .sp-left  { width: 100%; height: 260px; flex-shrink: 0; }
+    .sp-left__content { padding: 1.4rem 1.6rem; }
+    .sp-left__main { display: none; }
+    .sp-right { overflow-y: visible; }
+    .sp-right__inner { padding: 2.4rem 1.6rem 3rem; max-width: 100%; margin: 0; }
+    .sp-badge { display: none; }
+  }
+  @media (max-width: 520px) {
+    .sp-right__inner { padding: 2rem 1.2rem 2.5rem; }
+    .sp-quick-grid { grid-template-columns: repeat(3,1fr); }
+  }
+  </style>
+  <script src="nh-api.js"></script>
+  <link rel="stylesheet" href="auth-simple.css">
+</head>
+<body>
+
+<div class="sp-page">
+
+  <!-- ╔══════════════════════════════════════════════╗
+       ║  LEFT PANEL                                  ║
+       ╚══════════════════════════════════════════════╝ -->
+  <aside class="sp-left sp-left--simple">
+  <div class="sp-left__content">
+    <a href="index.html" class="navbar__logo sp-auth-brand" aria-label="NyumbaHub home">
+      <img src="static/Logo-Mark.png" alt="" class="logo" aria-hidden="true">
+      <div class="navbar__logo-text">
+        <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+        <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+      </div>
+    </a>
+    <div class="sp-left__main">
+      <div class="sp-tagline">Join the nyumbaHub Community</div>
+      <h1 class="sp-headline">Find. Rent. Buy.<br>Or Sell Property<br><em>with Ease!</em></h1>
+      <p class="sp-sub">From Airbnb stays to student hostels, rentals and commercial spaces — nyumbaHub brings property opportunities closer to you.</p>
+      <ul class="auth-benefits">
+        <li class="auth-benefit"><span class="auth-benefit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7M3 10h18"/></svg></span><span class="auth-benefit__copy"><strong>DISCOVER HOMES</strong><span>Apartments, houses and more.</span></span></li>
+        <li class="auth-benefit"><span class="auth-benefit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.2a3 3 0 0 1 0 5.6M18 14a5 5 0 0 1 3 4.6V20"/></svg></span><span class="auth-benefit__copy"><strong>CONNECT WITH PROPERTY OWNERS</strong><span>Landlords, agents and hosts.</span></span></li>
+        <li class="auth-benefit"><span class="auth-benefit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V8l6-4 6 4v12M9 11h6M9 15h6"/><path d="M3 8h18"/></svg></span><span class="auth-benefit__copy"><strong>BUY OR SELL PROPERTY</strong><span>Explore opportunities and connect with interested parties.</span></span></li>
+      </ul>
+    </div>
+    <div class="sp-welcome-art">
+      <p class="sp-brand-message">Pata nyumba bila stress.</p>
+    </div>
+  </div>
+</aside>
+
+
+  <!-- ╔══════════════════════════════════════════════╗
+       ║  RIGHT PANEL — LOGIN FORM                    ║
+       ╚══════════════════════════════════════════════╝ -->
+  <main class="sp-right">
+    <div class="sp-right__inner">
+
+      <nav class="auth-mode-tabs" aria-label="Account access">
+        <a href="signup.html">Sign Up</a>
+        <a href="login.html" aria-current="page">Login</a>
+      </nav>
+
+      <!-- Heading -->
+      <h1 class="sp-form-heading">Welcome Back</h1>
+      <p class="sp-form-sub">
+        Your next property opportunity is just a step away.
+      </p>
+
+      <!-- Alerts -->
+      <div class="sp-alert sp-alert--error" id="loginError" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span id="loginErrorMsg"></span>
+      </div>
+      <div class="sp-alert sp-alert--success" id="loginSuccess" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <span id="loginSuccessMsg"></span>
+      </div>
+
+      <form id="loginForm" novalidate>
+
+        <!-- Email / Phone -->
+        <div class="sp-field">
+          <label for="loginEmail">Email Address or Phone</label>
+          <div class="sp-field__wrap">
+            <input type="text" id="loginEmail" name="email"
+                   placeholder="you@example.com or 07XXXXXXXX"
+                   required autocomplete="username">
+            <span class="sp-field__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="sp-field">
+          <label for="loginPassword">Password</label>
+          <div class="sp-field__wrap">
+            <input type="password" id="loginPassword" name="password"
+                   placeholder="Enter your password" required
+                   autocomplete="current-password"
+                   style="padding-right:3rem;">
+            <span class="sp-field__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <button type="button" class="sp-pwd-toggle"
+                    data-target="loginPassword" aria-label="Show password">👁</button>
+          </div>
+        </div>
+
+        <!-- Forgot password -->
+        <div class="sp-forgot-row">
+          <button type="button" id="forgotPasswordToggle" aria-expanded="false" aria-controls="forgotPasswordPanel">Forgot password?</button>
+        </div>
+
+        <!-- Remember me -->
+        <div class="sp-remember-row">
+          <input type="checkbox" id="rememberMe" name="rememberMe">
+          <label for="rememberMe">Remember me on this device</label>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="sp-submit" id="loginSubmitBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+          Login to NyumbaHub
+        </button>
+
+      </form>
+
+      <section class="auth-recovery" id="forgotPasswordPanel" hidden aria-label="Password recovery">
+        <h2 class="auth-recovery__heading">Reset your password</h2>
+        <p class="auth-recovery__copy">Enter the email address on your account. We’ll show the same response whether or not it matches an account.</p>
+        <form id="forgotPasswordForm" novalidate>
+          <label class="sr-only" for="forgotPasswordEmail">Email address</label>
+          <div class="auth-recovery__row"><input type="email" id="forgotPasswordEmail" name="email" placeholder="you@example.com" required autocomplete="email"><button type="submit" id="forgotPasswordSubmit">Send instructions</button></div>
+          <p class="auth-recovery__status" id="forgotPasswordStatus" role="status" aria-live="polite"></p>
+        </form>
+        <button type="button" class="auth-recovery__close" id="forgotPasswordClose">Back to sign in</button>
+      </section>
+
+      <!-- Sign up prompt -->
+      <p class="sp-signup-prompt">
+        Don’t have an account?
+        <a href="signup.html">Sign Up</a>
+      </p>
+
+      <!-- Security note -->
+      <div class="sp-security">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Your password is hashed before storage. Use a password you do not use elsewhere.
+      </div>
+
+    </div><!-- /.sp-right__inner -->
+  </main>
+
+  <aside class="sp-property-side" aria-label="Property categories on NyumbaHub">
+    <div class="sp-property-side__intro">
+      <p class="sp-property-side__eyebrow">EXPLORE NYUMBAHUB</p>
+      <h2 class="sp-property-side__heading">Every Property.<br>Every Opportunity.</h2>
+      <p class="sp-property-side__copy">Rent it. Own it. Sell it. Find your next move in one place.</p>
+    </div>
+    <div class="sp-property-side__cards">
+      <article class="sp-property-card">
+        <img src="static/homepage-banner.jpg" alt="Modern homes and apartment buildings at twilight" loading="lazy">
+        <div class="sp-property-card__copy"><strong>APARTMENTS</strong><span>Modern Living</span></div>
+      </article>
+      <article class="sp-property-card">
+        <img src="https://images.pexels.com/photos/6588599/pexels-photo-6588599.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Furnished contemporary apartment living room" loading="lazy">
+        <div class="sp-property-card__copy"><strong>AIRBNBS</strong><span>Short Stays</span></div>
+      </article>
+      <article class="sp-property-card">
+        <img src="https://images.pexels.com/photos/11063553/pexels-photo-11063553.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Warm, contemporary student hostel bedroom" loading="lazy">
+        <div class="sp-property-card__copy"><strong>STUDENT HOSTELS</strong><span>Affordable &amp; Convenient</span></div>
+      </article>
+      <article class="sp-property-card">
+        <img src="https://images.pexels.com/photos/23228922/pexels-photo-23228922.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Modern commercial office building with glass windows" loading="lazy">
+        <div class="sp-property-card__copy"><strong>COMMERCIAL SPACES</strong><span>Grow Your Business</span></div>
+      </article>
+    </div>
+  </aside>
+
+  <footer class="sp-trust-footer" aria-label="NyumbaHub information">
+    <div class="sp-trust-footer__item"><span class="sp-trust-footer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="sp-trust-footer__copy"><strong>SECURE ACCOUNT ACCESS</strong><span>Password-protected sign-in</span></span></div>
+    <div class="sp-trust-footer__item"><span class="sp-trust-footer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M8 10h.01M12 10h.01M16 10h.01"/></svg></span><span class="sp-trust-footer__copy"><strong>PROPERTY COMMUNITY</strong><span>Seekers, owners, agents and hosts</span></span></div>
+    <div class="sp-trust-footer__item"><span class="sp-trust-footer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 4a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span><span class="sp-trust-footer__copy"><strong>CUSTOMER SUPPORT</strong><span>Contact the NyumbaHub support centre</span></span></div>
+  </footer>
+
+</div><!-- /.sp-page -->
+
+
+<!-- ================================================================
+     SCRIPTS
+================================================================ -->
+<script>
+  const API_BASE = window.NYUMBAHUB_API_BASE || '/api';
+
+  /* ── Password toggle ── */
+  document.querySelectorAll('.sp-pwd-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input  = document.getElementById(btn.dataset.target);
+      const hidden = input.type === 'password';
+      input.type      = hidden ? 'text' : 'password';
+      btn.textContent = hidden ? '🙈' : '👁';
+      btn.setAttribute('aria-label', hidden ? 'Hide password' : 'Show password');
+    });
+  });
+
+  /* ── Existing password recovery endpoint ── */
+  const forgotPanel = document.getElementById('forgotPasswordPanel');
+  const forgotToggle = document.getElementById('forgotPasswordToggle');
+  const forgotForm = document.getElementById('forgotPasswordForm');
+  const forgotStatus = document.getElementById('forgotPasswordStatus');
+  const forgotSubmit = document.getElementById('forgotPasswordSubmit');
+  forgotToggle.addEventListener('click', () => {
+    forgotPanel.hidden = false;
+    forgotToggle.setAttribute('aria-expanded', 'true');
+    document.getElementById('forgotPasswordEmail').focus();
+  });
+  document.getElementById('forgotPasswordClose').addEventListener('click', () => {
+    forgotPanel.hidden = true;
+    forgotToggle.setAttribute('aria-expanded', 'false');
+    forgotStatus.textContent = '';
+    forgotToggle.focus();
+  });
+  forgotForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const input = document.getElementById('forgotPasswordEmail');
+    if (!input.checkValidity()) { input.reportValidity(); return; }
+    forgotSubmit.disabled = true;
+    forgotSubmit.textContent = 'Sending…';
+    forgotStatus.textContent = '';
+    try {
+      const response = await fetch(`${API_BASE}/auth/forgot-password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: input.value.trim() }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || 'Password recovery is unavailable right now.');
+      forgotStatus.textContent = 'If an account matches, reset instructions will be sent when email delivery is configured. Contact support if you need help accessing your account.';
+    } catch (error) {
+      forgotStatus.textContent = error.message || 'Could not send the request. Please try again.';
+    } finally {
+      forgotSubmit.disabled = false;
+      forgotSubmit.textContent = 'Send instructions';
+    }
+  });
+
+  /* ── Alerts ── */
+  const errorBox   = document.getElementById('loginError');
+  const errorMsg   = document.getElementById('loginErrorMsg');
+  const successBox = document.getElementById('loginSuccess');
+  const successMsg = document.getElementById('loginSuccessMsg');
+
+  function hideAlerts() {
+    errorBox.classList.remove('show');
+    successBox.classList.remove('show');
+  }
+  function showError(msg) {
+    errorMsg.textContent = msg;
+    errorBox.classList.add('show');
+    errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function showSuccess(msg) {
+    successMsg.textContent = msg;
+    successBox.classList.add('show');
+  }
+
+  /* ── Form submit ── */
+  const loginForm  = document.getElementById('loginForm');
+  const submitBtn  = document.getElementById('loginSubmitBtn');
+
+  loginForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    hideAlerts();
+
+    const email    = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const remember = document.getElementById('rememberMe').checked;
+
+    if (!email || !password) {
+      return showError('Please enter your email/phone and password.');
+    }
+    if (password.length < 8) {
+      return showError('Password must be at least 8 characters.');
+    }
+
+    const origHTML = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Signing in…';
+
+    try {
+      const res  = await fetch(`${API_BASE}/auth/login`, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ email, password, remember }),
+      });
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        return showError(data.message || 'Invalid email or password. Please try again.');
+      }
+
+      /* Store auth in persistent or tab-only storage according to the choice. */
+      [localStorage, sessionStorage].forEach(storage => {
+        storage.removeItem('nyumbahub_token');
+        storage.removeItem('nyumbahub_user');
+      });
+      const store = remember ? localStorage : sessionStorage;
+      store.setItem('nyumbahub_token', data.token);
+      store.setItem('nyumbahub_user',  JSON.stringify(data.user));
+
+      showSuccess(`Welcome back, ${data.user.name}! Redirecting…`);
+      const dest = {
+        admin: 'admin-dashboard.html',
+        landlord: 'landlord-dashboard.html',
+        airbnb_host: 'airbnb-host dashboard.html',
+        seller: 'property-owner dashboard.html',
+        agent: 'real-estate agent dashboard.html',
+        tenant: 'property-seeker dashboard.html',
+        student: 'property-seeker dashboard.html',
+        airbnb_guest: 'property-seeker dashboard.html',
+        commercial_seeker: 'property-seeker dashboard.html',
+        buyer: 'property-seeker dashboard.html',
+      }[data.user.role] || 'index.html';
+      setTimeout(() => { window.location.href = dest; }, 1200);
+
+    } catch {
+      showError('Could not reach the server. Please check your connection and ensure the backend is running on port 5000.');
+    } finally {
+      submitBtn.disabled  = false;
+      submitBtn.innerHTML = origHTML;
+    }
+  });
+
+  /* ── Check if already logged in ── */
+  (function () {
+    const token = localStorage.getItem('nyumbahub_token') || sessionStorage.getItem('nyumbahub_token');
+    if (token) {
+      /* Optional: redirect straight to dashboard if token present */
+      // window.location.href = 'index.html';
+    }
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics — NyumbaHub</title>
+<link rel="icon" href="static/Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--an-navy:#081C3A;--an-navy-light:#0F2A52;--an-orange:#FF6B00;}
+.an-page{background:var(--off-white);}
+.an-main{padding-top:72px;padding-bottom:60px;}
+
+/* HERO */
+.an-hero{background:linear-gradient(135deg,var(--an-navy) 0%,var(--an-navy-light) 100%);padding:2rem 0 2.2rem;position:relative;overflow:hidden;}
+.an-hero::before{content:'';position:absolute;top:-40%;right:-6%;width:340px;height:340px;background:radial-gradient(circle,rgba(255,107,0,.16) 0%,transparent 65%);pointer-events:none;}
+.an-hero__inner{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:1.2rem;flex-wrap:wrap;}
+.an-role-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:100px;padding:.45rem 1rem;margin-bottom:.8rem;font-size:.76rem;font-weight:700;color:#fff;}
+.an-role-badge i{color:var(--an-orange);}
+.an-hero h1{font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:900;color:#fff;margin-bottom:.3rem;}
+.an-hero p{font-size:.84rem;color:rgba(255,255,255,.68);}
+.an-range-tabs{display:flex;gap:.4rem;flex-wrap:wrap;}
+.an-range-tab{padding:.45rem .95rem;border-radius:100px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:rgba(255,255,255,.75);font-size:.74rem;font-weight:700;cursor:pointer;transition:var(--transition);}
+.an-range-tab.active{background:var(--an-orange);border-color:var(--an-orange);color:#fff;}
+.an-range-tab:hover:not(.active){border-color:rgba(255,255,255,.5);}
+
+.an-content{padding-top:1.6rem;}
+.an-section-title{font-size:.86rem;font-weight:800;color:var(--an-navy);text-transform:uppercase;letter-spacing:.04em;margin:1.5rem 0 .9rem;display:flex;align-items:center;gap:.5rem;}
+.an-section-title i{color:var(--an-orange);}
+.an-section-title:first-child{margin-top:0;}
+
+/* KPI */
+.an-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;}
+@media(max-width:1100px){.an-kpi-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.an-kpi-grid{grid-template-columns:1fr;}}
+.an-kpi-card{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--grey-100);padding:1.05rem 1.2rem;box-shadow:var(--shadow-xs);}
+.an-kpi-card__label{font-size:.66rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center;}
+.an-kpi-card__label i{color:var(--an-orange);}
+.an-kpi-card__val{font-size:1.4rem;font-weight:900;color:var(--an-navy);margin-top:.25rem;}
+.an-kpi-card__trend{font-size:.7rem;font-weight:700;color:var(--green);margin-top:.25rem;}
+.an-kpi-card__trend.neg{color:var(--red);}
+.an-kpi-card__note{font-size:.66rem;color:var(--grey-500);margin-top:.2rem;}
+
+/* CARD */
+.an-card{background:#fff;border-radius:var(--radius-xl);border:1px solid var(--grey-100);box-shadow:var(--shadow-xs);padding:1.4rem 1.5rem;margin-bottom:1.2rem;}
+.an-card__head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.1rem;flex-wrap:wrap;}
+.an-card__title{font-size:.94rem;font-weight:800;color:var(--an-navy);display:flex;align-items:center;gap:.5rem;}
+.an-card__title i{color:var(--an-orange);}
+.an-card__subtitle{font-size:.72rem;color:var(--text-muted);margin-top:.15rem;}
+.an-chart-type-tag{font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--grey-500);background:var(--off-white);padding:.2rem .55rem;border-radius:100px;flex-shrink:0;}
+
+.an-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+@media(max-width:900px){.an-grid-2{grid-template-columns:1fr;}}
+.an-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+@media(max-width:960px){.an-grid-3{grid-template-columns:1fr;}}
+
+.an-chart-wrap{position:relative;height:280px;}
+.an-chart-wrap--sm{height:220px;}
+.an-chart-wrap--lg{height:320px;}
+
+/* Mode blocks - only relevant role's sections show */
+[data-role-block]{display:none;}
+[data-role-block].role-active{display:block;}
+
+.an-demo-note{background:rgba(255,107,0,.08);border:1px solid rgba(255,107,0,.25);border-radius:var(--radius-sm);padding:.6rem .9rem;font-size:.72rem;color:#9a4c00;font-weight:600;margin-bottom:1.1rem;}
+
+/* Funnel (reused pattern) */
+.an-funnel{display:flex;justify-content:space-between;gap:.6rem;text-align:center;}
+.an-funnel-step{flex:1;}
+.an-funnel-step__val{font-size:1.2rem;font-weight:900;color:var(--an-navy);}
+.an-funnel-step__label{font-size:.64rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-top:.2rem;}
+.an-funnel-arrow{color:var(--grey-300);align-self:center;font-size:.9rem;}
+@media(max-width:560px){
+  .an-funnel{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+  .an-funnel-arrow{display:none;}
+  .an-funnel-step{background:var(--off-white);border-radius:var(--radius-md);padding:.75rem .4rem;}
+}
+
+/* Top list */
+.an-rank-item{display:flex;align-items:center;gap:.85rem;padding:.75rem 0;border-bottom:1px solid var(--grey-100);}
+.an-rank-item:last-child{border-bottom:none;}
+.an-rank-num{width:26px;height:26px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.74rem;color:var(--an-navy);flex-shrink:0;}
+.an-rank-item:first-child .an-rank-num{background:var(--an-orange);color:#fff;}
+.an-rank-info{flex:1;min-width:0;}
+.an-rank-title{font-size:.8rem;font-weight:700;color:var(--an-navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.an-rank-meta{font-size:.68rem;color:var(--text-muted);}
+.an-rank-val{font-size:.78rem;font-weight:800;color:var(--an-navy);flex-shrink:0;text-align:right;}
+
+.an-role-switch-note{font-size:.72rem;color:rgba(255,255,255,.55);margin-top:.6rem;}
+.an-role-switch-note a{color:#fff;text-decoration:underline;font-weight:700;}
+
+.an-corr-note{font-size:.76rem;color:var(--text-dark);background:var(--off-white);border-radius:var(--radius-sm);padding:.7rem .9rem;margin-top:.9rem;}
+.an-corr-note strong{color:var(--an-navy);}
+
+.an-fade{opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease;}
+.an-fade.visible{opacity:1;transform:none;}
+</style>
+</head>
+<body class="an-page">
+
+<header class="navbar" id="navbar" style="--navy:#081C3A;">
+  <div class="container">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <img src="static/Logo-Mark.png" alt="NyumbaHub" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" style="height:52px;width:auto;object-fit:contain;">
+        <div class="navbar__logo-text" style="display:none;"><span class="navbar__logo-name">nyumba<em>Hub</em></span><span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span></div>
+      </a>
+      <nav class="navbar__links">
+        <a href="index.html">Home</a>
+        <a href="listings.html">Listings</a>
+        <a href="favorites.html">Favorites</a>
+      </nav>
+      <div class="navbar__actions">
+        <a href="messages.html" class="notif-btn" aria-label="Messages"><i class="fa-regular fa-envelope"></i></a>
+        <a href="notifications.html" class="notif-btn" aria-label="Notifications"><i class="fa-regular fa-bell"></i></a>
+        <a href="profile.html" class="btn-nav-login">Profile</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a><a href="listings.html">Listings</a><a href="favorites.html">Favorites</a>
+    <a href="messages.html">Messages</a><a href="notifications.html">Notifications</a><a href="profile.html">Profile</a>
+  </nav>
+</header>
+
+<main class="an-main">
+
+  <section class="an-hero">
+    <div class="container">
+      <div class="an-hero__inner">
+        <div>
+          <div class="an-role-badge"><i class="fa-solid fa-chart-line"></i> Analytics for: <span id="roleLabel">Your Account</span></div>
+          <h1 id="welcomeTitle">Your Analytics</h1>
+          <p id="welcomeSub">A complete view of your activity on NyumbaHub.</p>
+          <div class="an-role-switch-note">Charts below are shaped for your account type. <a href="settings.html">Not the right role?</a></div>
+        </div>
+        <div class="an-range-tabs" id="globalRangeTabs">
+          <div class="an-range-tab" data-range="7">7 Days</div>
+          <div class="an-range-tab active" data-range="30">30 Days</div>
+          <div class="an-range-tab" data-range="90">90 Days</div>
+          <div class="an-range-tab" data-range="365">1 Year</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container an-content">
+
+    <div id="demoNoticeWrap"></div>
+
+    <!-- UNIVERSAL KPIs (relabeled per role by JS) -->
+    <div class="an-kpi-grid" id="universalKpiGrid"></div>
+
+    <!-- UNIVERSAL TREND CHART (line, multi-series) -->
+    <div class="an-section-title"><i class="fa-solid fa-chart-line"></i> Activity Trend</div>
+    <div class="an-card an-fade">
+      <div class="an-card__head">
+        <div><div class="an-card__title" id="trendChartTitle"><i class="fa-solid fa-chart-line"></i> Activity Over Time</div><div class="an-card__subtitle">Line chart, with a computed linear-regression trend line overlaid</div></div>
+        <span class="an-chart-type-tag">Line + Regression</span>
+      </div>
+      <div class="an-chart-wrap an-chart-wrap--lg"><canvas id="trendChart"></canvas></div>
+    </div>
+
+    <!-- STATISTICAL INSIGHTS — real computed statistics, not decorative -->
+    <div class="an-card an-fade">
+      <div class="an-card__head">
+        <div><div class="an-card__title"><i class="fa-solid fa-square-root-variable"></i> Statistical Insights</div><div class="an-card__subtitle">Mean, spread, trend direction, and a short-term forecast — computed live from the trend data above</div></div>
+        <span class="an-chart-type-tag">Regression &amp; Forecast</span>
+      </div>
+      <div class="an-kpi-grid" id="statsGrid"></div>
+    </div>
+
+    <!-- ══════ TENANT / STUDENT_HOSTEL SEEKER BLOCK ══════ -->
+    <div data-role-block="tenant,student_hostel">
+      <div class="an-section-title"><i class="fa-solid fa-house"></i> Your Home Search</div>
+      <div class="an-grid-2">
+        <div class="an-card an-fade">
+          <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-chart-simple"></i> Properties Viewed by Type</div><span class="an-chart-type-tag">Bar</span></div>
+          <div class="an-chart-wrap"><canvas id="seekerTypeBarChart"></canvas></div>
+        </div>
+        <div class="an-card an-fade">
+          <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-location-dot"></i> Saved Properties by Location</div><span class="an-chart-type-tag">Horizontal Bar</span></div>
+          <div class="an-chart-wrap"><canvas id="seekerLocationBarChart"></canvas></div>
+        </div>
+      </div>
+      <div class="an-card an-fade">
+        <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-wallet"></i> Budget vs. Properties Viewed</div><span class="an-chart-type-tag">Scatter + Correlation</span></div>
+        <div class="an-chart-wrap"><canvas id="seekerScatterChart"></canvas></div>
+        <div class="an-corr-note" id="seekerCorrNote"></div>
+      </div>
+    </div>
+
+    <!-- ══════ AIRBNB GUEST BLOCK ══════ -->
+    <div data-role-block="airbnb_guest">
+      <div class="an-section-title"><i class="fa-solid fa-bed"></i> Your Trips</div>
+      <div class="an-grid-2">
+        <div class="an-card an-fade">
+          <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-suitcase-rolling"></i> Stays by Destination</div><span class="an-chart-type-tag">Doughnut</span></div>
+          <div class="an-chart-wrap"><canvas id="guestDestinationChart"></canvas></div>
+        </div>
+        <div class="an-card an-fade">
+          <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-moon"></i> Nights Booked per Month</div><span class="an-chart-type-tag">Bar</span></div>
+          <div class="an-chart-wrap"><canvas id="guestNightsChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ COMMERCIAL SEEKER / PROPERTY BUYER BLOCK ══════ -->
+    <div data-role-block="commercial_seeker,property_buyer">
+      <div class="an-section-title"><i class="fa-solid fa-building"></i> Your Property Search</div>
+      <div class="an-grid-2">
+        <div class="an-card an-fade">
+          <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-chart-pie"></i> Properties Viewed by Type</div><span class="an-chart-type-tag">Pie</span></div>
+          <div class="an-chart-wrap"><canvas id="buyerTypePieChart"></canvas></div>
+        </div>
+        <div class="an-card an-fade">
+          <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-scale-balanced"></i> Price Range Comparison</div><span class="an-chart-type-tag">Radar</span></div>
+          <div class="an-chart-wrap"><canvas id="buyerRadarChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ LANDLORD / PROPERTY OWNER BLOCK ══════ -->
+    <div data-role-block="landlord,property_owner">
+      <div class="an-section-title"><i class="fa-solid fa-key"></i> Property Performance</div>
+      <div class="an-grid-2">
+        <div class="an-card an-fade">
+          <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-chart-pie"></i> Listings by Status</div><span class="an-chart-type-tag">Doughnut</span></div>
+          <div class="an-chart-wrap"><canvas id="ownerStatusDoughnut"></canvas></div>
+        </div>
+        <div class="an-card an-fade">
+          <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-house-chimney"></i> Listings by Property Type</div><span class="an-chart-type-tag">Pie</span></div>
+          <div class="an-chart-wrap"><canvas id="ownerTypePie"></canvas></div>
+        </div>
+      </div>
+      <div class="an-grid-2">
+        <div class="an-card an-fade">
+          <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-map-location-dot"></i> Performance by Location</div><span class="an-chart-type-tag">Horizontal Bar</span></div>
+          <div class="an-chart-wrap"><canvas id="ownerLocationBar"></canvas></div>
+        </div>
+        <div class="an-card an-fade">
+          <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-gauge"></i> Listing Quality Comparison</div><span class="an-chart-type-tag">Radar</span></div>
+          <div class="an-chart-wrap"><canvas id="ownerRadar"></canvas></div>
+        </div>
+      </div>
+      <div class="an-card an-fade">
+        <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-filter"></i> Views → Booking Funnel</div></div>
+        <div class="an-funnel" id="ownerFunnel"></div>
+      </div>
+      <div class="an-card an-fade">
+        <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-trophy"></i> Top Performing Properties</div></div>
+        <div id="ownerTopList"></div>
+      </div>
+    </div>
+
+    <!-- ══════ REAL ESTATE AGENT BLOCK ══════ -->
+    <div data-role-block="agent">
+      <div class="an-section-title"><i class="fa-solid fa-briefcase"></i> Your Business</div>
+      <div class="an-grid-2">
+        <div class="an-card an-fade">
+          <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-handshake"></i> Deals by Pipeline Stage</div><span class="an-chart-type-tag">Bar</span></div>
+          <div class="an-chart-wrap"><canvas id="agentPipelineBar"></canvas></div>
+        </div>
+        <div class="an-card an-fade">
+          <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-users"></i> Clients by Type</div><span class="an-chart-type-tag">Doughnut</span></div>
+          <div class="an-chart-wrap"><canvas id="agentClientDoughnut"></canvas></div>
+        </div>
+      </div>
+      <div class="an-card an-fade">
+        <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-compass"></i> Lead Source</div><span class="an-chart-type-tag">Polar Area</span></div>
+        <div class="an-chart-wrap"><canvas id="agentSourcePolar"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ══════ AIRBNB HOST BLOCK ══════ -->
+    <div data-role-block="airbnb_host">
+      <div class="an-section-title"><i class="fa-solid fa-umbrella-beach"></i> Hosting Performance</div>
+      <div class="an-grid-2">
+        <div class="an-card an-fade">
+          <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-calendar-check"></i> Bookings by Status</div><span class="an-chart-type-tag">Doughnut</span></div>
+          <div class="an-chart-wrap"><canvas id="hostBookingDoughnut"></canvas></div>
+        </div>
+        <div class="an-card an-fade">
+          <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-star"></i> Rating Distribution</div><span class="an-chart-type-tag">Bar</span></div>
+          <div class="an-chart-wrap"><canvas id="hostRatingBar"></canvas></div>
+        </div>
+      </div>
+      <div class="an-card an-fade">
+        <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-compass"></i> Guest Source</div><span class="an-chart-type-tag">Polar Area</span></div>
+        <div class="an-chart-wrap"><canvas id="hostSourcePolar"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ══════ ADMIN BLOCK ══════ -->
+    <div data-role-block="admin">
+      <div class="an-section-title"><i class="fa-solid fa-server"></i> Platform-Wide</div>
+      <div class="an-grid-2">
+        <div class="an-card an-fade">
+          <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-users"></i> Users by Role</div><span class="an-chart-type-tag">Pie</span></div>
+          <div class="an-chart-wrap"><canvas id="adminRolePie"></canvas></div>
+        </div>
+        <div class="an-card an-fade">
+          <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-sack-dollar"></i> Revenue by Stream</div><span class="an-chart-type-tag">Doughnut</span></div>
+          <div class="an-chart-wrap"><canvas id="adminRevenueDoughnut"></canvas></div>
+        </div>
+      </div>
+      <div class="an-card an-fade">
+        <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-shield-halved"></i> Security Events by Severity</div><span class="an-chart-type-tag">Horizontal Bar</span></div>
+        <div class="an-chart-wrap"><canvas id="adminSecurityBar"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ROLE SWITCHER (demo convenience) -->
+    <div class="an-card an-fade">
+      <div class="an-card__head"><div class="an-card__title"><i class="fa-solid fa-user-gear"></i> Preview a Different Role</div></div>
+      <p style="font-size:.76rem;color:var(--text-muted);margin:-.4rem 0 1rem;">Your real role is read automatically from your account. Use this only to preview how this page adapts for another account type.</p>
+      <div class="an-range-tabs" id="rolePreviewChips" style="flex-wrap:wrap;">
+        <div class="an-range-tab" data-preview-role="tenant">Tenant</div>
+        <div class="an-range-tab" data-preview-role="airbnb_guest">Airbnb Guest</div>
+        <div class="an-range-tab" data-preview-role="commercial_seeker">Commercial Seeker</div>
+        <div class="an-range-tab" data-preview-role="property_buyer">Property Buyer</div>
+        <div class="an-range-tab" data-preview-role="student_hostel">Student Hostel</div>
+        <div class="an-range-tab" data-preview-role="landlord">Landlord</div>
+        <div class="an-range-tab" data-preview-role="agent">Real Estate Agent</div>
+        <div class="an-range-tab" data-preview-role="airbnb_host">Airbnb Host</div>
+        <div class="an-range-tab" data-preview-role="admin">Admin</div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="static/Logo-Mark.png" alt="NyumbaHub" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" style="height:52px;width:auto;object-fit:contain;">
+        <div class="navbar__logo-text" style="display:none;"><span class="navbar__logo-name">nyumba<em>Hub</em></span></div>
+        <p class="footer__tagline">Pata Nyumba Bila Stress.</p>
+      </div>
+      <div><div class="footer__col-title">Company</div><div class="footer__links"><a href="index.html">Home</a><a href="listings.html">Listings</a><a href="airbnb.html">Airbnb</a></div></div>
+      <div><div class="footer__col-title">Support</div><div class="footer__links"><a href="help.html">Help</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div></div>
+    </div>
+    <div class="footer__bottom"><p>© 2026 NyumbaHub. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<script src="nh-api.js"></script>
+<script src="app.js" defer></script>
+<script src="analytics.js" defer></script>
+<script>
+document.getElementById('hamburger').addEventListener('click',function(){this.classList.toggle('open');document.getElementById('mobileMenu').classList.toggle('open');});
+</script>
+</body>
+</html>

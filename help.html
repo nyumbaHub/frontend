@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help Center — NyumbaHub</title>
+<link rel="icon" href="static/Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--hp-navy:#081C3A;--hp-navy-light:#0F2A52;--hp-orange:#FF6B00;}
+.hp-page{background:var(--off-white);}
+.hp-main{padding-top:72px;padding-bottom:60px;}
+
+/* HERO + SEARCH */
+.hp-hero{background:linear-gradient(135deg,var(--hp-navy) 0%,var(--hp-navy-light) 100%);padding:3.6rem 0 3rem;text-align:center;position:relative;overflow:hidden;}
+.hp-hero::before{content:'';position:absolute;top:-40%;right:-8%;width:400px;height:400px;background:radial-gradient(circle,rgba(255,107,0,.12) 0%,transparent 65%);pointer-events:none;}
+.hp-hero__inner{position:relative;z-index:1;max-width:640px;margin:0 auto;}
+.hp-hero__title{font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:900;color:#fff;letter-spacing:-.02em;margin-bottom:.5rem;}
+.hp-hero__sub{font-size:.92rem;color:rgba(255,255,255,.68);margin-bottom:1.8rem;}
+.hp-search-wrap{position:relative;max-width:560px;margin:0 auto;}
+.hp-search-wrap i{position:absolute;left:20px;top:50%;transform:translateY(-50%);color:var(--grey-500);font-size:1rem;}
+.hp-search-input{width:100%;height:58px;padding:0 1.4rem 0 3.2rem;border:none;border-radius:100px;font-size:.9rem;font-family:var(--font);outline:none;box-shadow:0 10px 34px rgba(0,0,0,.25);}
+.hp-search-results{display:none;position:absolute;top:66px;left:0;right:0;background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-xl);text-align:left;max-height:320px;overflow-y:auto;z-index:20;}
+.hp-search-results.show{display:block;}
+.hp-search-result-item{padding:.85rem 1.2rem;font-size:.84rem;color:var(--hp-navy);font-weight:600;border-bottom:1px solid var(--grey-100);cursor:pointer;transition:var(--transition);}
+.hp-search-result-item:hover{background:var(--off-white);}
+.hp-search-result-item:last-child{border-bottom:none;}
+.hp-search-empty{padding:1.2rem;font-size:.82rem;color:var(--text-muted);text-align:center;}
+
+/* SECTION SHELL */
+.hp-section{padding:64px 0;}
+.hp-section--alt{background:#fff;}
+.hp-section__head{text-align:center;max-width:640px;margin:0 auto 2.4rem;}
+
+/* CATEGORY CARDS */
+.hp-cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+@media(max-width:900px){.hp-cat-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.hp-cat-grid{grid-template-columns:1fr;}}
+.hp-cat-card{background:#fff;border-radius:var(--radius-xl);border:1.5px solid var(--grey-100);padding:1.6rem 1.6rem;transition:var(--transition);}
+.hp-cat-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--hp-navy);}
+.hp-cat-card__icon{width:48px;height:48px;border-radius:50%;background:rgba(8,28,58,.07);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;}
+.hp-cat-card__icon i{color:var(--hp-navy);font-size:1.15rem;}
+.hp-cat-card__title{font-size:.98rem;font-weight:800;color:var(--hp-navy);margin-bottom:.7rem;}
+.hp-cat-card__list{display:flex;flex-direction:column;gap:.45rem;}
+.hp-cat-card__list a{font-size:.8rem;color:var(--text-muted);text-decoration:none;display:flex;align-items:center;gap:.4rem;transition:var(--transition);}
+.hp-cat-card__list a:hover{color:var(--hp-navy);}
+.hp-cat-card__list a i{font-size:.6rem;color:var(--green);}
+
+/* FAQ ACCORDION */
+.hp-faq-list{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:.7rem;}
+.hp-faq-item{background:#fff;border:1.5px solid var(--grey-100);border-radius:var(--radius-lg);overflow:hidden;transition:var(--transition);}
+.hp-faq-item.open{border-color:var(--green);}
+.hp-faq-q{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 1.3rem;cursor:pointer;font-weight:700;font-size:.87rem;color:var(--hp-navy);}
+.hp-faq-q i{transition:.25s;color:var(--text-muted);flex-shrink:0;}
+.hp-faq-item.open .hp-faq-q i{transform:rotate(180deg);color:var(--green);}
+.hp-faq-a{max-height:0;overflow:hidden;transition:max-height .3s;}
+.hp-faq-item.open .hp-faq-a{max-height:220px;}
+.hp-faq-a p{padding:0 1.3rem 1.1rem;font-size:.81rem;color:var(--text-muted);line-height:1.65;}
+
+/* CONTACT SUPPORT */
+.hp-contact-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;}
+@media(max-width:900px){.hp-contact-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:560px){.hp-contact-grid{grid-template-columns:repeat(2,1fr);}}
+.hp-contact-card{background:#fff;border:1.5px solid var(--grey-100);border-radius:var(--radius-lg);padding:1.4rem 1.1rem;text-align:center;text-decoration:none;transition:var(--transition);display:block;cursor:pointer;}
+.hp-contact-card:hover{border-color:var(--hp-navy);transform:translateY(-4px);box-shadow:var(--shadow-md);}
+.hp-contact-card__icon{width:50px;height:50px;border-radius:50%;background:rgba(8,28,58,.07);display:flex;align-items:center;justify-content:center;margin:0 auto .8rem;}
+.hp-contact-card__icon i{color:var(--hp-navy);font-size:1.2rem;}
+.hp-contact-card--wa .hp-contact-card__icon{background:rgba(37,211,102,.12);}
+.hp-contact-card--wa .hp-contact-card__icon i{color:#25D366;}
+.hp-contact-card--report .hp-contact-card__icon{background:rgba(220,38,38,.09);}
+.hp-contact-card--report .hp-contact-card__icon i{color:var(--red);}
+.hp-contact-card__title{font-size:.84rem;font-weight:800;color:var(--hp-navy);margin-bottom:.2rem;}
+.hp-contact-card__sub{font-size:.7rem;color:var(--text-muted);line-height:1.4;}
+
+/* SUPPORT TICKET FORM */
+.hp-ticket-card{max-width:760px;margin:0 auto;background:#fff;border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);border:1px solid var(--grey-100);padding:2rem 2.2rem;}
+@media(max-width:600px){.hp-ticket-card{padding:1.5rem 1.3rem;}}
+.hp-group{display:flex;flex-direction:column;gap:.32rem;margin-bottom:1.05rem;}
+.hp-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+@media(max-width:560px){.hp-row{grid-template-columns:1fr;}}
+.hp-group label{font-size:.72rem;font-weight:700;color:var(--hp-navy);text-transform:uppercase;letter-spacing:.05em;}
+.hp-group input,.hp-group select,.hp-group textarea{height:46px;padding:0 1rem;border:1.5px solid var(--grey-200);border-radius:var(--radius-md);font-size:.87rem;font-family:var(--font);outline:none;transition:var(--transition);}
+.hp-group textarea{height:auto;padding:.75rem 1rem;resize:vertical;}
+.hp-group input:focus,.hp-group select:focus,.hp-group textarea:focus{border-color:var(--hp-navy);box-shadow:0 0 0 3px rgba(8,28,58,.08);}
+.hp-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23081C3A' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .8rem center;background-size:15px;padding-right:2.4rem;}
+.hp-attach-zone{border:2px dashed var(--grey-300);border-radius:var(--radius-md);padding:1.2rem;text-align:center;cursor:pointer;position:relative;font-size:.8rem;color:var(--text-muted);transition:var(--transition);}
+.hp-attach-zone:hover{border-color:var(--hp-navy);}
+.hp-attach-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.hp-attach-zone i{margin-right:.4rem;color:var(--hp-navy);}
+.hp-attach-filename{font-size:.76rem;color:var(--hp-navy);font-weight:700;margin-top:.4rem;}
+.hp-btn-submit{width:100%;height:52px;border:none;border-radius:var(--radius-pill);background:var(--hp-navy);color:#fff;font-family:var(--font);font-size:.9rem;font-weight:700;cursor:pointer;transition:all .28s ease;display:flex;align-items:center;justify-content:center;gap:.5rem;}
+.hp-btn-submit:hover:not(:disabled){background:var(--hp-navy-light);box-shadow:0 8px 24px rgba(8,28,58,.28);}
+.hp-btn-submit:disabled{opacity:.5;cursor:not-allowed;}
+
+/* SUCCESS STATE */
+.hp-ticket-success{display:none;text-align:center;padding:1rem 0;}
+.hp-ticket-success.show{display:block;}
+.hp-ticket-success__icon{width:64px;height:64px;border-radius:50%;background:rgba(22,163,74,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;}
+.hp-ticket-success__icon i{font-size:1.6rem;color:var(--green);}
+.hp-ticket-success__title{font-size:1.05rem;font-weight:800;color:var(--hp-navy);margin-bottom:.4rem;}
+.hp-ticket-success__desc{font-size:.84rem;color:var(--text-muted);margin-bottom:1rem;}
+.hp-ticket-success__ref{display:inline-block;background:var(--off-white);border-radius:var(--radius-md);padding:.7rem 1.4rem;font-weight:800;color:var(--hp-navy);font-size:.92rem;}
+
+/* AI ASSISTANT FAB */
+.hp-ai-fab{position:fixed;bottom:24px;right:24px;z-index:300;}
+.hp-ai-fab-btn{display:flex;align-items:center;gap:.6rem;padding:.85rem 1.3rem;border-radius:100px;background:linear-gradient(135deg,var(--hp-navy),var(--hp-navy-light));border:none;color:#fff;font-family:var(--font);font-weight:700;font-size:.84rem;cursor:pointer;box-shadow:0 8px 24px rgba(8,28,58,.4);transition:.3s;}
+.hp-ai-fab-btn:hover{transform:scale(1.05);}
+.hp-ai-fab-btn i{color:var(--hp-orange);}
+.hp-ai-panel{display:none;position:absolute;bottom:64px;right:0;width:320px;max-height:440px;background:#fff;border-radius:var(--radius-xl);box-shadow:var(--shadow-2xl);overflow:hidden;flex-direction:column;}
+.hp-ai-panel.show{display:flex;}
+.hp-ai-panel-header{background:var(--hp-navy);padding:1rem 1.2rem;display:flex;align-items:center;gap:.7rem;}
+.hp-ai-panel-header-icon{width:34px;height:34px;border-radius:50%;background:var(--hp-orange);display:flex;align-items:center;justify-content:center;color:#fff;}
+.hp-ai-panel-header-name{font-size:.86rem;font-weight:800;color:#fff;}
+.hp-ai-panel-header-status{font-size:.68rem;color:rgba(255,255,255,.6);}
+.hp-ai-panel-close{margin-left:auto;background:none;border:none;color:rgba(255,255,255,.7);cursor:pointer;font-size:1rem;}
+.hp-ai-panel-body{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem;background:var(--off-white);}
+.hp-ai-msg{background:#fff;padding:.7rem .9rem;border-radius:var(--radius-md);border-bottom-left-radius:4px;font-size:.8rem;color:var(--text-dark);line-height:1.6;box-shadow:var(--shadow-xs);max-width:88%;}
+.hp-ai-suggestions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem;}
+.hp-ai-suggestion-btn{font-size:.72rem;font-weight:700;color:var(--hp-navy);background:#fff;border:1.5px solid var(--grey-200);padding:.4rem .8rem;border-radius:100px;cursor:pointer;transition:var(--transition);}
+.hp-ai-suggestion-btn:hover{border-color:var(--hp-navy);background:rgba(8,28,58,.04);}
+.hp-ai-panel-input-row{display:flex;gap:.5rem;padding:.8rem;background:#fff;border-top:1px solid var(--grey-100);}
+.hp-ai-panel-input{flex:1;height:38px;padding:0 .9rem;border:1.5px solid var(--grey-200);border-radius:100px;font-size:.8rem;font-family:var(--font);outline:none;}
+.hp-ai-panel-send{width:38px;height:38px;border-radius:50%;background:var(--hp-navy);border:none;color:#fff;cursor:pointer;flex-shrink:0;}
+
+.hp-fade{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;}
+.hp-fade.visible{opacity:1;transform:none;}
+body.hp-dark{background:#0B1526;}
+body.hp-dark .hp-section--alt{background:#0F1C33;}
+body.hp-dark .hp-cat-card,.hp-dark .hp-faq-item,.hp-dark .hp-contact-card,.hp-dark .hp-ticket-card{background:#12203A;border-color:#1E3050;}
+</style>
+  <script src="nh-api.js"></script>
+</head>
+<body class="hp-page">
+
+<header class="navbar" id="navbar" style="--navy:#081C3A;">
+  <div class="container">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <img src="static/Logo-Mark.png" alt="NyumbaHub" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" style="height:52px;width:auto;object-fit:contain;">
+        <div class="navbar__logo-text" style="display:none;"><span class="navbar__logo-name">nyumba<em>Hub</em></span><span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span></div>
+      </a>
+      <nav class="navbar__links">
+        <a href="index.html">Home</a>
+        <a href="listings.html">Listings</a>
+        <a href="airbnb.html">Airbnb</a>
+        <a href="pricing.html">Pricing</a>
+      </nav>
+      <div class="navbar__actions">
+        <a href="notifications.html" class="notif-btn" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="notif-badge" id="notifBadge" style="display:none;">0</span></a>
+        <a href="login.html" class="btn-nav-login">Login</a>
+        <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a><a href="listings.html">Listings</a><a href="airbnb.html">Airbnb</a>
+    <a href="pricing.html">Pricing</a><a href="login.html">Login</a><a href="signup.html">Sign Up</a>
+  </nav>
+</header>
+
+<!-- HERO + SEARCH -->
+<section class="hp-hero">
+  <div class="container">
+    <div class="hp-hero__inner">
+      <h1 class="hp-hero__title">How can we help?</h1>
+      <p class="hp-hero__sub">Find answers, solve problems and get help with NyumbaHub.</p>
+      <div class="hp-search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" class="hp-search-input" id="helpSearchInput" placeholder="Search bookings, listings, payments, accounts…">
+        <div class="hp-search-results" id="helpSearchResults"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="hp-main">
+
+  <!-- HELP CATEGORIES -->
+  <section class="hp-section">
+    <div class="container">
+      <div class="hp-section__head hp-fade"><span class="section-eyebrow">Browse Topics</span><h2 class="section-title">Help Categories</h2></div>
+      <div class="hp-cat-grid">
+        <div class="hp-cat-card hp-fade">
+          <div class="hp-cat-card__icon"><i class="fa-solid fa-house"></i></div>
+          <div class="hp-cat-card__title">Finding a Home</div>
+          <div class="hp-cat-card__list">
+            <a href="#"><i class="fa-solid fa-circle"></i>How to search for a property</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>How to filter listings</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>How to save a property</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>How to contact a landlord</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>How to book a viewing</a>
+          </div>
+        </div>
+        <div class="hp-cat-card hp-fade">
+          <div class="hp-cat-card__icon"><i class="fa-solid fa-key"></i></div>
+          <div class="hp-cat-card__title">Landlords &amp; Property Owners</div>
+          <div class="hp-cat-card__list">
+            <a href="#"><i class="fa-solid fa-circle"></i>How to create a listing</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>How to edit a listing</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>How to verify a property</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>How to manage inquiries</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>How to promote a listing</a>
+          </div>
+        </div>
+        <div class="hp-cat-card hp-fade">
+          <div class="hp-cat-card__icon"><i class="fa-solid fa-suitcase-rolling"></i></div>
+          <div class="hp-cat-card__title">Airbnb</div>
+          <div class="hp-cat-card__list">
+            <a href="#"><i class="fa-solid fa-circle"></i>How to find accommodation</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>How to contact a host</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>How bookings work</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Cancellation information</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Guest safety</a>
+          </div>
+        </div>
+        <div class="hp-cat-card hp-fade">
+          <div class="hp-cat-card__icon"><i class="fa-solid fa-building-columns"></i></div>
+          <div class="hp-cat-card__title">Student Hostels</div>
+          <div class="hp-cat-card__list">
+            <a href="#"><i class="fa-solid fa-circle"></i>Finding student accommodation</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Hostel verification</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Booking a hostel</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Contacting hostel owners</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Reporting hostel problems</a>
+          </div>
+        </div>
+        <div class="hp-cat-card hp-fade">
+          <div class="hp-cat-card__icon"><i class="fa-solid fa-user"></i></div>
+          <div class="hp-cat-card__title">Account</div>
+          <div class="hp-cat-card__list">
+            <a href="#"><i class="fa-solid fa-circle"></i>Creating an account</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Login problems</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Password reset</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Phone verification</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Email verification</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Profile management</a>
+          </div>
+        </div>
+        <div class="hp-cat-card hp-fade">
+          <div class="hp-cat-card__icon"><i class="fa-solid fa-credit-card"></i></div>
+          <div class="hp-cat-card__title">Payments</div>
+          <div class="hp-cat-card__list">
+            <a href="#"><i class="fa-solid fa-circle"></i>Payment information</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Receipts</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Refunds</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Subscription plans</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Payment problems</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Suspicious payment requests</a>
+          </div>
+        </div>
+        <div class="hp-cat-card hp-fade" style="grid-column:1/-1;max-width:calc(33.33% - .75rem);">
+          <div class="hp-cat-card__icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="hp-cat-card__title">Safety &amp; Security</div>
+          <div class="hp-cat-card__list">
+            <a href="report-abuse.html"><i class="fa-solid fa-circle"></i>Report abuse</a>
+            <a href="report-abuse.html"><i class="fa-solid fa-circle"></i>Report a scam</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Fake listings</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Account security</a>
+            <a href="privacy.html"><i class="fa-solid fa-circle"></i>Privacy</a>
+            <a href="#"><i class="fa-solid fa-circle"></i>Fraud prevention</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR QUESTIONS -->
+  <section class="hp-section hp-section--alt" id="faqs">
+    <div class="container">
+      <div class="hp-section__head hp-fade"><span class="section-eyebrow">Quick Answers</span><h2 class="section-title">Popular Questions</h2></div>
+      <div class="hp-faq-list">
+        <div class="hp-faq-item open"><div class="hp-faq-q"><span>How do I find a house on NyumbaHub?</span><i class="fa-solid fa-chevron-down"></i></div><div class="hp-faq-a"><p>Head to Listings, use the search and filter tools to narrow down by location, price and property type, then tap any card to view full details.</p></div></div>
+        <div class="hp-faq-item"><div class="hp-faq-q"><span>How do I contact a landlord?</span><i class="fa-solid fa-chevron-down"></i></div><div class="hp-faq-a"><p>Open the property's details page and use the Chat, WhatsApp or Call options on the landlord's contact card.</p></div></div>
+        <div class="hp-faq-item"><div class="hp-faq-q"><span>How do I book a viewing?</span><i class="fa-solid fa-chevron-down"></i></div><div class="hp-faq-a"><p>Tap "Book Viewing" on any property page and fill in the booking form. Viewings on NyumbaHub are always free — never pay a viewing fee.</p></div></div>
+        <div class="hp-faq-item"><div class="hp-faq-q"><span>How do I list my property?</span><i class="fa-solid fa-chevron-down"></i></div><div class="hp-faq-a"><p>Sign up as a Landlord, choose a plan from Pricing, then use the Upload Property wizard to add photos, details and pricing.</p></div></div>
+        <div class="hp-faq-item"><div class="hp-faq-q"><span>How do I edit my listing?</span><i class="fa-solid fa-chevron-down"></i></div><div class="hp-faq-a"><p>Go to your Profile, open the listing from your properties list, and choose Edit to update details, photos or pricing.</p></div></div>
+        <div class="hp-faq-item"><div class="hp-faq-q"><span>How do I report a fake listing?</span><i class="fa-solid fa-chevron-down"></i></div><div class="hp-faq-a"><p>Use the Report Listing button on the property page, or visit our <a href="report-abuse.html">Report Abuse</a> page directly.</p></div></div>
+        <div class="hp-faq-item"><div class="hp-faq-q"><span>How do I report a scam?</span><i class="fa-solid fa-chevron-down"></i></div><div class="hp-faq-a"><p>Visit our <a href="report-abuse.html">Report Abuse</a> page and select the relevant scam category — never send money before verifying a property.</p></div></div>
+        <div class="hp-faq-item"><div class="hp-faq-q"><span>How do I reset my password?</span><i class="fa-solid fa-chevron-down"></i></div><div class="hp-faq-a"><p>On the Login page, tap "Forgot password?" and follow the instructions sent to your email or phone.</p></div></div>
+        <div class="hp-faq-item"><div class="hp-faq-q"><span>How do I change my phone number?</span><i class="fa-solid fa-chevron-down"></i></div><div class="hp-faq-a"><p>Go to Settings → Account and update your phone number, then verify it with the code we send you.</p></div></div>
+        <div class="hp-faq-item"><div class="hp-faq-q"><span>How do I cancel a booking?</span><i class="fa-solid fa-chevron-down"></i></div><div class="hp-faq-a"><p>Open the booking from Profile → Bookings and select Cancel. Refund eligibility follows the terms agreed for that booking. Ask the owner or Host to clarify cancellation terms before paying; see our Refund Policy.</p></div></div>
+        <div class="hp-faq-item"><div class="hp-faq-q"><span>How do I request a refund?</span><i class="fa-solid fa-chevron-down"></i></div><div class="hp-faq-a"><p>Refund requests are handled through the original payment provider where eligible. For help, contact Refund Support at support@nyumbahub.co.ke.</p></div></div>
+        <div class="hp-faq-item"><div class="hp-faq-q"><span>How do I contact NyumbaHub support?</span><i class="fa-solid fa-chevron-down"></i></div><div class="hp-faq-a"><p>Use Live Chat, WhatsApp, email, or the Help Request form below — whichever is most convenient for you.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SUPPORT -->
+  <section class="hp-section" id="contact">
+    <div class="container">
+      <div class="hp-section__head hp-fade"><span class="section-eyebrow">Talk To Us</span><h2 class="section-title">Contact Support</h2></div>
+      <div class="hp-contact-grid">
+        <a href="messages.html" class="hp-contact-card hp-fade"><div class="hp-contact-card__icon"><i class="fa-regular fa-comment-dots"></i></div><div class="hp-contact-card__title">Live Chat</div><div class="hp-contact-card__sub">Chat with NyumbaHub Support</div></a>
+        <a href="mailto:support@nyumbahub.co.ke" class="hp-contact-card hp-fade"><div class="hp-contact-card__icon"><i class="fa-regular fa-envelope"></i></div><div class="hp-contact-card__title">Email Support</div><div class="hp-contact-card__sub">Send us an email</div></a>
+        <a href="https://wa.me/254742125812" target="_blank" rel="noopener" class="hp-contact-card hp-contact-card--wa hp-fade"><div class="hp-contact-card__icon"><i class="fa-brands fa-whatsapp"></i></div><div class="hp-contact-card__title">WhatsApp</div><div class="hp-contact-card__sub">Chat with NyumbaHub</div></a>
+        <a href="report-abuse.html" class="hp-contact-card hp-contact-card--report hp-fade"><div class="hp-contact-card__icon"><i class="fa-solid fa-flag"></i></div><div class="hp-contact-card__title">Report Abuse</div><div class="hp-contact-card__sub">Report suspicious or harmful activity</div></a>
+        <div class="hp-contact-card hp-fade" id="scrollToTicketBtn"><div class="hp-contact-card__icon"><i class="fa-regular fa-square-plus"></i></div><div class="hp-contact-card__title">Help Request</div><div class="hp-contact-card__sub">Submit a support request</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORT TICKET FORM -->
+  <section class="hp-section hp-section--alt" id="ticketForm">
+    <div class="container">
+      <div class="hp-section__head hp-fade"><span class="section-eyebrow">Still Need Help?</span><h2 class="section-title">Submit a Support Request</h2></div>
+      <div class="hp-ticket-card hp-fade">
+
+        <form id="supportForm">
+          <div class="hp-row">
+            <div class="hp-group"><label>Name</label><input type="text" id="tkName" required></div>
+            <div class="hp-group"><label>Email</label><input type="email" id="tkEmail" required></div>
+          </div>
+          <div class="hp-row">
+            <div class="hp-group"><label>Phone</label><input type="tel" id="tkPhone"></div>
+            <div class="hp-group"><label>Category</label>
+              <select id="tkCategory" required>
+                <option value="">Select a category…</option>
+                <option value="account">Account</option>
+                <option value="booking">Booking</option>
+                <option value="payment">Payment</option>
+                <option value="listing">Listing</option>
+                <option value="airbnb">Airbnb</option>
+                <option value="hostel">Student Hostel</option>
+                <option value="technical">Technical Issue</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="hp-group"><label>Subject</label><input type="text" id="tkSubject" required></div>
+          <div class="hp-group"><label>Description</label><textarea id="tkDescription" rows="5" required></textarea></div>
+          <div class="hp-row">
+            <div class="hp-group"><label>Booking ID <span style="text-transform:none;font-weight:400;color:var(--grey-500);">(optional)</span></label><input type="text" id="tkBookingId"></div>
+            <div class="hp-group"><label>Property ID <span style="text-transform:none;font-weight:400;color:var(--grey-500);">(optional)</span></label><input type="text" id="tkPropertyId"></div>
+          </div>
+          <div class="hp-row">
+            <div class="hp-group">
+              <label>Attachment <span style="text-transform:none;font-weight:400;color:var(--grey-500);">(optional)</span></label>
+              <div class="hp-attach-zone" id="tkAttachZone">
+                <input type="file" id="tkAttachInput" accept="image/*,.pdf,.doc,.docx">
+                <i class="fa-solid fa-paperclip"></i>Tap to attach a file
+              </div>
+              <div class="hp-attach-filename" id="tkAttachFilename"></div>
+            </div>
+            <div class="hp-group"><label>Priority</label>
+              <select id="tkPriority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+                <option value="urgent">Urgent</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="hp-btn-submit" id="submitTicketBtn"><i class="fa-solid fa-paper-plane"></i> Submit Support Request</button>
+        </form>
+
+        <div class="hp-ticket-success" id="ticketSuccess">
+          <div class="hp-ticket-success__icon"><i class="fa-solid fa-check"></i></div>
+          <div class="hp-ticket-success__title">Request Received</div>
+          <div class="hp-ticket-success__desc">Your support request has been submitted successfully.</div>
+          <div class="hp-ticket-success__ref" id="ticketRefDisplay">NYH-000000</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="static/Logo-Mark.png" alt="NyumbaHub" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" style="height:52px;width:auto;object-fit:contain;">
+        <div class="navbar__logo-text" style="display:none;"><span class="navbar__logo-name">nyumba<em>Hub</em></span><span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span></div>
+        <p class="footer__tagline">Pata Nyumba Bila Stress. Kenya's trusted marketplace for rentals, property sales and Airbnb stays.</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="footer__social-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" class="footer__social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="footer__social-btn" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div><div class="footer__col-title">Company</div><div class="footer__links"><a href="index.html">Home</a><a href="listings.html">Listings</a><a href="airbnb.html">Airbnb</a><a href="listings.html#hostels">Hostels</a><a href="pricing.html">Pricing</a><a href="about.html">About</a></div></div>
+      <div><div class="footer__col-title">Support</div><div class="footer__links"><a href="help.html">Help</a><a href="report-abuse.html">Report Abuse</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div></div>
+      <div><div class="footer__col-title">Contact</div><div class="footer__links"><a href="messages.html">Send a Message</a><a href="tel:+254742125812">+254 742 125 812</a><a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a></div></div>
+    </div>
+    <div class="footer__bottom"><p>© 2026 NyumbaHub. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<!-- AI HELP ASSISTANT -->
+<div class="hp-ai-fab" id="aiFab">
+  <div class="hp-ai-panel" id="aiPanel">
+    <div class="hp-ai-panel-header">
+      <div class="hp-ai-panel-header-icon"><i class="fa-solid fa-robot"></i></div>
+      <div><div class="hp-ai-panel-header-name">NyumbaHub Assistant</div><div class="hp-ai-panel-header-status">Here to help</div></div>
+      <button class="hp-ai-panel-close" id="closeAiPanel"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="hp-ai-panel-body" id="aiPanelBody">
+      <div class="hp-ai-msg">
+        👋 Hi! I'm the NyumbaHub Assistant. What can I help you with today?
+        <div class="hp-ai-suggestions">
+          <button class="hp-ai-suggestion-btn" data-s="find">Find a house</button>
+          <button class="hp-ai-suggestion-btn" data-s="scam">Report a scam</button>
+          <button class="hp-ai-suggestion-btn" data-s="booking">Check my booking</button>
+          <button class="hp-ai-suggestion-btn" data-s="landlord">Contact a landlord</button>
+          <button class="hp-ai-suggestion-btn" data-s="payment">Payment help</button>
+          <button class="hp-ai-suggestion-btn" data-s="account">Account help</button>
+        </div>
+      </div>
+    </div>
+    <form class="hp-ai-panel-input-row" id="aiForm">
+      <input type="text" class="hp-ai-panel-input" id="aiInput" placeholder="Ask me anything…">
+      <button type="submit" class="hp-ai-panel-send"><i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </div>
+  <button class="hp-ai-fab-btn" id="aiFabBtn"><i class="fa-solid fa-robot"></i> NyumbaHub Assistant</button>
+</div>
+
+<script src="help.js"></script>
+<script>
+document.getElementById('hamburger').addEventListener('click',function(){this.classList.toggle('open');document.getElementById('mobileMenu').classList.toggle('open');});
+(function(){const b=document.getElementById('notifBadge');const c=0;if(c>0){b.textContent=c>9?'9+':c;b.style.display='flex';}})();
+const hpRO=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.08});
+document.querySelectorAll('.hp-fade').forEach(el=>hpRO.observe(el));
+</script>
+</body>
+</html>

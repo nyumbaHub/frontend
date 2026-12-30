@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms &amp; Conditions — NyumbaHub</title>
+  <link rel="icon" href="static/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+  /* ============================================================
+     TERMS & CONDITIONS PAGE — theme override + styles
+  ============================================================ */
+  :root {
+    --tc-navy: #081C3A;
+    --tc-navy-light: #0F2A52;
+    --tc-orange: #FF6B00;
+  }
+  .tc-page { background: var(--off-white); }
+  .tc-main { padding-top: 72px; padding-bottom: 60px; }
+
+  /* ── HERO ── */
+  .tc-hero { background: linear-gradient(135deg, var(--tc-navy) 0%, var(--tc-navy-light) 100%); padding: 3.4rem 0 2.6rem; position: relative; overflow: hidden; }
+  .tc-hero::before { content: ''; position: absolute; top: -40%; right: -8%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,107,0,.12) 0%, transparent 65%); pointer-events: none; }
+  .tc-hero__eye { display: inline-flex; align-items: center; gap: .5rem; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #ffb98a; margin-bottom: .8rem; position: relative; z-index: 1; }
+  .tc-hero__title { font-size: clamp(1.7rem,3.4vw,2.4rem); font-weight: 900; color: #fff; letter-spacing: -.02em; margin-bottom: .6rem; position: relative; z-index: 1; }
+  .tc-hero__slogan { font-size: .95rem; color: #ffb98a; font-weight: 700; margin-bottom: .8rem; position: relative; z-index: 1; }
+  .tc-hero__sub { font-size: .88rem; color: rgba(255,255,255,.65); max-width: 620px; line-height: 1.75; position: relative; z-index: 1; }
+  .tc-hero__updated { display: inline-flex; align-items: center; gap: .4rem; font-size: .74rem; color: rgba(255,255,255,.55); margin-top: 1rem; position: relative; z-index: 1; }
+
+  /* ── LAYOUT ── */
+  .tc-layout { display: grid; grid-template-columns: 260px 1fr; gap: 1.8rem; align-items: start; margin-top: 1.8rem; }
+  @media (max-width: 900px) { .tc-layout { grid-template-columns: 1fr; } }
+
+  /* ── TABLE OF CONTENTS (glassmorphism sticky sidebar) ── */
+  .tc-toc {
+    position: sticky; top: 96px;
+    background: rgba(255,255,255,.7); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(8,28,58,.08); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm);
+    padding: 1.3rem 1.1rem; max-height: calc(100vh - 120px); overflow-y: auto;
+  }
+  @media (max-width: 900px) { .tc-toc { position: static; max-height: none; margin-bottom: 1.2rem; } }
+  .tc-toc__title { font-size: .74rem; font-weight: 800; color: var(--tc-navy); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .8rem; padding: 0 .4rem; }
+  .tc-toc-link {
+    display: flex; align-items: center; gap: .6rem; padding: .55rem .6rem; border-radius: var(--radius-sm);
+    font-size: .78rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: var(--transition);
+  }
+  .tc-toc-link:hover { background: rgba(8,28,58,.06); color: var(--tc-navy); }
+  .tc-toc-link.active { background: var(--tc-navy); color: #fff; }
+  .tc-toc-link .num { width: 20px; height: 20px; border-radius: 50%; background: rgba(8,28,58,.08); display: flex; align-items: center; justify-content: center; font-size: .64rem; font-weight: 800; flex-shrink: 0; }
+  .tc-toc-link.active .num { background: rgba(255,255,255,.2); color: #fff; }
+
+  /* ── CONTENT ── */
+  .tc-section { background: #fff; border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); border: 1px solid var(--grey-100); padding: 2rem 2.2rem; margin-bottom: 1.3rem; scroll-margin-top: 96px; transition: box-shadow .3s ease; }
+  .tc-section:hover { box-shadow: var(--shadow-md); }
+  @media (max-width: 600px) { .tc-section { padding: 1.5rem 1.4rem; } }
+  .tc-section__head { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.1rem; }
+  .tc-section__num { width: 38px; height: 38px; border-radius: 50%; background: var(--tc-navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: .92rem; font-weight: 800; flex-shrink: 0; }
+  .tc-section__title { font-size: 1.15rem; font-weight: 800; color: var(--tc-navy); }
+  .tc-section p { font-size: .88rem; color: var(--text-dark); line-height: 1.8; margin-bottom: .9rem; }
+  .tc-section p:last-child { margin-bottom: 0; }
+  .tc-section ul { margin: 0 0 .9rem; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+  .tc-section ul:last-child { margin-bottom: 0; }
+  .tc-section li { display: flex; align-items: flex-start; gap: .6rem; font-size: .86rem; color: var(--text-dark); line-height: 1.7; }
+  .tc-section li i { flex-shrink: 0; margin-top: 3px; font-size: .8rem; }
+  .tc-li-good i { color: var(--green); }
+  .tc-li-bad i { color: var(--red); }
+  .tc-li-info i { color: var(--tc-navy); }
+
+  /* Definitions glossary */
+  .tc-glossary { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  @media (max-width: 560px) { .tc-glossary { grid-template-columns: 1fr; } }
+  .tc-glossary-item { background: var(--off-white); border-radius: var(--radius-md); padding: .9rem 1.1rem; }
+  .tc-glossary-term { font-size: .82rem; font-weight: 800; color: var(--tc-navy); margin-bottom: .25rem; display: flex; align-items: center; gap: .4rem; }
+  .tc-glossary-term i { color: var(--tc-orange); font-size: .78rem; }
+  .tc-glossary-def { font-size: .78rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* Penalty cards (matching booking.html for consistency) */
+  .tc-penalty-note { display: flex; align-items: flex-start; gap: .7rem; background: rgba(8,28,58,.05); border: 1.5px solid rgba(8,28,58,.14); border-radius: var(--radius-lg); padding: 1rem 1.2rem; margin-bottom: 1.2rem; }
+  .tc-penalty-note i { color: var(--tc-navy); font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .tc-penalty-note p { font-size: .82rem; color: var(--tc-navy); line-height: 1.7; margin: 0; }
+  .tc-penalty-grid { display: flex; flex-direction: column; gap: .8rem; }
+  .tc-penalty-card { background: var(--off-white); border: 1px solid var(--grey-100); border-radius: var(--radius-md); padding: 1rem 1.2rem; }
+  .tc-penalty-card__title { font-size: .84rem; font-weight: 700; color: var(--tc-navy); margin-bottom: .5rem; }
+  .tc-penalty-card__amount { font-size: 1.1rem; font-weight: 900; color: var(--red); margin-bottom: .4rem; }
+  .tc-penalty-card__detail { font-size: .78rem; color: var(--text-muted); line-height: 1.65; }
+  .tc-penalty-card--airbnb { border-color: rgba(255,107,0,.3); background: rgba(255,107,0,.04); }
+  .tc-penalty-card--airbnb .tc-penalty-card__title { color: var(--tc-orange); }
+  .tc-penalty-subhead { font-size: .78rem; font-weight: 800; color: var(--tc-navy); text-transform: uppercase; letter-spacing: .05em; margin: 1.3rem 0 .7rem; }
+  .tc-penalty-subhead:first-child { margin-top: 0; }
+
+  /* Free viewing callout */
+  .tc-free-callout { display: flex; align-items: flex-start; gap: .8rem; background: rgba(22,163,74,.06); border: 1.5px solid rgba(22,163,74,.22); border-radius: var(--radius-lg); padding: 1.1rem 1.3rem; margin-bottom: 1.2rem; }
+  .tc-free-callout i { color: var(--green); font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+  .tc-free-callout p { font-size: .84rem; color: #15803D; line-height: 1.7; font-weight: 600; margin: 0; }
+  .tc-free-callout strong { color: #15803D; }
+
+  /* Contact section */
+  .tc-contact-grid { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .tc-contact-item { display: flex; align-items: center; gap: .7rem; background: var(--off-white); border-radius: var(--radius-md); padding: .9rem 1.3rem; flex: 1; min-width: 220px; }
+  .tc-contact-item i { width: 38px; height: 38px; border-radius: 50%; background: var(--tc-navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: .9rem; flex-shrink: 0; }
+  .tc-contact-item a { font-size: .84rem; font-weight: 700; color: var(--tc-navy); text-decoration: none; }
+  .tc-contact-item a:hover { text-decoration: underline; }
+
+  .tc-final-note { text-align: center; font-size: .78rem; color: var(--text-muted); margin-top: .5rem; padding: 1.2rem; }
+
+  /* Acceptance banner */
+  .tc-accept-bar {
+    position: sticky; bottom: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--grey-200); padding: .9rem 0; margin-top: 1.4rem; box-shadow: 0 -4px 20px rgba(8,28,58,.08);
+  }
+  .tc-accept-bar__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .tc-accept-bar p { font-size: .8rem; color: var(--text-dark); margin: 0; }
+  .tc-accept-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.5rem; border-radius: var(--radius-pill); border: none; background: var(--tc-navy); color: #fff; font-family: var(--font); font-size: .84rem; font-weight: 700; cursor: pointer; transition: all .28s ease; text-decoration: none; }
+  .tc-accept-btn:hover { background: var(--tc-navy-light); box-shadow: 0 8px 22px rgba(8,28,58,.28); }
+
+  /* Fade-in */
+  .tc-fade { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+  .tc-fade.visible { opacity: 1; transform: none; }
+
+  /* Dark mode ready */
+  body.tc-dark { background: #0B1526; }
+  body.tc-dark .tc-section, body.tc-dark .tc-toc { background: #12203A; border-color: #1E3050; }
+  body.tc-dark .tc-section__title, body.tc-dark p, body.tc-dark li { color: #E4E9F2; }
+  body.tc-dark .tc-glossary-item, body.tc-dark .tc-penalty-card { background: #1A2B4A; }
+  </style>
+  <script src="nh-api.js"></script>
+</head>
+<body class="tc-page">
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar" style="--navy:#081C3A;">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+        </a>
+        <nav class="navbar__links">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="airbnb.html">Airbnb</a>
+          <a href="pricing.html">Pricing</a>
+        </nav>
+        <div class="navbar__actions">
+          <a href="notifications.html" class="notif-btn" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+          </a>
+          <a href="login.html" class="btn-nav-login">Login</a>
+          <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="listings.html">Listings</a>
+      <a href="airbnb.html">Airbnb</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Sign Up</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="tc-hero">
+    <div class="container">
+      <div class="tc-hero__eye">Legal</div>
+      <h1 class="tc-hero__title">Terms &amp; Conditions</h1>
+      <div class="tc-hero__slogan">Find. Connect. Live.</div>
+      <p class="tc-hero__sub">Welcome to NyumbaHub, Kenya's AI-powered property marketplace. By creating an account, browsing listings, booking a viewing, reserving an Airbnb stay, or otherwise using our platform, you agree to be bound by the Terms &amp; Conditions set out below. Please read them carefully.</p>
+      <div class="tc-hero__updated"><i class="fa-regular fa-calendar"></i> Last updated: 8 November 2026</div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       MAIN
+  ============================================================ -->
+  <main class="tc-main">
+    <div class="container">
+      <div class="tc-layout">
+
+        <!-- ══════════ TABLE OF CONTENTS ══════════ -->
+        <nav class="tc-toc" id="tocNav">
+          <div class="tc-toc__title">On This Page</div>
+          <a href="#s1" class="tc-toc-link" data-section="s1"><span class="num">1</span> Introduction</a>
+          <a href="#s2" class="tc-toc-link" data-section="s2"><span class="num">2</span> Definitions</a>
+          <a href="#s3" class="tc-toc-link" data-section="s3"><span class="num">3</span> Account Registration</a>
+          <a href="#s4" class="tc-toc-link" data-section="s4"><span class="num">4</span> Property Listings</a>
+          <a href="#s5" class="tc-toc-link" data-section="s5"><span class="num">5</span> Booking Rules</a>
+          <a href="#s6" class="tc-toc-link" data-section="s6"><span class="num">6</span> Payments</a>
+          <a href="#s7" class="tc-toc-link" data-section="s7"><span class="num">7</span> Messaging Rules</a>
+          <a href="#s8" class="tc-toc-link" data-section="s8"><span class="num">8</span> Verification</a>
+          <a href="#s9" class="tc-toc-link" data-section="s9"><span class="num">9</span> Prohibited Activities</a>
+          <a href="#s10" class="tc-toc-link" data-section="s10"><span class="num">10</span> AI Services</a>
+          <a href="#s11" class="tc-toc-link" data-section="s11"><span class="num">11</span> Limitation of Liability</a>
+          <a href="#s12" class="tc-toc-link" data-section="s12"><span class="num">12</span> Termination</a>
+          <a href="#s13" class="tc-toc-link" data-section="s13"><span class="num">13</span> Updates</a>
+          <a href="#s14" class="tc-toc-link" data-section="s14"><span class="num">14</span> Governing Law</a>
+          <a href="#s15" class="tc-toc-link" data-section="s15"><span class="num">15</span> Contact Us</a>
+        </nav>
+
+
+        <!-- ══════════ CONTENT SECTIONS ══════════ -->
+        <div>
+
+          <!-- 1. INTRODUCTION -->
+          <section class="tc-section tc-fade" id="s1">
+            <div class="tc-section__head"><div class="tc-section__num">1</div><h2 class="tc-section__title">Introduction</h2></div>
+            <p>Welcome to NyumbaHub — <strong>Find. Connect. Live.</strong> NyumbaHub is Kenya's AI-powered property marketplace, connecting tenants, landlords, agents, Airbnb hosts and student hostel owners in one trusted platform. Through NyumbaHub, users can rent houses, book Airbnb stays, find student hostels, connect directly with landlords, chat with verified property owners, save listings, request bookings, make payments, receive AI recommendations, and report fake listings.</p>
+            <p>By accessing or using NyumbaHub in any way — whether browsing as a guest, creating an account, listing a property, or completing a booking — you agree to be legally bound by these Terms &amp; Conditions ("Terms"). If you do not agree to these Terms, please do not use the platform.</p>
+          </section>
+
+          <!-- 2. DEFINITIONS -->
+          <section class="tc-section tc-fade" id="s2">
+            <div class="tc-section__head"><div class="tc-section__num">2</div><h2 class="tc-section__title">Definitions</h2></div>
+            <p>For the purposes of these Terms, the following definitions apply:</p>
+            <div class="tc-glossary">
+              <div class="tc-glossary-item"><div class="tc-glossary-term"><i class="fa-solid fa-user"></i> User</div><div class="tc-glossary-def">Any individual who accesses or uses the NyumbaHub platform.</div></div>
+              <div class="tc-glossary-item"><div class="tc-glossary-term"><i class="fa-solid fa-house-user"></i> Tenant</div><div class="tc-glossary-def">A User seeking to rent, view, or occupy a property listed on NyumbaHub.</div></div>
+              <div class="tc-glossary-item"><div class="tc-glossary-term"><i class="fa-solid fa-key"></i> Landlord</div><div class="tc-glossary-def">A User who owns and lists a property for rent or sale on NyumbaHub.</div></div>
+              <div class="tc-glossary-item"><div class="tc-glossary-term"><i class="fa-solid fa-handshake"></i> Agent</div><div class="tc-glossary-def">A User or business authorised to list and manage properties on behalf of a landlord.</div></div>
+              <div class="tc-glossary-item"><div class="tc-glossary-term"><i class="fa-solid fa-bed"></i> Host</div><div class="tc-glossary-def">A general term for any Landlord, Agent, or Airbnb Host offering accommodation.</div></div>
+              <div class="tc-glossary-item"><div class="tc-glossary-term"><i class="fa-solid fa-building-columns"></i> Student Hostel Owner</div><div class="tc-glossary-def">A User who lists and manages a hostel property intended for student accommodation.</div></div>
+              <div class="tc-glossary-item"><div class="tc-glossary-term"><i class="fa-solid fa-suitcase-rolling"></i> Airbnb Host</div><div class="tc-glossary-def">A User offering a property for short-stay reservations through NyumbaHub.</div></div>
+              <div class="tc-glossary-item"><div class="tc-glossary-term"><i class="fa-regular fa-calendar-check"></i> Booking</div><div class="tc-glossary-def">A request made through NyumbaHub to view a property, reserve student accommodation, or book a short stay.</div></div>
+              <div class="tc-glossary-item"><div class="tc-glossary-term"><i class="fa-solid fa-house"></i> Listing</div><div class="tc-glossary-def">A property, hostel or Airbnb stay published on NyumbaHub by a Host.</div></div>
+              <div class="tc-glossary-item"><div class="tc-glossary-term"><i class="fa-solid fa-layer-group"></i> Platform</div><div class="tc-glossary-def">The NyumbaHub website, mobile applications, and all related services.</div></div>
+            </div>
+          </section>
+
+          <!-- 3. ACCOUNT REGISTRATION -->
+          <section class="tc-section tc-fade" id="s3">
+            <div class="tc-section__head"><div class="tc-section__num">3</div><h2 class="tc-section__title">Account Registration</h2></div>
+            <ul>
+              <li class="tc-li-good"><i class="fa-solid fa-circle-check"></i> Users must provide accurate, current and complete information when creating an account.</li>
+              <li class="tc-li-good"><i class="fa-solid fa-circle-check"></i> Users are solely responsible for maintaining the confidentiality and security of their account credentials.</li>
+              <li class="tc-li-info"><i class="fa-solid fa-circle-info"></i> Only one account is permitted per individual, unless multiple accounts are expressly approved by NyumbaHub (e.g. for agencies).</li>
+              <li class="tc-li-bad"><i class="fa-solid fa-triangle-exclamation"></i> NyumbaHub reserves the right to suspend or terminate accounts found to be fake, impersonating another person, or created in violation of these Terms.</li>
+            </ul>
+          </section>
+
+          <!-- 4. PROPERTY LISTINGS -->
+          <section class="tc-section tc-fade" id="s4">
+            <div class="tc-section__head"><div class="tc-section__num">4</div><h2 class="tc-section__title">Property Listings</h2></div>
+            <ul>
+              <li class="tc-li-good"><i class="fa-solid fa-circle-check"></i> Landlords, Agents, Hosts and Student Hostel Owners must upload genuine, accurate listings that reflect the true condition of the property.</li>
+              <li class="tc-li-good"><i class="fa-solid fa-circle-check"></i> Photos and videos uploaded must match the actual property being listed.</li>
+              <li class="tc-li-bad"><i class="fa-solid fa-xmark"></i> Fake, non-existent or already-rented listings are strictly prohibited.</li>
+              <li class="tc-li-bad"><i class="fa-solid fa-xmark"></i> Misleading pricing — including hidden charges not disclosed upfront — is strictly prohibited.</li>
+              <li class="tc-li-bad"><i class="fa-solid fa-xmark"></i> Duplicate listings of the same property, or the same listing uploaded multiple times, are prohibited and may be flagged by our AI Duplicate Detection system.</li>
+              <li class="tc-li-info"><i class="fa-solid fa-circle-info"></i> NyumbaHub reserves the right to remove, suspend or reject any listing that violates these Terms, at its sole discretion.</li>
+            </ul>
+          </section>
+
+          <!-- 5. BOOKING RULES -->
+          <section class="tc-section tc-fade" id="s5">
+            <div class="tc-section__head"><div class="tc-section__num">5</div><h2 class="tc-section__title">Booking Rules and Reservation Timer</h2></div>
+            <div class="tc-free-callout"><i class="fa-solid fa-shield-halved"></i><p><strong>Property viewings are free.</strong> Never pay a viewing fee. Report requests to collect one through NyumbaHub.</p></div>
+            <p>Every accommodation reservation must identify a specific available unit or selected short-stay dates. The owner approves a request first where the listing requires approval. NyumbaHub then checks availability and creates a temporary inventory lock. The 48-hour payment deadline starts automatically at that lock time.</p>
+            <ul>
+              <li class="tc-li-info"><i class="fa-solid fa-circle-info"></i> The 48-hour deadline applies to residential, commercial, student and short-stay reservations. It does not apply to viewing appointments or property sales.</li>
+              <li class="tc-li-info"><i class="fa-solid fa-circle-info"></i> A request waiting for owner approval has no active countdown. If approved, the timer starts when NyumbaHub creates the unit or date lock.</li>
+              <li class="tc-li-good"><i class="fa-solid fa-circle-check"></i> A verified provider payment is required before an eligible booking is confirmed. Opening a listing or requesting a viewing does not start a timer.</li>
+              <li class="tc-li-info"><i class="fa-solid fa-circle-info"></i> If the deadline expires without verified payment, the booking becomes expired and the selected inventory is released after any pending provider response is reconciled.</li>
+              <li class="tc-li-bad"><i class="fa-solid fa-xmark"></i> Users cannot reset or repeatedly restart a timer. An extension requires an authorised administrator decision with a recorded reason.</li>
+              <li class="tc-li-info"><i class="fa-solid fa-circle-info"></i> Booking and payment receipts are separate. A booking receipt confirms a request was recorded; it is not proof of payment.</li>
+            </ul>
+            <div class="tc-penalty-note"><i class="fa-solid fa-scale-balanced"></i><p>Transactions that began on NyumbaHub must use the website's official booking and payment flow. The proposed contractual remedies below are subject to review and approval by a qualified Kenyan advocate. They are not statutory fines and are not automatically charged.</p></div>
+            <div class="tc-penalty-grid">
+              <div class="tc-penalty-card"><div class="tc-penalty-card__title">First established attempt to redirect a customer to private payment</div><div class="tc-penalty-card__amount">Proposed KSh 50,000</div><div class="tc-penalty-card__detail">Subject to notice, response, authorised review, written decision and appeal.</div></div>
+              <div class="tc-penalty-card"><div class="tc-penalty-card__title">Completed rental or short-stay circumvention</div><div class="tc-penalty-card__amount">Proposed KSh 100,000</div><div class="tc-penalty-card__detail">No action is automatic; suspicion alone is not a finding.</div></div>
+              <div class="tc-penalty-card"><div class="tc-penalty-card__title">Deliberate concealment or falsification</div><div class="tc-penalty-card__amount">Proposed KSh 150,000</div><div class="tc-penalty-card__detail">Evidence is preserved and the affected user may respond and appeal.</div></div>
+              <div class="tc-penalty-card"><div class="tc-penalty-card__title">Repeated or organised circumvention</div><div class="tc-penalty-card__amount">Proposed up to KSh 250,000</div><div class="tc-penalty-card__detail">Any recovery must avoid double recovery for the same loss.</div></div>
+              <div class="tc-penalty-card"><div class="tc-penalty-card__title">Sale transaction circumvention</div><div class="tc-penalty-card__amount">2.4% sale commission + proposed KSh 350,000</div><div class="tc-penalty-card__detail">The additional proposed remedy requires Kenyan legal review and is not an automatic charge.</div></div>
+            </div>
+          </section>
+
+          <!-- 6. PAYMENTS -->
+          <section class="tc-section tc-fade" id="s6">
+            <div class="tc-section__head"><div class="tc-section__num">6</div><h2 class="tc-section__title">Payments and Commission</h2></div>
+            <p>Listings are free on the commission model. The owner or seller commission is calculated on the applicable base:</p>
+            <ul>
+              <li class="tc-li-info"><i class="fa-solid fa-circle-dot"></i> Residential rentals: 10% of the first month's rent.</li>
+              <li class="tc-li-info"><i class="fa-solid fa-circle-dot"></i> Commercial rentals: 10% of the first month's rent.</li>
+              <li class="tc-li-info"><i class="fa-solid fa-circle-dot"></i> Student accommodation: 10% of one month's equivalent rent, not a semester total.</li>
+              <li class="tc-li-info"><i class="fa-solid fa-circle-dot"></i> Short stays: 12% of gross booking value.</li>
+              <li class="tc-li-info"><i class="fa-solid fa-circle-dot"></i> Property sales: 2.4% of gross selling price.</li>
+            </ul>
+            <p>Refundable deposits are recorded separately and are not commission income. Tenants, students and guests do not pay a separate platform commission.</p>
+            <p>Payments for platform-originated transactions must use the official NyumbaHub website checkout and a configured provider channel: M-Pesa through Daraja, Equity Bank or Co-operative Bank. Do not use personal payment numbers, bank accounts or private links. A payment is confirmed only after authenticated provider confirmation; screenshots do not establish payment. Successful payments receive downloadable receipts, with commission and owner allocation recorded separately.</p>
+            <p>Payment collection, custody and payout depend on the required provider agreements and legal authorisation. Read the <a href="payment-policy.html">Website Payment Policy</a>, <a href="refunds.html">Cancellation and Refund Policy</a>, and <a href="anti-circumvention.html">Anti-Circumvention and Case Policy</a> before proceeding.</p>
+          </section>
+
+          <!-- 7. MESSAGING RULES -->
+          <section class="tc-section tc-fade" id="s7">
+            <div class="tc-section__head"><div class="tc-section__num">7</div><h2 class="tc-section__title">Messaging Rules</h2></div>
+            <ul>
+              <li class="tc-li-good"><i class="fa-solid fa-circle-check"></i> All communication on NyumbaHub Messages must be respectful and professional.</li>
+              <li class="tc-li-bad"><i class="fa-solid fa-xmark"></i> Harassment of any kind is strictly prohibited.</li>
+              <li class="tc-li-bad"><i class="fa-solid fa-xmark"></i> Spam messaging is strictly prohibited.</li>
+              <li class="tc-li-bad"><i class="fa-solid fa-xmark"></i> Fraudulent communication, including attempts to solicit off-platform payments, is strictly prohibited.</li>
+              <li class="tc-li-bad"><i class="fa-solid fa-xmark"></i> Threats of any kind against another User will result in immediate account review and possible suspension.</li>
+            </ul>
+          </section>
+
+          <!-- 8. VERIFICATION -->
+          <section class="tc-section tc-fade" id="s8">
+            <div class="tc-section__head"><div class="tc-section__num">8</div><h2 class="tc-section__title">Verification</h2></div>
+            <p>NyumbaHub verifies the following, subject to information available to us at the time of verification:</p>
+            <ul>
+              <li class="tc-li-good"><i class="fa-solid fa-phone"></i> Phone numbers</li>
+              <li class="tc-li-good"><i class="fa-solid fa-envelope"></i> Email addresses</li>
+              <li class="tc-li-good"><i class="fa-solid fa-id-card"></i> Identity documents (National ID / Passport)</li>
+              <li class="tc-li-good"><i class="fa-solid fa-house-circle-check"></i> Properties, through AI-assisted image and location checks</li>
+              <li class="tc-li-good"><i class="fa-solid fa-user-shield"></i> Landlords, Agents and Hosts</li>
+            </ul>
+            <p><strong>Verification does not guarantee ownership</strong> beyond the records and documents made available to NyumbaHub at the time of review. Users are encouraged to conduct their own reasonable due diligence before entering into any tenancy or booking agreement.</p>
+          </section>
+
+          <!-- 9. PROHIBITED ACTIVITIES -->
+          <section class="tc-section tc-fade" id="s9">
+            <div class="tc-section__head"><div class="tc-section__num">9</div><h2 class="tc-section__title">Prohibited Activities</h2></div>
+            <p>The following activities are strictly prohibited on NyumbaHub and may result in immediate account suspension or termination:</p>
+            <ul>
+              <li class="tc-li-bad"><i class="fa-solid fa-xmark"></i> Uploading fake listings</li>
+              <li class="tc-li-bad"><i class="fa-solid fa-xmark"></i> Running scams of any kind</li>
+              <li class="tc-li-bad"><i class="fa-solid fa-xmark"></i> Money laundering</li>
+              <li class="tc-li-bad"><i class="fa-solid fa-xmark"></i> Illegal rentals</li>
+              <li class="tc-li-bad"><i class="fa-solid fa-xmark"></i> Hate speech</li>
+              <li class="tc-li-bad"><i class="fa-solid fa-xmark"></i> Abuse or harassment of other Users</li>
+              <li class="tc-li-bad"><i class="fa-solid fa-xmark"></i> Copyright violations, including using images or content without permission</li>
+              <li class="tc-li-bad"><i class="fa-solid fa-xmark"></i> Uploading malware or malicious files</li>
+              <li class="tc-li-bad"><i class="fa-solid fa-xmark"></i> Attempting to hack, exploit or compromise NyumbaHub's systems</li>
+            </ul>
+          </section>
+
+          <!-- 10. AI SERVICES -->
+          <section class="tc-section tc-fade" id="s10">
+            <div class="tc-section__head"><div class="tc-section__num">10</div><h2 class="tc-section__title">AI Services</h2></div>
+            <p>NyumbaHub uses artificial intelligence to enhance the platform experience, including:</p>
+            <ul>
+              <li class="tc-li-good"><i class="fa-solid fa-wand-magic-sparkles"></i> AI recommendations for properties matching your preferences</li>
+              <li class="tc-li-good"><i class="fa-solid fa-copy"></i> AI duplicate detection to flag repeated or copied listings</li>
+              <li class="tc-li-good"><i class="fa-solid fa-shield-halved"></i> AI fraud detection to identify suspicious activity</li>
+              <li class="tc-li-good"><i class="fa-solid fa-house-chimney"></i> AI property suggestions on listing and booking pages</li>
+            </ul>
+            <p><strong>These AI-generated recommendations, alerts and suggestions are advisory only.</strong> NyumbaHub does not guarantee the accuracy or completeness of any AI output, and Users should exercise their own independent judgement before relying on AI-generated information.</p>
+          </section>
+
+          <!-- 11. LIMITATION OF LIABILITY -->
+          <section class="tc-section tc-fade" id="s11">
+            <div class="tc-section__head"><div class="tc-section__num">11</div><h2 class="tc-section__title">Limitation of Liability</h2></div>
+            <ul>
+              <li class="tc-li-info"><i class="fa-solid fa-circle-info"></i> NyumbaHub acts as a platform that connects Tenants, Landlords, Agents and Hosts — we do not own, manage, or control any property listed on the platform.</li>
+              <li class="tc-li-info"><i class="fa-solid fa-circle-info"></i> Rental, sale and tenancy agreements remain solely between the Landlord/Host and the Tenant/Guest.</li>
+              <li class="tc-li-info"><i class="fa-solid fa-circle-info"></i> NyumbaHub is not liable for disputes, damages, or losses that arise after a tenancy or stay has begun, except where NyumbaHub's own negligence is directly established.</li>
+            </ul>
+          </section>
+
+          <!-- 12. TERMINATION -->
+          <section class="tc-section tc-fade" id="s12">
+            <div class="tc-section__head"><div class="tc-section__num">12</div><h2 class="tc-section__title">Termination</h2></div>
+            <p>NyumbaHub reserves the right to suspend or permanently terminate any account found to be in violation of these Terms &amp; Conditions, at our sole discretion, with or without prior notice depending on the severity of the violation. Users may also close their own account at any time via Settings.</p>
+          </section>
+
+          <!-- 13. UPDATES -->
+          <section class="tc-section tc-fade" id="s13">
+            <div class="tc-section__head"><div class="tc-section__num">13</div><h2 class="tc-section__title">Updates to These Terms</h2></div>
+            <p>NyumbaHub may modify these Terms &amp; Conditions from time to time to reflect changes in our services, legal requirements, or platform policies. Material changes will be communicated to Users via email, in-app notification, or a notice on this page. Continued use of NyumbaHub after changes take effect constitutes acceptance of the updated Terms.</p>
+          </section>
+
+          <!-- 14. GOVERNING LAW -->
+          <section class="tc-section tc-fade" id="s14">
+            <div class="tc-section__head"><div class="tc-section__num">14</div><h2 class="tc-section__title">Governing Law</h2></div>
+            <p>These Terms &amp; Conditions are governed by and construed in accordance with the laws of the <strong>Republic of Kenya</strong>. Any disputes arising from the use of NyumbaHub shall be subject to the exclusive jurisdiction of the courts of Kenya.</p>
+          </section>
+
+          <!-- 15. CONTACT US -->
+          <section class="tc-section tc-fade" id="s15">
+            <div class="tc-section__head"><div class="tc-section__num">15</div><h2 class="tc-section__title">Contact Us</h2></div>
+            <p>If you have any questions about these Terms &amp; Conditions, please reach out to us:</p>
+            <div class="tc-contact-grid">
+              <div class="tc-contact-item"><i class="fa-regular fa-envelope"></i> <a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a></div>
+              <div class="tc-contact-item"><i class="fa-solid fa-globe"></i> <a href="https://www.nyumbahub.co.ke" target="_blank" rel="noopener">www.nyumbahub.co.ke</a></div>
+              <div class="tc-contact-item"><i class="fa-solid fa-phone"></i> <a href="tel:+254742125812">+254 742 125 812</a></div>
+            </div>
+            <p class="tc-final-note">Thank you for being part of the NyumbaHub community. Find. Connect. Live.</p>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ============================================================
+       ACCEPTANCE BAR
+  ============================================================ -->
+  <div class="tc-accept-bar" id="acceptBar">
+    <div class="container">
+      <div class="tc-accept-bar__inner">
+        <p><i class="fa-solid fa-circle-info" style="color:var(--tc-orange);margin-right:.4rem;"></i>By continuing to use NyumbaHub, you confirm you have read and agree to these Terms &amp; Conditions.</p>
+        <a href="signup.html" class="tc-accept-btn" id="acceptBtn"><i class="fa-solid fa-check"></i> I Understand</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+          <p class="footer__tagline">Kenya's trusted marketplace for rentals, property sales and Airbnb stays. Find. Connect. Live.</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Company</div>
+          <div class="footer__links">
+            <a href="about.html">About Us</a>
+            <a href="listings.html">All Listings</a>
+            <a href="pricing.html">Pricing Plans</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Support</div>
+          <div class="footer__links">
+            <a href="help.html">Help Centre</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="refunds.html">Refund Policy</a>
+            <a href="payment-policy.html">Payment Policy</a>
+            <a href="anti-circumvention.html">Case and Appeal Policy</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <div class="footer__links">
+            <a href="messages.html">Send a Message</a>
+            <a href="tel:+254742125812">+254 742 125 812</a>
+            <a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 NyumbaHub. Find • Connect • Live. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+  /* ── Hamburger ── */
+  document.getElementById('hamburger').addEventListener('click', function () {
+    this.classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  /* ── Notification badge ── */
+  (function () {
+    const badge = document.getElementById('notifBadge');
+    const count = 0;
+    if (count > 0) { badge.textContent = count > 9 ? '9+' : count; badge.style.display = 'flex'; }
+  })();
+
+  /* ── Fade-in on scroll ── */
+  const tcRO = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.tc-fade').forEach(el => tcRO.observe(el));
+
+  /* ── Active TOC link tracking on scroll ── */
+  const sections = document.querySelectorAll('.tc-section');
+  const tocLinks = document.querySelectorAll('.tc-toc-link');
+  const tocObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        tocLinks.forEach(link => link.classList.toggle('active', link.dataset.section === entry.target.id));
+      }
+    });
+  }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+  sections.forEach(sec => tocObserver.observe(sec));
+
+  /* ── Smooth scroll for TOC links ── */
+  tocLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById(link.dataset.section)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* ── Acceptance bar: remember dismissal for this session ── */
+  (function () {
+    const bar = document.getElementById('acceptBar');
+    const btn = document.getElementById('acceptBtn');
+    if (sessionStorage.getItem('nyumbahub_terms_ack')) { bar.style.display = 'none'; return; }
+    btn.addEventListener('click', () => { sessionStorage.setItem('nyumbahub_terms_ack', '1'); });
+  })();
+  </script>
+
+</body>
+</html>

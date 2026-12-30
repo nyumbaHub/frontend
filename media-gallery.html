@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Media Gallery — NyumbaHub</title>
+<link rel="icon" href="static/Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--mg-navy:#081C3A;--mg-navy-light:#0F2A52;--mg-orange:#FF6B00;}
+.mg-page{background:var(--off-white);}
+.mg-main{padding-top:0;}
+
+/* HEADER */
+.mg-header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--grey-100);padding:.9rem 0;}
+.mg-header__inner{display:flex;align-items:center;gap:.9rem;}
+.mg-brand{display:flex;align-items:center;justify-content:center;flex:0 0 54px;height:40px;overflow:hidden;background:#0a1f44;border-radius:8px;}
+.mg-brand img{width:54px;height:40px;object-fit:cover;object-position:center top;mix-blend-mode:screen;}
+.mg-back-btn{width:40px;height:40px;border-radius:50%;background:var(--off-white);border:none;color:var(--mg-navy);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:var(--transition);}
+.mg-back-btn:hover{background:var(--grey-100);}
+.mg-header__info{flex:1;min-width:0;}
+.mg-header__title{font-size:.95rem;font-weight:800;color:var(--mg-navy);display:flex;align-items:center;gap:.4rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mg-header__title i{color:var(--green);font-size:.8rem;flex-shrink:0;}
+.mg-header__loc{font-size:.74rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mg-header__actions{display:flex;gap:.5rem;flex-shrink:0;}
+.mg-icon-btn{width:40px;height:40px;border-radius:50%;background:var(--off-white);border:none;color:var(--mg-navy);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);}
+.mg-icon-btn:hover{background:var(--grey-100);}
+.mg-icon-btn.saved{color:#DC2626;}
+
+/* MEDIA HERO */
+.mg-hero{position:relative;background:#000;aspect-ratio:16/10;max-height:70vh;}
+.mg-hero__slide{position:absolute;inset:0;opacity:0;transition:opacity .35s ease;display:flex;align-items:center;justify-content:center;}
+.mg-hero__slide.active{opacity:1;z-index:1;}
+.mg-hero__slide img,.mg-hero__slide video{width:100%;height:100%;object-fit:contain;}
+.mg-hero__nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.9);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;color:var(--mg-navy);transition:var(--transition);}
+.mg-hero__nav:hover{background:#fff;}
+.mg-hero__nav--prev{left:14px;}
+.mg-hero__nav--next{right:14px;}
+.mg-hero__counter{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font-size:.72rem;font-weight:700;padding:.35rem .9rem;border-radius:100px;z-index:5;}
+.mg-hero__fullscreen-btn{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.5);border:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;}
+.mg-hero__media-tabs{position:absolute;top:14px;left:14px;z-index:5;display:flex;gap:.4rem;}
+.mg-hero__media-tab{padding:.4rem .9rem;border-radius:100px;background:rgba(0,0,0,.5);color:#fff;font-size:.72rem;font-weight:700;border:none;cursor:pointer;}
+.mg-hero__media-tab.active{background:var(--mg-orange);}
+.mg-hero__skeleton{position:absolute;inset:0;background:linear-gradient(90deg,#1a2740 25%,#243352 50%,#1a2740 75%);background-size:400% 100%;animation:mgShimmer 1.4s infinite;}
+@keyframes mgShimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+
+/* THUMBNAILS */
+.mg-thumbs{display:flex;gap:.6rem;padding:.9rem 1rem;overflow-x:auto;background:#fff;border-bottom:1px solid var(--grey-100);scrollbar-width:thin;}
+.mg-thumb{position:relative;flex-shrink:0;width:78px;height:58px;border-radius:var(--radius-sm);overflow:hidden;cursor:pointer;border:2px solid transparent;transition:var(--transition);}
+.mg-thumb.active{border-color:var(--mg-orange);}
+.mg-thumb img,.mg-thumb video{width:100%;height:100%;object-fit:cover;}
+.mg-thumb__play{position:absolute;inset:0;background:rgba(8,28,58,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.85rem;}
+
+/* CATEGORY FILTERS */
+.mg-categories{display:flex;gap:.5rem;padding:.9rem 1rem;overflow-x:auto;background:#fff;scrollbar-width:none;}
+.mg-categories::-webkit-scrollbar{display:none;}
+.mg-cat-chip{flex-shrink:0;padding:.5rem 1rem;border-radius:100px;border:1.5px solid var(--grey-200);background:#fff;font-size:.76rem;font-weight:700;color:var(--text-muted);cursor:pointer;transition:var(--transition);}
+.mg-cat-chip.active{background:var(--mg-navy);border-color:var(--mg-navy);color:#fff;}
+
+.mg-content{padding:1.4rem 0 3rem;}
+.mg-section{background:#fff;border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);border:1px solid var(--grey-100);padding:1.6rem 1.8rem;margin-bottom:1.2rem;}
+@media(max-width:600px){.mg-section{padding:1.3rem 1.2rem;}}
+.mg-section__title{font-size:.95rem;font-weight:800;color:var(--mg-navy);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;}
+.mg-section__title i{color:var(--mg-orange);}
+
+/* PROPERTY INFO */
+.mg-price{font-size:1.3rem;font-weight:900;color:var(--mg-navy);}
+.mg-price span{font-size:.72rem;font-weight:500;color:var(--text-muted);}
+.mg-info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-top:1rem;}
+@media(max-width:600px){.mg-info-grid{grid-template-columns:repeat(2,1fr);}}
+.mg-info-item{background:var(--off-white);border-radius:var(--radius-md);padding:.8rem 1rem;text-align:center;}
+.mg-info-item__label{font-size:.64rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;}
+.mg-info-item__val{font-size:.86rem;font-weight:800;color:var(--mg-navy);margin-top:.2rem;}
+
+/* DESCRIPTION */
+.mg-description{font-size:.85rem;color:var(--text-dark);line-height:1.75;}
+.mg-view-full-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:700;color:var(--mg-navy);text-decoration:none;margin-top:.8rem;}
+.mg-view-full-link:hover{text-decoration:underline;}
+
+/* AMENITIES */
+.mg-amenity-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem;}
+@media(max-width:600px){.mg-amenity-grid{grid-template-columns:repeat(3,1fr);}}
+.mg-amenity{display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center;padding:.8rem .4rem;border-radius:var(--radius-md);background:var(--off-white);}
+.mg-amenity i{color:var(--mg-navy);font-size:1rem;}
+.mg-amenity span{font-size:.68rem;font-weight:700;color:var(--text-dark);}
+
+/* LANDLORD CARD */
+.mg-landlord-row{display:flex;align-items:center;gap:.9rem;margin-bottom:1.2rem;}
+.mg-landlord-photo{width:56px;height:56px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+.mg-landlord-name{font-size:.92rem;font-weight:800;color:var(--mg-navy);display:flex;align-items:center;gap:.4rem;}
+.mg-landlord-name i{color:var(--green);font-size:.78rem;}
+.mg-landlord-meta{font-size:.74rem;color:var(--text-muted);display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.2rem;}
+.mg-landlord-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;}
+.mg-landlord-btn{height:44px;border-radius:var(--radius-md);border:1.5px solid var(--grey-200);background:#fff;font-size:.72rem;font-weight:700;color:var(--mg-navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;cursor:pointer;text-decoration:none;transition:var(--transition);}
+.mg-landlord-btn:hover{border-color:var(--mg-navy);}
+.mg-landlord-btn i{font-size:.9rem;}
+
+/* PROPERTY ACTIONS */
+.mg-actions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;}
+@media(max-width:560px){.mg-actions-grid{grid-template-columns:repeat(2,1fr);}}
+.mg-action-btn{height:48px;border-radius:100px;border:1.5px solid var(--grey-200);background:#fff;font-size:.78rem;font-weight:700;color:var(--mg-navy);display:flex;align-items:center;justify-content:center;gap:.5rem;cursor:pointer;text-decoration:none;transition:var(--transition);}
+.mg-action-btn:hover{border-color:var(--mg-navy);}
+.mg-action-btn--primary{background:var(--mg-navy);border-color:var(--mg-navy);color:#fff;}
+.mg-action-btn--primary:hover{background:var(--mg-navy-light);}
+.mg-action-btn--danger{color:var(--red);border-color:rgba(220,38,38,.3);}
+
+/* MEDIA INFO */
+.mg-media-info-list{display:flex;flex-direction:column;gap:.5rem;font-size:.78rem;color:var(--text-muted);}
+.mg-media-info-list strong{color:var(--mg-navy);}
+
+/* DEMO NOTICE */
+.mg-demo-notice{background:rgba(255,107,0,.08);border:1.5px solid rgba(255,107,0,.28);border-radius:var(--radius-md);padding:.8rem 1.1rem;margin-bottom:1.2rem;font-size:.78rem;color:#9a4c00;font-weight:600;line-height:1.6;}
+
+/* FULLSCREEN LIGHTBOX */
+.mg-lightbox{display:none;position:fixed;inset:0;background:#000;z-index:900;flex-direction:column;}
+.mg-lightbox.show{display:flex;}
+.mg-lightbox__top{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1rem;z-index:2;}
+.mg-lightbox__counter{color:#fff;font-size:.8rem;font-weight:700;}
+.mg-lightbox__actions{display:flex;gap:.6rem;}
+.mg-lightbox__body{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y;}
+.mg-lightbox__body img,.mg-lightbox__body video{max-width:100%;max-height:100%;object-fit:contain;}
+
+/* EMPTY / LOADING STATES */
+.mg-empty-state{text-align:center;padding:4rem 1.5rem;}
+.mg-empty-state i{font-size:3rem;color:var(--grey-300);margin-bottom:1rem;}
+.mg-empty-state h2{font-size:1.1rem;font-weight:800;color:var(--mg-navy);margin-bottom:.5rem;}
+.mg-empty-state p{font-size:.84rem;color:var(--text-muted);margin-bottom:1.3rem;}
+
+.mg-fade{opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease;}
+.mg-fade.visible{opacity:1;transform:none;}
+
+/* Mobile bottom sheet for modals, wired by mobile-optimizer.js */
+.nh-mobile-sheet{position:fixed !important;left:0;right:0;bottom:0;top:auto !important;max-height:88vh;border-radius:20px 20px 0 0 !important;width:100% !important;max-width:100% !important;}
+
+body.mg-dark{background:#0B1526;}
+body.mg-dark .mg-header,.mg-dark .mg-section,.mg-dark .mg-thumbs,.mg-dark .mg-categories{background:#12203A;border-color:#1E3050;}
+</style>
+</head>
+<body class="mg-page">
+
+<header class="mg-header">
+  <div class="container">
+    <div class="mg-header__inner">
+      <button class="mg-back-btn" id="backBtn" aria-label="Go back"><i class="fa-solid fa-arrow-left"></i></button>
+      <a class="mg-brand" href="index.html" aria-label="NyumbaHub home"><img src="static/Logo-Mark.png" alt="NyumbaHub building mark"></a>
+      <div class="mg-header__info">
+        <div class="mg-header__title"><span id="headerTitle">Loading…</span><i class="fa-solid fa-circle-check" id="headerVerified" style="display:none;"></i></div>
+        <div class="mg-header__loc" id="headerLoc">—</div>
+      </div>
+      <div class="mg-header__actions">
+        <button class="mg-icon-btn" id="favBtn" aria-label="Save property" data-favorite-id=""><i class="fa-regular fa-heart"></i></button>
+        <button class="mg-icon-btn" id="shareBtn" aria-label="Share property"><i class="fa-solid fa-share-nodes"></i></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="mg-main">
+
+  <!-- MEDIA HERO -->
+  <div class="mg-hero" id="mediaHero">
+    <div class="mg-hero__skeleton" id="heroSkeleton"></div>
+    <div class="mg-hero__media-tabs" id="mediaTabs" style="display:none;">
+      <button class="mg-hero__media-tab active" data-mt="photos">Photos</button>
+      <button class="mg-hero__media-tab" data-mt="videos">Videos</button>
+    </div>
+    <button class="mg-hero__nav mg-hero__nav--prev" id="prevBtn" aria-label="Previous media" style="display:none;"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="mg-hero__nav mg-hero__nav--next" id="nextBtn" aria-label="Next media" style="display:none;"><i class="fa-solid fa-chevron-right"></i></button>
+    <button class="mg-hero__fullscreen-btn" id="fullscreenBtn" aria-label="View fullscreen" style="display:none;"><i class="fa-solid fa-expand"></i></button>
+    <div id="heroSlidesWrap"></div>
+    <div class="mg-hero__counter" id="heroCounter" style="display:none;">1 / 1</div>
+  </div>
+
+  <!-- THUMBNAILS -->
+  <div class="mg-thumbs" id="thumbsWrap"></div>
+
+  <!-- CATEGORY FILTERS -->
+  <div class="mg-categories" id="categoriesWrap"></div>
+
+  <div class="container">
+    <div class="mg-content">
+
+      <div id="demoNoticeWrap"></div>
+
+      <!-- PROPERTY INFO -->
+      <div class="mg-section mg-fade">
+        <div class="mg-price" id="propPrice">—</div>
+        <div class="mg-info-grid">
+          <div class="mg-info-item"><div class="mg-info-item__label">Type</div><div class="mg-info-item__val" id="infoType">—</div></div>
+          <div class="mg-info-item"><div class="mg-info-item__label">Location</div><div class="mg-info-item__val" id="infoLocation">—</div></div>
+          <div class="mg-info-item"><div class="mg-info-item__label">Availability</div><div class="mg-info-item__val" id="infoAvailability">—</div></div>
+          <div class="mg-info-item"><div class="mg-info-item__label">Verified</div><div class="mg-info-item__val" id="infoVerified">—</div></div>
+        </div>
+      </div>
+
+      <!-- DESCRIPTION -->
+      <div class="mg-section mg-fade">
+        <div class="mg-section__title"><i class="fa-solid fa-file-lines"></i> Description</div>
+        <p class="mg-description" id="propDescription">—</p>
+        <a href="property-details.html" class="mg-view-full-link" id="viewFullDescLink">View Full Description <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <!-- AMENITIES -->
+      <div class="mg-section mg-fade" id="amenitiesSection">
+        <div class="mg-section__title"><i class="fa-solid fa-list-check"></i> Amenities</div>
+        <div class="mg-amenity-grid" id="amenityGrid"></div>
+      </div>
+
+      <!-- LANDLORD CARD -->
+      <div class="mg-section mg-fade">
+        <div class="mg-section__title"><i class="fa-solid fa-user"></i> Listed By</div>
+        <div class="mg-landlord-row">
+          <img class="mg-landlord-photo" id="landlordPhoto" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Landlord">
+          <div>
+            <div class="mg-landlord-name"><span id="landlordName">—</span><i class="fa-solid fa-circle-check" id="landlordVerified" style="display:none;"></i></div>
+            <div class="mg-landlord-meta"><span id="landlordRating"><i class="fa-solid fa-star" style="color:#f59e0b;"></i> —</span><span id="landlordResponseRate">—</span><span id="landlordResponseTime">—</span></div>
+          </div>
+        </div>
+        <div class="mg-landlord-btns">
+          <a href="messages.html" class="mg-landlord-btn" id="chatLandlordBtn"><i class="fa-regular fa-comment-dots"></i>Chat</a>
+          <a href="tel:" class="mg-landlord-btn" id="callLandlordBtn"><i class="fa-solid fa-phone"></i>Call</a>
+          <a href="#" class="mg-landlord-btn" id="waLandlordBtn" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>WhatsApp</a>
+          <a href="#" class="mg-landlord-btn" id="viewProfileBtn"><i class="fa-regular fa-id-card"></i>Profile</a>
+        </div>
+      </div>
+
+      <!-- PROPERTY ACTIONS -->
+      <div class="mg-section mg-fade">
+        <div class="mg-section__title"><i class="fa-solid fa-bolt"></i> Property Actions</div>
+        <div class="mg-actions-grid">
+          <button type="button" class="mg-action-btn mg-action-btn--primary" id="saveActionBtn" data-favorite-id=""><i class="fa-regular fa-heart"></i> Save Property</button>
+          <button type="button" class="mg-action-btn" id="shareActionBtn"><i class="fa-solid fa-share-nodes"></i> Share Property</button>
+          <a href="messages.html" class="mg-action-btn"><i class="fa-regular fa-comment-dots"></i> Chat Landlord</a>
+          <a href="booking.html" class="mg-action-btn" id="bookViewingBtn"><i class="fa-regular fa-calendar-check"></i> Book Viewing</a>
+          <a href="property-details.html" class="mg-action-btn" id="viewDetailsBtn"><i class="fa-solid fa-house"></i> View Full Details</a>
+          <button type="button" class="mg-action-btn mg-action-btn--danger" id="reportBtn"><i class="fa-solid fa-flag"></i> Report Listing</button>
+        </div>
+      </div>
+
+      <!-- MEDIA INFO -->
+      <div class="mg-section mg-fade" id="mediaInfoSection">
+        <div class="mg-section__title"><i class="fa-regular fa-circle-info"></i> Media Information</div>
+        <div class="mg-media-info-list">
+          <div><strong>Property ID:</strong> <span id="miPropertyId">—</span></div>
+          <div><strong>Total Media:</strong> <span id="miTotalMedia">—</span></div>
+          <div><strong>Uploaded:</strong> <span id="miUploaded">—</span></div>
+        </div>
+      </div>
+
+      <!-- EMPTY STATE (shown instead of everything above if no media) -->
+      <div class="mg-empty-state" id="emptyState" style="display:none;">
+        <i class="fa-regular fa-images"></i>
+        <h2>No property media available.</h2>
+        <p>The property owner has not uploaded photos or videos yet.</p>
+        <a href="property-details.html" class="mg-action-btn mg-action-btn--primary" style="display:inline-flex;width:auto;padding:0 1.6rem;">Back to Property</a>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- FULLSCREEN LIGHTBOX -->
+<div class="mg-lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fullscreen media viewer">
+  <div class="mg-lightbox__top">
+    <div class="mg-lightbox__counter" id="lightboxCounter">1 / 1</div>
+    <div class="mg-lightbox__actions">
+      <button class="mg-icon-btn" id="lightboxShareBtn" style="background:rgba(255,255,255,.15);color:#fff;" aria-label="Share"><i class="fa-solid fa-share-nodes"></i></button>
+      <button class="mg-icon-btn" id="lightboxCloseBtn" style="background:rgba(255,255,255,.15);color:#fff;" aria-label="Close fullscreen viewer"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </div>
+  <div class="mg-lightbox__body" id="lightboxBody">
+    <button class="mg-hero__nav mg-hero__nav--prev" id="lbPrevBtn" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+    <div id="lightboxContent"></div>
+    <button class="mg-hero__nav mg-hero__nav--next" id="lbNextBtn" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+</div>
+
+<script src="nh-api.js"></script>
+<script src="app.js"></script>
+<script src="maps.js"></script>
+<script src="mobile-optimizer.js"></script>
+<script>
+/**
+ * Page-specific controller for media-gallery.html.
+ * Uses only the public APIs from app.js (window.NyumbaHubApp) and
+ * mobile-optimizer.js (window.NyumbaHubMobile) — no internals touched.
+ *
+ * DATA SOURCE — THIS IS HOW THE GALLERY CONNECTS TO upload-property.js:
+ * Properties published through upload-property.html's wizard are saved
+ * to localStorage under the SAME key this page reads from:
+ * `nyumbahub_properties`. Opening media-gallery.html?id=<propertyId>
+ * for a property published in this browser will load its real title,
+ * type, price, location, amenities and description.
+ *
+ * ⚠️ IMPORTANT LIMITATION (explained honestly, not hidden):
+ * Because no backend/file-storage exists yet, uploaded images are only
+ * held in memory as temporary browser "object URLs" while
+ * upload-property.html is open — they cannot survive a full page
+ * navigation to a *different* HTML file. So a freshly-published local
+ * draft will correctly show its title/price/amenities here, but its
+ * photos will render as labelled placeholders until real backend image
+ * storage exists. Once the backend returns permanent media URLs, swap
+ * the `resolvePropertyMedia()` fallback below for those real URLs and
+ * this whole limitation disappears.
+ */
+(function () {
+  'use strict';
+
+  const { Favorites, PropertyUtils, Sharing, Toasts } = window.NyumbaHubApp;
+  const Mobile = window.NyumbaHubMobile;
+
+  const PROPERTIES_KEY = 'nyumbahub_properties'; // exact key written by upload-property.js
+
+  let property = null;
+  let photos = [];   // [{ id, url, category, isPlaceholder }]
+  let videos = [];
+  let activeMediaType = 'photos';
+  let activeIndex = 0;
+  let activeCategory = 'all';
+  let lightboxOpen = false;
+
+  document.addEventListener('DOMContentLoaded', init);
+
+  async function init () {
+    await loadProperty();
+    bindHeaderActions();
+    bindHeroNav();
+    bindMediaTabs();
+    bindLightbox();
+    bindLandlordActions();
+    bindPropertyActions();
+    Favorites.bindAllButtons();
+    wireMobileGestures();
+    revealFadeIns();
+  }
+
+  /* ─────────────────────────────────────────
+     LOAD PROPERTY — checks locally-published drafts first
+     (same source upload-property.js writes to), then falls back to
+     a full demo property so the gallery is never blank.
+  ───────────────────────────────────────── */
+  async function loadProperty () {
+    const params = new URLSearchParams(window.location.search);
+    const propertyId = params.get('id');
+    let isDemo = false;
+
+    if (propertyId) {
+      const local = findLocalProperty(propertyId);
+      if (local) {
+        property = normalizeLocalProperty(local);
+      }
+      // FUTURE BACKEND INTEGRATION:
+      // if (!property) {
+      //   try {
+      //     const data = await window.NyumbaHubApp.Api.request(`/properties/${propertyId}`);
+      //     property = normalizeBackendProperty(data.property);
+      //   } catch (err) { console.warn('[MediaGallery] Backend property fetch failed:', err.message); }
+      // }
+    }
+
+    if (!property) {
+      isDemo = true;
+      property = buildDemoProperty();
+    }
+
+    resolveMedia(property, isDemo);
+    renderAll(isDemo);
+  }
+
+  function findLocalProperty (id) {
+    try {
+      const list = JSON.parse(localStorage.getItem(PROPERTIES_KEY) || '[]');
+      return list.find(p => p.id === id) || null;
+    } catch { return null; }
+  }
+
+  /** Maps upload-property.js's collectFormData() shape into this page's display shape. */
+  function normalizeLocalProperty (p) {
+    const priceMap = {
+      rent: p.rentAmount ? `${PropertyUtils.formatPrice(p.rentAmount)}/month` : null,
+      sale: p.salePrice ? PropertyUtils.formatPrice(p.salePrice) : null,
+      airbnb: p.airbnbNightly ? `${PropertyUtils.formatPrice(p.airbnbNightly)}/night` : null,
+      student: p.hostelMonthlyPrice ? `${PropertyUtils.formatPrice(p.hostelMonthlyPrice)}/month` : null,
+    };
+    return {
+      id: p.id,
+      title: p.title || 'Untitled Property',
+      description: p.description || '',
+      propertyType: p.propertyType || '—',
+      price: priceMap[p.purpose] || 'Price not set',
+      location: [p.town, p.area, p.county].filter(Boolean).join(', ') || '—',
+      availability: p.availability || 'Availability not set',
+      verified: false, // local drafts are never pre-verified — verification happens after backend review
+      amenities: p.amenities || [],
+      imageCount: p.imageCount || (p.mediaPreview || []).length || 0,
+      videoCount: p.videoCount || 0,
+      mediaPreview: p.mediaPreview || [],
+      publishedAt: p.publishedAt || p.savedAt,
+      owner: { name: 'You (Draft Listing)', verified: false, rating: null, responseRate: '—', responseTime: '—', phone: '', whatsapp: '' },
+      isLocalDraft: true,
+    };
+  }
+
+  function buildDemoProperty () {
+    return {
+      id: 'demo1',
+      title: 'Modern Student Bedsitter',
+      description: 'A bright, secure bedsitter just a short walk from Maseno University. Features a private bathroom, compact kitchenette and a dedicated study nook, inside a gated, well-lit compound with 24-hour security.',
+      propertyType: 'Bedsitter',
+      price: 'KSh 8,000/month',
+      location: 'Maseno, Kisumu County',
+      availability: 'Available Now',
+      verified: true,
+      amenities: ['WiFi', 'Parking', 'Water', 'Security', 'CCTV', 'Wardrobe', 'Kitchen', 'Hot Shower', 'Laundry', 'Study Area'],
+      photos: [
+        { url: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1000&q=80', category: 'bedrooms' },
+        { url: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1000&q=80', category: 'living-room' },
+        { url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&q=80', category: 'kitchen' },
+        { url: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=1000&q=80', category: 'bathroom' },
+        { url: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1000&q=80', category: 'exterior' },
+      ],
+      videos: [{ url: '', poster: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1000&q=80', category: 'other' }],
+      imageCount: 5, videoCount: 1,
+      publishedAt: new Date().toISOString(),
+      owner: { name: 'Samuel Otieno', verified: true, rating: 4.6, responseRate: '96%', responseTime: '~1 hr', phone: '+254712345678', whatsapp: '254712345678', photo: 'photo-1507003211169-0a1dd7228f2d' },
+      isLocalDraft: false,
+    };
+  }
+
+  /* ─────────────────────────────────────────
+     RESOLVE MEDIA — real demo photos, or honest placeholders for
+     locally-drafted properties whose actual files can't survive
+     navigation (see comment block at top of this script).
+  ───────────────────────────────────────── */
+  function resolveMedia (p, isDemo) {
+    if (!isDemo && p.mediaPreview?.length) {
+      photos = p.mediaPreview.map((m, i) => ({
+        id: `local-${i}`,
+        url: null, // no real URL survives navigation — see limitation note above
+        name: m.name,
+        isPlaceholder: true,
+        category: 'other',
+        coverImage: !!m.coverImage,
+      }));
+      videos = [];
+    } else if (isDemo) {
+      photos = p.photos.map((ph, i) => ({ id: `demo-img-${i}`, url: ph.url, category: ph.category, isPlaceholder: false }));
+      videos = p.videos.map((v, i) => ({ id: `demo-vid-${i}`, url: v.url, poster: v.poster, category: v.category, isPlaceholder: !v.url }));
+    } else {
+      photos = [];
+      videos = [];
+    }
+  }
+
+  /* ─────────────────────────────────────────
+     RENDER
+  ───────────────────────────────────────── */
+  function renderAll (isDemo) {
+    document.getElementById('heroSkeleton').remove();
+
+    if (isDemo) {
+      document.getElementById('demoNoticeWrap').innerHTML = `<div class="mg-demo-notice">📋 <strong>This is an example gallery.</strong> Open this page with <code>?id=</code> set to a property you published via Upload Property to see its real details here.</div>`;
+    }
+
+    // Header
+    document.getElementById('headerTitle').textContent = property.title;
+    document.getElementById('headerVerified').style.display = property.verified ? 'inline' : 'none';
+    document.getElementById('headerLoc').textContent = property.location;
+    document.querySelectorAll('[data-favorite-id=""]').forEach(el => {
+      el.dataset.favoriteId = property.id;
+    });
+
+    // Property info
+    document.getElementById('propPrice').textContent = property.price;
+    document.getElementById('infoType').textContent = property.propertyType;
+    document.getElementById('infoLocation').textContent = property.location;
+    document.getElementById('infoAvailability').textContent = property.availability;
+    document.getElementById('infoVerified').textContent = property.verified ? 'Yes' : 'Pending';
+
+    // Description
+    document.getElementById('propDescription').textContent = property.description || 'No description provided yet.';
+    document.getElementById('viewFullDescLink').href = `property-details.html?id=${encodeURIComponent(property.id)}`;
+
+    // Amenities
+    renderAmenities(property.amenities);
+
+    // Landlord
+    const owner = property.owner || {};
+    if (owner.photo) document.getElementById('landlordPhoto').src = `https://images.unsplash.com/${owner.photo}?w=100&q=80`;
+    document.getElementById('landlordName').textContent = owner.name || 'NyumbaHub Landlord';
+    document.getElementById('landlordVerified').style.display = owner.verified ? 'inline' : 'none';
+    document.getElementById('landlordRating').innerHTML = owner.rating ? `<i class="fa-solid fa-star" style="color:#f59e0b;"></i> ${owner.rating}` : 'No ratings yet';
+    document.getElementById('landlordResponseRate').textContent = owner.responseRate ? `${owner.responseRate} response rate` : '';
+    document.getElementById('landlordResponseTime').textContent = owner.responseTime ? `Responds in ${owner.responseTime}` : '';
+    document.getElementById('callLandlordBtn').href = owner.phone ? `tel:${owner.phone}` : 'tel:';
+    document.getElementById('waLandlordBtn').href = owner.whatsapp ? `https://wa.me/${owner.whatsapp}?text=${encodeURIComponent('Hi, I\'m interested in "' + property.title + '" on NyumbaHub.')}` : '#';
+
+    // Actions / links
+    ['bookViewingBtn', 'viewDetailsBtn'].forEach(id => {
+      document.getElementById(id).href = `${id === 'bookViewingBtn' ? 'booking.html' : 'property-details.html'}?id=${encodeURIComponent(property.id)}`;
+    });
+
+    // Media info
+    document.getElementById('miPropertyId').textContent = property.id;
+    document.getElementById('miTotalMedia').textContent = `${photos.length} photo${photos.length === 1 ? '' : 's'}, ${videos.length} video${videos.length === 1 ? '' : 's'}`;
+    document.getElementById('miUploaded').textContent = property.publishedAt ? new Date(property.publishedAt).toLocaleDateString('en-KE', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+
+    // Media / empty state
+    if (!photos.length && !videos.length) {
+      showEmptyState();
+      return;
+    }
+
+    renderCategories();
+    renderHero();
+    renderThumbs();
+  }
+
+  function renderAmenities (amenities) {
+    const iconMap = {
+      WiFi: 'fa-wifi', Parking: 'fa-square-parking', Water: 'fa-faucet', Security: 'fa-shield-halved',
+      CCTV: 'fa-video', Wardrobe: 'fa-shirt', Kitchen: 'fa-kitchen-set', 'Hot Shower': 'fa-shower',
+      Laundry: 'fa-soap', 'Study Area': 'fa-book',
+    };
+    const section = document.getElementById('amenitiesSection');
+    if (!amenities?.length) { section.style.display = 'none'; return; }
+    document.getElementById('amenityGrid').innerHTML = amenities.map(a => `
+      <div class="mg-amenity"><i class="fa-solid ${iconMap[a] || 'fa-circle-check'}"></i><span>${escapeHtml(a)}</span></div>`).join('');
+  }
+
+  function showEmptyState () {
+    document.getElementById('emptyState').style.display = 'block';
+    document.querySelectorAll('.mg-section, .mg-hero, .mg-thumbs, .mg-categories').forEach(el => { el.style.display = 'none'; });
+  }
+
+  /* ─────────────────────────────────────────
+     CATEGORY FILTERS
+  ───────────────────────────────────────── */
+  const CATEGORY_LABELS = { all: 'All', photos: 'Photos', videos: 'Videos', bedrooms: 'Bedrooms', 'living-room': 'Living Room', kitchen: 'Kitchen', bathroom: 'Bathroom', exterior: 'Exterior', parking: 'Parking', amenities: 'Amenities', other: 'Other' };
+
+  function renderCategories () {
+    const present = new Set(['all']);
+    photos.forEach(p => present.add(p.category || 'other'));
+    videos.forEach(v => present.add(v.category || 'other'));
+
+    const wrap = document.getElementById('categoriesWrap');
+    wrap.innerHTML = Array.from(present).map(cat => `<button type="button" class="mg-cat-chip${cat === 'all' ? ' active' : ''}" data-cat="${cat}">${CATEGORY_LABELS[cat] || cat}</button>`).join('');
+
+    wrap.querySelectorAll('.mg-cat-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        wrap.querySelectorAll('.mg-cat-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeCategory = chip.dataset.cat;
+        activeIndex = 0;
+        renderHero();
+        renderThumbs();
+      });
+    });
+  }
+
+  function currentMediaList () {
+    const list = activeMediaType === 'photos' ? photos : videos;
+    return activeCategory === 'all' ? list : list.filter(m => (m.category || 'other') === activeCategory);
+  }
+
+  /* ─────────────────────────────────────────
+     HERO VIEWER
+  ───────────────────────────────────────── */
+  function renderHero () {
+    const list = currentMediaList();
+    const hasVideos = videos.length > 0;
+    document.getElementById('mediaTabs').style.display = hasVideos ? 'flex' : 'none';
+
+    const wrap = document.getElementById('heroSlidesWrap');
+    if (!list.length) {
+      wrap.innerHTML = `<div class="mg-hero__slide active" style="color:#fff;text-align:center;"><p>No media in this category yet.</p></div>`;
+      document.getElementById('heroCounter').style.display = 'none';
+      document.getElementById('prevBtn').style.display = 'none';
+      document.getElementById('nextBtn').style.display = 'none';
+      document.getElementById('fullscreenBtn').style.display = 'none';
+      return;
+    }
+
+    wrap.innerHTML = list.map((m, i) => `
+      <div class="mg-hero__slide${i === activeIndex ? ' active' : ''}" data-index="${i}">
+        ${activeMediaType === 'videos'
+          ? `<video src="${m.url || ''}" poster="${m.poster || ''}" controls playsinline preload="metadata" ${m.isPlaceholder ? '' : ''}></video>`
+          : m.isPlaceholder
+            ? `<div style="display:flex;flex-direction:column;align-items:center;gap:.6rem;color:#fff;"><i class="fa-regular fa-image" style="font-size:2.4rem;opacity:.5;"></i><span style="font-size:.8rem;opacity:.7;">${escapeHtml(m.name || 'Photo preview pending backend storage')}</span></div>`
+            : `<img src="${m.url}" alt="${escapeHtml(property.title)} photo ${i + 1}" loading="${i === 0 ? 'eager' : 'lazy'}">`}
+      </div>`).join('');
+
+    document.getElementById('heroCounter').style.display = 'block';
+    document.getElementById('heroCounter').textContent = `${activeIndex + 1} / ${list.length}`;
+    document.getElementById('prevBtn').style.display = list.length > 1 ? 'flex' : 'none';
+    document.getElementById('nextBtn').style.display = list.length > 1 ? 'flex' : 'none';
+    document.getElementById('fullscreenBtn').style.display = 'flex';
+  }
+
+  function renderThumbs () {
+    const list = currentMediaList();
+    document.getElementById('thumbsWrap').innerHTML = list.map((m, i) => `
+      <div class="mg-thumb${i === activeIndex ? ' active' : ''}" data-index="${i}">
+        ${activeMediaType === 'videos'
+          ? `<img src="${m.poster || ''}" alt="Video thumbnail"><div class="mg-thumb__play"><i class="fa-solid fa-play"></i></div>`
+          : m.isPlaceholder
+            ? `<div style="width:100%;height:100%;background:var(--off-white);display:flex;align-items:center;justify-content:center;"><i class="fa-regular fa-image" style="color:var(--grey-400);"></i></div>`
+            : `<img src="${m.url}" alt="Thumbnail ${i + 1}" loading="lazy">`}
+      </div>`).join('');
+
+    document.querySelectorAll('.mg-thumb').forEach(t => {
+      t.addEventListener('click', () => { activeIndex = Number(t.dataset.index); renderHero(); syncThumbActive(); });
+    });
+  }
+
+  function syncThumbActive () {
+    document.querySelectorAll('.mg-thumb').forEach((t, i) => t.classList.toggle('active', i === activeIndex));
+    document.getElementById('heroCounter').textContent = `${activeIndex + 1} / ${currentMediaList().length}`;
+  }
+
+  function goToIndex (delta) {
+    const list = currentMediaList();
+    if (!list.length) return;
+    activeIndex = (activeIndex + delta + list.length) % list.length;
+    renderHero();
+    syncThumbActive();
+    if (lightboxOpen) renderLightbox();
+  }
+
+  function bindHeroNav () {
+    document.getElementById('prevBtn').addEventListener('click', () => goToIndex(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => goToIndex(1));
+    document.getElementById('fullscreenBtn').addEventListener('click', openLightbox);
+    document.getElementById('mediaHero').addEventListener('click', e => {
+      if (e.target.closest('.mg-hero__nav, .mg-hero__fullscreen-btn, .mg-hero__media-tabs')) return;
+      openLightbox();
+    });
+  }
+
+  function bindMediaTabs () {
+    document.querySelectorAll('.mg-hero__media-tab').forEach(tab => {
+      tab.addEventListener('click', e => {
+        e.stopPropagation();
+        document.querySelectorAll('.mg-hero__media-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeMediaType = tab.dataset.mt;
+        activeIndex = 0;
+        renderHero();
+        renderThumbs();
+      });
+    });
+  }
+
+  /* ─────────────────────────────────────────
+     FULLSCREEN LIGHTBOX
+  ───────────────────────────────────────── */
+  function openLightbox () {
+    lightboxOpen = true;
+    document.getElementById('lightbox').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    renderLightbox();
+  }
+  function closeLightbox () {
+    lightboxOpen = false;
+    document.getElementById('lightbox').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  function renderLightbox () {
+    const list = currentMediaList();
+    const m = list[activeIndex];
+    if (!m) return;
+    document.getElementById('lightboxCounter').textContent = `${activeIndex + 1} / ${list.length}`;
+
+    const content = document.getElementById('lightboxContent');
+    content.innerHTML = activeMediaType === 'videos'
+      ? `<video src="${m.url || ''}" poster="${m.poster || ''}" controls playsinline></video>`
+      : m.isPlaceholder
+        ? `<div style="color:#fff;text-align:center;"><i class="fa-regular fa-image" style="font-size:3rem;opacity:.5;"></i><p style="margin-top:.6rem;opacity:.7;">${escapeHtml(m.name || 'Photo preview pending backend storage')}</p></div>`
+        : `<img src="${m.url}" alt="${escapeHtml(property.title)} full view" id="lightboxImg">`;
+
+    // Enable pinch/double-tap zoom on the image via mobile-optimizer.js
+    const img = document.getElementById('lightboxImg');
+    if (img) Mobile.Touch.enableZoom(document.getElementById('lightboxBody'), img);
+  }
+
+  function bindLightbox () {
+    document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
+    document.getElementById('lbPrevBtn').addEventListener('click', () => goToIndex(-1));
+    document.getElementById('lbNextBtn').addEventListener('click', () => goToIndex(1));
+    document.getElementById('lightboxShareBtn').addEventListener('click', () => Sharing.share(property));
+    document.addEventListener('keydown', e => {
+      if (!lightboxOpen) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') goToIndex(-1);
+      if (e.key === 'ArrowRight') goToIndex(1);
+    });
+  }
+
+  /* ─────────────────────────────────────────
+     MOBILE GESTURES (swipe hero + lightbox)
+  ───────────────────────────────────────── */
+  function wireMobileGestures () {
+    Mobile.Touch.onSwipe(document.getElementById('mediaHero'), {
+      onSwipeLeft: () => goToIndex(1),
+      onSwipeRight: () => goToIndex(-1),
+    });
+    Mobile.Touch.onSwipe(document.getElementById('lightboxBody'), {
+      onSwipeLeft: () => goToIndex(1),
+      onSwipeRight: () => goToIndex(-1),
+    });
+  }
+
+  /* ─────────────────────────────────────────
+     HEADER / ACTION BUTTONS
+  ───────────────────────────────────────── */
+  function bindHeaderActions () {
+    document.getElementById('backBtn').addEventListener('click', () => window.NyumbaHubApp.Navigation.goBack(`property-details.html?id=${encodeURIComponent(property?.id || '')}`));
+    document.getElementById('shareBtn').addEventListener('click', () => Sharing.share(property));
+
+    Favorites.onChange(() => {
+      const saved = Favorites.isSaved(property.id);
+      document.querySelectorAll('#favBtn, #saveActionBtn').forEach(btn => {
+        btn.classList.toggle('saved', saved);
+        const icon = btn.querySelector('i');
+        if (icon) icon.className = saved ? 'fa-solid fa-heart' : (btn.id === 'favBtn' ? 'fa-regular fa-heart' : 'fa-regular fa-heart');
+      });
+    });
+  }
+
+  function bindLandlordActions () {
+    document.getElementById('viewProfileBtn').addEventListener('click', e => {
+      e.preventDefault();
+      Toasts.show('Landlord profile pages are coming soon.');
+    });
+  }
+
+  function bindPropertyActions () {
+    document.getElementById('saveActionBtn').addEventListener('click', () => {
+      Favorites.toggle({ id: property.id, title: property.title, price: property.price, location: property.location, image: photos[0]?.url || '', propertyType: property.propertyType });
+    });
+    document.getElementById('shareActionBtn').addEventListener('click', () => Sharing.share(property));
+    document.getElementById('reportBtn').addEventListener('click', () => { window.location.href = `report-abuse.html?propertyId=${encodeURIComponent(property.id)}`; });
+  }
+
+  /* ─────────────────────────────────────────
+     UTIL
+  ───────────────────────────────────────── */
+  function escapeHtml (str) {
+    const div = document.createElement('div');
+    div.textContent = str ?? '';
+    return div.innerHTML;
+  }
+
+  function revealFadeIns () {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.mg-fade').forEach(el => observer.observe(el));
+  }
+
+})();
+</script>
+</body>
+</html>

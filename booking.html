@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Viewing, Crib or Stay — NyumbaHub</title>
+  <link rel="icon" type="image/png" href="static/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+  /* ============================================================
+     BOOKING PAGE — page-specific styles
+  ============================================================ */
+  .bk-page { background: var(--off-white); }
+  .bk-main { padding: 100px 0 70px; }
+
+  /* ── ZERO VIEWING FEE BANNER ── */
+  .bk-fee-banner {
+    background: linear-gradient(135deg, rgba(22,163,74,.08), rgba(22,163,74,.04));
+    border: 2px solid rgba(22,163,74,.28);
+    border-radius: var(--radius-xl);
+    padding: 1.6rem 2rem;
+    margin-bottom: 1.8rem;
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+  }
+  .bk-fee-banner__icon {
+    width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+    background: var(--green); display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 18px rgba(22,163,74,.35);
+  }
+  .bk-fee-banner__icon svg { width: 26px; height: 26px; color: #fff; }
+  .bk-fee-banner__title { font-size: 1.05rem; font-weight: 900; color: #15803D; margin-bottom: .5rem; letter-spacing: -.01em; }
+  .bk-fee-banner p { font-size: .86rem; color: var(--text-dark); line-height: 1.7; margin-bottom: .4rem; }
+  .bk-fee-banner strong { color: #15803D; font-weight: 800; }
+  .bk-fee-banner__report {
+    display: inline-flex; align-items: center; gap: .4rem; margin-top: .6rem;
+    background: #fff; border: 1.5px solid rgba(220,38,38,.3); color: var(--red);
+    padding: .5rem 1.1rem; border-radius: var(--radius-pill); font-size: .8rem; font-weight: 700;
+    cursor: pointer; transition: var(--transition); font-family: var(--font);
+  }
+  .bk-fee-banner__report:hover { background: rgba(220,38,38,.06); border-color: var(--red); }
+  .bk-fee-banner__report svg { width: 14px; height: 14px; }
+
+  /* ── LAYOUT ── */
+  .bk-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem; align-items: start; }
+  @media (max-width: 980px) { .bk-layout { grid-template-columns: 1fr; } }
+
+  /* ── LEFT PANEL: GALLERY ── */
+  .bk-gallery { border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md); margin-bottom: 1.4rem; position: relative; }
+  .bk-gallery__main { aspect-ratio: 16/10; position: relative; }
+  .bk-gallery__main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bk-gallery__badges { position: absolute; top: 14px; left: 14px; display: flex; flex-direction: column; gap: .4rem; }
+  .bk-badge { display: inline-flex; align-items: center; gap: .35rem; padding: .32rem .75rem; border-radius: var(--radius-pill); font-size: .66rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; backdrop-filter: blur(8px); }
+  .bk-badge--verified-landlord { background: rgba(22,163,74,.92); color: #fff; }
+  .bk-badge--verified-property { background: rgba(10,31,68,.88); color: var(--gold-light); }
+  .bk-badge--ai { background: rgba(147,51,234,.88); color: #fff; }
+  .bk-badge svg { width: 11px; height: 11px; }
+  .bk-gallery__rating {
+    position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,.94);
+    border-radius: var(--radius-pill); padding: .35rem .8rem; display: flex; align-items: center; gap: .35rem;
+    font-size: .78rem; font-weight: 800; color: var(--navy); backdrop-filter: blur(8px);
+  }
+  .bk-gallery__rating svg { width: 13px; height: 13px; color: #f59e0b; }
+  .bk-gallery__thumbs { display: grid; grid-template-columns: repeat(5,1fr); gap: .4rem; padding: .5rem; background: #fff; }
+  .bk-gallery__thumb { aspect-ratio: 1/1; border-radius: var(--radius-sm); overflow: hidden; cursor: pointer; border: 2px solid transparent; transition: var(--transition); }
+  .bk-gallery__thumb.active { border-color: var(--orange); }
+  .bk-gallery__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ── PROPERTY INFO CARD ── */
+  .bk-info-card { background: #fff; border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); border: 1px solid var(--grey-100); padding: 1.8rem 2rem; margin-bottom: 1.4rem; }
+  .bk-info-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: .8rem; flex-wrap: wrap; }
+  .bk-prop-id { font-size: .7rem; font-weight: 700; color: var(--text-muted); letter-spacing: .04em; margin-bottom: .3rem; }
+  .bk-prop-title { font-size: 1.35rem; font-weight: 900; color: var(--navy); letter-spacing: -.01em; line-height: 1.25; }
+  .bk-prop-cat { display: inline-flex; align-items: center; gap: .3rem; font-size: .68rem; font-weight: 700; color: var(--navy); background: rgba(10,31,68,.07); padding: .3rem .8rem; border-radius: var(--radius-pill); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+  .bk-prop-price { font-size: 1.55rem; font-weight: 900; color: var(--navy); white-space: nowrap; }
+  .bk-prop-price span { font-size: .74rem; font-weight: 500; color: var(--text-muted); }
+  .bk-prop-loc { display: flex; align-items: center; gap: .4rem; font-size: .86rem; color: var(--text-muted); margin-bottom: 1.2rem; }
+  .bk-prop-loc svg { width: 15px; height: 15px; color: var(--navy); flex-shrink: 0; }
+
+  /* Map preview */
+  .bk-map-preview { height: 180px; border-radius: var(--radius-lg); overflow: hidden; position: relative; background: linear-gradient(135deg,#E7E9F2,#C7CEDE); margin-bottom: 1.4rem; border: 1px solid var(--grey-100); }
+  .bk-map-preview__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(10,31,68,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(10,31,68,.06) 1px, transparent 1px); background-size: 22px 22px; }
+  .bk-map-preview__pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-100%); }
+  .bk-map-preview__pin svg { width: 30px; height: 30px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.25)); }
+  .bk-map-preview__label { position: absolute; bottom: 10px; left: 10px; background: rgba(255,255,255,.92); padding: .3rem .8rem; border-radius: var(--radius-pill); font-size: .72rem; font-weight: 700; color: var(--navy); }
+
+  /* Specs row */
+  .bk-specs-row { display: flex; gap: 1.4rem; flex-wrap: wrap; padding: 1rem 0; border-top: 1px solid var(--grey-100); border-bottom: 1px solid var(--grey-100); margin-bottom: 1.2rem; }
+  .bk-spec { display: flex; align-items: center; gap: .4rem; font-size: .84rem; color: var(--text-dark); font-weight: 600; }
+  .bk-spec svg { width: 16px; height: 16px; color: var(--navy); flex-shrink: 0; }
+
+  /* Amenities */
+  .bk-section-label { font-size: .78rem; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .8rem; }
+  .bk-amenities-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: .6rem; margin-bottom: 1.4rem; }
+  .bk-amenity { display: flex; align-items: center; gap: .5rem; font-size: .78rem; color: var(--text-dark); }
+  .bk-amenity svg { width: 14px; height: 14px; color: var(--green); flex-shrink: 0; }
+
+  /* House rules */
+  .bk-rules-list { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.4rem; }
+  .bk-rule { display: flex; align-items: flex-start; gap: .5rem; font-size: .82rem; color: var(--text-muted); line-height: 1.6; }
+  .bk-rule svg { width: 14px; height: 14px; color: var(--navy); flex-shrink: 0; margin-top: 2px; }
+
+  /* Availability */
+  .bk-avail-pill { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .9rem; border-radius: var(--radius-pill); font-size: .78rem; font-weight: 800; background: rgba(22,163,74,.1); color: var(--green); }
+  .bk-avail-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: bkPulse 2s ease-in-out infinite; }
+  @keyframes bkPulse { 0%,100% { box-shadow: 0 0 0 2px rgba(22,163,74,.2); } 50% { box-shadow: 0 0 0 5px rgba(22,163,74,.3); } }
+
+  /* ── RIGHT PANEL: BOOKING FORM ── */
+  .bk-form-card { background: #fff; border-radius: var(--radius-xl); box-shadow: var(--shadow-md); border: 1px solid var(--grey-100); padding: 1.9rem 2.1rem; position: sticky; top: 96px; }
+  .bk-form-card__title { font-size: 1.05rem; font-weight: 800; color: var(--navy); margin-bottom: .3rem; }
+  .bk-form-card__sub { font-size: .8rem; color: var(--text-muted); margin-bottom: 1.4rem; }
+
+  /* Booking type toggle */
+  .bk-type-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: 1.4rem; }
+  .bk-type-btn {
+    display: flex; flex-direction: column; align-items: center; gap: .4rem;
+    padding: .9rem .6rem; border: 1.5px solid var(--grey-200); border-radius: var(--radius-lg);
+    cursor: pointer; transition: var(--transition); background: #fff; text-align: center;
+  }
+  .bk-type-btn svg { width: 20px; height: 20px; color: var(--text-muted); transition: var(--transition); }
+  .bk-type-btn__label { font-size: .8rem; font-weight: 700; color: var(--text-muted); }
+  .bk-type-btn.active { border-color: var(--navy); background: rgba(10,31,68,.05); }
+  .bk-type-btn.active svg, .bk-type-btn.active .bk-type-btn__label { color: var(--navy); }
+
+  .bk-group { display: flex; flex-direction: column; gap: .3rem; margin-bottom: 1rem; }
+  .bk-row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  @media (max-width: 480px) { .bk-row { grid-template-columns: 1fr; } }
+  .bk-group label { font-size: .7rem; font-weight: 700; color: var(--navy); letter-spacing: .06em; text-transform: uppercase; }
+  .bk-group input, .bk-group select, .bk-group textarea {
+    height: 46px; padding: 0 .9rem; border: 1.5px solid var(--grey-200); border-radius: var(--radius-md);
+    font-size: .87rem; color: var(--text-dark); font-family: var(--font); background: #fff; outline: none; transition: var(--transition);
+  }
+  .bk-group textarea { height: auto; padding: .7rem .9rem; resize: vertical; }
+  .bk-group input:focus, .bk-group select:focus, .bk-group textarea:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(10,31,68,.09); }
+  .bk-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A1F44' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .7rem center; background-size: 14px; padding-right: 2.2rem; }
+
+  .bk-conditional-fields { display: none; }
+  .bk-conditional-fields.active { display: block; }
+
+  /* Terms section */
+  .bk-terms-box { background: var(--off-white); border: 1.5px solid var(--grey-200); border-radius: var(--radius-md); padding: 1rem 1.1rem; margin: 1.2rem 0; }
+  .bk-terms-link {
+    display: flex; align-items: center; gap: .5rem; font-size: .84rem; font-weight: 700; color: var(--navy);
+    cursor: pointer; margin-bottom: .8rem; transition: var(--transition);
+  }
+  .bk-terms-link:hover { color: var(--orange); }
+  .bk-terms-link svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .bk-terms-check-row { display: flex; align-items: flex-start; gap: .6rem; }
+  .bk-terms-check-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--navy); flex-shrink: 0; margin-top: 1px; cursor: not-allowed; }
+  .bk-terms-check-row input[type="checkbox"]:not(:disabled) { cursor: pointer; }
+  .bk-terms-check-row label { font-size: .78rem; color: var(--text-muted); line-height: 1.55; }
+  .bk-terms-check-row.enabled label { color: var(--text-dark); font-weight: 500; }
+  .bk-terms-hint { font-size: .7rem; color: var(--red); margin-top: .4rem; display: none; }
+  .bk-terms-hint.show { display: block; }
+
+  /* Buttons */
+  .bk-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-top: .4rem; }
+  .bk-btn-primary {
+    grid-column: 1/-1; height: 52px; border: none; border-radius: var(--radius-pill);
+    background: var(--navy); color: #fff; font-family: var(--font); font-size: .92rem; font-weight: 700;
+    cursor: pointer; transition: all .28s ease; display: flex; align-items: center; justify-content: center; gap: .5rem;
+  }
+  .bk-btn-primary:hover:not(:disabled) { background: var(--navy-light); box-shadow: 0 8px 26px rgba(10,31,68,.3); transform: translateY(-1px); }
+  .bk-btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+  .bk-btn-primary svg { width: 16px; height: 16px; }
+  .bk-btn-sec { height: 44px; border: 1.5px solid var(--grey-200); border-radius: var(--radius-pill); background: #fff; color: var(--navy); font-family: var(--font); font-size: .82rem; font-weight: 700; cursor: pointer; transition: var(--transition); }
+  .bk-btn-sec:hover { border-color: var(--navy); }
+  .bk-btn-sec--danger { color: var(--red); }
+  .bk-btn-sec--danger:hover { border-color: var(--red); background: rgba(220,38,38,.05); }
+
+  .bk-secure-note { display: flex; align-items: center; justify-content: center; gap: .4rem; font-size: .7rem; color: var(--grey-500); margin-top: 1rem; }
+
+  /* ── TERMS HIGHLIGHT-FIRST ATTENTION STATE ── */
+  .bk-terms-box.attention {
+    border-color: var(--orange); background: rgba(255,122,0,.06);
+    box-shadow: 0 0 0 4px rgba(255,122,0,.14);
+    animation: bkTermsShake .5s ease;
+  }
+  @keyframes bkTermsShake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+  .bk-terms-arrow { display: none; align-items: center; gap: .4rem; font-size: .74rem; font-weight: 800; color: var(--orange); margin-bottom: .6rem; }
+  .bk-terms-box.attention .bk-terms-arrow { display: flex; }
+  .bk-terms-arrow svg { width: 14px; height: 14px; animation: bkBounceDown 1s infinite; }
+  @keyframes bkBounceDown { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+
+  /* ── BOOKING STATUS PANEL (replaces form after acceptance) ── */
+  .bk-status-panel { display: none; }
+  .bk-status-panel.show { display: block; }
+  .bk-status-badge { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1.1rem; border-radius: var(--radius-pill); font-size: .82rem; font-weight: 800; margin-bottom: 1.2rem; }
+  .bk-status-badge--booked { background: rgba(234,179,8,.14); color: #a16207; }
+  .bk-status-badge--confirmed { background: rgba(22,163,74,.12); color: var(--green); }
+  .bk-status-badge--ended { background: rgba(100,116,139,.12); color: #475569; }
+  .bk-status-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: bkPulse 2s ease-in-out infinite; }
+
+  /* Countdown timer */
+  .bk-timer-card { background: linear-gradient(135deg, var(--navy), var(--navy-light)); border-radius: var(--radius-xl); padding: 1.6rem 1.7rem; color: #fff; margin-bottom: 1.2rem; position: relative; overflow: hidden; }
+  .bk-timer-card::before { content: ''; position: absolute; top: -40%; right: -10%; width: 200px; height: 200px; background: radial-gradient(circle, rgba(255,122,0,.18) 0%, transparent 70%); pointer-events: none; }
+  .bk-timer-card__label { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-light); margin-bottom: .8rem; position: relative; z-index: 1; }
+  .bk-timer-clock { display: flex; gap: .7rem; position: relative; z-index: 1; }
+  .bk-timer-unit { flex: 1; text-align: center; background: rgba(255,255,255,.1); border-radius: var(--radius-md); padding: .7rem .3rem; }
+  .bk-timer-unit__num { font-size: 1.5rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .bk-timer-unit__label { font-size: .6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; opacity: .7; margin-top: .2rem; }
+  .bk-timer-card__desc { font-size: .78rem; color: rgba(255,255,255,.65); margin-top: .9rem; line-height: 1.6; position: relative; z-index: 1; }
+
+  /* Satisfaction prompt */
+  .bk-satisfaction-card { background: #fff; border: 1.5px solid var(--grey-100); border-radius: var(--radius-xl); padding: 1.6rem 1.7rem; box-shadow: var(--shadow-md); margin-bottom: 1.2rem; }
+  .bk-satisfaction-card__icon { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,122,0,.1); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+  .bk-satisfaction-card__icon svg { width: 22px; height: 22px; color: var(--orange); }
+  .bk-satisfaction-card__title { font-size: .98rem; font-weight: 800; color: var(--navy); margin-bottom: .4rem; }
+  .bk-satisfaction-card__desc { font-size: .82rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.2rem; }
+  .bk-satisfaction-btns { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .bk-sat-btn { height: 48px; border-radius: var(--radius-pill); border: 1.5px solid var(--grey-200); background: #fff; font-family: var(--font); font-size: .85rem; font-weight: 700; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: .5rem; }
+  .bk-sat-btn--yes { background: var(--green); color: #fff; border-color: var(--green); }
+  .bk-sat-btn--yes:hover { background: #128a3e; }
+  .bk-sat-btn--no { color: var(--red); border-color: rgba(220,38,38,.3); }
+  .bk-sat-btn--no:hover { background: rgba(220,38,38,.05); }
+  .bk-sat-btn svg { width: 15px; height: 15px; }
+
+  /* Outcome banners */
+  .bk-outcome-banner { border-radius: var(--radius-xl); padding: 1.6rem 1.7rem; text-align: center; }
+  .bk-outcome-banner--success { background: rgba(22,163,74,.06); border: 1.5px solid rgba(22,163,74,.22); }
+  .bk-outcome-banner--ended { background: var(--off-white); border: 1.5px solid var(--grey-200); }
+  .bk-outcome-banner__icon { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+  .bk-outcome-banner--success .bk-outcome-banner__icon { background: rgba(22,163,74,.12); }
+  .bk-outcome-banner--success .bk-outcome-banner__icon svg { color: var(--green); }
+  .bk-outcome-banner--ended .bk-outcome-banner__icon { background: rgba(100,116,139,.1); }
+  .bk-outcome-banner--ended .bk-outcome-banner__icon svg { color: #475569; }
+  .bk-outcome-banner__icon svg { width: 26px; height: 26px; }
+  .bk-outcome-banner__title { font-size: .98rem; font-weight: 800; color: var(--navy); margin-bottom: .4rem; }
+  .bk-outcome-banner__desc { font-size: .82rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.2rem; }
+  .bk-redirect-note { font-size: .74rem; color: var(--grey-500); }
+  .bk-secure-note svg { width: 12px; height: 12px; color: var(--green); }
+
+  /* ── MODALS (shared base) ── */
+  .bk-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(7,20,50,.6); backdrop-filter: blur(4px); z-index: 500; align-items: center; justify-content: center; padding: 20px; }
+  .bk-modal-overlay.show { display: flex; }
+  .bk-modal { background: #fff; border-radius: var(--radius-xl); max-width: 640px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; box-shadow: var(--shadow-2xl); }
+  .bk-modal__head { display: flex; align-items: center; justify-content: space-between; padding: 1.4rem 1.8rem; border-bottom: 1px solid var(--grey-100); flex-shrink: 0; }
+  .bk-modal__title { font-size: 1.1rem; font-weight: 800; color: var(--navy); }
+  .bk-modal__close { width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--off-white); color: var(--navy); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); flex-shrink: 0; }
+  .bk-modal__close:hover { background: var(--grey-200); }
+  .bk-modal__body { padding: 1.6rem 1.8rem; overflow-y: auto; flex: 1; }
+  .bk-modal__foot { padding: 1.2rem 1.8rem; border-top: 1px solid var(--grey-100); flex-shrink: 0; }
+
+  /* Terms modal content */
+  .bk-tc-section { margin-bottom: 1.8rem; }
+  .bk-tc-section__title { font-size: .92rem; font-weight: 800; color: var(--navy); margin-bottom: .7rem; display: flex; align-items: center; gap: .5rem; }
+  .bk-tc-section__title svg { width: 16px; height: 16px; color: var(--orange); flex-shrink: 0; }
+  .bk-tc-list { display: flex; flex-direction: column; gap: .5rem; }
+  .bk-tc-item { display: flex; align-items: flex-start; gap: .5rem; font-size: .82rem; color: var(--text-dark); line-height: 1.6; }
+  .bk-tc-item svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 2px; }
+  .bk-tc-item--good svg { color: var(--green); }
+  .bk-tc-item--bad svg { color: var(--red); }
+
+  .bk-penalty-card { background: var(--off-white); border: 1px solid var(--grey-100); border-radius: var(--radius-md); padding: 1rem 1.2rem; margin-bottom: .8rem; }
+  .bk-penalty-card__title { font-size: .84rem; font-weight: 700; color: var(--navy); margin-bottom: .5rem; }
+  .bk-penalty-card__amount { font-size: 1.1rem; font-weight: 900; color: var(--red); margin-bottom: .4rem; }
+  .bk-penalty-card__detail { font-size: .76rem; color: var(--text-muted); line-height: 1.6; }
+  .bk-penalty-card--airbnb { border-color: rgba(255,122,0,.3); background: rgba(255,122,0,.04); }
+  .bk-penalty-card--airbnb .bk-penalty-card__title { color: var(--orange); }
+
+  .bk-tc-scroll-hint { text-align: center; font-size: .72rem; color: var(--text-muted); padding: .8rem; background: var(--off-white); border-radius: var(--radius-md); margin-top: 1rem; }
+
+  /* Report abuse modal */
+  .bk-report-form .bk-group { margin-bottom: 1.1rem; }
+
+  /* Receipt modal */
+  .bk-receipt { padding: 0; }
+  .bk-receipt__header { background: var(--navy); padding: 1.8rem 1.8rem 1.4rem; text-align: center; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+  .bk-receipt__logo { height: 42px; margin-bottom: .6rem; }
+  .bk-receipt__header h3 { color: #fff; font-size: 1.1rem; font-weight: 800; }
+  .bk-receipt__header p { color: rgba(255,255,255,.5); font-size: .74rem; margin-top: .2rem; }
+  .bk-receipt__body { padding: 1.6rem 1.8rem; }
+  .bk-receipt-row { display: flex; justify-content: space-between; padding: .55rem 0; border-bottom: 1px dashed var(--grey-200); font-size: .82rem; }
+  .bk-receipt-row__label { color: var(--text-muted); }
+  .bk-receipt-row__val { font-weight: 700; color: var(--navy); text-align: right; }
+  .bk-receipt-payment { background: rgba(22,163,74,.06); border: 1.5px solid rgba(22,163,74,.25); border-radius: var(--radius-md); padding: 1rem 1.2rem; margin: 1.2rem 0; }
+  .bk-receipt-payment__row { display: flex; justify-content: space-between; padding: .35rem 0; font-size: .84rem; font-weight: 800; color: #15803D; }
+  .bk-receipt-note { font-size: .74rem; color: #15803D; text-align: center; margin-top: .6rem; line-height: 1.6; font-weight: 600; }
+  .bk-receipt-qr { display: flex; align-items: center; justify-content: center; gap: 1.2rem; padding: 1.2rem; background: var(--off-white); border-radius: var(--radius-md); margin: 1.2rem 0; }
+  .bk-receipt-qr__code { width: 84px; height: 84px; background: #fff; border: 1px solid var(--grey-200); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; }
+  .bk-receipt-qr__code svg { width: 60px; height: 60px; color: var(--navy); }
+  .bk-receipt-qr__text { font-size: .74rem; color: var(--text-muted); line-height: 1.6; }
+  .bk-receipt-actions { display: grid; grid-template-columns: repeat(2,1fr); gap: .6rem; padding: 0 1.8rem 1.6rem; }
+  .bk-receipt-actions button { height: 42px; border-radius: var(--radius-pill); border: 1.5px solid var(--grey-200); background: #fff; color: var(--navy); font-family: var(--font); font-size: .78rem; font-weight: 700; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: .4rem; }
+  .bk-receipt-actions button:hover { border-color: var(--navy); background: var(--off-white); }
+  .bk-receipt-actions button svg { width: 14px; height: 14px; }
+  .bk-receipt-status { display: inline-flex; align-items: center; gap: .4rem; background: rgba(22,163,74,.12); color: var(--green); padding: .3rem .8rem; border-radius: var(--radius-pill); font-size: .72rem; font-weight: 800; }
+
+  @media (max-width: 600px) {
+    .bk-main { padding: 90px 0 50px; }
+    .bk-form-card { position: static; }
+    .bk-amenities-grid { grid-template-columns: 1fr 1fr; }
+    .bk-btn-row { grid-template-columns: 1fr; }
+    .bk-receipt-actions { grid-template-columns: 1fr; }
+  }
+  </style>
+  <script src="nh-api.js"></script>
+</head>
+<body class="bk-page">
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+        </a>
+        <nav class="navbar__links">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="airbnb.html">Airbnb</a>
+        </nav>
+        <div class="navbar__actions">
+          <a href="notifications.html" class="notif-btn" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+          </a>
+          <a href="login.html" class="btn-nav-login">Login</a>
+          <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="listings.html">Listings</a>
+      <a href="airbnb.html">Airbnb</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Sign Up</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       MAIN
+  ============================================================ -->
+  <main class="bk-main">
+    <div class="container">
+
+      <!-- ZERO VIEWING FEE BANNER -->
+      <div class="bk-fee-banner">
+        <div class="bk-fee-banner__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="bk-fee-banner__title">🛡️ STRICT RULE — PROPERTY VIEWING IS FREE</div>
+          <p><strong>NyumbaHub DOES NOT charge any viewing fee.</strong> Viewing properties through NyumbaHub is <strong>100% FREE</strong> — no one may charge you, and no payment can be taken for a viewing on this page. Only student-hostel <strong>cribs</strong> (security deposit) and Airbnb <strong>stays</strong> are paid, by M-Pesa.</p>
+          <p>Landlords, Property Owners, Property Managers and Real Estate Agents are <strong>STRICTLY PROHIBITED</strong> from requesting or collecting viewing fees through NyumbaHub.</p>
+          <p>Never pay anyone claiming to collect viewing fees on behalf of NyumbaHub. If any landlord or agent requests a viewing fee, immediately report them.</p>
+          <button class="bk-fee-banner__report" id="reportAbuseBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Report Abuse
+          </button>
+        </div>
+      </div>
+
+      <div class="bk-layout">
+
+        <!-- ══════════ LEFT PANEL ══════════ -->
+        <div>
+
+          <!-- Gallery -->
+          <div class="bk-gallery">
+            <div class="bk-gallery__main">
+              <img id="mainGalleryImg" src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1000&q=80" alt="Property view">
+              <div class="bk-gallery__badges">
+                <span class="bk-badge bk-badge--verified-landlord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Landlord</span>
+                <span class="bk-badge bk-badge--verified-property"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified Property</span>
+                <span class="bk-badge bk-badge--ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10"/><circle cx="12" cy="12" r="1"/></svg>AI Verified</span>
+              </div>
+              <div class="bk-gallery__rating">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                4.8 (36)
+              </div>
+            </div>
+            <div class="bk-gallery__thumbs" id="galleryThumbs">
+              <div class="bk-gallery__thumb active" data-img="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1000&q=80"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=200&q=70" alt="thumb"></div>
+              <div class="bk-gallery__thumb" data-img="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1000&q=80"><img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=200&q=70" alt="thumb"></div>
+              <div class="bk-gallery__thumb" data-img="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&q=80"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=200&q=70" alt="thumb"></div>
+              <div class="bk-gallery__thumb" data-img="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1000&q=80"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=200&q=70" alt="thumb"></div>
+              <div class="bk-gallery__thumb" data-img="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1000&q=80"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=200&q=70" alt="thumb"></div>
+            </div>
+          </div>
+
+          <!-- Property Info -->
+          <div class="bk-info-card">
+            <div class="bk-info-top">
+              <div>
+                <div class="bk-prop-id">Property ID: <span id="propIdText">NH-VL0231</span></div>
+                <div class="bk-prop-title" id="propTitleText">Modern 4BR Villa with Garden, Karen</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="bk-prop-cat" id="propCatText">Villa · Rental</div>
+                <div class="bk-prop-price" style="margin-top:.5rem;" id="propPriceText">KSh 120,000<span>/mo</span></div>
+              </div>
+            </div>
+            <div class="bk-prop-loc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="propLocText">Karen, Nairobi</span>
+            </div>
+
+            <!-- Map preview -->
+            <div class="bk-map-preview">
+              <div class="bk-map-preview__grid"></div>
+              <div class="bk-map-preview__pin">
+                <svg viewBox="0 0 24 24" fill="var(--orange)" stroke="#fff" stroke-width="1"><path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 6.6 11.14 7.65 12.03a.5.5 0 0 0 .7 0C13.4 21.14 20 15.25 20 10c0-4.42-3.58-8-8-8z"/><circle cx="12" cy="10" r="3" fill="#fff"/></svg>
+              </div>
+              <div class="bk-map-preview__label">📍 Approximate location</div>
+            </div>
+
+            <!-- Specs -->
+            <div class="bk-specs-row">
+              <div class="bk-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>4 Bedrooms</div>
+              <div class="bk-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>3 Bathrooms</div>
+              <div class="bk-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>2 Parking</div>
+              <div class="bk-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>320 m²</div>
+            </div>
+
+            <!-- Amenities -->
+            <div class="bk-section-label">Amenities</div>
+            <div class="bk-amenities-grid">
+              <div class="bk-amenity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Wi-Fi</div>
+              <div class="bk-amenity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Parking</div>
+              <div class="bk-amenity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Garden</div>
+              <div class="bk-amenity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Security</div>
+              <div class="bk-amenity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Backup Generator</div>
+              <div class="bk-amenity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Borehole</div>
+            </div>
+
+            <!-- House rules -->
+            <div class="bk-section-label">House Rules</div>
+            <div class="bk-rules-list">
+              <div class="bk-rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Check-in from 2:00 PM, check-out by 10:00 AM (Airbnb stays)</div>
+              <div class="bk-rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>No parties or events without prior written consent</div>
+              <div class="bk-rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>No smoking indoors</div>
+              <div class="bk-rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Viewings by appointment only — always confirmed through NyumbaHub</div>
+            </div>
+
+            <!-- Availability -->
+            <div class="bk-section-label">Availability</div>
+            <div class="bk-avail-pill"><span class="dot"></span>Available Now</div>
+          </div>
+
+        </div>
+
+
+        <!-- ══════════ RIGHT PANEL — BOOKING FORM ══════════ -->
+        <div>
+          <form class="bk-form-card" id="bookingForm">
+            <div class="bk-form-card__title">Book a Viewing</div>
+            <p class="bk-form-card__sub">Fill in your details below.</p>
+
+            <!-- Booking type toggle -->
+            <div class="bk-type-toggle" id="bookingTypeToggle">
+              <div class="bk-type-btn active" data-type="viewing">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span class="bk-type-btn__label">Property Viewing</span>
+              </div>
+              <div class="bk-type-btn" data-type="airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span class="bk-type-btn__label">Airbnb Reservation</span>
+              </div>
+            </div>
+
+            <!-- Personal details -->
+            <div class="bk-row">
+              <div class="bk-group">
+                <label>Full Name</label>
+                <input type="text" id="bkName" placeholder="Jane Wanjiku" required>
+              </div>
+              <div class="bk-group">
+                <label>National ID / Passport</label>
+                <input type="text" id="bkIdNumber" placeholder="e.g. 12345678" required>
+              </div>
+            </div>
+            <div class="bk-row">
+              <div class="bk-group">
+                <label>Phone Number</label>
+                <input type="tel" id="bkPhone" placeholder="07XXXXXXXX" required>
+              </div>
+              <div class="bk-group">
+                <label>Email Address</label>
+                <input type="email" id="bkEmail" placeholder="you@example.com" required>
+              </div>
+            </div>
+
+            <!-- Viewing fields -->
+            <div class="bk-conditional-fields active" id="viewingFields">
+              <div class="bk-row">
+                <div class="bk-group">
+                  <label>Viewing Date</label>
+                  <input type="date" id="bkViewDate">
+                </div>
+                <div class="bk-group">
+                  <label>Viewing Time</label>
+                  <input type="time" id="bkViewTime">
+                </div>
+              </div>
+            </div>
+
+            <!-- Airbnb fields -->
+            <div class="bk-conditional-fields" id="airbnbFields">
+              <div class="bk-row">
+                <div class="bk-group">
+                  <label>Check-in Date</label>
+                  <input type="date" id="bkCheckin">
+                </div>
+                <div class="bk-group">
+                  <label>Check-out Date</label>
+                  <input type="date" id="bkCheckout">
+                </div>
+              </div>
+              <div class="bk-group">
+                <label>Number of Guests</label>
+                <select id="bkGuests">
+                  <option value="">Select…</option>
+                  <option>1</option><option>2</option><option>3</option><option>4</option>
+                  <option>5</option><option>6</option><option>7</option><option>8+</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Emergency contact + special requests -->
+            <div class="bk-group">
+              <label>Emergency Contact <span style="font-weight:400;text-transform:none;color:var(--grey-500);">(Optional)</span></label>
+              <input type="tel" id="bkEmergency" placeholder="Name and phone number">
+            </div>
+            <div class="bk-group">
+              <label>Special Requests <span style="font-weight:400;text-transform:none;color:var(--grey-500);">(Optional)</span></label>
+              <textarea id="bkRequests" rows="3" placeholder="Anything the landlord or host should know…"></textarea>
+            </div>
+
+            <!-- Terms — must be read before the booking can be confirmed -->
+            <div class="bk-terms-box" id="termsBox">
+              <div class="bk-terms-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                Please read this before continuing
+              </div>
+              <div class="bk-terms-link" id="openTermsBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Read NyumbaHub Booking Terms &amp; Conditions
+              </div>
+              <div class="bk-terms-check-row" id="termsCheckRow">
+                <input type="checkbox" id="termsCheckbox">
+                <label for="termsCheckbox">I have read, understood and agree to the NyumbaHub Booking Terms &amp; Conditions.</label>
+              </div>
+              <div class="bk-terms-hint" id="termsHint">Please open and scroll through the Terms &amp; Conditions before you can tick this box.</div>
+            </div>
+
+            <!-- Buttons -->
+            <button type="submit" class="bk-btn-primary" id="submitBookingBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span id="submitBtnLabel">Book Viewing</span>
+            </button>
+            <div class="bk-btn-row">
+              <button type="button" class="bk-btn-sec" id="resetFormBtn">Reset</button>
+              <button type="button" class="bk-btn-sec bk-btn-sec--danger" id="cancelFormBtn">Cancel</button>
+            </div>
+
+            <div class="bk-secure-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Your information is encrypted and securely protected.
+            </div>
+          </form>
+
+          <!-- ══════════ BOOKING STATUS PANEL — shown after the Landlord/Host accepts ══════════ -->
+          <div class="bk-status-panel" id="statusPanel">
+
+            <!-- State 1: Booking and escrow status -->
+            <div id="stateBooked">
+              <span class="bk-status-badge bk-status-badge--booked"><span class="dot"></span><span id="bookedStatusLabel">Booking pending</span></span>
+              <div class="bk-timer-card">
+                <div class="bk-timer-card__label" id="timerLabel">Reservation deadline</div>
+                <div class="bk-timer-clock">
+                  <div class="bk-timer-unit"><div class="bk-timer-unit__num" id="timerHours">—</div><div class="bk-timer-unit__label">Hours</div></div>
+                  <div class="bk-timer-unit"><div class="bk-timer-unit__num" id="timerMinutes">—</div><div class="bk-timer-unit__label">Minutes</div></div>
+                  <div class="bk-timer-unit"><div class="bk-timer-unit__num" id="timerSeconds">—</div><div class="bk-timer-unit__label">Seconds</div></div>
+                </div>
+                <div class="bk-timer-card__desc" id="timerDesc">The 48-hour payment deadline starts when NyumbaHub locks the selected unit or stay dates, after owner approval where required.</div>
+              </div>
+              <button type="button" id="confirmArrivalBtn" class="bk-btn-primary" style="display:none;margin-top:1rem;">Confirm move-in / check-in</button>
+            </div>
+
+            <!-- State 2: Legacy prompt for older booking records -->
+            <div class="bk-satisfaction-card" id="stateSatisfaction" style="display:none;">
+              <div class="bk-satisfaction-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </div>
+              <div class="bk-satisfaction-card__title">How did your viewing go?</div>
+              <div class="bk-satisfaction-card__desc">Your reservation deadline begins when NyumbaHub locks the selected inventory. Payment confirmation and any refund follow the booking terms.</div>
+              <div class="bk-satisfaction-btns">
+                <button type="button" class="bk-sat-btn bk-sat-btn--yes" id="satYesBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  Yes, I'm Ready to Move In
+                </button>
+                <button type="button" class="bk-sat-btn bk-sat-btn--no" id="satNoBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  No, Not for Me
+                </button>
+              </div>
+            </div>
+
+            <!-- State 3a: Confirmed move-in (viewing/hostel) -->
+            <div class="bk-outcome-banner bk-outcome-banner--success" id="stateConfirmed" style="display:none;">
+              <div class="bk-outcome-banner__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="bk-outcome-banner__title">Great news — Booking Confirmed!</div>
+              <div class="bk-outcome-banner__desc">We've let your landlord know you're satisfied and ready to move in. They'll be in touch shortly to finalise the details.</div>
+            </div>
+
+            <!-- State 3b: Not satisfied — property returns to listings -->
+            <div class="bk-outcome-banner bk-outcome-banner--ended" id="stateNotSatisfied" style="display:none;">
+              <div class="bk-outcome-banner__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+              <div class="bk-outcome-banner__title">No problem — thanks for letting us know</div>
+              <div class="bk-outcome-banner__desc">We've notified your landlord that this property isn't the right fit. It's now back on Listings for other seekers, and so are you — let's find your next option.</div>
+              <p class="bk-redirect-note">Redirecting you to Listings in <span id="redirectCountdown">5</span> seconds…</p>
+            </div>
+
+            <!-- State 4: Airbnb stay ended / listing subscription expired -->
+            <div class="bk-outcome-banner bk-outcome-banner--ended" id="stateAirbnbEnded" style="display:none;">
+              <div class="bk-outcome-banner__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div class="bk-outcome-banner__title" id="airbnbEndedTitle">Your stay has ended</div>
+              <div class="bk-outcome-banner__desc" id="airbnbEndedDesc">We hope you enjoyed your stay! This listing has automatically returned to Airbnb Stays for other guests.</div>
+              <p class="bk-redirect-note">Redirecting you in <span id="airbnbRedirectCountdown">5</span> seconds…</p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+          <p class="footer__tagline">Kenya's trusted marketplace for rentals, property sales and Airbnb stays. Find. Connect. Live.</p>
+        </div>
+        <div>
+          <div class="footer__col-title">Quick Links</div>
+          <div class="footer__links">
+            <a href="index.html">Home</a>
+            <a href="listings.html">All Listings</a>
+            <a href="airbnb.html">Airbnb Stays</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Company</div>
+          <div class="footer__links">
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="refunds.html">Refund Policy</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <div class="footer__links">
+            <a href="tel:+254742125812">+254 742 125 812</a>
+            <a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 NyumbaHub. Find • Connect • Live. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       TERMS & CONDITIONS MODAL
+  ============================================================ -->
+  <div class="bk-modal-overlay" id="termsModalOverlay">
+    <div class="bk-modal">
+      <div class="bk-modal__head">
+        <div class="bk-modal__title">NyumbaHub Booking Terms &amp; Conditions</div>
+        <button class="bk-modal__close" id="closeTermsBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="bk-modal__body" id="termsModalBody">
+
+        <div class="bk-tc-section">
+          <div class="bk-tc-section__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Zero Viewing Fee Policy
+          </div>
+          <p style="font-size:.82rem; color:var(--text-dark); line-height:1.7;">NyumbaHub does not charge, and does not permit landlords, agents or property managers to charge, any fee for viewing a property listed on this platform. Any request for a viewing fee is a direct violation of these Terms.</p>
+        </div>
+
+        <div class="bk-tc-section">
+          <div class="bk-tc-section__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Property Seeker Terms
+          </div>
+          <div class="bk-tc-list">
+            <div class="bk-tc-item bk-tc-item--good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Provide accurate personal information.</div>
+            <div class="bk-tc-item bk-tc-item--good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Attend bookings on time.</div>
+            <div class="bk-tc-item bk-tc-item--good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Respect private property.</div>
+            <div class="bk-tc-item bk-tc-item--good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Avoid damaging property.</div>
+            <div class="bk-tc-item bk-tc-item--good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Avoid creating fake bookings.</div>
+            <div class="bk-tc-item bk-tc-item--good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Avoid impersonating another person.</div>
+            <div class="bk-tc-item bk-tc-item--good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Respect landlords and agents.</div>
+            <div class="bk-tc-item bk-tc-item--good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Use NyumbaHub honestly.</div>
+          </div>
+        </div>
+
+        <!-- AIRBNB GUEST TERMS — damage clause -->
+        <div class="bk-tc-section">
+          <div class="bk-tc-section__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Airbnb Guest Terms
+          </div>
+          <p style="font-size:.82rem; color:var(--text-dark); line-height:1.7; margin-bottom:.9rem;">These additional terms apply specifically to guests booking an Airbnb-style short stay through NyumbaHub, on top of the general Property Seeker Terms above.</p>
+          <div class="bk-penalty-card bk-penalty-card--airbnb">
+            <div class="bk-penalty-card__title">🏠 Property Damage During an Airbnb Stay</div>
+            <div class="bk-penalty-card__amount">Full Repair Cost + KES 20,000</div>
+            <div class="bk-penalty-card__detail">
+              If you damage the property during your Airbnb stay, you are fully responsible for the actual cost of repair or replacement, <strong>PLUS</strong> an administrative penalty of <strong>KES 20,000</strong> for violating NyumbaHub's Terms &amp; Conditions. Serious cases may also be referred to the relevant authorities for further action.
+            </div>
+          </div>
+        </div>
+
+        <div class="bk-tc-section"><div class="bk-tc-section__title">Governing Law &amp; Compliance</div><p style="font-size:.82rem; color:var(--text-dark); line-height:1.7;">These Terms &amp; Conditions are governed by the <strong>Laws of Kenya</strong> and form a binding electronic contract under the Kenya Information and Communications Act. NyumbaHub operates in line with the <strong>Consumer Protection Act, 2012</strong>, the <strong>Data Protection Act, 2019</strong>, the <strong>Computer Misuse and Cybercrimes Act, 2018</strong> and the <strong>National Payment System Act, 2011</strong>. You must be 18 or older; a student under 18 may only book through a parent or legal guardian. NyumbaHub is a marketplace — the tenancy or stay agreement is between the property owner and the seeker.</p></div>
+<div class="bk-tc-section"><div class="bk-tc-section__title">Pricing &amp; Commission</div><p style="font-size:.82rem; color:var(--text-dark); line-height:1.7; margin-bottom:.7rem">Viewing is <strong>FREE</strong> and listing is free. NyumbaHub charges the owner or host using the published pricing base; <strong>seekers do not pay a separate platform commission</strong>:</p><div class="bk-tc-list"><div class="bk-tc-item bk-tc-item--good">Residential rentals: <strong>10%</strong> of the first month’s rent, paid by the owner or agent. Refundable security deposits are separate.</div><div class="bk-tc-item bk-tc-item--good">Commercial spaces: <strong>10%</strong> of the first month’s rent, paid by the owner or agent. Refundable security deposits are separate.</div><div class="bk-tc-item bk-tc-item--good">Student accommodation (Book a Crib): <strong>10%</strong> of one month’s rent, not the semester total or refundable deposit.</div><div class="bk-tc-item bk-tc-item--good">Airbnb (Book a Stay): <strong>12%</strong> of gross booking value; the host allocation is 88% before provider processing.</div><div class="bk-tc-item bk-tc-item--good">Property sales: <strong>2.4%</strong> of the gross purchase price.</div><div class="bk-tc-item bk-tc-item--good">Any optional paid service displays its price before purchase.</div></div></div>
+<div class="bk-tc-section"><div class="bk-tc-section__title">Payments, Reservation Deadlines &amp; Receipts</div><p style="font-size:.82rem; color:var(--text-dark); line-height:1.7;">Student deposits and Airbnb stay payments are collected through NyumbaHub using the approved payment channels. The 48-hour payment deadline starts when NyumbaHub locks the selected unit or stay dates, after owner approval where required. It is not a payout hold and does not determine refund rights. Property viewings are free. Residential and commercial commission is 10% of the first month’s rent; student accommodation is 10% of one month’s rent. Refundable deposits are not commissioned. Airbnb commission is 12% of gross booking value, and property-sale commission is 2.4% of the gross purchase price. Every booking and payment has an electronic receipt.</p></div>
+<div class="bk-tc-section"><div class="bk-tc-section__title">Cancellations, Refunds &amp; Deposits</div><p style="font-size:.82rem; color:var(--text-dark); line-height:1.7;">Refund eligibility follows the terms agreed for that booking and the Refund Policy. Ask the owner or Host to clarify any cancellation terms before paying. A viewing request is free. If a booking is declined before confirmation, a captured payment for that booking is eligible for refund through the original payment provider. The 48-hour payment deadline starts at the inventory lock and does not decide refund eligibility.</p><div class="bk-tc-list"><div class="bk-tc-item bk-tc-item--good">Refundable security deposits are separate from NyumbaHub commission. Residential and commercial commission is 10% of the first month’s rent; student commission is 10% of one month’s rent.</div><div class="bk-tc-item bk-tc-item--good">For short stays, refund eligibility follows the Host’s cancellation terms for that stay; confirm them with the Host before paying. Contact Support promptly about a verified property or safety issue.</div><div class="bk-tc-item bk-tc-item--good">Refunds are confirmed and processed through the original approved payment channel; the provider determines when funds appear.</div></div></div>
+<div class="bk-tc-section"><div class="bk-tc-section__title">Licences &amp; Taxes</div><p style="font-size:.82rem; color:var(--text-dark); line-height:1.7;">Short-stay hosts must be registered and licensed by the <strong>Tourism Regulatory Authority</strong> and remit the tourism levy (2% of gross receipts) where it applies. Landlords are responsible for <strong>Monthly Rental Income tax</strong> (currently 7.5% of gross residential rent for resident landlords within the KRA thresholds), <strong>VAT</strong> on commercial rent (16%) and any required eTIMS invoices. Hostels must meet county health, fire-safety and building requirements. NyumbaHub does not deduct these taxes.</p></div>
+<div class="bk-tc-section"><div class="bk-tc-section__title">Data Protection &amp; Privacy</div><p style="font-size:.82rem; color:var(--text-dark); line-height:1.7;">Your personal data is processed under the <strong>Data Protection Act, 2019</strong>. You may access, correct or delete your data, object to processing and withdraw consent by contacting support@nyumbahub.co.ke, or complain to the <strong>Office of the Data Protection Commissioner</strong>. Security cameras may only cover entrances and shared outdoor areas, must be disclosed, and are never allowed in bedrooms or bathrooms (right to privacy, Article 31 of the Constitution).</p></div>
+<div class="bk-tc-section"><div class="bk-tc-section__title">Admin Powers &amp; Disputes</div><p style="font-size:.82rem; color:var(--text-dark); line-height:1.7;">NyumbaHub administrators review booking and payment cases using recorded evidence, notify the affected person, allow a response, issue a written decision and allow an appeal. A disputed allegation or proposed remedy does not create an automatic charge. Tenancy disputes may be taken to the Rent Restriction Tribunal or the Business Premises Rent Tribunal; money claims to the Small Claims Court or the courts of Kenya.</p></div>
+<div class="bk-tc-section">
+          <div class="bk-tc-section__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            Landlord / Agent Terms
+          </div>
+          <p style="font-size:.8rem; color:var(--text-muted); margin-bottom:.6rem;">Every landlord and agent agrees that they SHALL NOT:</p>
+          <div class="bk-tc-list">
+            <div class="bk-tc-item bk-tc-item--bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Request viewing fees.</div>
+            <div class="bk-tc-item bk-tc-item--bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Collect unofficial payments before viewing.</div>
+            <div class="bk-tc-item bk-tc-item--bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Upload fake listings.</div>
+            <div class="bk-tc-item bk-tc-item--bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Upload misleading property images.</div>
+            <div class="bk-tc-item bk-tc-item--bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Misrepresent property information.</div>
+            <div class="bk-tc-item bk-tc-item--bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Harass tenants.</div>
+            <div class="bk-tc-item bk-tc-item--bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Discriminate unlawfully (Article 27, Constitution of Kenya).</div>
+            <div class="bk-tc-item bk-tc-item--bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Use fake documents.</div>
+            <div class="bk-tc-item bk-tc-item--bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Circumvent NyumbaHub by requesting off-platform payments where prohibited.</div>
+          </div>
+        </div>
+
+        <div class="bk-tc-section">
+          <div class="bk-tc-section__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Platform Penalties — Landlord / Agent Violations
+          </div>
+          <div class="bk-penalty-card">
+            <div class="bk-penalty-card__title">Requesting a Viewing Fee</div>
+            <div class="bk-penalty-card__amount">KES 20,000</div>
+            <div class="bk-penalty-card__detail">Immediate listing suspension · Mandatory refund of any money collected through the platform · Account review. Second offence: 30-day suspension. Third offence: permanent termination.</div>
+          </div>
+          <div class="bk-penalty-card">
+            <div class="bk-penalty-card__title">Uploading Fake Listings</div>
+            <div class="bk-penalty-card__amount">KES 20,000</div>
+            <div class="bk-penalty-card__detail">Listing removed immediately · Verification revoked · Account placed under investigation.</div>
+          </div>
+          <div class="bk-penalty-card">
+            <div class="bk-penalty-card__title">Fake Identity or Ownership Documents</div>
+            <div class="bk-penalty-card__amount">KES 20,000</div>
+            <div class="bk-penalty-card__detail">Permanent suspension · Possible referral to relevant authorities.</div>
+          </div>
+        </div>
+
+        <div class="bk-tc-section" style="margin-bottom:0;">
+          <div class="bk-tc-section__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Platform Penalties — Property Seeker Violations
+          </div>
+          <div class="bk-penalty-card">
+            <div class="bk-penalty-card__title">Fake Bookings</div>
+            <div class="bk-penalty-card__amount">KES 5,000</div>
+            <div class="bk-penalty-card__detail">Warning issued. Repeated offences result in temporary suspension.</div>
+          </div>
+          <div class="bk-penalty-card">
+            <div class="bk-penalty-card__title">Property Damage</div>
+            <div class="bk-penalty-card__amount">Repair Costs + up to KES 20,000</div>
+            <div class="bk-penalty-card__detail">Tenant is responsible for actual repair costs, plus an administrative penalty of up to KES 20,000 depending on the seriousness of the violation. (See Airbnb Guest Terms above for the Airbnb-specific damage clause.)</div>
+          </div>
+          <div class="bk-penalty-card">
+            <div class="bk-penalty-card__title">Harassment</div>
+            <div class="bk-penalty-card__amount">KES 10,000</div>
+            <div class="bk-penalty-card__detail">Account suspension.</div>
+          </div>
+          <div class="bk-penalty-card">
+            <div class="bk-penalty-card__title">Fraud</div>
+            <div class="bk-penalty-card__amount">Permanent Termination</div>
+            <div class="bk-penalty-card__detail">Permanent account termination. Possible referral to relevant authorities.</div>
+          </div>
+        </div>
+
+        <div class="bk-tc-scroll-hint" id="scrollHintText">⬇ Scroll to the bottom to unlock the agreement checkbox</div>
+      </div>
+      <div class="bk-modal__foot">
+        <button type="button" class="bk-btn-primary" id="closeTermsFooterBtn" style="width:100%;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          I've Read the Terms — Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       REPORT ABUSE MODAL
+  ============================================================ -->
+  <div class="bk-modal-overlay" id="reportModalOverlay">
+    <div class="bk-modal" style="max-width:480px;">
+      <div class="bk-modal__head">
+        <div class="bk-modal__title">Report a Viewing Fee Request</div>
+        <button class="bk-modal__close" id="closeReportBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="bk-modal__body">
+        <form class="bk-report-form" id="reportForm">
+          <div class="bk-group">
+            <label>Property ID / Listing</label>
+            <input type="text" id="reportPropId" placeholder="e.g. NH-VL0231" value="NH-VL0231">
+          </div>
+          <div class="bk-group">
+            <label>Your Name</label>
+            <input type="text" id="reportName" placeholder="Your full name" required>
+          </div>
+          <div class="bk-group">
+            <label>Your Phone or Email</label>
+            <input type="text" id="reportContact" placeholder="So we can follow up" required>
+          </div>
+          <div class="bk-group">
+            <label>What happened?</label>
+            <textarea id="reportDetails" rows="4" placeholder="Describe the fee request — amount, method requested, etc." required></textarea>
+          </div>
+          <button type="submit" class="bk-btn-primary" style="width:100%;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Submit Report
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       BOOKING RECEIPT MODAL
+  ============================================================ -->
+  <div class="bk-modal-overlay" id="receiptModalOverlay">
+    <div class="bk-modal">
+      <div class="bk-modal__head" style="border-bottom:none; padding-bottom:0;">
+        <div class="bk-modal__title" style="display:none;">Receipt</div>
+        <button class="bk-modal__close" id="closeReceiptBtn" style="margin-left:auto;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="bk-modal__body" style="padding:0;" id="receiptContent">
+        <div class="bk-receipt">
+          <div class="bk-receipt__header">
+            <img src="static/Logo.png" alt="NyumbaHub" class="bk-receipt__logo"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <h3 style="display:none;">nyumba<em style="font-style:normal;color:var(--orange);">Hub</em></h3>
+            <h3>Booking Receipt</h3>
+            <p>Find. Connect. Live.</p>
+          </div>
+          <div class="bk-receipt__body">
+            <div style="text-align:center; margin-bottom:1rem;">
+              <span class="bk-receipt-status">✅ Booking Confirmed</span>
+            </div>
+            <div class="bk-receipt-row"><span class="bk-receipt-row__label">Receipt Number</span><span class="bk-receipt-row__val" id="rcReceiptNo">—</span></div>
+            <div class="bk-receipt-row"><span class="bk-receipt-row__label">Booking ID</span><span class="bk-receipt-row__val" id="rcBookingId">—</span></div>
+            <div class="bk-receipt-row"><span class="bk-receipt-row__label">Transaction ID</span><span class="bk-receipt-row__val" id="rcTxnRef">—</span></div>
+            <div class="bk-receipt-row"><span class="bk-receipt-row__label">Booking Type</span><span class="bk-receipt-row__val" id="rcBookingType">—</span></div>
+            <div class="bk-receipt-row"><span class="bk-receipt-row__label">Property ID</span><span class="bk-receipt-row__val" id="rcPropId">—</span></div>
+            <div class="bk-receipt-row"><span class="bk-receipt-row__label">Property Name</span><span class="bk-receipt-row__val" id="rcPropName">—</span></div>
+            <div class="bk-receipt-row"><span class="bk-receipt-row__label">Property Address</span><span class="bk-receipt-row__val" id="rcPropAddress">—</span></div>
+            <div class="bk-receipt-row"><span class="bk-receipt-row__label">Booked By</span><span class="bk-receipt-row__val" id="rcTenantName">—</span></div>
+            <div class="bk-receipt-row"><span class="bk-receipt-row__label">Landlord</span><span class="bk-receipt-row__val" id="rcLandlordName">—</span></div>
+            <div class="bk-receipt-row" id="rcDateRow"><span class="bk-receipt-row__label">Viewing Date</span><span class="bk-receipt-row__val" id="rcDate">—</span></div>
+            <div class="bk-receipt-row" id="rcTimeRow"><span class="bk-receipt-row__label">Viewing Time</span><span class="bk-receipt-row__val" id="rcTime">—</span></div>
+            <div class="bk-receipt-row"><span class="bk-receipt-row__label">Date Generated</span><span class="bk-receipt-row__val" id="rcGenerated">—</span></div>
+
+            <div class="bk-receipt-payment">
+              <div class="bk-receipt-payment__row"><span>Viewing Fee</span><span>FREE</span></div>
+              <div class="bk-receipt-payment__row"><span>Platform Charge</span><span>FREE</span></div>
+              <div class="bk-receipt-payment__row" style="border-top:1px dashed rgba(22,163,74,.3); padding-top:.5rem; margin-top:.3rem;"><span>Amount Paid</span><span>KES 0.00</span></div>
+              <div class="bk-receipt-note">NyumbaHub DOES NOT charge viewing fees.<br>If anyone requests payment before allowing you to view a property, report them immediately.</div>
+            </div>
+
+            <div class="bk-receipt-qr">
+              <div class="bk-receipt-qr__code">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="14" width="3" height="3"/><rect x="14" y="18" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/></svg>
+              </div>
+              <div class="bk-receipt-qr__text">Scan to verify this booking on NyumbaHub.<br><strong style="color:var(--navy);">Digitally verified &amp; stamped.</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bk-receipt-actions">
+        <button id="downloadPdfBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download PDF</button>
+        <button id="printReceiptBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print Receipt</button>
+        <button id="shareReceiptBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share Receipt</button>
+        <button id="emailReceiptBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email Receipt</button>
+        <button id="saveReceiptBtn" style="grid-column:1/-1;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save Receipt</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       booking.js
+  ============================================================ -->
+  <script src="booking.js"></script>
+
+  <script>
+  /* ── Hamburger ── */
+  document.getElementById('hamburger').addEventListener('click', function () {
+    this.classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  /* ── Notification badge ── */
+  (function () {
+    const badge = document.getElementById('notifBadge');
+    const count = 0;
+    if (count > 0) { badge.textContent = count > 9 ? '9+' : count; badge.style.display = 'flex'; }
+  })();
+
+  /* ── Gallery thumbnail switching ── */
+  document.querySelectorAll('.bk-gallery__thumb').forEach(thumb => {
+    thumb.addEventListener('click', () => {
+      document.querySelectorAll('.bk-gallery__thumb').forEach(t => t.classList.remove('active'));
+      thumb.classList.add('active');
+      document.getElementById('mainGalleryImg').src = thumb.dataset.img;
+    });
+  });
+  </script>
+
+<script data-nh>var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(o*r,n*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+;
+!function(e){"use strict";const n=Object.freeze({airbnb:.12,firstMonthRent:.1}),t=Object.freeze({stay:n.airbnb,first_month_rent:n.firstMonthRent}),o={stay:"Host",crib_deposit:"Landlord",rental_deposit:"Landlord",commercial_deposit:"Property owner"},a=[{code:"F-VIEWFEE",party:"host",label:"Requesting a viewing fee",amount:2e4,note:"Immediate listing suspension · mandatory refund of any money collected · account review"},{code:"F-FAKELIST",party:"host",label:"Uploading a fake listing",amount:2e4,note:"Listing removed · verification revoked · account investigated"},{code:"F-FAKEDOCS",party:"host",label:"Fake identity or ownership documents",amount:2e4,note:"Permanent suspension · possible referral to authorities"},{code:"F-FAKEBOOK",party:"guest",label:"Fake booking",amount:5e3,note:"Warning issued; repeat offences lead to temporary suspension"},{code:"F-DAMAGE",party:"guest",label:"Property damage (repair cost + up to this)",amount:2e4,note:"Actual repair cost plus an administrative penalty of up to KES 20,000, depending on severity"},{code:"F-DAMAGE-AB",party:"guest",label:"Airbnb damage (repair cost + this)",amount:2e4,note:"Full repair or replacement cost plus KES 20,000 administrative penalty"},{code:"F-HARASS",party:"guest",label:"Harassment",amount:1e4,note:"Account suspension"},{code:"F-LATECANC",party:"guest",label:"Late cancellation of a 48-hour reservation",amount:1e3,note:"Deducted from the refund"},{code:"F-FRAUD",party:"any",label:"Fraud",amount:0,note:"Permanent account termination · possible referral to authorities"}],i={viewing:{key:"viewing",label:"Viewing",action:"Book a Viewing",who:"Tenant",host:"Landlord",rate:0,amountLabel:"Viewing fee",free:!0},crib:{key:"crib",label:"Crib",action:"Book a Crib",who:"Student",host:"Landlord",rate:0,amountLabel:"Security deposit"},stay:{key:"stay",label:"Stay",action:"Book a Stay",who:"Guest",host:"Host",rate:n.airbnb,amountLabel:"Booking value"}},r={pending:{label:"Pending",cls:"pending"},confirmed:{label:"Confirmed",cls:"confirmed"},completed:{label:"Completed",cls:"completed"},cancelled:{label:"Cancelled",cls:"cancelled"},cancelled_admin:{label:"Unbooked by Admin",cls:"admin"}},s=[{code:"P1",label:"Misleading or fake listing",fault:"host",fine:"F-FAKELIST"},{code:"P2",label:"Off-platform payment / bypassing commission",fault:"host"},{code:"P3",label:"Fraud, scam or payment dispute",fault:"host"},{code:"P4",label:"Harassment or abusive conduct",fault:"guest",fine:"F-HARASS"},{code:"P5",label:"Unlicensed / non-compliant short-stay or hostel",fault:"host"},{code:"P6",label:"Duplicate or double booking",fault:"none"},{code:"P7",label:"Host / landlord no-show or late cancellation",fault:"host"},{code:"P8",label:"Guest / tenant late cancellation or no-show",fault:"guest",fine:"F-LATECANC"},{code:"P9",label:"Safety or security risk",fault:"none"},{code:"P10",label:"Viewing fee requested by landlord / agent",fault:"host",fine:"F-VIEWFEE"},{code:"P11",label:"Other breach of NyumbaHub policies",fault:"none"}],d={VIEWING_FEE_MSG:"NyumbaHub does NOT allow viewing fees. Viewing a property is 100% free, and landlords, owners, managers and agents are strictly prohibited from requesting or collecting one.",isViewingFee(e){const n=String(e&&(e.purpose||e.kind||"")||"").toLowerCase();return/viewing|view_fee|viewfee/.test(n)},assertNoViewingFee(e){if(d.isViewingFee(e)){const e=new Error(d.VIEWING_FEE_MSG);throw e.code="VIEWING_FEE_FORBIDDEN",e}return!0}},l=e=>"KES "+Math.round(Number(e)||0).toLocaleString("en-KE"),c=e=>(100*e).toFixed(100*e%1?1:0)+"%",p=e=>String(null==e?"":e).replace(/[&<>"']/g,e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[e])),m=e=>new Date(e).toLocaleDateString("en-KE",{day:"numeric",month:"short",year:"numeric"}),u=e=>new Date(e).toLocaleString("en-KE",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}),h=864e5,g=e=>(e=String(e||"")).length>=10?e.slice(0,5)+"***"+e.slice(-3):e,b="0123456789ABCDEFGHJKMNPQRSTVWXYZ",f=(n,t=b)=>Array.from((n=>{const t=new Uint8Array(n);if(e.crypto&&e.crypto.getRandomValues)e.crypto.getRandomValues(t);else for(let e=0;e<n;e++)t[e]=Math.floor(256*Math.random());return t})(n)).map(e=>t[e%t.length]).join(""),y=e=>{let n=2166136261;for(let t=0;t<e.length;t++)n^=e.charCodeAt(t),n=Math.imul(n,16777619)>>>0;return n>>>0},v=(e=new Date)=>String(e.getFullYear()).slice(2)+String(e.getMonth()+1).padStart(2,"0")+String(e.getDate()).padStart(2,"0"),_={txn:()=>`NH-TXN-${v()}-${f(6)}`,mpesaSim:()=>"S"+f(9,"ABCDEFGHJKLMNPQRSTUVWXYZ0123456789"),booking:e=>"NH-BK-"+v()+"-"+(null!=e?String(e).padStart(4,"0"):f(4)),eid(e){let n="";for(let t=0;t<12;t++)n+=b[y(e+"|nh-eid|"+t)%32];let t=0;for(let e=0;e<12;e++)t+=b.indexOf(n[e])*(e+1);return`NH-EID-${n.slice(0,4)}-${n.slice(4,8)}-${n.slice(8,12)}-${b[t%32]}`},eidValid(e){const n=/^NH-EID-([0-9A-Z]{4})-([0-9A-Z]{4})-([0-9A-Z]{4})-([0-9A-Z])$/.exec(String(e||"").trim().toUpperCase());if(!n)return!1;const t=n[1]+n[2]+n[3];let o=0;for(let e=0;e<12;e++){const n=b.indexOf(t[e]);if(n<0)return!1;o+=n*(e+1)}return b[o%32]===n[4]}},k={booking(e){const n=i[e.type],t=e.amount||0,o=null!=e.rateOverride?e.rateOverride:n.rate,a="viewing"===e.type?0:Math.round(t*o),r="cancelled"===e.status||"cancelled_admin"===e.status;return{gross:t,rate:o,potentialCommission:a,hostNet:t-a,earned:"completed"===e.status?a:0,pending:"pending"===e.status||"confirmed"===e.status?a:0,inEscrow:"viewing"===e.type||"pending"!==e.status&&"confirmed"!==e.status||!e.paid?0:t,paidOut:"completed"===e.status?t-a:0,refunded:e.refund?e.refund.amount:0,live:!r}},explain(e,n){const t=i[e.type],o=k.booking(e),a=[];return"viewing"===e.type?{title:"Calculation — "+e.id,steps:[{l:"Viewing booking",v:"FREE",n:"No viewing fee — NyumbaHub strictly prohibits viewing fees. No commission applies.",strong:!0}],foot:"If anyone asks you to pay to view a property, refuse and report them."}:("stay"===e.type&&e.nights&&e.nightly&&a.push({l:"Nightly rate × nights",v:`${l(e.nightly)} × ${e.nights}`}),a.push({l:t.amountLabel,v:l(o.gross),n:"crib"===e.type?"Student commission is based on one month’s rent; refundable security deposits are separate":"Total guest payment for the stay"}),a.push({l:`NyumbaHub commission (${c(o.rate)})`,v:"− "+l(o.potentialCommission),n:`${l(o.gross)} × ${c(o.rate)} = ${l(o.potentialCommission)}`}),a.push({l:`${t.host} receives`,v:l(o.hostNet),n:`${l(o.gross)} − ${l(o.potentialCommission)} (${c(1-o.rate)})`,strong:!0}),"guest"!==n&&a.push("stay"===e.type?{l:"Reminder: tourism levy",v:"2% of gross receipts",n:"Paid by licensed hosts to the Tourism Regulatory Authority where applicable — not deducted by NyumbaHub",soft:!0}:{l:"Reminder: rental income tax",v:"7.5% of gross rent",n:"Landlord’s KRA obligation on residential rent — not deducted by NyumbaHub",soft:!0}),e.refund&&a.push({l:"Refunded",v:l(e.refund.amount),n:e.refund.fine?`Includes ${l(e.refund.fine)} penalty deducted`:"Full refund — commission reversed",strong:!0}),{title:"Calculation — "+e.id,steps:a,foot:"guest"===n?`${t.who}s pay no NyumbaHub platform fee. The commission is deducted from the ${t.host.toLowerCase()}’s share.`:"Fees are inclusive of any applicable taxes."})},explainTxn(e){const n=t[e.purpose],a=o[e.purpose]||"Owner";if(!n)return{title:"Calculation — "+e.id,steps:[{l:e.label||"Payment",v:l(e.amount),n:"Plans, promotions, badges and services carry no commission — you pay the listed price.",strong:!0}],foot:"Fees are inclusive of any applicable taxes."};const i=Math.round(e.amount*n);return{title:"Calculation — "+e.id,steps:[{l:"stay"===e.purpose?"Booking value":"Security deposit",v:l(e.amount),n:"stay"===e.purpose?"Total guest payment":"Student commission is based on one month’s rent; refundable security deposits are separate"},{l:`NyumbaHub commission (${c(n)})`,v:"− "+l(i),n:`${l(e.amount)} × ${c(n)} = ${l(i)}`},{l:a+" receives",v:l(e.amount-i),n:`${l(e.amount)} − ${l(i)} (${c(1-n)})`,strong:!0}],foot:"The payer pays no NyumbaHub platform fee. Commission is deducted from the "+a.toLowerCase()+"’s share."}},totals(e){const n={gross:0,earned:0,pending:0,inEscrow:0,paidOut:0,refunded:0,stayEarned:0,cribEarned:0,stayGross:0,cribGross:0,stayPending:0,cribPending:0,count:e.length};return e.forEach(e=>{const t=k.booking(e);t.live&&(n.gross+=t.gross),n.earned+=t.earned,n.pending+=t.pending,n.inEscrow+=t.inEscrow,n.paidOut+=t.paidOut,n.refunded+=t.refunded,"stay"===e.type&&(t.live&&(n.stayGross+=t.gross),n.stayEarned+=t.earned,n.stayPending+=t.pending),"crib"===e.type&&(t.live&&(n.cribGross+=t.gross),n.cribEarned+=t.earned,n.cribPending+=t.pending)}),n},unbook(e,n,t){const o=e.paid&&e.amount||0,i=s.find(e=>e.code===t)||{},r=a.find(e=>e.code===i.fine),d=r?"F-LATECANC"===r.code?Math.min(r.amount,o||r.amount):r.amount:0,l=d?"any"===r.party?n:r.party:null;return{refund:o-("guest"===l?Math.min(d,o):0),fine:d,fineCode:r?r.code:null,fineParty:l,gross:o}}},w="nh_db_v2",x={db:null,load(){if(x.db)return x.db;try{const e=localStorage.getItem(w);if(e)return x.db=Object.assign({v:2,bookings:[],txns:[],penalties:[],audit:[],reports:[],flags:{paymentsPaused:!1,payoutsFrozen:!1},seq:0,demo:!1},JSON.parse(e)),x.db}catch(e){}return x.db={v:2,bookings:[],txns:[],penalties:[],audit:[],reports:[],flags:{paymentsPaused:!1,payoutsFrozen:!1},seq:0,demo:!1},x.db},save(){try{localStorage.setItem(w,JSON.stringify(x.db))}catch(e){}e.dispatchEvent(new CustomEvent("nh:store"))},reset(){try{localStorage.removeItem(w)}catch(e){}x.db=null,x.load(),x.save()},nextSeq(){const e=x.load();return e.seq+=1,x.save(),e.seq},booking:e=>x.load().bookings.find(n=>n.id===e),bookingByEid:e=>x.load().bookings.find(n=>n.eid===String(e||"").trim().toUpperCase()),txn:e=>x.load().txns.find(n=>n.id===e),flags:()=>x.load().flags,addBooking(e){const n=x.load();return e.eid=e.eid||_.eid(e.id),e.created=e.created||Date.now(),e.status=e.status||"pending",n.bookings.unshift(e),x.save(),e},addTxn(e){const n=x.load();return e.id=e.id||_.txn(),e.created=e.created||Date.now(),n.txns.unshift(e),x.save(),e},audit(e,n,t,o){x.load().audit.unshift({id:"A"+Date.now().toString(36)+f(2),at:Date.now(),who:e,action:n,detail:t,snap:o||null,undone:!1}),x.save()},isDemoAllowed:()=>/^(localhost|127\.|\[::1\])/.test(location.hostname)||"file:"===location.protocol||/[?&]demo=1/.test(location.search),loadDemo(){const e=Date.now(),n={v:2,bookings:[],txns:[],penalties:[],audit:[],reports:[],flags:{paymentsPaused:!1,payoutsFrozen:!1},seq:0,demo:!1};n.demo=!0;const t=["photo-1522708323590-d24dbb6b0267","photo-1560448204-e02f11c3d0e2","photo-1512917774080-9991f1c4c750","photo-1555854877-bab0e564b8d5","photo-1505691938895-1758d7feb511"],o=[["viewing","Modern 2 Bedroom Apartment","Nairobi, Kilimani","Grace Wanjiru","Peter Kamau",0,0,0,"confirmed",0,0],["stay","Cozy Studio Airbnb","Mombasa, Nyali","Amina Hassan","Linda Achieng",10800,3,3600,"confirmed",1,0],["crib","Campus View Hostel — Block A","Kisumu, Kondele","Brian Otieno","John Mwangi",15e3,0,0,"confirmed",1,1],["stay","Beachfront Airbnb","Diani Beach","Ruth Wambui","Linda Achieng",21600,3,7200,"completed",1,2],["viewing","1 Bedroom Bungalow","Nakuru, Lanet","Kevin Mutua","Peter Kamau",0,0,0,"pending",0,2],["crib","UoN Gate Student Cribs","Nairobi, Parklands","Dennis Kiprop","Mary Atieno",2e4,0,0,"completed",1,3],["stay","Kisumu Lakeview Stay","Kisumu, Milimani","Peter Okoth","Faith Chebet",12600,3,4200,"completed",1,3],["crib","Campus View Hostel — Block A","Kisumu, Kondele","Esther Naliaka","John Mwangi",13e3,0,0,"completed",1,5],["stay","Westlands Skyline Suite","Nairobi, Westlands","Ruth Wambui","Samuel Njoroge",16500,3,5500,"confirmed",1,6],["viewing","Karen Family Maisonette","Nairobi, Karen","Grace Wanjiru","Mary Atieno",0,0,0,"completed",0,8],["stay","Beachfront Airbnb","Diani Beach","Peter Okoth","Linda Achieng",28800,4,7200,"completed",1,11],["crib","UoN Gate Student Cribs","Nairobi, Parklands","Esther Naliaka","Mary Atieno",18e3,0,0,"completed",1,15]];return o.forEach((o,a)=>{const r=e-o[10]*h-36e5*a,s=_.booking(a+1),d={id:s,eid:_.eid(s),type:o[0],title:o[1],location:o[2],img:`https://images.unsplash.com/${t[a%t.length]}?w=200&q=70`,guest:o[3],host:o[4],amount:o[5],nights:o[6],nightly:o[7],status:o[8],paid:!!o[9],created:r,checkIn:r+2*h,flag:null};if(o[9]){const e={id:`NH-TXN-${v(new Date(r))}-${f(6)}`,mpesa:_.mpesaSim(),purpose:"stay"===o[0]?"stay":"crib_deposit",label:i[o[0]].action+" — "+o[1],amount:o[5],phone:"2547XXXXXXXX",payer:o[3],payee:o[4],payerRole:"stay"===o[0]?"airbnb_guest":"student",bookingId:s,status:"success",created:r,simulated:!0};d.txnId=e.id,n.txns.push(e)}n.bookings.push(d)}),n.bookings[8].flag="Host asked guest to pay via personal M-Pesa",[["Peter Kamau","landlord","Listing plan — 2 Bedroom Apartments","listing_plan",2e3,3],["Mary Atieno","landlord","Promotion — Gold Boost (10 days)","boost",900,9],["Linda Achieng","airbnb_host","Verified Property Owner badge","badge",500,12],["Faith Chebet","airbnb_host","Promotion — Diamond Spotlight (30 days)","boost",2500,20]].forEach(t=>n.txns.push({id:`NH-TXN-${v(new Date(e-t[5]*h))}-${f(6)}`,mpesa:_.mpesaSim(),purpose:t[3],label:t[2],amount:t[4],phone:"2547XXXXXXXX",payer:t[0],payerRole:t[1],status:"success",created:e-t[5]*h,simulated:!0})),[["Kevin Mutua","tenant","Residential security deposit — 2 Bedroom, Kilimani","rental_deposit",9e4,"Peter Kamau",4],["Grace Wanjiru","tenant","Residential security deposit — Karen Maisonette","rental_deposit",17e4,"Mary Atieno",9],["Tech Hub Ltd","commercial_seeker","Commercial security deposit — Office, Westlands","commercial_deposit",15e4,"Samuel Njoroge",6]].forEach(t=>n.txns.push({id:`NH-TXN-${v(new Date(e-t[6]*h))}-${f(6)}`,mpesa:_.mpesaSim(),purpose:t[3],label:t[2],amount:t[4],phone:"2547XXXXXXXX",payer:t[0],payee:t[5],payerRole:t[1],status:"success",created:e-t[6]*h,simulated:!0})),n.reports=[{id:"R1",title:"Off-platform payment request",by:"Ruth Wambui",sev:"High",created:e-18e5,booking:n.bookings[8].id,status:"open"},{id:"R2",title:"Viewing fee requested by agent",by:"Kevin Mutua",sev:"High",created:e-72e5,booking:n.bookings[4].id,status:"open"}],n.audit=[{id:"A0",at:e-30*h,who:"system",action:"Commission model activated",detail:"Airbnb 12% · Student hostels 10% on deposits · Viewings free",snap:null,undone:!1}],n.seq=o.length,x.db=n,x.save(),n}},A={get(){try{const e=JSON.parse((localStorage.getItem("nyumbahub_user") || sessionStorage.getItem("nyumbahub_user"))||"null");if(e&&(e.name||e.fullName))return Object.assign({role:"user"},e,{name:e.name||e.fullName})}catch(e){}return{name:"",role:"",anonymous:!0}},token(){try{return (localStorage.getItem("nyumbahub_token") || sessionStorage.getItem("nyumbahub_token"))}catch(e){return null}}},$=()=>e.NYUMBAHUB_API_BASE||"/api",E={base:$,async call(e,n={},t=8e3){const o=new AbortController,a=setTimeout(()=>o.abort(),t);try{const t=Object.assign({"Content-Type":"application/json"},n.headers||{}),a=A.token();a&&(t.Authorization="Bearer "+a);const i=await fetch($()+e,Object.assign({},n,{headers:t,signal:o.signal,body:n.body&&"string"!=typeof n.body?JSON.stringify(n.body):n.body})),r=await i.json().catch(()=>({}));return{ok:i.ok,status:i.status,data:r}}catch(e){return{ok:!1,status:0,data:null,error:e.message}}finally{clearTimeout(a)}}},S=()=>location.href.split("#")[0].split("?")[0].replace(/[^/]*$/,""),C={svg(n,t=4,o=1){if("function"!=typeof e.qrcode)return"";const a=e.qrcode(0,"M");return a.addData(String(n)),a.make(),a.createSvgTag({cellSize:t,margin:o,scalable:!0})},verifyUrl(e,n){let t=S()+"booking.html?e="+encodeURIComponent(e);if(n){const e={i:n.id,t:n.type,p:String(n.title||"").slice(0,40),g:n.guest,h:n.host,a:n.amount||0,c:n.checkIn||0,n:n.nights||0,x:n.txnId||""};t+="&d="+C.pack(e)}return t},pack:e=>btoa(unescape(encodeURIComponent(JSON.stringify(e)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""),unpack(e){try{for(e=String(e).replace(/-/g,"+").replace(/_/g,"/");e.length%4;)e+="=";return JSON.parse(decodeURIComponent(escape(atob(e))))}catch(e){return null}},txnUrl:e=>S()+"booking.html?t="+encodeURIComponent(e)};function F(){if(document.getElementById("nh-core-css"))return;const e=document.createElement("style");e.id="nh-core-css",e.textContent="\n.nh-backdrop{position:fixed;inset:0;background:rgba(7,22,48,.62);backdrop-filter:blur(5px);z-index:9000;display:flex;align-items:center;justify-content:center;padding:1rem;animation:nhFade .18s ease}\n.nh-modal{background:#fff;border-radius:20px;box-shadow:0 24px 80px rgba(10,31,68,.3);width:100%;max-width:520px;max-height:92vh;overflow:auto;font-family:var(--font,'Poppins',sans-serif);color:#0D1B36}\n.nh-modal--wide{max-width:680px}\n.nh-modal__head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.4rem;border-bottom:1px solid #F0E8D8;position:sticky;top:0;background:#fff;z-index:2}\n.nh-modal__head h3{font-size:1rem;font-weight:800;color:#0A1F44;margin:0}\n.nh-x{width:32px;height:32px;border-radius:50%;background:#F0E8D8;border:0;cursor:pointer;font-size:1.1rem;line-height:1;color:#5A4A32}\n.nh-modal__body{padding:1.3rem 1.4rem}\n.nh-modal__foot{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap;padding:1rem 1.4rem;border-top:1px solid #F0E8D8;background:#FEF9F2;border-radius:0 0 20px 20px}\n.nh-btn{border:1.5px solid #0A1F44;background:#0A1F44;color:#fff;border-radius:100px;padding:.55rem 1.2rem;font:700 .82rem var(--font,'Poppins',sans-serif);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.4rem;justify-content:center}\n.nh-btn:hover{background:#132952}.nh-btn--ghost{background:#fff;color:#0A1F44}.nh-btn--ghost:hover{background:#FDF6EC}\n.nh-btn--green{background:#16A34A;border-color:#16A34A}.nh-btn--green:hover{background:#15803d}\n.nh-btn--danger{background:#DC2626;border-color:#DC2626}.nh-btn--danger:hover{background:#b91c1c}\n.nh-btn--sm{padding:.35rem .85rem;font-size:.74rem}.nh-btn[disabled]{opacity:.5;cursor:not-allowed}\n.nh-calc__row{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:.75rem 0;border-bottom:1px dashed #E8DCC8}\n.nh-calc__row:last-child{border-bottom:0}.nh-calc__l{font-size:.86rem;font-weight:600;color:#0A1F44}.nh-calc__n{font-size:.74rem;color:#7A6A52;margin-top:2px;line-height:1.5}\n.nh-calc__v{font-size:.92rem;font-weight:800;color:#0A1F44;white-space:nowrap;text-align:right}\n.nh-calc__row--strong .nh-calc__v{color:#16A34A;font-size:1.05rem}.nh-calc__row--soft{opacity:.78}\n.nh-foot{font-size:.74rem;color:#7A6A52;margin-top:1rem;line-height:1.6;background:#FDF6EC;border-radius:10px;padding:.7rem .9rem}\n.nh-field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}\n.nh-field label{font-size:.72rem;font-weight:700;color:#0A1F44;text-transform:uppercase;letter-spacing:.08em}\n.nh-field select,.nh-field textarea,.nh-field input{border:1.5px solid #D9CCB4;border-radius:12px;padding:.65rem .85rem;font:500 .88rem var(--font,'Poppins',sans-serif);color:#0D1B36;background:#fff;width:100%;box-sizing:border-box}\n.nh-field select:focus,.nh-field textarea:focus,.nh-field input:focus{outline:0;border-color:#0A1F44;box-shadow:0 0 0 3px rgba(10,31,68,.08)}\n.nh-hint{font-size:.72rem;color:#7A6A52;line-height:1.5}\n.nh-warn{background:rgba(220,38,38,.07);border:1px solid rgba(220,38,38,.2);color:#991b1b;border-radius:12px;padding:.75rem .9rem;font-size:.8rem;line-height:1.55;margin-bottom:1rem}\n.nh-info{background:rgba(22,163,74,.07);border:1px solid rgba(22,163,74,.22);color:#166534;border-radius:12px;padding:.75rem .9rem;font-size:.8rem;line-height:1.55;margin-bottom:1rem}\n.nh-sim{background:#FEF3C7;border:1px solid #FCD34D;color:#92400e;border-radius:12px;padding:.65rem .9rem;font-size:.76rem;line-height:1.55;margin-bottom:1rem;font-weight:600}\n.nh-toast{position:fixed;right:20px;bottom:20px;z-index:9500;background:#0A1F44;color:#fff;border-radius:14px;padding:.85rem 1.2rem;font:600 .84rem var(--font,'Poppins',sans-serif);box-shadow:0 12px 40px rgba(10,31,68,.3);animation:nhFade .2s ease;max-width:360px}\n.nh-toast--ok{background:#16A34A}.nh-toast--err{background:#DC2626}\n.nh-tabs{display:flex;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap}\n.nh-tab{border:1.5px solid #E8DCC8;background:#fff;border-radius:100px;padding:.4rem .95rem;font:700 .76rem var(--font,'Poppins',sans-serif);cursor:pointer;color:#5A4A32}.nh-tab.on{background:#0A1F44;color:#fff;border-color:#0A1F44}\n.nh-spin{width:46px;height:46px;border:4px solid #E8DCC8;border-top-color:#16A34A;border-radius:50%;animation:nhSpin .9s linear infinite;margin:.4rem auto 1rem}\n@keyframes nhSpin{to{transform:rotate(360deg)}}\n.nh-center{text-align:center}.nh-center h4{font-size:1rem;margin:.2rem 0 .3rem;color:#0A1F44}.nh-center p{font-size:.84rem;color:#5A4A32;line-height:1.6;margin:0}\n.nh-rc{border:1.5px solid #E8DCC8;border-radius:16px;overflow:hidden;background:#fff}\n.nh-rc__top{background:#0A1F44;color:#fff;padding:1rem 1.2rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}\n.nh-rc__logo{height:54px;width:auto;display:block}\n.nh-rc__no{text-align:right;font-size:.72rem;color:rgba(255,255,255,.75)}.nh-rc__no strong{display:block;font-size:.88rem;color:#E8C97A;word-break:break-all}\n.nh-rc__body{padding:1.1rem 1.2rem}\n.nh-rc__grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem 1.2rem;margin-bottom:1rem}\n.nh-rc__k{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7A6A52}.nh-rc__v{font-size:.84rem;font-weight:600;color:#0A1F44;word-break:break-word}\n.nh-rc__lines{border-top:1px solid #F0E8D8}.nh-rc__line{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid #F0E8D8;font-size:.84rem}\n.nh-rc__line span:first-child{color:#5A4A32}.nh-rc__line span:last-child{font-weight:700;color:#0A1F44;text-align:right}\n.nh-rc__line--total{border-bottom:0;padding-top:.75rem}.nh-rc__line--total span{font-size:1rem!important;color:#16A34A!important;font-weight:800!important}\n.nh-rc__stamp{display:inline-block;border:2px solid #16A34A;color:#16A34A;border-radius:8px;padding:.15rem .6rem;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-4deg)}\n.nh-rc__stamp--red{border-color:#DC2626;color:#DC2626}.nh-rc__stamp--amber{border-color:#d97706;color:#d97706}\n.nh-rc__eid{background:#F0FDF4;border:1.5px dashed #16A34A;border-radius:12px;padding:.7rem .9rem;text-align:center;margin:1rem 0}\n.nh-rc__eid b{display:block;font-size:1.05rem;letter-spacing:.06em;color:#0A1F44;font-family:ui-monospace,Menlo,Consolas,monospace}\n.nh-rc__eid span{font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#166534}\n.nh-rc__qr{display:flex;gap:1rem;align-items:center;margin-top:1rem;padding-top:1rem;border-top:1px dashed #E8DCC8}\n.nh-rc__qr svg{width:132px;height:132px;flex-shrink:0;border:6px solid #fff;outline:1px solid #E8DCC8;border-radius:6px}\n.nh-rc__qr p{font-size:.74rem;color:#5A4A32;line-height:1.55;margin:0}.nh-rc__qr strong{color:#0A1F44}\n.nh-rc__note{font-size:.68rem;color:#7A6A52;line-height:1.6;margin-top:1rem;border-top:1px dashed #E8DCC8;padding-top:.8rem}\n@keyframes nhFade{from{opacity:0}to{opacity:1}}\n@media print{body>*:not(.nh-backdrop){display:none!important}.nh-backdrop{position:static;background:#fff;backdrop-filter:none;padding:0}.nh-modal{box-shadow:none;max-width:none;max-height:none;overflow:visible}.nh-modal__head,.nh-modal__foot,.nh-tabs{display:none!important}.nh-rc{border:0}.nh-rc__top,.nh-rc__eid{-webkit-print-color-adjust:exact;print-color-adjust:exact}}\n@media(max-width:520px){.nh-rc__grid{grid-template-columns:1fr}.nh-rc__qr{flex-direction:column;text-align:center}}",document.head.appendChild(e)}const D={injectCss:F,modal(e,n={}){F(),D.close();const t=document.createElement("div");return t.className="nh-backdrop",t.id="nhModal",t.innerHTML=`<div class="nh-modal ${n.wide?"nh-modal--wide":""}" role="dialog" aria-modal="true"><div class="nh-modal__head"><h3>${p(n.title||"")}</h3>${n.noClose?"":'<button class="nh-x" aria-label="Close">×</button>'}</div><div class="nh-modal__body">${e}</div>${n.foot?`<div class="nh-modal__foot">${n.foot}</div>`:""}</div>`,document.body.appendChild(t),t.addEventListener("click",e=>{(e.target===t&&!n.noClose||e.target.closest(".nh-x")||e.target.closest("[data-close]"))&&D.close()}),document.addEventListener("keydown",D._esc),t},_esc(e){"Escape"===e.key&&D.close()},close(){const e=document.getElementById("nhModal");e&&e.remove(),document.removeEventListener("keydown",D._esc)},toast(e,n){F();const t=document.createElement("div");t.className="nh-toast"+(n?" nh-toast--"+n:""),t.textContent=e,document.body.appendChild(t),setTimeout(()=>t.remove(),3800)},calc(e){const n=e.steps.map(e=>`<div class="nh-calc__row ${e.strong?"nh-calc__row--strong":""} ${e.soft?"nh-calc__row--soft":""}"><div><div class="nh-calc__l">${p(e.l)}</div>${e.n?`<div class="nh-calc__n">${p(e.n)}</div>`:""}</div><div class="nh-calc__v">${p(e.v)}</div></div>`).join("");D.modal(`<div>${n}</div>${e.foot?`<div class="nh-foot">${p(e.foot)}</div>`:""}`,{title:e.title,foot:'<button class="nh-btn" data-close>Close</button>'})}},P=(n,t,o)=>`<div class="nh-rc__top"><img class="nh-rc__logo" src="${e.NH_LOGO||"images/logo.svg"}" alt="NyumbaHub" onerror="this.style.display='none'"><div class="nh-rc__no">${p(n)}<strong>${p(t)}</strong>${p(u(o))}</div></div>`,N=(e,n,t)=>`<div class="nh-rc__line ${t||""}"><span>${p(e)}</span><span>${p(n)}</span></div>`,I=(e,n)=>`<div><div class="nh-rc__k">${p(e)}</div><div class="nh-rc__v">${p(n)}</div></div>`,O="Electronic receipt issued by NyumbaHub Kenya — valid without signature. Amounts are in Kenya Shillings (KES) and inclusive of any applicable taxes. Governed by the Laws of Kenya — see Terms &amp; Policies.",L={payment(e,n){const a=e.bookingId?x.booking(e.bookingId):null,i="reversed"===e.status?'<span class="nh-rc__stamp nh-rc__stamp--amber">Reversed</span>':"failed"===e.status?'<span class="nh-rc__stamp nh-rc__stamp--red">Failed</span>':e.simulated?'<span class="nh-rc__stamp nh-rc__stamp--amber">Sandbox</span>':'<span class="nh-rc__stamp">Paid</span>';let r=N(e.label||e.purpose,l(e.amount))+N("Platform fee charged to payer","KES 0")+N("Total paid",l(e.amount),"nh-rc__line--total");const s=t[e.purpose];if(s&&"guest"!==n){const n=Math.round(e.amount*s);r+=N(`NyumbaHub commission (${c(s)})`,"− "+l(n))+N((o[e.purpose]||"Owner")+" receives",l(e.amount-n),"nh-rc__line--total")}e.reversal&&(r+=N("Reversed on",m(e.reversal.at)));const d=C.svg(C.txnUrl(e.id),4,1);return`<div class="nh-rc">${P("Payment receipt",e.id,e.created)}<div class="nh-rc__body"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><div class="nh-rc__v" style="font-size:1rem">M-Pesa payment</div>${i}</div>\n        <div class="nh-rc__grid">${I("Transaction ID",e.id)}${I("M-Pesa receipt",e.mpesa||"—")}${I("Paid by",e.payer||"—")}${I("Phone",g(e.phone)||"—")}${I("Date",u(e.created))}${I(a?"Booking ID":"Purpose",a?a.id:e.label||e.purpose)}</div>\n        <div class="nh-rc__lines">${r}</div>\n        ${d?`<div class="nh-rc__qr">${d}<p><strong>Scan to verify this payment</strong><br>Transaction ${p(e.id)}. Keep this receipt as proof of payment.</p></div>`:""}\n        ${e.simulated?'<div class="nh-sim" style="margin-top:1rem">SANDBOX SIMULATION — no real money moved. This appears only on test environments.</div>':""}\n        <div class="nh-rc__note">${O}</div></div></div>`},booking(e){const n=i[e.type],t=r[e.status]||r.pending,o=C.svg(C.verifyUrl(e.eid,e),3,1),a="cancelled"===e.status||"cancelled_admin"===e.status?'<span class="nh-rc__stamp nh-rc__stamp--red">Cancelled</span>':"pending"===e.status?'<span class="nh-rc__stamp nh-rc__stamp--amber">Pending</span>':'<span class="nh-rc__stamp">Confirmed</span>',s="stay"===e.type?`${e.checkIn?m(e.checkIn):"—"}${e.nights?" · "+e.nights+" night"+(e.nights>1?"s":""):""}`:("crib"===e.type?"Move-in ":"Viewing ")+(e.checkIn?m(e.checkIn):"—"),d="viewing"===e.type?N("Viewing fee","FREE")+N("Platform charge","FREE")+N("Amount payable","KES 0","nh-rc__line--total"):N(n.amountLabel,l(e.amount))+N(n.who+" platform fee","KES 0")+N(e.paid?"Paid via M-Pesa":"Amount due",l(e.amount),"nh-rc__line--total")+(e.txnId?N("Transaction ID",e.txnId):"");return`<div class="nh-rc">${P("Booking receipt",e.id,e.created)}<div class="nh-rc__body"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><div class="nh-rc__v" style="font-size:1rem">${p(n.action)}</div>${a}</div>\n        <div class="nh-rc__eid"><span>Electronic ID (e-ID)</span><b>${p(e.eid)}</b></div>\n        <div class="nh-rc__grid">${I("Booking ID",e.id)}${I("Status",t.label)}${I(n.who,e.guest)}${I(n.host,e.host)}${I("Property",e.title)}${I("Location",e.location)}${I("Dates",s)}${I("Booked on",u(e.created))}</div>\n        <div class="nh-rc__lines">${d}</div>\n        ${o?`<div class="nh-rc__qr">${o}<p><strong>Owner: scan this code</strong> to verify the booking at the property.<br>Any phone camera opens the NyumbaHub verification page. Valid only with the e-ID above.</p></div>`:""}\n        ${"viewing"===e.type?'<div class="nh-rc__note"><strong>NyumbaHub DOES NOT charge viewing fees.</strong> If anyone asks you to pay to view a property, refuse and report them immediately.</div>':""}\n        <div class="nh-rc__note">${O}</div></div></div>`},refund(e){const n=e.refund||{amount:0},t=N("Amount originally paid",l(e.amount))+(n.fine?N("Penalty deducted","− "+l(n.fine)):"")+N("NyumbaHub commission","KES 0 — reversed")+N("Total refunded",l(n.amount),"nh-rc__line--total");return`<div class="nh-rc">${P("Refund receipt","NH-REF-"+String(e.id).replace(/\D/g,"").slice(-8),e.admin&&e.admin.at||Date.now())}<div class="nh-rc__body"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><div class="nh-rc__v" style="font-size:1rem">Refund</div><span class="nh-rc__stamp nh-rc__stamp--amber">Refunded</span></div>\n        <div class="nh-rc__grid">${I("Booking ID",e.id)}${I("Property",e.title)}${I("Refunded to",e.guest)}${I("Reason",e.admin?e.admin.reasonLabel:"—")}</div><div class="nh-rc__lines">${t}</div><div class="nh-rc__note">${O}</div></div></div>`},open(n,t,o){const a=[],i="booking"===n?x.booking(t):null,r="payment"===n?x.txn(t):null;if(i){a.push({l:"Booking receipt",html:()=>L.booking(i)});const e=i.txnId&&x.txn(i.txnId);e&&a.push({l:"Payment receipt",html:()=>L.payment(e,o)}),i.refund&&a.push({l:"Refund receipt",html:()=>L.refund(i)})}else{if(!r)return D.toast("Receipt not found","err");{a.push({l:"Payment receipt",html:()=>L.payment(r,o)});const e=r.bookingId&&x.booking(r.bookingId);e&&a.push({l:"Booking receipt",html:()=>L.booking(e)})}}let s=0;const d=D.modal("",{title:"Receipts",wide:!0,foot:'<button class="nh-btn nh-btn--ghost" data-close>Close</button><button class="nh-btn" id="nhPrint">Print / Save as PDF</button>'}),l=()=>{d.querySelector(".nh-modal__body").innerHTML=(a.length>1?`<div class="nh-tabs">${a.map((e,n)=>`<button class="nh-tab ${n===s?"on":""}" data-i="${n}">${e.l}</button>`).join("")}</div>`:"")+a[s].html(),d.querySelectorAll(".nh-tab").forEach(e=>e.onclick=()=>{s=+e.dataset.i,l()})};l(),document.getElementById("nhPrint").onclick=()=>e.print()}},R=e=>JSON.parse(JSON.stringify(e)),B=e=>{const n=x.load();return"booking"===e?n.bookings:"txn"===e?n.txns:"penalty"===e?n.penalties:n.reports},H={who:()=>A.get().name||"Admin",unbook(e,n){const t=x.booking(e);if(!t)return null;const o={kind:"booking",id:e,before:R(t)},i=s.find(e=>e.code===n.reason)||s[s.length-1],r=k.unbook(t,n.fault,i.code);return t.status="cancelled_admin",t.refund=t.paid?{amount:r.refund,fine:"guest"===r.fineParty?r.fine:0,fineParty:r.fineParty}:null,t.admin={by:H.who(),at:Date.now(),reason:i.code,reasonLabel:i.label,fault:n.fault,note:n.note||""},t.flag=null,r.fine&&x.load().penalties.unshift({id:"PEN-"+f(5),party:r.fineParty,partyName:"guest"===r.fineParty?t.guest:t.host,code:r.fineCode,label:(a.find(e=>e.code===r.fineCode)||{}).label,amount:r.fine,bookingId:e,status:"issued",created:Date.now(),by:H.who(),viaUnbook:e}),x.audit(H.who(),"Unbooked "+e,`${i.code} · ${i.label} · fault: ${n.fault}`+(t.refund?` · refund ${l(t.refund.amount)}`:"")+(r.fine?` · penalty ${l(r.fine)}`:""),o),x.save(),t},patch(e,n,t,o,a){const i=B(e).find(e=>e.id===n);if(!i)return null;const r={kind:e,id:n,before:R(i)};return Object.assign(i,t),x.audit(H.who(),o,a||n,r),x.save(),i},setFlag(e,n){const t=x.flags(),o={kind:"flag",name:e,before:t[e]};t[e]=n,x.audit(H.who(),(n?"Enabled ":"Disabled ")+e,"Platform control",o),x.save()},issuePenalty(e){const n=x.load(),t=Object.assign({id:"PEN-"+f(5),status:"issued",created:Date.now(),by:H.who()},e);return n.penalties.unshift(t),x.audit(H.who(),"Issued penalty "+t.id,`${t.label} · ${l(t.amount)} · ${t.partyName}`,{kind:"penalty-add",id:t.id}),x.save(),t},reverseTxn(e,n){const t=x.txn(e);if(!t||"reversed"===t.status)return null;const o=H.patch("txn",e,{status:"reversed",reversal:{at:Date.now(),by:H.who(),reason:n||"Admin reversal"}},"Reversed "+e,n||"Admin reversal"),a=t.bookingId&&x.booking(t.bookingId);return a&&H.patch("booking",a.id,{paid:!1,status:"completed"===a.status?a.status:"cancelled_admin",refund:{amount:t.amount,fine:0},admin:{by:H.who(),at:Date.now(),reason:"P11",reasonLabel:"Payment reversed by admin",fault:"none",note:n||""}},"Booking refunded "+a.id,"Linked to "+e),o},undo(e){const n=x.load(),t=n.audit.find(n=>n.id===e);if(!t||t.undone||!t.snap)return!1;const o=t.snap;if("flag"===o.kind)n.flags[o.name]=o.before;else if("penalty-add"===o.kind)n.penalties=n.penalties.filter(e=>e.id!==o.id);else{const e=B(o.kind),t=e.findIndex(e=>e.id===o.id);t>=0&&(e[t]=o.before),"booking"===o.kind&&(n.penalties=n.penalties.filter(e=>e.viaUnbook!==o.id))}return t.undone=!0,x.audit(H.who(),"UNDID: "+t.action,t.detail,null),x.save(),!0}};e.NH={RATES:n,RATE_BY_PURPOSE:t,PAYOUT_LABEL:o,ESCROW_HOURS:48,FINES:a,TYPES:i,STATUS:r,POLICY_REASONS:s,rules:d,normType:e=>({airbnb:"stay",hostel:"crib",student:"crib",student_hostel:"crib",rental:"viewing",tenant:"viewing"}[String(e||"").toLowerCase()]||(i[e]?e:"viewing")),fmt:l,pct:c,esc:p,day:m,dtime:u,DAY:h,maskPhone:g,normPhone:e=>(e=String(e||"").replace(/[\s\-()]/g,"").replace(/^\+/,""),/^0[71]\d{8}$/.test(e)&&(e="254"+e.slice(1)),/^254[71]\d{8}$/.test(e)?e:null),ids:_,rndStr:f,calc:k,store:x,session:A,api:E,qr:C,ui:D,receipts:L,admin:H}}(window);
+;
+!function(e){"use strict";const t=e.NH;if(!t)return void console.error("nh-pay.js needs js/nh-core.js first");const{ui:n,fmt:a,esc:s,ids:o,api:i,store:r,rules:l,normPhone:c,receipts:d}=t,u={stay:"Airbnb stay",crib_deposit:"Student hostel deposit",rental_deposit:"Residential security deposit",commercial_deposit:"Commercial security deposit",listing_plan:"Listing plan",boost:"Property promotion",badge:"Verification badge",addon:"Additional listings",service:"Optional service",subscription:"Subscription",penalty:"Penalty payment",other:"Payment"},m=()=>!0===e.NYUMBAHUB_PAY_SIMULATE||/^(localhost|127\.|\[::1\])/.test(location.hostname)||"file:"===location.protocol,p=e=>new Promise(t=>setTimeout(t,e));e.NHPay={open:function(e){try{l.assertNoViewingFee(e)}catch(e){return void n.modal(`<div class="nh-warn"><strong>Not allowed.</strong> ${s(e.message)}</div>`,{title:"Viewing fees are prohibited",foot:'<button class="nh-btn" data-close>Understood</button>'})}if(r.flags().paymentsPaused)return void n.modal('<div class="nh-warn">Payments are temporarily paused by NyumbaHub while we carry out maintenance. Please try again shortly.</div>',{title:"Payments paused",foot:'<button class="nh-btn" data-close>Close</button>'});const h=t.session.get(),y=Math.round(Number(e.amount)||0),b=e.label||u[e.purpose]||"Payment",g=`<div class="nh-info" style="margin-bottom:1rem"><strong>${s(b)}</strong><br>Amount: <strong>${a(y)}</strong> · NyumbaHub charges the payer <strong>KES 0</strong> in platform fees.</div>\n      ${m()?'<div class="nh-sim">Test environment: if the payment server is not running, a clearly-labelled sandbox simulation is used — no real money moves. (Use a number ending 0000 to test a failed payment.)</div>':""}\n      <div class="nh-field"><label for="nhPhone">M-Pesa phone number</label><input id="nhPhone" type="tel" inputmode="numeric" placeholder="07XX XXX XXX" autocomplete="tel" value="${s(e.phone||h.phone||"")}"><span class="nh-hint">You will get an M-Pesa prompt on this phone. Enter your PIN to approve.</span></div>\n      <div class="nh-field"><label for="nhPayer">Name on receipt</label><input id="nhPayer" type="text" value="${s(e.payer||h.name||"")}" placeholder="Full name"></div>\n      <div id="nhPayErr" class="nh-warn" style="display:none"></div>`,f=n.modal(g,{title:"Pay with M-Pesa",foot:'<button class="nh-btn nh-btn--ghost" data-close>Cancel</button><button class="nh-btn nh-btn--green" id="nhPayGo">Send STK push · '+a(y)+"</button>"}),P=e=>{const t=document.getElementById("nhPayErr");t.style.display=e?"block":"none",t.textContent=e||""};return document.getElementById("nhPayGo").onclick=async()=>{const l=c(document.getElementById("nhPhone").value),u=document.getElementById("nhPayer").value.trim();if(!l)return P("Enter a valid Safaricom number, e.g. 0712 345 678.");if(!u)return P("Enter the name for the receipt.");if(y<1)return P("Amount must be at least KES 1.");P("");const g={phone:l,amount:y,purpose:e.purpose||"other",description:b,reference:e.bookingId||e.reference||b.slice(0,20),bookingId:e.bookingId||null,payerName:u,payerRole:e.payerRole||h.role||""};n.modal(`<div class="nh-center"><div class="nh-spin"></div><h4>Check your phone</h4><p>We sent an M-Pesa prompt to <strong>${s(t.maskPhone(l))}</strong>.<br>Enter your M-Pesa PIN to pay <strong>${a(y)}</strong>.</p><p class="nh-hint" style="margin-top:.8rem">Waiting for confirmation… don’t close this window.</p></div>`,{title:"Waiting for M-Pesa",noClose:!0});try{const t=await async function(e){const t=await i.call("/payments/mpesa/stk-push",{method:"POST",body:e},15e3);if(t.ok&&t.data&&(t.data.checkoutRequestId||t.data.CheckoutRequestID))return{mode:"live",id:t.data.checkoutRequestId||t.data.CheckoutRequestID,msg:t.data.customerMessage};if(0===t.status&&m())return{mode:"sim",id:"SIM-"+o.mpesaSim()};const n=new Error(t.data&&(t.data.message||t.data.error)||(0===t.status?"Cannot reach the NyumbaHub payment server. Please try again.":"Payment request was rejected."));throw n.code=t.data&&t.data.code,n}(g),c=await async function(e,t,n){const a=Date.now()+95e3;if("sim"===e.mode)return await p(3800),/0000$/.test(t.phone)?{status:"failed",resultDesc:"Request cancelled by user (simulated)"}:{status:"success",mpesaReceipt:o.mpesaSim()};for(;Date.now()<a;){await p(3e3),n&&n();const t=await i.call("/payments/mpesa/status/"+encodeURIComponent(e.id),{},1e4),a=t.data||{};if(t.ok&&("success"===a.status||"failed"===a.status))return a}return{status:"timeout"}}(t,g);if("success"===c.status){const s=r.addTxn({mpesa:c.mpesaReceipt||c.mpesa,purpose:g.purpose,label:b,amount:c.amount||y,phone:l,payer:u,payerRole:g.payerRole,bookingId:e.bookingId||null,payee:e.payee||null,status:"success",simulated:"sim"===t.mode,checkoutId:t.id});if(r.audit(u,"Payment "+s.id,`${b} · ${a(s.amount)} · M-Pesa ${s.mpesa}`),n.close(),n.toast("Payment received ✔ "+s.id,"ok"),e.onSuccess)try{e.onSuccess(s)}catch(e){console.error(e)}d.open("payment",s.id,e.viewAs||"guest")}else n.modal(`<div class="nh-center"><h4>${"timeout"===c.status?"No response yet":"Payment not completed"}</h4><p>${s(c.resultDesc||("timeout"===c.status?"We did not receive a confirmation. If money left your account it will be matched automatically; otherwise try again.":"The M-Pesa request was cancelled or failed."))}</p></div>`,{title:"Payment status",foot:'<button class="nh-btn nh-btn--ghost" data-close>Close</button>'}),e.onFail&&e.onFail(c)}catch(t){n.modal(`<div class="nh-warn">${s(t.message)}</div>`,{title:"Payment could not start",foot:'<button class="nh-btn" data-close>Close</button>'}),e.onFail&&e.onFail({status:"error",resultDesc:t.message})}},f},PURPOSES:u,simAllowed:m}}(window);
+;
+!function(e){"use strict";const t=e.NH;if(!t)return;const n={admin:"Super Administrator",landlord:"Landlord",owner:"Property Owner",agent:"Real Estate Agent",airbnb_host:"Airbnb Host",seeker:"Property Seeker"},o=e=>document.getElementById(e),a={viewing:"Book a Viewing",crib:"Book a Crib",stay:"Book a Stay"};function s(){document.querySelectorAll('a[href*="booking.html"], button[data-booking-type]').forEach(e=>{const n=e.getAttribute("href")||"",o=/bookingType=([a-z_]+)/i.exec(n)||[],s=t.normType(o[1]||e.dataset.bookingType||"viewing"),r=a[s];if(e.dataset.nhDone!==r)for(const t of e.childNodes)if(3===t.nodeType&&/book|reserve/i.test(t.nodeValue)&&t.nodeValue.trim().length<40){t.nodeValue=t.nodeValue.replace(/\S[\s\S]*\S|\S/,r),e.dataset.nhDone=r;break}})}function r(){const r=document.body.dataset.nhRole||"",i=t.session.get(),l=i.name||("admin"===r?"Admin":"Guest"),d=o("nhSuN"),c=o("nhSuR"),u=o("nhSuAv");let b;d&&(d.textContent=l),c&&(c.textContent=n[r]||i.role||""),u&&(u.textContent=l.split(/\s+/).map(e=>e[0]).slice(0,2).join("").toUpperCase()||"N"),o("nhWalletMount")&&e.NHWallet&&e.NHWallet.mount(o("nhWalletMount"),{role:r}),o("nhControlMount")&&e.NHAdmin&&e.NHAdmin.mount(o("nhControlMount")),document.addEventListener("click",t=>{const n=t.target.closest('[data-panel="nh-wallet"],[data-panel="nh-control"]');n&&setTimeout(()=>{const t=n.dataset.panel;document.querySelectorAll("[data-view]").forEach(e=>e.classList.toggle("active",e.dataset.view===t)),document.querySelectorAll("[data-panel]").forEach(e=>e.classList.toggle("active",e===n));const o=document.querySelector('aside[class$="-sidebar"], aside[class*="-sidebar "]');o&&o.classList.remove("open"),e.scrollTo(0,0)},0)}),function(){const e=o("nhSdCta"),t=o("modeLabel");if(!e||!t)return;const n=()=>{const n=(t.textContent||"").toLowerCase(),o=/airbnb/.test(n)?"stay":/hostel|student/.test(n)?"crib":/buyer|buy/.test(n)?null:"viewing";o?(e.style.display="",e.href="booking.html?bookingType="+("stay"===o?"airbnb":o),e.querySelector("span").textContent=a[o]):e.style.display="none"};n(),new MutationObserver(n).observe(t,{childList:!0,characterData:!0,subtree:!0})}(),s(),new MutationObserver(()=>{clearTimeout(b),b=setTimeout(s,150)}).observe(document.body,{childList:!0,subtree:!0})}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",r):r(),e.NHBoot={relabel:s}}(window);
+</script>
+  <script src="agreements.js"></script>
+  <script src="payment-checkout.js"></script>
+</body>
+</html>

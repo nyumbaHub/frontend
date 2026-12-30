@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages — NyumbaHub</title>
+  <link rel="icon" href="static/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+  /* ============================================================
+     MESSAGES PAGE — theme override + styles
+  ============================================================ */
+  :root {
+    --ms-navy: #081C3A;
+    --ms-navy-light: #0F2A52;
+    --ms-orange: #FF6B00;
+  }
+  .ms-page { background: var(--off-white); height: 100vh; overflow: hidden; }
+  .ms-main { padding-top: 72px; height: 100vh; }
+
+  /* ── SPLIT LAYOUT ── */
+  .ms-layout { display: grid; grid-template-columns: 360px 1fr; height: calc(100vh - 72px); }
+  @media (max-width: 900px) {
+    .ms-layout { grid-template-columns: 1fr; }
+    .ms-convo-panel { display: flex; }
+    .ms-convo-panel.hide-mobile { display: none; }
+    .ms-chat-panel { display: none; }
+    .ms-chat-panel.show-mobile { display: flex; }
+  }
+
+  /* ══════════ CONVERSATION LIST (LEFT) ══════════ */
+  .ms-convo-panel { display: flex; flex-direction: column; background: #fff; border-right: 1px solid var(--grey-100); height: 100%; }
+  .ms-convo-header { padding: 1.2rem 1.3rem .8rem; flex-shrink: 0; }
+  .ms-convo-header h2 { font-size: 1.2rem; font-weight: 900; color: var(--ms-navy); margin-bottom: .9rem; }
+  .ms-search-wrap { position: relative; margin-bottom: .8rem; }
+  .ms-search-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--grey-500); font-size: .82rem; }
+  .ms-search-input { width: 100%; height: 42px; padding: 0 1rem 0 2.4rem; border: 1.5px solid var(--grey-200); border-radius: var(--radius-pill); font-size: .84rem; font-family: var(--font); outline: none; transition: var(--transition); }
+  .ms-search-input:focus { border-color: var(--ms-navy); box-shadow: 0 0 0 3px rgba(8,28,58,.08); }
+
+  .ms-filter-row { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; }
+  .ms-filter-row::-webkit-scrollbar { display: none; }
+  .ms-filter-chip { flex-shrink: 0; padding: .4rem .9rem; border-radius: var(--radius-pill); border: 1.5px solid var(--grey-200); background: #fff; font-size: .74rem; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: .35rem; }
+  .ms-filter-chip:hover { border-color: var(--ms-navy); color: var(--ms-navy); }
+  .ms-filter-chip.active { background: var(--ms-navy); border-color: var(--ms-navy); color: #fff; }
+  .ms-filter-chip .count { background: rgba(255,255,255,.25); border-radius: var(--radius-pill); padding: 0 6px; font-size: .68rem; }
+  .ms-filter-chip:not(.active) .count { background: var(--off-white); color: var(--ms-navy); }
+
+  .ms-convo-list { flex: 1; overflow-y: auto; }
+  .ms-convo-item { display: flex; gap: .8rem; padding: .9rem 1.3rem; cursor: pointer; transition: var(--transition); border-left: 3px solid transparent; position: relative; }
+  .ms-convo-item:hover { background: var(--off-white); }
+  .ms-convo-item.active { background: rgba(8,28,58,.05); border-left-color: var(--ms-orange); }
+  .ms-convo-item.unread .ms-convo-name, .ms-convo-item.unread .ms-convo-last { font-weight: 800; color: var(--ms-navy); }
+
+  .ms-convo-avatar-wrap { position: relative; flex-shrink: 0; }
+  .ms-convo-avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+  .ms-online-dot { position: absolute; bottom: 1px; right: 1px; width: 12px; height: 12px; border-radius: 50%; background: var(--green); border: 2px solid #fff; }
+  .ms-verified-dot { position: absolute; top: -2px; right: -2px; width: 16px; height: 16px; border-radius: 50%; background: var(--ms-navy); border: 2px solid #fff; display: flex; align-items: center; justify-content: center; }
+  .ms-verified-dot i { font-size: .5rem; color: #fff; }
+
+  .ms-convo-body { flex: 1; min-width: 0; }
+  .ms-convo-top-row { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+  .ms-convo-name { font-size: .88rem; font-weight: 700; color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ms-convo-time { font-size: .68rem; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
+  .ms-convo-bottom-row { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: .2rem; }
+  .ms-convo-last { font-size: .78rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ms-unread-badge { flex-shrink: 0; min-width: 19px; height: 19px; border-radius: 50%; background: var(--ms-orange); color: #fff; font-size: .66rem; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+  .ms-convo-tag { display: inline-flex; align-items: center; gap: .25rem; font-size: .64rem; font-weight: 700; padding: 1px 7px; border-radius: var(--radius-pill); margin-top: .3rem; width: fit-content; }
+  .ms-convo-tag--booking { background: rgba(8,28,58,.08); color: var(--ms-navy); }
+  .ms-convo-tag--support { background: rgba(255,107,0,.1); color: var(--ms-orange); }
+
+  .ms-empty-convo { padding: 3rem 1.5rem; text-align: center; color: var(--text-muted); font-size: .84rem; }
+
+  /* ══════════ CHAT WINDOW (RIGHT) ══════════ */
+  .ms-chat-panel { display: flex; flex-direction: column; height: 100%; background: var(--off-white); }
+
+  .ms-chat-header { display: flex; align-items: center; gap: .8rem; padding: .9rem 1.4rem; background: #fff; border-bottom: 1px solid var(--grey-100); flex-shrink: 0; }
+  .ms-chat-back { display: none; background: none; border: none; color: var(--ms-navy); font-size: 1.1rem; cursor: pointer; padding: .3rem; }
+  @media (max-width: 900px) { .ms-chat-back { display: block; } }
+  .ms-chat-header-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .ms-chat-header-info { flex: 1; min-width: 0; }
+  .ms-chat-header-name { font-size: .92rem; font-weight: 800; color: var(--ms-navy); display: flex; align-items: center; gap: .35rem; }
+  .ms-chat-header-name i { color: var(--ms-navy); font-size: .72rem; }
+  .ms-chat-header-status { font-size: .72rem; color: var(--green); font-weight: 600; }
+  .ms-chat-header-actions { display: flex; gap: .5rem; }
+  .ms-chat-icon-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--off-white); border: none; color: var(--ms-navy); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); }
+  .ms-chat-icon-btn:hover { background: rgba(8,28,58,.1); }
+
+  /* Property thumbnail + booking status strip */
+  .ms-property-strip { display: flex; align-items: center; gap: .8rem; padding: .7rem 1.4rem; background: #fff; border-bottom: 1px solid var(--grey-100); flex-shrink: 0; }
+  .ms-property-strip img { width: 46px; height: 46px; border-radius: var(--radius-sm); object-fit: cover; flex-shrink: 0; }
+  .ms-property-strip-info { flex: 1; min-width: 0; }
+  .ms-property-strip-title { font-size: .8rem; font-weight: 700; color: var(--ms-navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ms-property-strip-price { font-size: .72rem; color: var(--text-muted); }
+  .ms-booking-status-pill { flex-shrink: 0; font-size: .68rem; font-weight: 800; padding: .3rem .8rem; border-radius: var(--radius-pill); white-space: nowrap; }
+  .ms-booking-status-pill--pending { background: rgba(234,179,8,.14); color: #a16207; }
+  .ms-booking-status-pill--confirmed { background: rgba(22,163,74,.12); color: var(--green); }
+  .ms-booking-status-pill--cancelled { background: rgba(220,38,38,.1); color: var(--red); }
+
+  /* Booking reminder banner */
+  .ms-booking-reminder { display: flex; align-items: center; gap: .8rem; padding: .8rem 1.4rem; background: rgba(255,107,0,.07); border-bottom: 1px solid rgba(255,107,0,.2); flex-shrink: 0; }
+  .ms-booking-reminder i { color: var(--ms-orange); font-size: 1.1rem; flex-shrink: 0; }
+  .ms-booking-reminder-text { font-size: .8rem; color: var(--ms-navy); font-weight: 600; flex: 1; }
+  .ms-booking-reminder-text strong { color: var(--ms-orange); }
+  .ms-booking-reminder-close { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: .9rem; }
+
+  /* Smart actions bar */
+  .ms-smart-actions { display: flex; gap: .5rem; padding: .7rem 1.4rem; background: #fff; border-bottom: 1px solid var(--grey-100); overflow-x: auto; scrollbar-width: none; flex-shrink: 0; }
+  .ms-smart-actions::-webkit-scrollbar { display: none; }
+  .ms-smart-btn { flex-shrink: 0; display: flex; align-items: center; gap: .4rem; padding: .5rem .9rem; border-radius: var(--radius-pill); border: 1.5px solid var(--grey-200); background: #fff; font-size: .74rem; font-weight: 700; color: var(--ms-navy); cursor: pointer; transition: var(--transition); font-family: var(--font); white-space: nowrap; }
+  .ms-smart-btn:hover { border-color: var(--ms-navy); background: var(--off-white); }
+  .ms-smart-btn i { font-size: .8rem; color: var(--ms-orange); }
+  .ms-smart-btn--danger i, .ms-smart-btn--danger { color: var(--red); }
+  .ms-smart-btn--danger:hover { border-color: var(--red); background: rgba(220,38,38,.04); }
+
+  /* Message thread */
+  .ms-thread { flex: 1; overflow-y: auto; padding: 1.4rem; display: flex; flex-direction: column; gap: .35rem; }
+  .ms-date-sep { text-align: center; margin: 1rem 0; }
+  .ms-date-sep span { background: #fff; border: 1px solid var(--grey-100); padding: .3rem 1rem; border-radius: var(--radius-pill); font-size: .68rem; font-weight: 700; color: var(--text-muted); }
+
+  .ms-bubble-row { display: flex; margin-bottom: .3rem; animation: msSlideIn .3s ease; }
+  @keyframes msSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .ms-bubble-row.mine { justify-content: flex-end; }
+  .ms-bubble { max-width: 68%; padding: .7rem 1rem; border-radius: var(--radius-lg); font-size: .85rem; line-height: 1.55; position: relative; }
+  .ms-bubble-row.theirs .ms-bubble { background: #fff; color: var(--text-dark); border-bottom-left-radius: 4px; box-shadow: var(--shadow-xs); }
+  .ms-bubble-row.mine .ms-bubble { background: var(--ms-navy); color: #fff; border-bottom-right-radius: 4px; }
+  .ms-bubble-meta { display: flex; align-items: center; gap: .3rem; margin-top: .3rem; font-size: .64rem; }
+  .ms-bubble-row.theirs .ms-bubble-meta { color: var(--text-muted); }
+  .ms-bubble-row.mine .ms-bubble-meta { color: rgba(255,255,255,.6); justify-content: flex-end; }
+  .ms-seen-icon { color: #4ADE80; }
+
+  /* Photo / voice / document bubbles */
+  .ms-bubble-photo { border-radius: var(--radius-md); overflow: hidden; max-width: 220px; cursor: pointer; }
+  .ms-bubble-photo img { width: 100%; display: block; }
+  .ms-bubble-voice { display: flex; align-items: center; gap: .7rem; min-width: 200px; }
+  .ms-bubble-voice button { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.2); border: none; color: inherit; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+  .ms-bubble-row.theirs .ms-bubble-voice button { background: var(--off-white); color: var(--ms-navy); }
+  .ms-voice-wave { flex: 1; height: 22px; display: flex; align-items: center; gap: 2px; }
+  .ms-voice-wave span { width: 3px; background: currentColor; opacity: .6; border-radius: 2px; }
+  .ms-bubble-doc { display: flex; align-items: center; gap: .7rem; min-width: 200px; }
+  .ms-bubble-doc-icon { width: 38px; height: 38px; border-radius: var(--radius-sm); background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ms-bubble-row.theirs .ms-bubble-doc-icon { background: var(--off-white); color: var(--ms-navy); }
+  .ms-bubble-doc-name { font-size: .8rem; font-weight: 700; }
+  .ms-bubble-doc-size { font-size: .68rem; opacity: .7; }
+
+  .ms-bubble-location { display: flex; flex-direction: column; gap: .4rem; }
+  .ms-bubble-location-map { width: 200px; height: 100px; border-radius: var(--radius-sm); background: linear-gradient(135deg,#E7E9F2,#C7CEDE); position: relative; overflow: hidden; }
+  .ms-bubble-location-map i { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-100%); color: var(--ms-orange); font-size: 1.4rem; }
+
+  /* Typing indicator */
+  .ms-typing-row { display: none; }
+  .ms-typing-row.show { display: flex; }
+  .ms-typing-bubble { background: #fff; padding: .8rem 1.1rem; border-radius: var(--radius-lg); border-bottom-left-radius: 4px; box-shadow: var(--shadow-xs); display: flex; gap: 4px; align-items: center; }
+  .ms-typing-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--grey-500); animation: msTypingBounce 1.2s infinite; }
+  .ms-typing-dot:nth-child(2) { animation-delay: .2s; }
+  .ms-typing-dot:nth-child(3) { animation-delay: .4s; }
+  @keyframes msTypingBounce { 0%,60%,100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-5px); opacity: 1; } }
+
+  /* Composer */
+  .ms-composer { display: flex; align-items: flex-end; gap: .6rem; padding: .9rem 1.4rem; background: #fff; border-top: 1px solid var(--grey-100); flex-shrink: 0; position: relative; }
+  .ms-composer-icon-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--off-white); color: var(--ms-navy); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); flex-shrink: 0; font-size: .95rem; }
+  .ms-composer-icon-btn:hover { background: rgba(8,28,58,.1); }
+  .ms-composer-input-wrap { flex: 1; }
+  .ms-composer-input {
+    width: 100%; min-height: 44px; max-height: 120px; padding: .65rem 1.1rem; border: 1.5px solid var(--grey-200);
+    border-radius: var(--radius-xl); font-size: .86rem; font-family: var(--font); resize: none; outline: none; transition: var(--transition);
+  }
+  .ms-composer-input:focus { border-color: var(--ms-navy); box-shadow: 0 0 0 3px rgba(8,28,58,.08); }
+  .ms-send-btn { width: 44px; height: 44px; border-radius: 50%; background: var(--ms-navy); border: none; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all .25s ease; flex-shrink: 0; }
+  .ms-send-btn:hover { background: var(--ms-navy-light); transform: scale(1.06); }
+  .ms-send-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .ms-voice-btn.recording { background: var(--red); color: #fff; animation: msPulseRed 1.2s infinite; }
+  @keyframes msPulseRed { 0%,100% { box-shadow: 0 0 0 0 rgba(220,38,38,.4); } 50% { box-shadow: 0 0 0 8px rgba(220,38,38,0); } }
+
+  /* Emoji picker */
+  .ms-emoji-picker { display: none; position: absolute; bottom: 68px; left: 1.4rem; background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); border: 1px solid var(--grey-100); padding: .8rem; grid-template-columns: repeat(8,1fr); gap: .3rem; z-index: 20; width: 300px; }
+  .ms-emoji-picker.show { display: grid; }
+  .ms-emoji-picker span { font-size: 1.3rem; cursor: pointer; text-align: center; padding: .3rem; border-radius: var(--radius-sm); transition: var(--transition); }
+  .ms-emoji-picker span:hover { background: var(--off-white); }
+
+  /* Attachment menu */
+  .ms-attach-menu { display: none; position: absolute; bottom: 68px; left: 1.4rem; background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); border: 1px solid var(--grey-100); overflow: hidden; z-index: 20; min-width: 200px; }
+  .ms-attach-menu.show { display: block; }
+  .ms-attach-menu-item { display: flex; align-items: center; gap: .7rem; padding: .8rem 1.1rem; font-size: .84rem; font-weight: 600; color: var(--ms-navy); cursor: pointer; transition: var(--transition); }
+  .ms-attach-menu-item:hover { background: var(--off-white); }
+  .ms-attach-menu-item i { width: 20px; text-align: center; color: var(--ms-orange); }
+
+  /* Loading skeleton for conversation list */
+  .ms-skel-convo { display: flex; gap: .8rem; padding: .9rem 1.3rem; }
+  .ms-skel-circle { width: 50px; height: 50px; border-radius: 50%; flex-shrink: 0; }
+  .ms-skel-lines { flex: 1; }
+  .ms-skel-line { height: 11px; border-radius: 6px; margin-bottom: .5rem; }
+  .ms-skel { background: linear-gradient(90deg, var(--grey-100) 25%, var(--grey-200) 50%, var(--grey-100) 75%); background-size: 400% 100%; animation: msShimmer 1.4s infinite; }
+  @keyframes msShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  /* Empty chat state */
+  .ms-no-chat-selected { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; color: var(--text-muted); }
+  .ms-no-chat-selected i { font-size: 3rem; color: var(--grey-300); }
+  .ms-no-chat-selected p { font-size: .88rem; }
+
+  /* ══════════ AI ASSISTANT (floating chatbot) ══════════ */
+  .ms-ai-fab { position: fixed; bottom: 24px; right: 24px; z-index: 300; }
+  .ms-ai-fab-btn {
+    width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, var(--ms-navy), var(--ms-navy-light));
+    border: none; color: #fff; font-size: 1.4rem; cursor: pointer; box-shadow: 0 8px 24px rgba(8,28,58,.4);
+    display: flex; align-items: center; justify-content: center; transition: all .3s ease; position: relative;
+  }
+  .ms-ai-fab-btn:hover { transform: scale(1.08); }
+  .ms-ai-fab-btn::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--ms-orange); animation: msFabPulse 2s infinite; }
+  @keyframes msFabPulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+  .ms-ai-panel {
+    display: none; position: absolute; bottom: 72px; right: 0; width: 320px; max-height: 420px;
+    background: #fff; border-radius: var(--radius-xl); box-shadow: var(--shadow-2xl); overflow: hidden; flex-direction: column;
+  }
+  .ms-ai-panel.show { display: flex; }
+  .ms-ai-panel-header { background: var(--ms-navy); padding: 1rem 1.2rem; display: flex; align-items: center; gap: .7rem; }
+  .ms-ai-panel-header-icon { width: 34px; height: 34px; border-radius: 50%; background: var(--ms-orange); display: flex; align-items: center; justify-content: center; color: #fff; }
+  .ms-ai-panel-header-text { flex: 1; }
+  .ms-ai-panel-header-name { font-size: .86rem; font-weight: 800; color: #fff; }
+  .ms-ai-panel-header-status { font-size: .68rem; color: rgba(255,255,255,.6); }
+  .ms-ai-panel-close { background: none; border: none; color: rgba(255,255,255,.7); cursor: pointer; font-size: 1rem; }
+  .ms-ai-panel-body { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .6rem; background: var(--off-white); }
+  .ms-ai-msg { background: #fff; padding: .7rem .9rem; border-radius: var(--radius-md); border-bottom-left-radius: 4px; font-size: .8rem; color: var(--text-dark); line-height: 1.6; box-shadow: var(--shadow-xs); max-width: 85%; }
+  .ms-ai-suggestions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; }
+  .ms-ai-suggestion-btn { font-size: .72rem; font-weight: 700; color: var(--ms-navy); background: #fff; border: 1.5px solid var(--grey-200); padding: .4rem .8rem; border-radius: var(--radius-pill); cursor: pointer; transition: var(--transition); }
+  .ms-ai-suggestion-btn:hover { border-color: var(--ms-navy); background: rgba(8,28,58,.04); }
+  .ms-ai-panel-input-row { display: flex; gap: .5rem; padding: .8rem; background: #fff; border-top: 1px solid var(--grey-100); }
+  .ms-ai-panel-input { flex: 1; height: 38px; padding: 0 .9rem; border: 1.5px solid var(--grey-200); border-radius: var(--radius-pill); font-size: .8rem; font-family: var(--font); outline: none; }
+  .ms-ai-panel-send { width: 38px; height: 38px; border-radius: 50%; background: var(--ms-navy); border: none; color: #fff; cursor: pointer; flex-shrink: 0; }
+
+  /* ── DARK MODE READY ── */
+  body.ms-dark { background: #0B1526; }
+  body.ms-dark .ms-convo-panel, body.ms-dark .ms-chat-header, body.ms-dark .ms-property-strip, body.ms-dark .ms-smart-actions, body.ms-dark .ms-composer, body.ms-dark .ms-ai-panel { background: #12203A; border-color: #1E3050; }
+  body.ms-dark .ms-thread { background: #0B1526; }
+  body.ms-dark .ms-bubble-row.theirs .ms-bubble { background: #1A2B4A; color: #E4E9F2; }
+  body.ms-dark .ms-convo-name, body.ms-dark .ms-chat-header-name { color: #fff; }
+
+  @media (max-width: 600px) {
+    .ms-bubble { max-width: 82%; }
+  }
+  </style>
+  <script src="nh-api.js"></script>
+</head>
+<body class="ms-page">
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar" style="--navy:#081C3A; position:relative;">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+        </a>
+        <nav class="navbar__links">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="airbnb.html">Airbnb</a>
+          <a href="pricing.html">Pricing</a>
+        </nav>
+        <div class="navbar__actions">
+          <a href="notifications.html" class="notif-btn" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+          </a>
+          <a href="login.html" class="btn-nav-login">Login</a>
+          <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="listings.html">Listings</a>
+      <a href="airbnb.html">Airbnb</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Sign Up</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       MAIN — SPLIT SCREEN MESSAGING
+  ============================================================ -->
+  <main class="ms-main">
+    <div class="ms-layout">
+
+      <!-- ══════════ LEFT: CONVERSATION LIST ══════════ -->
+      <div class="ms-convo-panel" id="convoPanel">
+        <div class="ms-convo-header">
+          <h2>Messages</h2>
+          <div class="ms-search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" class="ms-search-input" id="convoSearch" placeholder="Search conversations...">
+          </div>
+          <div class="ms-filter-row" id="convoFilters">
+            <div class="ms-filter-chip active" data-filter="all">All</div>
+            <div class="ms-filter-chip" data-filter="unread">Unread</div>
+            <div class="ms-filter-chip" data-filter="bookings">Bookings</div>
+            <div class="ms-filter-chip" data-filter="support">Support</div>
+          </div>
+        </div>
+
+        <!-- Skeleton loader — shown while conversations load -->
+        <div id="convoSkeleton">
+          <div class="ms-skel-convo"><div class="ms-skel ms-skel-circle"></div><div class="ms-skel-lines"><div class="ms-skel ms-skel-line" style="width:70%;"></div><div class="ms-skel ms-skel-line" style="width:45%;"></div></div></div>
+          <div class="ms-skel-convo"><div class="ms-skel ms-skel-circle"></div><div class="ms-skel-lines"><div class="ms-skel ms-skel-line" style="width:60%;"></div><div class="ms-skel ms-skel-line" style="width:38%;"></div></div></div>
+          <div class="ms-skel-convo"><div class="ms-skel ms-skel-circle"></div><div class="ms-skel-lines"><div class="ms-skel ms-skel-line" style="width:65%;"></div><div class="ms-skel ms-skel-line" style="width:50%;"></div></div></div>
+        </div>
+
+        <div class="ms-convo-list" id="convoList" style="display:none;"><!-- injected by messages.js --></div>
+      </div>
+
+      <!-- ══════════ RIGHT: CHAT WINDOW ══════════ -->
+      <div class="ms-chat-panel show-mobile" id="chatPanel">
+
+        <!-- Empty state — shown when no conversation is selected -->
+        <div class="ms-no-chat-selected" id="noChatSelected">
+          <i class="fa-regular fa-comments"></i>
+          <p>Select a conversation to start chatting</p>
+        </div>
+
+        <!-- Active chat — hidden until a conversation is selected -->
+        <div id="activeChatWrap" style="display:none; height:100%; display:flex; flex-direction:column;">
+
+          <div class="ms-chat-header">
+            <button class="ms-chat-back" id="chatBackBtn"><i class="fa-solid fa-arrow-left"></i></button>
+            <img class="ms-chat-header-avatar" id="chatHeaderAvatar" src="" alt="Contact">
+            <div class="ms-chat-header-info">
+              <div class="ms-chat-header-name"><span id="chatHeaderName">—</span><i class="fa-solid fa-circle-check" id="chatHeaderVerified" style="display:none;"></i></div>
+              <div class="ms-chat-header-status" id="chatHeaderStatus">Online</div>
+            </div>
+            <div class="ms-chat-header-actions">
+              <button class="ms-chat-icon-btn" id="chatCallBtn" aria-label="Call"><i class="fa-solid fa-phone"></i></button>
+              <button class="ms-chat-icon-btn" id="chatMoreBtn" aria-label="More options"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+            </div>
+          </div>
+
+          <!-- Property thumbnail + booking status -->
+          <div class="ms-property-strip" id="propertyStrip">
+            <img id="propertyStripImg" src="" alt="Property">
+            <div class="ms-property-strip-info">
+              <div class="ms-property-strip-title" id="propertyStripTitle">—</div>
+              <div class="ms-property-strip-price" id="propertyStripPrice">—</div>
+            </div>
+            <div class="ms-booking-status-pill" id="bookingStatusPill">—</div>
+          </div>
+
+          <!-- Booking reminder -->
+          <div class="ms-booking-reminder" id="bookingReminder" style="display:none;">
+            <i class="fa-regular fa-clock"></i>
+            <div class="ms-booking-reminder-text">Viewing <strong id="reminderWhen">Tomorrow, 10:00 AM</strong> — don't forget to confirm your attendance.</div>
+            <button class="ms-booking-reminder-close" id="closeReminderBtn"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+
+          <!-- Smart action buttons -->
+          <div class="ms-smart-actions" id="smartActions">
+            <button class="ms-smart-btn" data-action="schedule"><i class="fa-regular fa-calendar-plus"></i> Schedule Viewing</button>
+            <button class="ms-smart-btn" data-action="call"><i class="fa-solid fa-phone"></i> Call Landlord</button>
+            <button class="ms-smart-btn" data-action="discount"><i class="fa-solid fa-tag"></i> Request Discount</button>
+            <button class="ms-smart-btn" data-action="location"><i class="fa-solid fa-location-dot"></i> Share Location</button>
+            <button class="ms-smart-btn" data-action="cancel"><i class="fa-regular fa-calendar-xmark"></i> Cancel Booking</button>
+            <button class="ms-smart-btn ms-smart-btn--danger" data-action="report"><i class="fa-solid fa-flag"></i> Report User</button>
+          </div>
+
+          <!-- Message thread -->
+          <div class="ms-thread" id="messageThread">
+            <!-- messages injected by messages.js -->
+            <div class="ms-bubble-row theirs ms-typing-row" id="typingRow">
+              <div class="ms-typing-bubble"><span class="ms-typing-dot"></span><span class="ms-typing-dot"></span><span class="ms-typing-dot"></span></div>
+            </div>
+          </div>
+
+          <!-- Composer -->
+          <form class="ms-composer" id="composerForm">
+            <button type="button" class="ms-composer-icon-btn" id="attachBtn" aria-label="Attach"><i class="fa-solid fa-paperclip"></i></button>
+            <div class="ms-attach-menu" id="attachMenu">
+              <div class="ms-attach-menu-item" data-attach="photo"><i class="fa-regular fa-image"></i> Photo</div>
+              <div class="ms-attach-menu-item" data-attach="document"><i class="fa-regular fa-file"></i> Document</div>
+              <div class="ms-attach-menu-item" data-attach="location"><i class="fa-solid fa-location-dot"></i> Location</div>
+            </div>
+
+            <button type="button" class="ms-composer-icon-btn" id="emojiBtn" aria-label="Emoji"><i class="fa-regular fa-face-smile"></i></button>
+            <div class="ms-emoji-picker" id="emojiPicker"></div>
+
+            <div class="ms-composer-input-wrap">
+              <textarea class="ms-composer-input" id="composerInput" rows="1" placeholder="Type a message..."></textarea>
+            </div>
+
+            <button type="button" class="ms-composer-icon-btn ms-voice-btn" id="voiceBtn" aria-label="Voice note"><i class="fa-solid fa-microphone"></i></button>
+            <button type="submit" class="ms-send-btn" id="sendBtn" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+
+            <input type="file" id="photoInput" accept="image/*" style="display:none;">
+            <input type="file" id="docInput" accept=".pdf,.doc,.docx" style="display:none;">
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+
+  <!-- ============================================================
+       AI ASSISTANT — floating chatbot
+  ============================================================ -->
+  <div class="ms-ai-fab" id="aiFab">
+    <div class="ms-ai-panel" id="aiPanel">
+      <div class="ms-ai-panel-header">
+        <div class="ms-ai-panel-header-icon"><i class="fa-solid fa-robot"></i></div>
+        <div class="ms-ai-panel-header-text">
+          <div class="ms-ai-panel-header-name">NyumbaHub AI Assistant</div>
+          <div class="ms-ai-panel-header-status">Always here to help</div>
+        </div>
+        <button class="ms-ai-panel-close" id="closeAiPanel"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="ms-ai-panel-body" id="aiPanelBody">
+        <div class="ms-ai-msg">
+          👋 Hi! Need help finding another house? I can suggest similar properties, answer questions about bookings, or connect you with support.
+          <div class="ms-ai-suggestions">
+            <button class="ms-ai-suggestion-btn" data-suggestion="find">Find another house</button>
+            <button class="ms-ai-suggestion-btn" data-suggestion="booking">Booking help</button>
+            <button class="ms-ai-suggestion-btn" data-suggestion="support">Talk to support</button>
+          </div>
+        </div>
+      </div>
+      <form class="ms-ai-panel-input-row" id="aiForm">
+        <input type="text" class="ms-ai-panel-input" id="aiInput" placeholder="Ask me anything...">
+        <button type="submit" class="ms-ai-panel-send"><i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+    <button class="ms-ai-fab-btn" id="aiFabBtn" aria-label="AI Assistant"><i class="fa-solid fa-robot"></i></button>
+  </div>
+
+
+  <!-- ============================================================
+       messages.js
+  ============================================================ -->
+  <script src="messages.js"></script>
+
+  <script>
+  /* ── Hamburger ── */
+  document.getElementById('hamburger').addEventListener('click', function () {
+    this.classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  /* ── Notification badge ── */
+  (function () {
+    const badge = document.getElementById('notifBadge');
+    const count = 0;
+    if (count > 0) { badge.textContent = count > 9 ? '9+' : count; badge.style.display = 'flex'; }
+  })();
+  </script>
+
+</body>
+</html>

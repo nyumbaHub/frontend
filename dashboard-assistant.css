@@ -1,0 +1,68 @@
+.nh-da-launcher {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1600;
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 54px;
+  padding: .55rem 1rem .55rem .7rem;
+  border: 0;
+  border-radius: 999px;
+  background: #ff7a00;
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(8, 28, 58, .24);
+  font-family: inherit;
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.nh-da-launcher:hover { transform: translateY(-2px); background: #e96d00; box-shadow: 0 14px 32px rgba(8,28,58,.3); }
+.nh-da-launcher:focus-visible,
+.nh-da-panel button:focus-visible,
+.nh-da-panel input:focus-visible { outline: 3px solid rgba(255,122,0,.35); outline-offset: 2px; }
+.nh-da-launcher__icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: rgba(255,255,255,.18); font-size: 1rem; }
+
+.nh-da-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 90px;
+  z-index: 1601;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 28px));
+  height: min(520px, calc(100dvh - 120px));
+  overflow: hidden;
+  border: 1px solid #e4eaf2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 22px 60px rgba(8,28,58,.22);
+  color: #14213d;
+}
+.nh-da-panel[hidden] { display: none; }
+.nh-da-header { display: flex; align-items: center; gap: .75rem; padding: 1rem 1.1rem; background: #0b1b3a; color: #fff; }
+.nh-da-header__icon { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border-radius: 12px; background: #ff7a00; }
+.nh-da-header__copy { min-width: 0; flex: 1; }
+.nh-da-header__copy strong { display: block; font-size: .88rem; }
+.nh-da-header__copy span { display: block; margin-top: .16rem; color: rgba(255,255,255,.68); font-size: .68rem; }
+.nh-da-close { width: 34px; height: 34px; border: 0; border-radius: 9px; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
+.nh-da-prompts { display: flex; gap: .4rem; padding: .75rem .85rem 0; overflow-x: auto; }
+.nh-da-prompt { flex: 0 0 auto; padding: .43rem .7rem; border: 1px solid #dfe6ef; border-radius: 999px; background: #f8fafc; color: #183254; font-family: inherit; font-size: .68rem; font-weight: 600; line-height: 1.2; cursor: pointer; }
+.nh-da-prompt:hover { border-color: #ff7a00; background: #fff7ed; }
+.nh-da-log { display: flex; flex: 1; flex-direction: column; gap: .65rem; min-height: 0; padding: .9rem; overflow-y: auto; }
+.nh-da-message { max-width: 88%; padding: .7rem .8rem; border-radius: 13px; font-size: .77rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.nh-da-message--assistant { align-self: flex-start; border-bottom-left-radius: 4px; background: #f1f5f9; color: #24364d; }
+.nh-da-message--user { align-self: flex-end; border-bottom-right-radius: 4px; background: #0b1b3a; color: #fff; }
+.nh-da-message--pending { color: #64748b; font-style: italic; }
+.nh-da-form { display: flex; gap: .5rem; padding: .75rem .85rem .5rem; border-top: 1px solid #edf1f6; }
+.nh-da-form input { min-width: 0; flex: 1; height: 42px; padding: 0 .8rem; border: 1px solid #d9e1ec; border-radius: 11px; color: #14213d; font-family: inherit; font-size: .78rem; }
+.nh-da-form button { width: 42px; flex: 0 0 42px; border: 0; border-radius: 11px; background: #ff7a00; color: #fff; cursor: pointer; }
+.nh-da-note { margin: 0; padding: 0 .9rem .75rem; color: #8390a3; font-size: .62rem; }
+
+@media (max-width: 600px) {
+  .nh-da-launcher { right: 14px; bottom: 84px; min-height: 50px; padding-right: .85rem; }
+  .nh-da-panel { right: 12px; bottom: 144px; height: min(500px, calc(100dvh - 170px)); }
+}

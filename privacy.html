@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — NyumbaHub</title>
+  <link rel="icon" href="static/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+  /* ============================================================
+     PRIVACY POLICY PAGE — theme override + styles
+  ============================================================ */
+  :root { --pv-navy: #081C3A; --pv-navy-light: #0F2A52; --pv-orange: #FF6B00; }
+  .pv-page { background: var(--off-white); }
+  .pv-main { padding-top: 72px; padding-bottom: 60px; }
+
+  .pv-hero { background: linear-gradient(135deg, var(--pv-navy) 0%, var(--pv-navy-light) 100%); padding: 3.4rem 0 2.6rem; position: relative; overflow: hidden; }
+  .pv-hero::before { content: ''; position: absolute; top: -40%; right: -8%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,107,0,.12) 0%, transparent 65%); pointer-events: none; }
+  .pv-hero__eye { display: inline-flex; align-items: center; gap: .5rem; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #ffb98a; margin-bottom: .8rem; position: relative; z-index: 1; }
+  .pv-hero__title { font-size: clamp(1.7rem,3.4vw,2.4rem); font-weight: 900; color: #fff; letter-spacing: -.02em; margin-bottom: .6rem; position: relative; z-index: 1; }
+  .pv-hero__sub { font-size: .88rem; color: rgba(255,255,255,.65); max-width: 620px; line-height: 1.75; position: relative; z-index: 1; }
+  .pv-hero__updated { display: inline-flex; align-items: center; gap: .4rem; font-size: .74rem; color: rgba(255,255,255,.55); margin-top: 1rem; position: relative; z-index: 1; }
+
+  .pv-layout { display: grid; grid-template-columns: 260px 1fr; gap: 1.8rem; align-items: start; margin-top: 1.8rem; }
+  @media (max-width: 900px) { .pv-layout { grid-template-columns: 1fr; } }
+
+  .pv-toc { position: sticky; top: 96px; background: rgba(255,255,255,.7); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(8,28,58,.08); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); padding: 1.3rem 1.1rem; max-height: calc(100vh - 120px); overflow-y: auto; }
+  @media (max-width: 900px) { .pv-toc { position: static; max-height: none; margin-bottom: 1.2rem; } }
+  .pv-toc__title { font-size: .74rem; font-weight: 800; color: var(--pv-navy); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .8rem; padding: 0 .4rem; }
+  .pv-toc-link { display: flex; align-items: center; gap: .6rem; padding: .55rem .6rem; border-radius: var(--radius-sm); font-size: .78rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: var(--transition); }
+  .pv-toc-link:hover { background: rgba(8,28,58,.06); color: var(--pv-navy); }
+  .pv-toc-link.active { background: var(--pv-navy); color: #fff; }
+  .pv-toc-link .num { width: 20px; height: 20px; border-radius: 50%; background: rgba(8,28,58,.08); display: flex; align-items: center; justify-content: center; font-size: .64rem; font-weight: 800; flex-shrink: 0; }
+  .pv-toc-link.active .num { background: rgba(255,255,255,.2); color: #fff; }
+
+  .pv-section { background: #fff; border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); border: 1px solid var(--grey-100); padding: 2rem 2.2rem; margin-bottom: 1.3rem; scroll-margin-top: 96px; transition: box-shadow .3s ease; }
+  .pv-section:hover { box-shadow: var(--shadow-md); }
+  @media (max-width: 600px) { .pv-section { padding: 1.5rem 1.4rem; } }
+  .pv-section__head { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.1rem; }
+  .pv-section__num { width: 38px; height: 38px; border-radius: 50%; background: var(--pv-navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: .92rem; font-weight: 800; flex-shrink: 0; }
+  .pv-section__title { font-size: 1.1rem; font-weight: 800; color: var(--pv-navy); }
+  .pv-section p { font-size: .87rem; color: var(--text-dark); line-height: 1.8; margin-bottom: .9rem; }
+  .pv-section p:last-child { margin-bottom: 0; }
+  .pv-section ul { margin: 0 0 .9rem; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+  .pv-section ul:last-child { margin-bottom: 0; }
+  .pv-section li { display: flex; align-items: flex-start; gap: .6rem; font-size: .86rem; color: var(--text-dark); line-height: 1.7; }
+  .pv-section li i { flex-shrink: 0; margin-top: 3px; font-size: .8rem; color: var(--pv-navy); }
+
+  /* Data collection chip grid */
+  .pv-data-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: .7rem; }
+  @media (max-width: 700px) { .pv-data-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 460px) { .pv-data-grid { grid-template-columns: 1fr; } }
+  .pv-data-chip { display: flex; align-items: center; gap: .6rem; background: var(--off-white); border-radius: var(--radius-md); padding: .8rem 1rem; font-size: .82rem; font-weight: 600; color: var(--pv-navy); }
+  .pv-data-chip i { color: var(--pv-orange); font-size: .95rem; flex-shrink: 0; }
+
+  /* Why we collect - two column */
+  .pv-why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  @media (max-width: 560px) { .pv-why-grid { grid-template-columns: 1fr; } }
+  .pv-why-item { display: flex; align-items: center; gap: .6rem; background: var(--off-white); border-radius: var(--radius-md); padding: .8rem 1rem; font-size: .82rem; font-weight: 600; color: var(--pv-navy); }
+  .pv-why-item i { color: var(--green); font-size: .9rem; flex-shrink: 0; }
+
+  /* Sharing parties */
+  .pv-share-callout { display: flex; align-items: flex-start; gap: .8rem; background: rgba(22,163,74,.06); border: 1.5px solid rgba(22,163,74,.22); border-radius: var(--radius-lg); padding: 1.1rem 1.3rem; margin-bottom: 1.2rem; }
+  .pv-share-callout i { color: var(--green); font-size: 1.15rem; flex-shrink: 0; margin-top: 1px; }
+  .pv-share-callout p { font-size: .85rem; color: #15803D; line-height: 1.7; font-weight: 700; margin: 0; }
+  .pv-share-list { display: flex; flex-direction: column; gap: .6rem; }
+  .pv-share-item { display: flex; align-items: center; gap: .7rem; padding: .8rem 1rem; border: 1.5px solid var(--grey-100); border-radius: var(--radius-md); }
+  .pv-share-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(8,28,58,.07); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .pv-share-icon i { color: var(--pv-navy); font-size: .85rem; }
+  .pv-share-title { font-size: .84rem; font-weight: 700; color: var(--pv-navy); }
+  .pv-share-desc { font-size: .74rem; color: var(--text-muted); }
+
+  /* Security features */
+  .pv-security-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: .9rem; }
+  @media (max-width: 700px) { .pv-security-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 460px) { .pv-security-grid { grid-template-columns: 1fr; } }
+  .pv-security-card { text-align: center; padding: 1.2rem 1rem; border-radius: var(--radius-lg); background: var(--off-white); }
+  .pv-security-card--future { border: 1.5px dashed var(--grey-300); background: #fff; }
+  .pv-security-icon { width: 46px; height: 46px; border-radius: 50%; background: var(--pv-navy); display: flex; align-items: center; justify-content: center; margin: 0 auto .7rem; }
+  .pv-security-icon i { color: var(--pv-orange); font-size: 1.05rem; }
+  .pv-security-card--future .pv-security-icon { background: rgba(255,107,0,.1); }
+  .pv-security-card--future .pv-security-icon i { color: var(--pv-orange); }
+  .pv-security-title { font-size: .82rem; font-weight: 700; color: var(--pv-navy); }
+  .pv-security-badge { display: inline-block; font-size: .58rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--pv-orange); background: rgba(255,107,0,.1); padding: 2px 8px; border-radius: var(--radius-pill); margin-top: .4rem; }
+
+  /* User rights */
+  .pv-rights-grid { display: flex; flex-direction: column; gap: .6rem; }
+  .pv-rights-item { display: flex; align-items: center; gap: .8rem; padding: .9rem 1.1rem; border: 1.5px solid var(--grey-100); border-radius: var(--radius-md); transition: var(--transition); }
+  .pv-rights-item:hover { border-color: var(--pv-navy); background: var(--off-white); }
+  .pv-rights-icon { width: 38px; height: 38px; border-radius: 50%; background: rgba(8,28,58,.07); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .pv-rights-icon i { color: var(--pv-navy); font-size: .9rem; }
+  .pv-rights-title { font-size: .85rem; font-weight: 700; color: var(--pv-navy); }
+
+  .pv-contact-grid { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .pv-contact-item { display: flex; align-items: center; gap: .7rem; background: var(--off-white); border-radius: var(--radius-md); padding: .9rem 1.3rem; flex: 1; min-width: 220px; }
+  .pv-contact-item i { width: 38px; height: 38px; border-radius: 50%; background: var(--pv-navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: .9rem; flex-shrink: 0; }
+  .pv-contact-item a { font-size: .84rem; font-weight: 700; color: var(--pv-navy); text-decoration: none; }
+  .pv-contact-item a:hover { text-decoration: underline; }
+
+  .pv-fade { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+  .pv-fade.visible { opacity: 1; transform: none; }
+
+  body.pv-dark { background: #0B1526; }
+  body.pv-dark .pv-section, body.pv-dark .pv-toc { background: #12203A; border-color: #1E3050; }
+  body.pv-dark .pv-data-chip, body.pv-dark .pv-why-item, body.pv-dark .pv-security-card { background: #1A2B4A; }
+  </style>
+  <script src="nh-api.js"></script>
+</head>
+<body class="pv-page">
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar" style="--navy:#081C3A;">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+        </a>
+        <nav class="navbar__links">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="airbnb.html">Airbnb</a>
+          <a href="pricing.html">Pricing</a>
+        </nav>
+        <div class="navbar__actions">
+          <a href="notifications.html" class="notif-btn" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+          </a>
+          <a href="login.html" class="btn-nav-login">Login</a>
+          <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a><a href="listings.html">Listings</a><a href="airbnb.html">Airbnb</a>
+      <a href="pricing.html">Pricing</a><a href="login.html">Login</a><a href="signup.html">Sign Up</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="pv-hero">
+    <div class="container">
+      <div class="pv-hero__eye">Legal</div>
+      <h1 class="pv-hero__title">Privacy Policy</h1>
+      <p class="pv-hero__sub">NyumbaHub is committed to protecting your privacy. This Privacy Policy explains what information we collect, why we collect it, who we share it with, and the rights you have over your own data.</p>
+      <div class="pv-hero__updated"><i class="fa-regular fa-calendar"></i> Last updated: 29 July 2026</div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       MAIN
+  ============================================================ -->
+  <main class="pv-main">
+    <div class="container">
+      <div class="pv-layout">
+
+        <nav class="pv-toc" id="tocNav">
+          <div class="pv-toc__title">On This Page</div>
+          <a href="#p1" class="pv-toc-link" data-section="p1"><span class="num">1</span> Introduction</a>
+          <a href="#p2" class="pv-toc-link" data-section="p2"><span class="num">2</span> Information Collected</a>
+          <a href="#p3" class="pv-toc-link" data-section="p3"><span class="num">3</span> Why We Collect Data</a>
+          <a href="#p4" class="pv-toc-link" data-section="p4"><span class="num">4</span> Data Sharing</a>
+          <a href="#p5" class="pv-toc-link" data-section="p5"><span class="num">5</span> Cookies</a>
+          <a href="#p6" class="pv-toc-link" data-section="p6"><span class="num">6</span> Security</a>
+          <a href="#p7" class="pv-toc-link" data-section="p7"><span class="num">7</span> User Rights</a>
+          <a href="#p8" class="pv-toc-link" data-section="p8"><span class="num">8</span> Data Retention</a>
+          <a href="#p9" class="pv-toc-link" data-section="p9"><span class="num">9</span> Children's Privacy</a>
+          <a href="#p10" class="pv-toc-link" data-section="p10"><span class="num">10</span> Updates</a>
+          <a href="#p11" class="pv-toc-link" data-section="p11"><span class="num">11</span> Contact</a>
+        </nav>
+
+        <div>
+
+          <!-- 1. INTRODUCTION -->
+          <section class="pv-section pv-fade" id="p1">
+            <div class="pv-section__head"><div class="pv-section__num">1</div><h2 class="pv-section__title">Introduction</h2></div>
+            <p>At NyumbaHub, protecting your privacy is a core part of how we build trust across our marketplace. This Privacy Policy explains what personal information we collect when you use NyumbaHub, why we collect it, how it's used, who it may be shared with, and the rights you have over your own data. By using NyumbaHub, you consent to the practices described in this Policy.</p>
+          </section>
+
+          <!-- 2. INFORMATION COLLECTED -->
+          <section class="pv-section pv-fade" id="p2">
+            <div class="pv-section__head"><div class="pv-section__num">2</div><h2 class="pv-section__title">Information We Collect</h2></div>
+            <p>To operate the NyumbaHub platform, we collect the following categories of information:</p>
+            <div class="pv-data-grid">
+              <div class="pv-data-chip"><i class="fa-solid fa-user"></i> Name</div>
+              <div class="pv-data-chip"><i class="fa-solid fa-phone"></i> Phone Number</div>
+              <div class="pv-data-chip"><i class="fa-regular fa-envelope"></i> Email Address</div>
+              <div class="pv-data-chip"><i class="fa-solid fa-id-card"></i> National ID (verification)</div>
+              <div class="pv-data-chip"><i class="fa-regular fa-image"></i> Profile Picture</div>
+              <div class="pv-data-chip"><i class="fa-solid fa-location-dot"></i> Location</div>
+              <div class="pv-data-chip"><i class="fa-solid fa-house"></i> Property Listings</div>
+              <div class="pv-data-chip"><i class="fa-regular fa-comment-dots"></i> Messages</div>
+              <div class="pv-data-chip"><i class="fa-regular fa-calendar-check"></i> Booking History</div>
+              <div class="pv-data-chip"><i class="fa-solid fa-credit-card"></i> Payment History</div>
+              <div class="pv-data-chip"><i class="fa-regular fa-heart"></i> Saved Properties</div>
+              <div class="pv-data-chip"><i class="fa-solid fa-mobile-screen"></i> Device Information</div>
+              <div class="pv-data-chip"><i class="fa-solid fa-globe"></i> Browser Information</div>
+              <div class="pv-data-chip"><i class="fa-solid fa-cookie-bite"></i> Cookies</div>
+            </div>
+          </section>
+
+          <!-- 3. WHY WE COLLECT DATA -->
+          <section class="pv-section pv-fade" id="p3">
+            <div class="pv-section__head"><div class="pv-section__num">3</div><h2 class="pv-section__title">Why We Collect Data</h2></div>
+            <p>We use the information collected above for the following purposes:</p>
+            <div class="pv-why-grid">
+              <div class="pv-why-item"><i class="fa-solid fa-circle-check"></i> Account creation</div>
+              <div class="pv-why-item"><i class="fa-solid fa-circle-check"></i> Bookings</div>
+              <div class="pv-why-item"><i class="fa-solid fa-circle-check"></i> Messaging</div>
+              <div class="pv-why-item"><i class="fa-solid fa-circle-check"></i> Fraud prevention</div>
+              <div class="pv-why-item"><i class="fa-solid fa-circle-check"></i> Property verification</div>
+              <div class="pv-why-item"><i class="fa-solid fa-circle-check"></i> AI recommendations</div>
+              <div class="pv-why-item"><i class="fa-solid fa-circle-check"></i> Improving our services</div>
+              <div class="pv-why-item"><i class="fa-solid fa-circle-check"></i> Customer support</div>
+            </div>
+          </section>
+
+          <!-- 4. DATA SHARING -->
+          <section class="pv-section pv-fade" id="p4">
+            <div class="pv-section__head"><div class="pv-section__num">4</div><h2 class="pv-section__title">Data Sharing</h2></div>
+            <div class="pv-share-callout">
+              <i class="fa-solid fa-shield-halved"></i>
+              <p>We never sell your personal data to third parties.</p>
+            </div>
+            <p>Information may be shared, only as necessary to operate the platform, with:</p>
+            <div class="pv-share-list">
+              <div class="pv-share-item"><div class="pv-share-icon"><i class="fa-solid fa-key"></i></div><div><div class="pv-share-title">Landlords</div><div class="pv-share-desc">Relevant contact and booking details when you request a viewing or make a booking.</div></div></div>
+              <div class="pv-share-item"><div class="pv-share-icon"><i class="fa-solid fa-house-user"></i></div><div><div class="pv-share-title">Tenants</div><div class="pv-share-desc">Relevant listing and contact details when they book or message you.</div></div></div>
+              <div class="pv-share-item"><div class="pv-share-icon"><i class="fa-regular fa-credit-card"></i></div><div><div class="pv-share-title">Payment Providers</div><div class="pv-share-desc">Necessary transaction data to process M-Pesa, card and bank payments securely.</div></div></div>
+              <div class="pv-share-item"><div class="pv-share-icon"><i class="fa-solid fa-scale-balanced"></i></div><div><div class="pv-share-title">Government Authorities</div><div class="pv-share-desc">Only where legally required, such as in response to a valid legal request.</div></div></div>
+            </div>
+          </section>
+
+          <!-- 5. COOKIES -->
+          <section class="pv-section pv-fade" id="p5">
+            <div class="pv-section__head"><div class="pv-section__num">5</div><h2 class="pv-section__title">Cookies</h2></div>
+            <p>NyumbaHub uses cookies and similar technologies to operate and improve the platform, including:</p>
+            <ul>
+              <li><i class="fa-solid fa-cookie-bite"></i> <strong>Session cookies</strong> — to keep the platform functioning correctly as you browse.</li>
+              <li><i class="fa-solid fa-cookie-bite"></i> <strong>Login cookies</strong> — to keep you securely signed in between visits.</li>
+              <li><i class="fa-solid fa-cookie-bite"></i> <strong>Analytics cookies</strong> — to understand how the platform is used and where to improve.</li>
+              <li><i class="fa-solid fa-cookie-bite"></i> <strong>Performance cookies</strong> — to monitor and improve loading speed and reliability.</li>
+            </ul>
+          </section>
+
+          <!-- 6. SECURITY -->
+          <section class="pv-section pv-fade" id="p6">
+            <div class="pv-section__head"><div class="pv-section__num">6</div><h2 class="pv-section__title">Security</h2></div>
+            <p>We take the protection of your data seriously and apply the following safeguards:</p>
+            <div class="pv-security-grid">
+              <div class="pv-security-card"><div class="pv-security-icon"><i class="fa-solid fa-lock"></i></div><div class="pv-security-title">Encryption</div></div>
+              <div class="pv-security-card"><div class="pv-security-icon"><i class="fa-solid fa-server"></i></div><div class="pv-security-title">Secure Servers</div></div>
+              <div class="pv-security-card"><div class="pv-security-icon"><i class="fa-solid fa-shield-halved"></i></div><div class="pv-security-title">AI Fraud Detection</div></div>
+              <div class="pv-security-card"><div class="pv-security-icon"><i class="fa-solid fa-fingerprint"></i></div><div class="pv-security-title">Secure Authentication</div></div>
+              <div class="pv-security-card pv-security-card--future"><div class="pv-security-icon"><i class="fa-solid fa-mobile-screen-button"></i></div><div class="pv-security-title">Two-Factor Authentication</div><span class="pv-security-badge">Coming Soon</span></div>
+            </div>
+          </section>
+
+          <!-- 7. USER RIGHTS -->
+          <section class="pv-section pv-fade" id="p7">
+            <div class="pv-section__head"><div class="pv-section__num">7</div><h2 class="pv-section__title">User Rights</h2></div>
+            <p>You have full control over your personal data on NyumbaHub, including the right to:</p>
+            <div class="pv-rights-grid">
+              <div class="pv-rights-item"><div class="pv-rights-icon"><i class="fa-solid fa-eye"></i></div><div class="pv-rights-title">Access your data</div></div>
+              <div class="pv-rights-item"><div class="pv-rights-icon"><i class="fa-solid fa-pen"></i></div><div class="pv-rights-title">Update your information</div></div>
+              <div class="pv-rights-item"><div class="pv-rights-icon"><i class="fa-solid fa-trash"></i></div><div class="pv-rights-title">Delete your account</div></div>
+              <div class="pv-rights-item"><div class="pv-rights-icon"><i class="fa-solid fa-download"></i></div><div class="pv-rights-title">Download your information</div></div>
+              <div class="pv-rights-item"><div class="pv-rights-icon"><i class="fa-solid fa-rotate"></i></div><div class="pv-rights-title">Request corrections</div></div>
+            </div>
+            <p style="margin-top:1rem;">These rights can be exercised at any time from your <a href="settings.html" style="color:var(--pv-navy);font-weight:700;">Settings</a> page, or by contacting our support team directly.</p>
+          </section>
+
+          <!-- 8. DATA RETENTION -->
+          <section class="pv-section pv-fade" id="p8">
+            <div class="pv-section__head"><div class="pv-section__num">8</div><h2 class="pv-section__title">Data Retention</h2></div>
+            <p>We retain your personal data for as long as your account remains active, and for a reasonable period afterward as necessary to comply with legal obligations, resolve disputes, enforce our agreements, and maintain accurate booking and payment records. Once data is no longer needed for these purposes, it is securely deleted or anonymised. If you delete your account, most personal data is removed within a reasonable timeframe, except where retention is legally required (for example, financial transaction records).</p>
+          </section>
+
+          <!-- 9. CHILDREN'S PRIVACY -->
+          <section class="pv-section pv-fade" id="p9">
+            <div class="pv-section__head"><div class="pv-section__num">9</div><h2 class="pv-section__title">Children's Privacy</h2></div>
+            <p>NyumbaHub is intended for use by individuals who are <strong>18 years of age or older</strong>. We do not knowingly collect personal information from children under 18. If we become aware that a minor has created an account or provided personal data without appropriate consent, we will take steps to remove that information and close the account.</p>
+          </section>
+
+          <!-- 10. UPDATES -->
+          <section class="pv-section pv-fade" id="p10">
+            <div class="pv-section__head"><div class="pv-section__num">10</div><h2 class="pv-section__title">Updates to This Policy</h2></div>
+            <p>NyumbaHub may update this Privacy Policy from time to time to reflect changes in our data practices, technology, or legal requirements. Material changes will be communicated via email, in-app notification, or a notice on this page. We encourage you to review this Policy periodically. Continued use of NyumbaHub after changes take effect constitutes acceptance of the updated Policy.</p>
+          </section>
+
+          <!-- 11. CONTACT -->
+          <section class="pv-section pv-fade" id="p11">
+            <div class="pv-section__head"><div class="pv-section__num">11</div><h2 class="pv-section__title">Contact Us</h2></div>
+            <p>If you have any questions, concerns, or requests regarding this Privacy Policy or your personal data, please reach out to us:</p>
+            <div class="pv-contact-grid">
+              <div class="pv-contact-item"><i class="fa-regular fa-envelope"></i> <a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a></div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+          <p class="footer__tagline">Kenya's trusted marketplace for rentals, property sales and Airbnb stays. Find. Connect. Live.</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div><div class="footer__col-title">Company</div><div class="footer__links"><a href="about.html">About Us</a><a href="listings.html">All Listings</a><a href="pricing.html">Pricing Plans</a></div></div>
+        <div><div class="footer__col-title">Support</div><div class="footer__links"><a href="help.html">Help Centre</a><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="refunds.html">Refund Policy</a></div></div>
+        <div><div class="footer__col-title">Contact</div><div class="footer__links"><a href="messages.html">Send a Message</a><a href="tel:+254742125812">+254 742 125 812</a><a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a></div></div>
+      </div>
+      <div class="footer__bottom"><p>© 2026 NyumbaHub. Find • Connect • Live. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script>
+  document.getElementById('hamburger').addEventListener('click', function () {
+    this.classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+  (function () {
+    const badge = document.getElementById('notifBadge');
+    const count = 0;
+    if (count > 0) { badge.textContent = count > 9 ? '9+' : count; badge.style.display = 'flex'; }
+  })();
+  const pvRO = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.pv-fade').forEach(el => pvRO.observe(el));
+
+  const pvSections = document.querySelectorAll('.pv-section');
+  const pvTocLinks = document.querySelectorAll('.pv-toc-link');
+  const pvTocObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) pvTocLinks.forEach(link => link.classList.toggle('active', link.dataset.section === entry.target.id));
+    });
+  }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+  pvSections.forEach(sec => pvTocObserver.observe(sec));
+  pvTocLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById(link.dataset.section)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  </script>
+
+</body>
+</html>

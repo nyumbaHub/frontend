@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — NyumbaHub</title>
+  <link rel="icon" href="static/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+  /* ============================================================
+     ABOUT PAGE — theme override + styles
+  ============================================================ */
+  :root {
+    --ab-navy: #081C3A;
+    --ab-navy-light: #0F2A52;
+    --ab-orange: #FF6B00;
+  }
+  .ab-page { background: var(--off-white); }
+
+  /* ── ANIMATED HERO ── */
+  .ab-hero { position: relative; background: var(--ab-navy); padding: 150px 0 110px; overflow: hidden; text-align: center; }
+  .ab-hero__blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .35; animation: abFloat 14s ease-in-out infinite; }
+  .ab-hero__blob--1 { width: 380px; height: 380px; background: var(--ab-orange); top: -120px; left: -80px; animation-delay: 0s; }
+  .ab-hero__blob--2 { width: 320px; height: 320px; background: #2563EB; bottom: -100px; right: -60px; animation-delay: 3s; }
+  .ab-hero__blob--3 { width: 260px; height: 260px; background: #9333EA; top: 40%; left: 60%; animation-delay: 6s; }
+  @keyframes abFloat { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(30px,-40px) scale(1.08); } 66% { transform: translate(-20px,30px) scale(.95); } }
+  .ab-hero__inner { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+  .ab-hero__eye { display: inline-flex; align-items: center; gap: .5rem; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #ffb98a; margin-bottom: 1rem; }
+  .ab-hero__title { font-size: clamp(2.1rem,5vw,3.4rem); font-weight: 900; color: #fff; letter-spacing: -.03em; line-height: 1.1; margin-bottom: .9rem; }
+  .ab-hero__title em { font-style: normal; color: var(--ab-orange); }
+  .ab-hero__slogan { font-size: 1.1rem; font-weight: 700; color: #ffb98a; margin-bottom: 1.2rem; }
+  .ab-hero__sub { font-size: .95rem; color: rgba(255,255,255,.65); line-height: 1.8; }
+
+  /* ── SECTION WRAPPER ── */
+  .ab-section { padding: 72px 0; }
+  .ab-section--alt { background: #fff; }
+  .ab-section__head { text-align: center; max-width: 680px; margin: 0 auto 3rem; }
+
+  /* ── OUR STORY ── */
+  .ab-story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; align-items: center; }
+  @media (max-width: 860px) { .ab-story-grid { grid-template-columns: 1fr; } }
+  .ab-story-text p { font-size: .92rem; color: var(--text-dark); line-height: 1.85; margin-bottom: 1rem; }
+  .ab-problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  @media (max-width: 500px) { .ab-problem-grid { grid-template-columns: 1fr; } }
+  .ab-problem-card { background: #fff; border: 1.5px solid var(--grey-100); border-radius: var(--radius-lg); padding: 1.2rem 1.3rem; box-shadow: var(--shadow-xs); transition: var(--transition); }
+  .ab-problem-card:hover { border-color: var(--red); transform: translateY(-3px); }
+  .ab-problem-card i { color: var(--red); font-size: 1.1rem; margin-bottom: .6rem; display: block; }
+  .ab-problem-card__title { font-size: .84rem; font-weight: 700; color: var(--ab-navy); margin-bottom: .3rem; }
+  .ab-problem-card__desc { font-size: .76rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── MISSION / VISION ── */
+  .ab-mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+  @media (max-width: 700px) { .ab-mv-grid { grid-template-columns: 1fr; } }
+  .ab-mv-card { border-radius: var(--radius-2xl); padding: 2.2rem 2.4rem; position: relative; overflow: hidden; }
+  .ab-mv-card--mission { background: linear-gradient(135deg, var(--ab-navy), var(--ab-navy-light)); color: #fff; }
+  .ab-mv-card--vision { background: linear-gradient(135deg, #fff, var(--off-white)); border: 1.5px solid var(--grey-100); color: var(--ab-navy); }
+  .ab-mv-card::before { content: ''; position: absolute; top: -30%; right: -10%; width: 200px; height: 200px; background: radial-gradient(circle, rgba(255,107,0,.15) 0%, transparent 70%); pointer-events: none; }
+  .ab-mv-icon { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; }
+  .ab-mv-card--mission .ab-mv-icon { background: rgba(255,255,255,.14); }
+  .ab-mv-card--vision .ab-mv-icon { background: rgba(255,107,0,.1); }
+  .ab-mv-icon i { font-size: 1.3rem; color: var(--ab-orange); }
+  .ab-mv-card--mission .ab-mv-icon i { color: #fff; }
+  .ab-mv-label { font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .6rem; opacity: .7; }
+  .ab-mv-text { font-size: 1.2rem; font-weight: 700; line-height: 1.55; }
+
+  /* ── DIFFERENTIATORS GRID ── */
+  .ab-diff-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; }
+  @media (max-width: 900px) { .ab-diff-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 480px) { .ab-diff-grid { grid-template-columns: 1fr; } }
+  .ab-diff-card { background: #fff; border-radius: var(--radius-lg); border: 1.5px solid var(--grey-100); padding: 1.4rem 1.3rem; transition: var(--transition); text-align: center; }
+  .ab-diff-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--ab-orange); }
+  .ab-diff-icon { width: 48px; height: 48px; border-radius: 50%; background: rgba(8,28,58,.06); display: flex; align-items: center; justify-content: center; margin: 0 auto .8rem; }
+  .ab-diff-icon i { color: var(--ab-navy); font-size: 1.15rem; }
+  .ab-diff-card__title { font-size: .84rem; font-weight: 700; color: var(--ab-navy); }
+  .ab-diff-card--future { border-style: dashed; }
+  .ab-diff-card--future .ab-diff-icon { background: rgba(255,107,0,.08); }
+  .ab-diff-card--future .ab-diff-icon i { color: var(--ab-orange); }
+  .ab-diff-card--future .ab-diff-badge { display: inline-block; font-size: .6rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--ab-orange); background: rgba(255,107,0,.1); padding: 2px 8px; border-radius: var(--radius-pill); margin-top: .4rem; }
+
+  /* ── CORE VALUES ── */
+  .ab-values-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 1rem; }
+  @media (max-width: 900px) { .ab-values-grid { grid-template-columns: repeat(3,1fr); } }
+  @media (max-width: 560px) { .ab-values-grid { grid-template-columns: repeat(2,1fr); } }
+  .ab-value-card { text-align: center; padding: 1.6rem 1rem; }
+  .ab-value-icon { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--ab-navy), var(--ab-navy-light)); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; box-shadow: 0 8px 22px rgba(8,28,58,.25); transition: var(--transition); }
+  .ab-value-card:hover .ab-value-icon { transform: scale(1.08) rotate(-4deg); }
+  .ab-value-icon i { color: var(--ab-orange); font-size: 1.4rem; }
+  .ab-value-card__title { font-size: .88rem; font-weight: 800; color: var(--ab-navy); }
+
+  /* ── HOW IT WORKS ── */
+  .ab-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.2rem; position: relative; }
+  @media (max-width: 860px) { .ab-steps { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 480px) { .ab-steps { grid-template-columns: 1fr; } }
+  .ab-step { background: #fff; border-radius: var(--radius-xl); border: 1.5px solid var(--grey-100); padding: 1.8rem 1.4rem; text-align: center; position: relative; transition: var(--transition); }
+  .ab-step:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+  .ab-step__num { width: 40px; height: 40px; border-radius: 50%; background: var(--ab-navy); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1rem; margin: 0 auto 1rem; }
+  .ab-step__icon { font-size: 1.6rem; color: var(--ab-orange); margin-bottom: .8rem; }
+  .ab-step__title { font-size: .95rem; font-weight: 800; color: var(--ab-navy); margin-bottom: .4rem; }
+  .ab-step__desc { font-size: .78rem; color: var(--text-muted); line-height: 1.6; }
+  @media (min-width: 861px) {
+    .ab-step:not(:last-child)::after {
+      content: '\\f061'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+      position: absolute; top: 50%; right: -1.1rem; transform: translateY(-50%);
+      color: var(--grey-300); font-size: 1rem; z-index: 1;
+    }
+  }
+
+  /* ── MEET THE PLATFORM ── */
+  .ab-platform-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; }
+  @media (max-width: 860px) { .ab-platform-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 560px) { .ab-platform-grid { grid-template-columns: 1fr; } }
+  .ab-platform-card { border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--grey-100); transition: var(--transition); background: #fff; }
+  .ab-platform-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .ab-platform-card__top { height: 90px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .ab-platform-card__top i { font-size: 2rem; color: #fff; position: relative; z-index: 1; }
+  .ab-platform-card__top--1 { background: linear-gradient(135deg, var(--ab-navy), var(--ab-navy-light)); }
+  .ab-platform-card__top--2 { background: linear-gradient(135deg, var(--ab-orange), #ff8f3d); }
+  .ab-platform-card__top--3 { background: linear-gradient(135deg, #2563EB, #3b82f6); }
+  .ab-platform-card__top--4 { background: linear-gradient(135deg, #9333EA, #a855f7); }
+  .ab-platform-card__top--5 { background: linear-gradient(135deg, #16A34A, #22c55e); }
+  .ab-platform-card__top--6 { background: linear-gradient(135deg, #DC2626, #ef4444); }
+  .ab-platform-card__body { padding: 1.3rem 1.4rem; }
+  .ab-platform-card__title { font-size: .95rem; font-weight: 800; color: var(--ab-navy); margin-bottom: .4rem; }
+  .ab-platform-card__desc { font-size: .8rem; color: var(--text-muted); line-height: 1.65; }
+
+  /* ── WHY CHOOSE US ── */
+  .ab-why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+  @media (max-width: 700px) { .ab-why-grid { grid-template-columns: 1fr; } }
+  .ab-why-item { display: flex; align-items: center; gap: .9rem; background: #fff; border-radius: var(--radius-lg); border: 1.5px solid var(--grey-100); padding: 1.1rem 1.3rem; transition: var(--transition); }
+  .ab-why-item:hover { border-color: var(--green); }
+  .ab-why-icon { width: 42px; height: 42px; border-radius: 50%; background: rgba(22,163,74,.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ab-why-icon i { color: var(--green); font-size: 1rem; }
+  .ab-why-item__text { font-size: .86rem; font-weight: 700; color: var(--ab-navy); }
+
+  /* ── FUTURE ROADMAP (timeline) ── */
+  .ab-roadmap { position: relative; max-width: 780px; margin: 0 auto; padding-left: 2.4rem; }
+  .ab-roadmap::before { content: ''; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--ab-orange), var(--grey-100)); }
+  .ab-roadmap-item { position: relative; padding-bottom: 1.8rem; }
+  .ab-roadmap-item:last-child { padding-bottom: 0; }
+  .ab-roadmap-dot { position: absolute; left: -2.4rem; top: 2px; width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 2.5px solid var(--ab-orange); display: flex; align-items: center; justify-content: center; z-index: 1; }
+  .ab-roadmap-dot i { color: var(--ab-orange); font-size: .85rem; }
+  .ab-roadmap-card { background: #fff; border-radius: var(--radius-lg); border: 1.5px solid var(--grey-100); padding: 1.1rem 1.4rem; }
+  .ab-roadmap-card__title { font-size: .9rem; font-weight: 800; color: var(--ab-navy); margin-bottom: .3rem; }
+  .ab-roadmap-card__desc { font-size: .8rem; color: var(--text-muted); line-height: 1.6; }
+  .ab-roadmap-badge { display: inline-block; font-size: .6rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--ab-orange); background: rgba(255,107,0,.1); padding: 2px 9px; border-radius: var(--radius-pill); margin-bottom: .5rem; }
+
+  /* ── CONTACT ── */
+  .ab-contact-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; }
+  @media (max-width: 860px) { .ab-contact-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 480px) { .ab-contact-grid { grid-template-columns: 1fr; } }
+  .ab-contact-card { background: #fff; border-radius: var(--radius-lg); border: 1.5px solid var(--grey-100); padding: 1.4rem 1.2rem; text-align: center; transition: var(--transition); }
+  .ab-contact-card:hover { border-color: var(--ab-navy); transform: translateY(-3px); }
+  .ab-contact-card i { font-size: 1.4rem; color: var(--ab-navy); margin-bottom: .7rem; }
+  .ab-contact-card__label { font-size: .68rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: .3rem; }
+  .ab-contact-card a, .ab-contact-card__val { font-size: .84rem; font-weight: 700; color: var(--ab-navy); text-decoration: none; }
+  .ab-contact-card a:hover { text-decoration: underline; }
+  .ab-contact-socials { display: flex; gap: .6rem; justify-content: center; margin-top: .3rem; }
+  .ab-contact-socials a { width: 32px; height: 32px; border-radius: 50%; background: var(--off-white); display: flex; align-items: center; justify-content: center; color: var(--ab-navy); transition: var(--transition); }
+  .ab-contact-socials a:hover { background: var(--ab-navy); color: #fff; }
+
+  /* Fade-in */
+  .ab-fade { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+  .ab-fade.visible { opacity: 1; transform: none; }
+  .ab-delay-1 { transition-delay: .08s; } .ab-delay-2 { transition-delay: .16s; } .ab-delay-3 { transition-delay: .24s; } .ab-delay-4 { transition-delay: .32s; }
+
+  /* Dark mode ready */
+  body.ab-dark { background: #0B1526; }
+  body.ab-dark .ab-section--alt { background: #0F1C33; }
+  body.ab-dark .ab-problem-card, body.ab-dark .ab-diff-card, body.ab-dark .ab-step, body.ab-dark .ab-platform-card, body.ab-dark .ab-why-item, body.ab-dark .ab-roadmap-card, body.ab-dark .ab-contact-card { background: #12203A; border-color: #1E3050; }
+  body.ab-dark .ab-mv-card--vision { background: #12203A; color: #fff; }
+  </style>
+  <script src="nh-api.js"></script>
+</head>
+<body class="ab-page">
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar" style="--navy:#081C3A;">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+        </a>
+        <nav class="navbar__links">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="airbnb.html">Airbnb</a>
+          <a href="pricing.html">Pricing</a>
+        </nav>
+        <div class="navbar__actions">
+          <a href="notifications.html" class="notif-btn" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+          </a>
+          <a href="login.html" class="btn-nav-login">Login</a>
+          <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="listings.html">Listings</a>
+      <a href="airbnb.html">Airbnb</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Sign Up</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       HERO — animated background
+  ============================================================ -->
+  <section class="ab-hero">
+    <div class="ab-hero__blob ab-hero__blob--1"></div>
+    <div class="ab-hero__blob ab-hero__blob--2"></div>
+    <div class="ab-hero__blob ab-hero__blob--3"></div>
+    <div class="container">
+      <div class="ab-hero__inner">
+        <div class="ab-hero__eye">About Us</div>
+        <h1 class="ab-hero__title">About <em>NyumbaHub</em></h1>
+        <div class="ab-hero__slogan">Find. Connect. Live.</div>
+        <p class="ab-hero__sub">We're building Kenya's most trusted, AI-powered property marketplace — connecting tenants, landlords, Airbnb hosts and student hostels in one secure, transparent platform.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       OUR STORY
+  ============================================================ -->
+  <section class="ab-section">
+    <div class="container">
+      <div class="ab-section__head ab-fade">
+        <span class="section-eyebrow">Our Story</span>
+        <h2 class="section-title">Why We Built NyumbaHub</h2>
+        <p class="section-sub" style="margin:0 auto;">Finding a home in Kenya shouldn't feel like a gamble. We built NyumbaHub to fix what was broken.</p>
+      </div>
+
+      <div class="ab-story-grid">
+        <div class="ab-story-text ab-fade">
+          <p>For years, finding a home or booking a stay in Kenya has meant navigating a maze of frustration — unreliable brokers, listings that don't match reality, and a search process that drags on for weeks. Too many Kenyans have paid a "viewing fee" only to find the house was never actually available, or worse, never existed at all.</p>
+          <p>We built NyumbaHub because we believe finding a home should be simple, transparent and safe — not a stressful gamble. By combining verified listings, direct landlord communication, and AI-powered tools, we're removing the friction and risk from one of life's most important decisions: where you live.</p>
+        </div>
+        <div class="ab-problem-grid ab-fade ab-delay-1">
+          <div class="ab-problem-card"><i class="fa-solid fa-user-tie"></i><div class="ab-problem-card__title">Broker Frustrations</div><div class="ab-problem-card__desc">Endless middlemen adding cost and confusion to a simple search.</div></div>
+          <div class="ab-problem-card"><i class="fa-solid fa-house-circle-xmark"></i><div class="ab-problem-card__title">Fake Listings</div><div class="ab-problem-card__desc">Properties that don't exist, or were rented out weeks ago.</div></div>
+          <div class="ab-problem-card"><i class="fa-solid fa-hand-holding-dollar"></i><div class="ab-problem-card__title">Viewing Fee Scams</div><div class="ab-problem-card__desc">Paying just to see a house — with no guarantee it's even real.</div></div>
+          <div class="ab-problem-card"><i class="fa-solid fa-hourglass-half"></i><div class="ab-problem-card__title">Long Searches</div><div class="ab-problem-card__desc">Weeks spent scrolling through outdated, unverified adverts.</div></div>
+          <div class="ab-problem-card" style="grid-column:1/-1;"><i class="fa-solid fa-triangle-exclamation"></i><div class="ab-problem-card__title">Unsafe Transactions</div><div class="ab-problem-card__desc">Sending money to strangers with no verification, no records, and no recourse if something goes wrong.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       MISSION & VISION
+  ============================================================ -->
+  <section class="ab-section ab-section--alt">
+    <div class="container">
+      <div class="ab-mv-grid">
+        <div class="ab-mv-card ab-mv-card--mission ab-fade">
+          <div class="ab-mv-icon"><i class="fa-solid fa-bullseye"></i></div>
+          <div class="ab-mv-label">Our Mission</div>
+          <div class="ab-mv-text">To make finding a home simple, secure and stress-free.</div>
+        </div>
+        <div class="ab-mv-card ab-mv-card--vision ab-fade ab-delay-1">
+          <div class="ab-mv-icon"><i class="fa-solid fa-eye"></i></div>
+          <div class="ab-mv-label">Our Vision</div>
+          <div class="ab-mv-text">To become Africa's most trusted digital property marketplace.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       WHAT MAKES NYUMBAHUB DIFFERENT
+  ============================================================ -->
+  <section class="ab-section">
+    <div class="container">
+      <div class="ab-section__head ab-fade">
+        <span class="section-eyebrow">Our Difference</span>
+        <h2 class="section-title">What Makes NyumbaHub Different</h2>
+      </div>
+      <div class="ab-diff-grid">
+        <div class="ab-diff-card ab-fade"><div class="ab-diff-icon"><i class="fa-solid fa-circle-check"></i></div><div class="ab-diff-card__title">Verified Listings</div></div>
+        <div class="ab-diff-card ab-fade ab-delay-1"><div class="ab-diff-icon"><i class="fa-solid fa-user-shield"></i></div><div class="ab-diff-card__title">Verified Landlords</div></div>
+        <div class="ab-diff-card ab-fade ab-delay-2"><div class="ab-diff-icon"><i class="fa-solid fa-graduation-cap"></i></div><div class="ab-diff-card__title">Student Friendly</div></div>
+        <div class="ab-diff-card ab-fade ab-delay-3"><div class="ab-diff-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div><div class="ab-diff-card__title">AI Recommendations</div></div>
+        <div class="ab-diff-card ab-fade"><div class="ab-diff-icon"><i class="fa-regular fa-comment-dots"></i></div><div class="ab-diff-card__title">Direct Messaging</div></div>
+        <div class="ab-diff-card ab-fade ab-delay-1"><div class="ab-diff-icon"><i class="fa-regular fa-calendar-check"></i></div><div class="ab-diff-card__title">Booking Requests</div></div>
+        <div class="ab-diff-card ab-fade ab-delay-2"><div class="ab-diff-icon"><i class="fa-solid fa-suitcase-rolling"></i></div><div class="ab-diff-card__title">Airbnb</div></div>
+        <div class="ab-diff-card ab-fade ab-delay-3"><div class="ab-diff-icon"><i class="fa-solid fa-building-columns"></i></div><div class="ab-diff-card__title">Student Hostels</div></div>
+        <div class="ab-diff-card ab-fade"><div class="ab-diff-icon"><i class="fa-solid fa-bolt"></i></div><div class="ab-diff-card__title">Property Boosts</div></div>
+        <div class="ab-diff-card ab-diff-card--future ab-fade ab-delay-1"><div class="ab-diff-icon"><i class="fa-solid fa-umbrella"></i></div><div class="ab-diff-card__title">Property Insurance</div><span class="ab-diff-badge">Coming Soon</span></div>
+        <div class="ab-diff-card ab-diff-card--future ab-fade ab-delay-2"><div class="ab-diff-icon"><i class="fa-solid fa-sack-dollar"></i></div><div class="ab-diff-card__title">Property Financing</div><span class="ab-diff-badge">Coming Soon</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CORE VALUES
+  ============================================================ -->
+  <section class="ab-section ab-section--alt">
+    <div class="container">
+      <div class="ab-section__head ab-fade">
+        <span class="section-eyebrow">What We Stand For</span>
+        <h2 class="section-title">Core Values</h2>
+      </div>
+      <div class="ab-values-grid">
+        <div class="ab-value-card ab-fade"><div class="ab-value-icon"><i class="fa-solid fa-handshake"></i></div><div class="ab-value-card__title">Trust</div></div>
+        <div class="ab-value-card ab-fade ab-delay-1"><div class="ab-value-icon"><i class="fa-solid fa-eye"></i></div><div class="ab-value-card__title">Transparency</div></div>
+        <div class="ab-value-card ab-fade ab-delay-2"><div class="ab-value-icon"><i class="fa-solid fa-lightbulb"></i></div><div class="ab-value-card__title">Innovation</div></div>
+        <div class="ab-value-card ab-fade ab-delay-3"><div class="ab-value-icon"><i class="fa-solid fa-shield-halved"></i></div><div class="ab-value-card__title">Security</div></div>
+        <div class="ab-value-card ab-fade ab-delay-4"><div class="ab-value-icon"><i class="fa-solid fa-heart"></i></div><div class="ab-value-card__title">Customer First</div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       HOW NYUMBAHUB WORKS
+  ============================================================ -->
+  <section class="ab-section">
+    <div class="container">
+      <div class="ab-section__head ab-fade">
+        <span class="section-eyebrow">The Process</span>
+        <h2 class="section-title">How NyumbaHub Works</h2>
+      </div>
+      <div class="ab-steps">
+        <div class="ab-step ab-fade">
+          <div class="ab-step__num">1</div>
+          <i class="fa-solid fa-magnifying-glass ab-step__icon"></i>
+          <div class="ab-step__title">Search</div>
+          <div class="ab-step__desc">Browse verified rentals, Airbnb stays and student hostels near you.</div>
+        </div>
+        <div class="ab-step ab-fade ab-delay-1">
+          <div class="ab-step__num">2</div>
+          <i class="fa-regular fa-comment-dots ab-step__icon"></i>
+          <div class="ab-step__title">Connect</div>
+          <div class="ab-step__desc">Chat directly with the verified landlord or host — no middlemen.</div>
+        </div>
+        <div class="ab-step ab-fade ab-delay-2">
+          <div class="ab-step__num">3</div>
+          <i class="fa-regular fa-calendar-check ab-step__icon"></i>
+          <div class="ab-step__title">Book</div>
+          <div class="ab-step__desc">Request a free viewing or reserve your Airbnb stay in-app.</div>
+        </div>
+        <div class="ab-step ab-fade ab-delay-3">
+          <div class="ab-step__num">4</div>
+          <i class="fa-solid fa-key ab-step__icon"></i>
+          <div class="ab-step__title">Move In</div>
+          <div class="ab-step__desc">Confirm the details in person, then move in with total confidence.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       MEET THE PLATFORM
+  ============================================================ -->
+  <section class="ab-section ab-section--alt">
+    <div class="container">
+      <div class="ab-section__head ab-fade">
+        <span class="section-eyebrow">One Platform, Every Need</span>
+        <h2 class="section-title">Meet the Platform</h2>
+      </div>
+      <div class="ab-platform-grid">
+        <div class="ab-platform-card ab-fade">
+          <div class="ab-platform-card__top ab-platform-card__top--1"><i class="fa-solid fa-house"></i></div>
+          <div class="ab-platform-card__body"><div class="ab-platform-card__title">Listings</div><div class="ab-platform-card__desc">Thousands of verified rentals, houses for sale and commercial spaces across Kenya.</div></div>
+        </div>
+        <div class="ab-platform-card ab-fade ab-delay-1">
+          <div class="ab-platform-card__top ab-platform-card__top--2"><i class="fa-solid fa-suitcase-rolling"></i></div>
+          <div class="ab-platform-card__body"><div class="ab-platform-card__title">Airbnb</div><div class="ab-platform-card__desc">Short-stay apartments, villas and holiday homes with free listings and a 12% commission on gross booking value.</div></div>
+        </div>
+        <div class="ab-platform-card ab-fade ab-delay-2">
+          <div class="ab-platform-card__top ab-platform-card__top--3"><i class="fa-solid fa-building-columns"></i></div>
+          <div class="ab-platform-card__body"><div class="ab-platform-card__title">Student Hostels</div><div class="ab-platform-card__desc">Affordable, secure accommodation built specifically for university and college students.</div></div>
+        </div>
+        <div class="ab-platform-card ab-fade ab-delay-3">
+          <div class="ab-platform-card__top ab-platform-card__top--4"><i class="fa-solid fa-building"></i></div>
+          <div class="ab-platform-card__body"><div class="ab-platform-card__title">Commercial</div><div class="ab-platform-card__desc">Shops, offices and warehouses for Kenya's growing business community.</div></div>
+        </div>
+        <div class="ab-platform-card ab-fade">
+          <div class="ab-platform-card__top ab-platform-card__top--5"><i class="fa-solid fa-key"></i></div>
+          <div class="ab-platform-card__body"><div class="ab-platform-card__title">Property Owners</div><div class="ab-platform-card__desc">Landlords list, manage and grow their portfolio with AI-powered tools and analytics.</div></div>
+        </div>
+        <div class="ab-platform-card ab-fade ab-delay-1">
+          <div class="ab-platform-card__top ab-platform-card__top--6"><i class="fa-solid fa-handshake"></i></div>
+          <div class="ab-platform-card__body"><div class="ab-platform-card__title">Agents</div><div class="ab-platform-card__desc">Real estate agents and agencies manage multiple listings from one powerful dashboard.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       WHY CHOOSE NYUMBAHUB
+  ============================================================ -->
+  <section class="ab-section">
+    <div class="container">
+      <div class="ab-section__head ab-fade">
+        <span class="section-eyebrow">The NyumbaHub Promise</span>
+        <h2 class="section-title">Why Choose NyumbaHub</h2>
+      </div>
+      <div class="ab-why-grid">
+        <div class="ab-why-item ab-fade"><div class="ab-why-icon"><i class="fa-solid fa-check"></i></div><div class="ab-why-item__text">No fake listings</div></div>
+        <div class="ab-why-item ab-fade ab-delay-1"><div class="ab-why-icon"><i class="fa-solid fa-check"></i></div><div class="ab-why-item__text">No unnecessary broker fees</div></div>
+        <div class="ab-why-item ab-fade ab-delay-2"><div class="ab-why-icon"><i class="fa-solid fa-check"></i></div><div class="ab-why-item__text">Verified properties</div></div>
+        <div class="ab-why-item ab-fade ab-delay-3"><div class="ab-why-icon"><i class="fa-solid fa-check"></i></div><div class="ab-why-item__text">AI-powered recommendations</div></div>
+        <div class="ab-why-item ab-fade"><div class="ab-why-icon"><i class="fa-solid fa-check"></i></div><div class="ab-why-item__text">Secure communication</div></div>
+        <div class="ab-why-item ab-fade ab-delay-1"><div class="ab-why-icon"><i class="fa-solid fa-check"></i></div><div class="ab-why-item__text">Modern experience</div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FUTURE ROADMAP
+  ============================================================ -->
+  <section class="ab-section ab-section--alt">
+    <div class="container">
+      <div class="ab-section__head ab-fade">
+        <span class="section-eyebrow">What's Next</span>
+        <h2 class="section-title">Future Roadmap</h2>
+        <p class="section-sub" style="margin:0 auto;">We're just getting started. Here's what we're building next.</p>
+      </div>
+      <div class="ab-roadmap">
+        <div class="ab-roadmap-item ab-fade">
+          <div class="ab-roadmap-dot"><i class="fa-solid fa-umbrella"></i></div>
+          <div class="ab-roadmap-card"><span class="ab-roadmap-badge">Roadmap</span><div class="ab-roadmap-card__title">Property Insurance</div><div class="ab-roadmap-card__desc">Protect your home, belongings and tenancy with insurance built directly into NyumbaHub.</div></div>
+        </div>
+        <div class="ab-roadmap-item ab-fade ab-delay-1">
+          <div class="ab-roadmap-dot"><i class="fa-solid fa-building-columns"></i></div>
+          <div class="ab-roadmap-card"><span class="ab-roadmap-badge">Roadmap</span><div class="ab-roadmap-card__title">Mortgage Services</div><div class="ab-roadmap-card__desc">Connect with lenders and explore home financing options without leaving the platform.</div></div>
+        </div>
+        <div class="ab-roadmap-item ab-fade ab-delay-2">
+          <div class="ab-roadmap-dot"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <div class="ab-roadmap-card"><span class="ab-roadmap-badge">Roadmap</span><div class="ab-roadmap-card__title">AI Smart Search</div><div class="ab-roadmap-card__desc">Describe your ideal home in plain language and let our AI find the perfect match.</div></div>
+        </div>
+        <div class="ab-roadmap-item ab-fade ab-delay-3">
+          <div class="ab-roadmap-dot"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="ab-roadmap-card"><span class="ab-roadmap-badge">Roadmap</span><div class="ab-roadmap-card__title">Investment Properties</div><div class="ab-roadmap-card__desc">Discover and evaluate rental properties as investment opportunities, backed by real data.</div></div>
+        </div>
+        <div class="ab-roadmap-item ab-fade ab-delay-4">
+          <div class="ab-roadmap-dot"><i class="fa-solid fa-id-badge"></i></div>
+          <div class="ab-roadmap-card"><span class="ab-roadmap-badge">Roadmap</span><div class="ab-roadmap-card__title">Tenant Credit Score</div><div class="ab-roadmap-card__desc">Build a portable rental history and credit score that follows you between properties.</div></div>
+        </div>
+        <div class="ab-roadmap-item ab-fade">
+          <div class="ab-roadmap-dot"><i class="fa-solid fa-chart-simple"></i></div>
+          <div class="ab-roadmap-card"><span class="ab-roadmap-badge">Roadmap</span><div class="ab-roadmap-card__title">Landlord Analytics</div><div class="ab-roadmap-card__desc">Deeper insights into listing performance, tenant demand and pricing trends.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section class="ab-section">
+    <div class="container">
+      <div class="ab-section__head ab-fade">
+        <span class="section-eyebrow">Get In Touch</span>
+        <h2 class="section-title">Contact NyumbaHub</h2>
+      </div>
+      <div class="ab-contact-grid">
+        <div class="ab-contact-card ab-fade">
+          <i class="fa-solid fa-globe"></i>
+          <div class="ab-contact-card__label">Website</div>
+          <a href="https://www.nyumbahub.co.ke" target="_blank" rel="noopener">www.nyumbahub.co.ke</a>
+        </div>
+        <div class="ab-contact-card ab-fade ab-delay-1">
+          <i class="fa-regular fa-envelope"></i>
+          <div class="ab-contact-card__label">Email</div>
+          <a href="mailto:hello@nyumbahub.co.ke">hello@nyumbahub.co.ke</a>
+        </div>
+        <div class="ab-contact-card ab-fade ab-delay-2">
+          <i class="fa-solid fa-headset"></i>
+          <div class="ab-contact-card__label">Support</div>
+          <a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a>
+        </div>
+        <div class="ab-contact-card ab-fade ab-delay-3">
+          <i class="fa-regular fa-share-from-square"></i>
+          <div class="ab-contact-card__label">Social Media</div>
+          <div class="ab-contact-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+          <p class="footer__tagline">Kenya's trusted marketplace for rentals, property sales and Airbnb stays. Find. Connect. Live.</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Company</div>
+          <div class="footer__links">
+            <a href="about.html">About Us</a>
+            <a href="listings.html">All Listings</a>
+            <a href="pricing.html">Pricing Plans</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Support</div>
+          <div class="footer__links">
+            <a href="help.html">Help Centre</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="refunds.html">Refund Policy</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <div class="footer__links">
+            <a href="messages.html">Send a Message</a>
+            <a href="tel:+254742125812">+254 742 125 812</a>
+            <a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 NyumbaHub. Find • Connect • Live. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+  /* ── Hamburger ── */
+  document.getElementById('hamburger').addEventListener('click', function () {
+    this.classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  /* ── Notification badge ── */
+  (function () {
+    const badge = document.getElementById('notifBadge');
+    const count = 0;
+    if (count > 0) { badge.textContent = count > 9 ? '9+' : count; badge.style.display = 'flex'; }
+  })();
+
+  /* ── Fade-in on scroll ── */
+  const abRO = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.ab-fade').forEach(el => abRO.observe(el));
+  </script>
+
+</body>
+</html>

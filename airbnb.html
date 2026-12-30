@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airbnb Stays — NyumbaHub</title>
+  <link rel="icon" href="static/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+  /* ── PAGE HERO ── */
+  .ab-hero {
+    background: #0A1F44;
+    padding: 120px 0 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ab-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 50%, rgba(255,122,0,.08) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 10% 30%, rgba(201,168,76,.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .ab-hero__inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+  .ab-hero__eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-light); }
+  .ab-hero__eyebrow::before { content: ''; width: 20px; height: 2px; background: var(--gold); border-radius: 2px; }
+  .ab-hero__title { font-size: clamp(2rem,4.5vw,3.2rem); font-weight: 900; color: #fff; letter-spacing: -.03em; line-height: 1.12; margin: 0; }
+  .ab-hero__title em { font-style: normal; color: var(--orange); }
+  .ab-hero__sub { font-size: 1rem; color: rgba(255,255,255,.6); max-width: 520px; line-height: 1.75; margin: 0; }
+  .ab-hero__meta { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; padding-top: .4rem; }
+  .ab-hero__meta-item { display: flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 600; color: rgba(255,255,255,.6); }
+  .ab-hero__meta-item svg { width:15px; height:15px; color: var(--gold); flex-shrink:0; }
+  .ab-hero__badge { display: inline-flex; align-items: center; gap: .45rem; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius-pill); padding: .38rem .9rem; font-size: .75rem; font-weight: 700; color: #fff; }
+  .ab-hero__badge .dot { width: 7px; height: 7px; background: #4ADE80; border-radius: 50%; animation: dotPulse 2s ease-in-out infinite; }
+  @keyframes dotPulse { 0%,100% { box-shadow: 0 0 0 2px rgba(74,222,128,.2); } 50% { box-shadow: 0 0 0 5px rgba(74,222,128,.35); } }
+
+  /* ── CATEGORY TABS ── */
+  .ab-cats { background: var(--white); border-bottom: 1px solid var(--grey-100); position: sticky; top: 72px; z-index: 90; }
+  .ab-cats__inner { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .ab-cats__inner::-webkit-scrollbar { display: none; }
+  .ab-cat-btn { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: 1rem 1.4rem; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); border-bottom: 2px solid transparent; border-top: none; border-left: none; border-right: none; background: none; transition: var(--transition); white-space: nowrap; cursor: pointer; flex-shrink: 0; font-family: var(--font); }
+  .ab-cat-btn svg { width:22px; height:22px; }
+  .ab-cat-btn:hover { color: var(--navy); border-bottom-color: var(--grey-200); }
+  .ab-cat-btn.active { color: var(--navy); border-bottom-color: var(--navy); }
+
+  /* ── FILTER BAR ── */
+  .ab-filter-bar { background: var(--off-white); border-bottom: 1px solid var(--grey-100); padding: .9rem 0; }
+  .ab-filter-bar__inner { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+  .ab-filter-btn { display: inline-flex; align-items: center; gap: .4rem; height: 38px; padding: 0 1rem; background: var(--white); border: 1.5px solid var(--grey-200); border-radius: var(--radius-pill); font-size: .78rem; font-weight: 600; color: var(--navy); cursor: pointer; transition: var(--transition); white-space: nowrap; font-family: var(--font); }
+  .ab-filter-btn svg { width:14px; height:14px; }
+  .ab-filter-btn:hover { border-color: var(--navy); box-shadow: var(--shadow-xs); }
+  .ab-filter-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .ab-filter-btn--icon { width: 38px; padding: 0; justify-content: center; }
+  .ab-filter-spacer { margin-left: auto; }
+  .ab-results-count { font-size: .8rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+
+  /* ── DESTINATIONS ── */
+  .ab-dest { padding: 48px 0 40px; background: var(--white); border-bottom: 1px solid var(--grey-100); }
+  .ab-dest__head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1.4rem; gap: 1rem; }
+  .ab-dest__title { font-size: 1.1rem; font-weight: 800; color: var(--navy); }
+  .ab-dest__grid { display: grid; grid-template-columns: repeat(6,1fr); gap: .75rem; }
+  .ab-dest-card { position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 3/4; cursor: pointer; transition: var(--transition); display: block; }
+  .ab-dest-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .ab-dest-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; display: block; }
+  .ab-dest-card:hover img { transform: scale(1.06); }
+  .ab-dest-card__overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,14,35,.82) 0%, transparent 60%); }
+  .ab-dest-card__info { position: absolute; bottom: 0; left: 0; right: 0; padding: .9rem; }
+  .ab-dest-card__name { font-size: .9rem; font-weight: 800; color: #fff; }
+  .ab-dest-card__count { font-size: .65rem; color: rgba(255,255,255,.6); margin-top: 2px; }
+  .ab-dest-card__pill { position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,.92); border-radius: var(--radius-pill); padding: 2px 9px; font-size: .6rem; font-weight: 800; color: var(--navy); letter-spacing: .04em; text-transform: uppercase; }
+
+  /* ── LISTINGS SECTION ── */
+  .ab-section { padding: 56px 0 80px; background: var(--off-white); }
+  .ab-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.8rem; }
+
+  /* ── AIRBNB CARD ── */
+  .ab-card { background: var(--white); border-radius: var(--radius-2xl); overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--grey-100); transition: var(--transition); display: flex; flex-direction: column; }
+  .ab-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-xl); }
+  .ab-card__img-wrap { position: relative; overflow: hidden; height: 240px; flex-shrink: 0; }
+  .ab-card__img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; display: block; }
+  .ab-card:hover .ab-card__img { transform: scale(1.05); }
+  .ab-card__badges { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: .4rem; }
+  .ab-badge { display: inline-flex; align-items: center; gap: .35rem; padding: .28rem .7rem; border-radius: var(--radius-pill); font-size: .62rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; backdrop-filter: blur(10px); }
+  .ab-badge--verified { background: rgba(22,163,74,.92); color: #fff; }
+  .ab-badge--superhost { background: rgba(255,122,0,.92); color: #fff; }
+  .ab-badge svg { width:11px; height:11px; }
+  .ab-card__cat { position: absolute; top: 12px; right: 12px; background: rgba(10,31,68,.82); color: rgba(255,255,255,.92); border-radius: var(--radius-pill); padding: .28rem .75rem; font-size: .62rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; backdrop-filter: blur(8px); }
+  .ab-card__rating-strip { position: absolute; bottom: 12px; left: 12px; display: flex; align-items: center; gap: .35rem; background: rgba(255,255,255,.92); border-radius: var(--radius-pill); padding: .28rem .75rem; backdrop-filter: blur(8px); }
+  .ab-card__stars { color: #f59e0b; font-size: .75rem; }
+  .ab-card__rating-num { font-size: .72rem; font-weight: 800; color: var(--navy); }
+  .ab-card__review-count { font-size: .66rem; color: var(--text-muted); }
+  .ab-card__actions { position: absolute; bottom: 12px; right: 12px; display: flex; gap: .4rem; }
+  .ab-card__action-btn { width: 34px; height: 34px; background: rgba(255,255,255,.92); border: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); backdrop-filter: blur(8px); color: var(--navy); }
+  .ab-card__action-btn svg { width:16px; height:16px; }
+  .ab-card__action-btn:hover { background: var(--white); transform: scale(1.12); }
+.ab-card__action-btn.is-saved { color: #DC2626; }
+  .ab-card__body { padding: 1.3rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
+  .ab-card__price-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: .5rem; }
+  .ab-card__price { font-size: 1.25rem; font-weight: 900; color: var(--navy); letter-spacing: -.02em; }
+  .ab-card__price span { font-size: .78rem; font-weight: 500; color: var(--text-muted); }
+  .ab-card__host { font-size: .7rem; color: var(--text-muted); display: flex; align-items: center; gap: .3rem; }
+  .ab-card__host img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--grey-200); }
+  .ab-card__title {
+    font-size: .98rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: .3rem;
+    line-height: 1.3;
+    max-height: 2.6em;
+    overflow: hidden;
+  }
+  .ab-card__location { display: flex; align-items: center; gap: .3rem; font-size: .78rem; color: var(--text-muted); margin-bottom: .9rem; }
+  .ab-card__location svg { width:13px; height:13px; flex-shrink:0; color: var(--navy); }
+  .ab-card__specs { display: flex; gap: 1.1rem; flex-wrap: wrap; margin-bottom: .9rem; }
+  .ab-spec { display: flex; align-items: center; gap: .3rem; font-size: .75rem; color: var(--text-muted); font-weight: 500; }
+  .ab-spec svg { width:13px; height:13px; color: var(--navy); flex-shrink:0; }
+  .ab-card__amenities { display: grid; grid-template-columns: repeat(5,1fr); gap: .4rem; padding: .9rem 0; border-top: 1px solid var(--grey-100); border-bottom: 1px solid var(--grey-100); margin-bottom: .9rem; }
+  .ab-amenity { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .2rem; }
+  .ab-amenity__icon { width: 30px; height: 30px; background: var(--off-white); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; }
+  .ab-amenity__icon svg { width:14px; height:14px; color: var(--navy); }
+  .ab-amenity--unavailable .ab-amenity__icon { opacity: .28; }
+  .ab-amenity__label { font-size: .58rem; font-weight: 600; color: var(--text-muted); line-height: 1.2; }
+  .ab-amenity--unavailable .ab-amenity__label { opacity: .38; text-decoration: line-through; }
+  .ab-card__ctas { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: auto; }
+  .btn-book { grid-column: 1/-1; background: #0A1F44; color: #fff; border: none; border-radius: 100px; padding: .72rem 1rem; font-size: .85rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: .4rem; transition: all .28s ease; font-family: var(--font); }
+  .btn-book:hover { background: #132952; box-shadow: 0 6px 24px rgba(10,31,68,.3); transform: translateY(-2px); }
+  .btn-book svg { width:15px; height:15px; }
+  .ab-card__cta-secondary { background: var(--white); color: var(--navy); border: 1.5px solid var(--grey-200); border-radius: 100px; padding: .6rem .8rem; font-size: .78rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: .35rem; transition: var(--transition); font-family: var(--font); }
+  .ab-card__cta-secondary:hover { border-color: var(--navy); background: rgba(10,31,68,.04); }
+  .ab-card__cta-secondary svg { width:13px; height:13px; }
+
+  /* ── EMPTY STATE ── */
+  .ab-empty { text-align: center; padding: 96px 28px; grid-column: 1/-1; }
+  .ab-empty__icon { width: 80px; height: 80px; background: var(--off-white); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.6rem; border: 2px dashed var(--grey-300); }
+  .ab-empty__icon svg { width:36px; height:36px; color: var(--grey-500); }
+  .ab-empty h3 { font-size: 1.3rem; margin-bottom: .5rem; color: var(--navy); }
+  .ab-empty p { font-size: .9rem; color: var(--text-muted); max-width: 380px; margin: 0 auto 2rem; line-height: 1.7; }
+
+  /* ── LOADING SKELETON ── */
+  .ab-skeleton { background: var(--white); border-radius: var(--radius-2xl); overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--grey-100); }
+  .ab-skel-img { height: 240px; background: linear-gradient(90deg, var(--grey-100) 25%, var(--grey-200) 50%, var(--grey-100) 75%); background-size: 400% 100%; animation: shimmer 1.4s infinite; }
+  .ab-skel-body { padding: 1.3rem 1.4rem; }
+  .ab-skel-line { height: 14px; border-radius: 8px; background: linear-gradient(90deg, var(--grey-100) 25%, var(--grey-200) 50%, var(--grey-100) 75%); background-size: 400% 100%; animation: shimmer 1.4s infinite; margin-bottom: .7rem; }
+  .ab-skel-line--short { width: 55%; }
+  .ab-skel-line--xs { width: 35%; }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  /* ── HOST BANNER ── */
+  .ab-host-banner { background: var(--navy); padding: 72px 0; position: relative; overflow: hidden; }
+  .ab-host-banner::before { content: ''; position: absolute; top: -40%; right: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(255,122,0,.12) 0%, transparent 65%); pointer-events: none; }
+  .ab-host-banner__inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  .ab-host-banner__title { font-size: clamp(1.5rem,3vw,2.2rem); font-weight: 900; color: #fff; letter-spacing: -.02em; margin-bottom: .5rem; }
+  .ab-host-banner__title em { font-style:normal; color: var(--orange); }
+  .ab-host-banner__sub { font-size: .9rem; color: rgba(255,255,255,.55); line-height: 1.7; max-width: 440px; }
+  .ab-host-banner__perks { display: flex; gap: 1.6rem; flex-wrap: wrap; margin-top: 1.2rem; }
+  .ab-host-perk { display: flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 600; color: rgba(255,255,255,.7); }
+  .ab-host-perk svg { width:14px; height:14px; color: var(--gold); flex-shrink:0; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .55s ease, transform .55s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .delay-1 { transition-delay: .08s; }
+  .delay-2 { transition-delay: .16s; }
+  .delay-3 { transition-delay: .24s; }
+
+
+  /* ── Category panels — show/hide on tab click ── */
+  .cat-panel { display: none; }
+  .cat-panel.active { display: grid; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .ab-grid { grid-template-columns: repeat(2,1fr); }
+    .ab-dest__grid { grid-template-columns: repeat(3,1fr); }
+  }
+  @media (max-width: 768px) {
+    .ab-hero { padding: 100px 0 48px; }
+    .ab-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+    .ab-dest__grid { grid-template-columns: repeat(2,1fr); }
+    .ab-host-banner__inner { flex-direction: column; text-align: center; }
+    .ab-host-banner__perks { justify-content: center; }
+  }
+  @media (max-width: 480px) {
+    .ab-card__amenities { grid-template-columns: repeat(5,1fr); }
+    .ab-card__img-wrap { height: 200px; }
+  }
+  </style>
+  <script src="nh-api.js"></script>
+<script src="app.js"></script>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:95px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+        </a>
+        <nav class="navbar__links">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="airbnb.html" class="active">Airbnb</a>
+        </nav>
+        <div class="navbar__actions">
+          <a href="login.html" class="btn-nav-login">Login</a>
+          <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+          <a href="notifications.html" class="notif-btn" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+          </a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="listings.html">Listings</a>
+      <a href="airbnb.html">Airbnb</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Sign Up</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       PAGE HERO
+  ============================================================ -->
+  <section class="ab-hero">
+    <div class="container">
+      <div class="ab-hero__inner">
+        <div class="ab-hero__eyebrow">Airbnb Stays in Kenya</div>
+        <h1 class="ab-hero__title">
+          Find Your Perfect<br><em>Short-Stay Escape.</em>
+        </h1>
+        <p class="ab-hero__sub">
+          Discover verified villas, beach homes, studios and serviced apartments
+          across Kenya's most beautiful destinations. Every stay is host-verified.
+        </p>
+        <div class="ab-hero__meta">
+          <div class="ab-hero__meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            All properties verified
+          </div>
+          <div class="ab-hero__meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            Pay securely via M-Pesa
+          </div>
+          <div class="ab-hero__meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Free cancellation available
+          </div>
+          <div class="ab-hero__badge">
+            <span class="dot"></span>
+            <span id="liveCount">Loading stays…</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CATEGORY TABS
+  ============================================================ -->
+  <div class="ab-cats" id="categoryTabs">
+    <div class="container">
+      <div class="ab-cats__inner">
+
+        <button class="ab-cat-btn active" data-cat="all">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          All Stays
+        </button>
+
+        <button class="ab-cat-btn" data-cat="luxury_villa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Luxury Villas
+        </button>
+
+        <button class="ab-cat-btn" data-cat="holiday_home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Holiday Homes
+        </button>
+
+        <button class="ab-cat-btn" data-cat="beach_apartment">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+          Beach Apartments
+        </button>
+
+        <button class="ab-cat-btn" data-cat="studio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Studios
+        </button>
+
+        <button class="ab-cat-btn" data-cat="serviced_apartment">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+          Serviced Apartments
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       FILTER BAR
+  ============================================================ -->
+  <div class="ab-filter-bar">
+    <div class="container">
+      <div class="ab-filter-bar__inner">
+        <button class="ab-filter-btn" id="filterGuests">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          Guests
+        </button>
+        <button class="ab-filter-btn" id="filterPrice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Price Range
+        </button>
+        <button class="ab-filter-btn" id="filterBeds">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+          Bedrooms
+        </button>
+        <button class="ab-filter-btn" id="filterPool">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+          Pool
+        </button>
+        <button class="ab-filter-btn" id="filterWifi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          Wi-Fi
+        </button>
+        <button class="ab-filter-btn" id="filterSuperhost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Superhost
+        </button>
+        <div class="ab-filter-spacer"></div>
+        <span class="ab-results-count" id="resultsCount">Loading…</span>
+        <button class="ab-filter-btn ab-filter-btn--icon" id="filterAll" title="All filters">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       POPULAR DESTINATIONS
+  ============================================================ -->
+  <section class="ab-dest">
+    <div class="container">
+      <div class="ab-dest__head">
+        <h2 class="ab-dest__title">Popular Destinations</h2>
+        <a href="#listings" class="btn btn-secondary btn-sm">View all stays →</a>
+      </div>
+      <div class="ab-dest__grid">
+
+        <a href="#listings" class="ab-dest-card reveal delay-1" data-dest="Diani">
+          <img src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?w=400&q=80" alt="Diani Beach Kenya">
+          <div class="ab-dest-card__overlay"></div>
+          <div class="ab-dest-card__pill">Popular</div>
+          <div class="ab-dest-card__info">
+            <div class="ab-dest-card__name">Diani</div>
+            <div class="ab-dest-card__count" id="dest-diani">Loading…</div>
+          </div>
+        </a>
+
+        <a href="#listings" class="ab-dest-card reveal delay-2" data-dest="Watamu">
+          <img src="https://images.unsplash.com/photo-1559494007-9f5847c49d94?w=400&q=80" alt="Watamu Kenya">
+          <div class="ab-dest-card__overlay"></div>
+          <div class="ab-dest-card__info">
+            <div class="ab-dest-card__name">Watamu</div>
+            <div class="ab-dest-card__count" id="dest-watamu">Loading…</div>
+          </div>
+        </a>
+
+        <a href="#listings" class="ab-dest-card reveal delay-3" data-dest="Naivasha">
+          <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=400&q=80" alt="Naivasha Kenya">
+          <div class="ab-dest-card__overlay"></div>
+          <div class="ab-dest-card__info">
+            <div class="ab-dest-card__name">Naivasha</div>
+            <div class="ab-dest-card__count" id="dest-naivasha">Loading…</div>
+          </div>
+        </a>
+
+        <a href="#listings" class="ab-dest-card reveal delay-1" data-dest="Kilimani">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&q=80" alt="Kilimani Nairobi">
+          <div class="ab-dest-card__overlay"></div>
+          <div class="ab-dest-card__pill">Trending</div>
+          <div class="ab-dest-card__info">
+            <div class="ab-dest-card__name">Kilimani</div>
+            <div class="ab-dest-card__count" id="dest-kilimani">Loading…</div>
+          </div>
+        </a>
+
+        <a href="#listings" class="ab-dest-card reveal delay-2" data-dest="Kileleshwa">
+          <img src="https://images.unsplash.com/photo-1613977257592-4871e5fcd7c4?w=400&q=80" alt="Kileleshwa Nairobi">
+          <div class="ab-dest-card__overlay"></div>
+          <div class="ab-dest-card__info">
+            <div class="ab-dest-card__name">Kileleshwa</div>
+            <div class="ab-dest-card__count" id="dest-kileleshwa">Loading…</div>
+          </div>
+        </a>
+
+        <a href="#listings" class="ab-dest-card reveal delay-3" data-dest="Kisumu">
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&q=80" alt="Kisumu Lake Victoria Kenya">
+          <div class="ab-dest-card__overlay"></div>
+          <div class="ab-dest-card__info">
+            <div class="ab-dest-card__name">Kisumu</div>
+            <div class="ab-dest-card__count" id="dest-kisumu">Loading…</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       AIRBNB LISTINGS GRID — tab-driven panels
+  ============================================================ -->
+  <section class="ab-section" id="listings">
+    <div class="container">
+
+      <div class="flex items-center" style="justify-content:space-between; margin-bottom:2rem;">
+        <div>
+          <span class="section-eyebrow">Airbnb Stays</span>
+          <h2 class="section-title" style="margin-bottom:0;" id="sectionHeading">All Stays</h2>
+        </div>
+        <button class="ab-filter-btn" id="sortBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><path d="M3 6h18M8 12h8M11 18h2"/></svg>
+          Sort: Top Rated
+        </button>
+      </div>
+
+      <!-- Backend listings injected here by airbnb.js when available -->
+      <div id="backendGrid" style="display:none;"></div>
+
+      <div class="ab-grid cat-panel active" id="panel-all">
+        <article class="ab-card reveal delay-1">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=700&q=80" alt="Luxury 5BR Villa with Infinity Pool" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span><span class="ab-badge ab-badge--superhost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Superhost</span></div>
+            <div class="ab-card__cat">Luxury Villa</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.9</span>
+              <span class="ab-card__review-count">(48)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 28,000 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="Brian K.">Brian K.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Luxury 5BR Villa with Infinity Pool</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Karen, Nairobi</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>10 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>5 Beds</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>4 Baths</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=featured-1&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=featured-1&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-featured-1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="ab-card reveal delay-2">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?w=700&q=80" alt="Beachfront Holiday Home with Ocean Views" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span></div>
+            <div class="ab-card__cat">Holiday Home</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.8</span>
+              <span class="ab-card__review-count">(36)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 14,000 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&q=80" alt="Achieng O.">Achieng O.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Beachfront Holiday Home with Ocean Views</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Diani, Kwale</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>6 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>3 Beds</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>2 Baths</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=featured-2&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=featured-2&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-featured-2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="ab-card reveal delay-3">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=700&q=80" alt="Oceanfront 2BR Beach Apartment" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span><span class="ab-badge ab-badge--superhost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Superhost</span></div>
+            <div class="ab-card__cat">Beach Apt</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.9</span>
+              <span class="ab-card__review-count">(62)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 9,500 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=60&q=80" alt="Faith M.">Faith M.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Oceanfront 2BR Beach Apartment</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Watamu, Kilifi</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>4 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>2 Beds</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>2 Baths</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=featured-3&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=featured-3&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-featured-3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="ab-card reveal delay-1">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=700&q=80" alt="Modern Studio Apartment" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span></div>
+            <div class="ab-card__cat">Studio</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.6</span>
+              <span class="ab-card__review-count">(29)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 4,500 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="James N.">James N.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Modern Studio Apartment</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Kilimani, Nairobi</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>2 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>1 Bed</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>1 Bath</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=featured-4&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=featured-4&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-featured-4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="ab-card reveal delay-2">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=700&q=80" alt="Premium Serviced 2BR Apartment" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span><span class="ab-badge ab-badge--superhost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Superhost</span></div>
+            <div class="ab-card__cat">Serviced Apt</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.8</span>
+              <span class="ab-card__review-count">(54)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 7,800 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&q=80" alt="Grace W.">Grace W.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Premium Serviced 2BR Apartment</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Westlands, Nairobi</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>4 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>2 Beds</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>2 Baths</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=featured-5&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=featured-5&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-featured-5">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="ab-card reveal delay-3">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=700&q=80" alt="Lakefront Retreat with Private Jetty" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span></div>
+            <div class="ab-card__cat">Holiday Home</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.7</span>
+              <span class="ab-card__review-count">(41)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 18,000 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="David M.">David M.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Lakefront Retreat with Private Jetty</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Naivasha, Nakuru</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>8 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>4 Beds</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>3 Baths</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=featured-6&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=featured-6&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-featured-6">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="ab-grid cat-panel" id="panel-luxury_villa">
+        <article class="ab-card reveal delay-1">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=700&q=80" alt="Luxury 5BR Villa with Infinity Pool, Karen" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span><span class="ab-badge ab-badge--superhost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Superhost</span></div>
+            <div class="ab-card__cat">Luxury Villa</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.9</span>
+              <span class="ab-card__review-count">(48)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 28,000 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="Brian K.">Brian K.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Luxury 5BR Villa with Infinity Pool, Karen</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Karen, Nairobi</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>10 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>5 Beds</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>4 Baths</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=lv-1&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=lv-1&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-lv-1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="ab-card reveal delay-2">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1613977257592-4871e5fcd7c4?w=700&q=80" alt="Palatial 6BR Villa with Cinema Room, Runda" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span></div>
+            <div class="ab-card__cat">Luxury Villa</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.8</span>
+              <span class="ab-card__review-count">(31)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 35,000 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="Samuel T.">Samuel T.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Palatial 6BR Villa with Cinema Room, Runda</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Runda, Nairobi</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>12 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>6 Beds</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>5 Baths</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=lv-2&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=lv-2&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-lv-2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="ab-card reveal delay-3">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&q=80" alt="Exclusive 7BR Estate with Tennis Court, Muthaiga" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span><span class="ab-badge ab-badge--superhost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Superhost</span></div>
+            <div class="ab-card__cat">Luxury Villa</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★★</span>
+              <span class="ab-card__rating-num">5.0</span>
+              <span class="ab-card__review-count">(19)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 45,000 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&q=80" alt="Patricia N.">Patricia N.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Exclusive 7BR Estate with Tennis Court, Muthaiga</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Muthaiga, Nairobi</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>16 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>7 Beds</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>6 Baths</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=lv-3&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=lv-3&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-lv-3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="ab-grid cat-panel" id="panel-holiday_home">
+        <article class="ab-card reveal delay-1">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?w=700&q=80" alt="Beachfront Holiday Home with Ocean Views, Diani" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span></div>
+            <div class="ab-card__cat">Holiday Home</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.8</span>
+              <span class="ab-card__review-count">(36)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 14,000 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&q=80" alt="Achieng O.">Achieng O.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Beachfront Holiday Home with Ocean Views, Diani</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Diani, Kwale</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>6 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>3 Beds</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>2 Baths</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=hh-1&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=hh-1&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-hh-1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="ab-card reveal delay-2">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=700&q=80" alt="Lakefront Retreat with Private Jetty, Naivasha" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span></div>
+            <div class="ab-card__cat">Holiday Home</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.7</span>
+              <span class="ab-card__review-count">(41)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 18,000 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="David M.">David M.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Lakefront Retreat with Private Jetty, Naivasha</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Naivasha, Nakuru</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>8 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>4 Beds</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>3 Baths</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=hh-2&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=hh-2&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-hh-2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="ab-card reveal delay-3">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=700&q=80" alt="Tropical 4BR Holiday Cottage, Malindi" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span><span class="ab-badge ab-badge--superhost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Superhost</span></div>
+            <div class="ab-card__cat">Holiday Home</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.9</span>
+              <span class="ab-card__review-count">(58)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 12,500 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=60&q=80" alt="Caroline M.">Caroline M.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Tropical 4BR Holiday Cottage, Malindi</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Malindi, Kilifi</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>8 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>4 Beds</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>3 Baths</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=hh-3&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=hh-3&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-hh-3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="ab-grid cat-panel" id="panel-beach_apartment">
+        <article class="ab-card reveal delay-1">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=700&q=80" alt="Oceanfront 2BR Beach Apartment, Watamu" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span><span class="ab-badge ab-badge--superhost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Superhost</span></div>
+            <div class="ab-card__cat">Beach Apt</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.9</span>
+              <span class="ab-card__review-count">(62)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 9,500 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=60&q=80" alt="Faith M.">Faith M.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Oceanfront 2BR Beach Apartment, Watamu</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Watamu, Kilifi</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>4 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>2 Beds</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>2 Baths</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=ba-1&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=ba-1&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-ba-1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="ab-card reveal delay-2">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700&q=80" alt="Sea-View 3BR Apartment with Balcony, Diani" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span></div>
+            <div class="ab-card__cat">Beach Apt</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.8</span>
+              <span class="ab-card__review-count">(44)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 11,000 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&q=80" alt="Jane W.">Jane W.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Sea-View 3BR Apartment with Balcony, Diani</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Diani, Kwale</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>6 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>3 Beds</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>2 Baths</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=ba-2&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=ba-2&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-ba-2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="ab-card reveal delay-3">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1578894381163-e72c17f2d45f?w=700&q=80" alt="Cosy 1BR Steps from Beach, Nyali Mombasa" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span></div>
+            <div class="ab-card__cat">Beach Apt</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.6</span>
+              <span class="ab-card__review-count">(33)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 7,000 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="Omar S.">Omar S.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Cosy 1BR Steps from Beach, Nyali Mombasa</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Nyali, Mombasa</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>2 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>1 Bed</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>1 Bath</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=ba-3&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=ba-3&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-ba-3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="ab-grid cat-panel" id="panel-studio">
+        <article class="ab-card reveal delay-1">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=700&q=80" alt="Modern Studio Apartment, Kilimani Nairobi" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span></div>
+            <div class="ab-card__cat">Studio</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.6</span>
+              <span class="ab-card__review-count">(29)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 4,500 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="James N.">James N.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Modern Studio Apartment, Kilimani Nairobi</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Kilimani, Nairobi</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>2 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>1 Bed</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>1 Bath</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=st-1&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=st-1&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-st-1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="ab-card reveal delay-2">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=700&q=80" alt="Chic Studio with City Views, Westlands" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span></div>
+            <div class="ab-card__cat">Studio</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.7</span>
+              <span class="ab-card__review-count">(38)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 5,500 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&q=80" alt="Lisa A.">Lisa A.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Chic Studio with City Views, Westlands</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Westlands, Nairobi</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>2 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>1 Bed</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>1 Bath</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=st-2&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=st-2&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-st-2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="ab-card reveal delay-3">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700&q=80" alt="Luxury Studio with Rooftop Access, Westlands" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span><span class="ab-badge ab-badge--superhost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Superhost</span></div>
+            <div class="ab-card__cat">Studio</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.9</span>
+              <span class="ab-card__review-count">(52)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 6,200 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="Peter O.">Peter O.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Luxury Studio with Rooftop Access, Westlands</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Westlands, Nairobi</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>2 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>1 Bed</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>1 Bath</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=st-3&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=st-3&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-st-3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="ab-grid cat-panel" id="panel-serviced_apartment">
+        <article class="ab-card reveal delay-1">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=700&q=80" alt="Premium Serviced 2BR Apartment, Westlands" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span><span class="ab-badge ab-badge--superhost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Superhost</span></div>
+            <div class="ab-card__cat">Serviced Apt</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.8</span>
+              <span class="ab-card__review-count">(54)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 7,800 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&q=80" alt="Grace W.">Grace W.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Premium Serviced 2BR Apartment, Westlands</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Westlands, Nairobi</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>4 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>2 Beds</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>2 Baths</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=sa-1&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=sa-1&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-sa-1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="ab-card reveal delay-2">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=700&q=80" alt="Fully Serviced 1BR with Gym Access, Kilimani" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span></div>
+            <div class="ab-card__cat">Serviced Apt</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.7</span>
+              <span class="ab-card__review-count">(39)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 6,500 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="Michael O.">Michael O.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Fully Serviced 1BR with Gym Access, Kilimani</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Kilimani, Nairobi</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>2 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>1 Bed</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>1 Bath</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity ab-amenity--unavailable"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=sa-2&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=sa-2&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-sa-2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="ab-card reveal delay-3">
+          <div class="ab-card__img-wrap">
+            <img class="ab-card__img" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&q=80" alt="Executive Serviced 3BR Suite, Upper Hill" loading="lazy">
+            <div class="ab-card__badges"><span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span><span class="ab-badge ab-badge--superhost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Superhost</span></div>
+            <div class="ab-card__cat">Serviced Apt</div>
+            <div class="ab-card__rating-strip">
+              <span class="ab-card__stars">★★★★☆</span>
+              <span class="ab-card__rating-num">4.9</span>
+              <span class="ab-card__review-count">(67)</span>
+            </div>
+            <div class="ab-card__actions">
+              <button class="ab-card__action-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <button class="ab-card__action-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+            </div>
+          </div>
+          <div class="ab-card__body">
+            <div class="ab-card__price-row">
+              <div class="ab-card__price">KSh 9,200 <span>/ night</span></div>
+              <div class="ab-card__host">
+                <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=60&q=80" alt="Sandra K.">Sandra K.
+              </div>
+            </div>
+            <h3 class="ab-card__title">Executive Serviced 3BR Suite, Upper Hill</h3>
+            <div class="ab-card__location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Upper Hill, Nairobi</div>
+            <div class="ab-card__specs">
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>6 Guests</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>3 Beds</span>
+              <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 6l6 6-6 6"/></svg>2 Baths</span>
+            </div>
+            <div class="ab-card__amenities">
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v20M6 12h12M3 6h18"/></svg></div><span class="ab-amenity__label">Kitchen</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><span class="ab-amenity__label">Wi-Fi</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><span class="ab-amenity__label">Parking</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div><span class="ab-amenity__label">Pool</span></div>
+              <div class="ab-amenity"><div class="ab-amenity__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><span class="ab-amenity__label">A/C</span></div>
+            </div>
+            <div class="ab-card__ctas">
+              <a class="btn-book" href="booking.html?id=sa-3&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Stay
+              </a>
+              <a class="ab-card__cta-secondary" href="property-details.html?id=sa-3&type=airbnb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>View Details
+              </a>
+              <a class="ab-card__cta-secondary" href="messages.html?to=host-sa-3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message Host
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+
+    <!-- ============================================================
+       BECOME A HOST BANNER
+  ============================================================ -->
+  <section class="ab-host-banner">
+    <div class="container">
+      <div class="ab-host-banner__inner">
+        <div>
+          <h2 class="ab-host-banner__title">Own a Property?<br><em>Start Hosting Today.</em></h2>
+          <p class="ab-host-banner__sub">
+            List your space on NyumbaHub and start earning from short stays.
+            We handle the bookings — you enjoy the income.
+          </p>
+          <div class="ab-host-banner__perks">
+            <div class="ab-host-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Free to list</div>
+            <div class="ab-host-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>M-Pesa payouts</div>
+            <div class="ab-host-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Host protection included</div>
+            <div class="ab-host-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>24/7 NyumbaHub support</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:.8rem; align-items:flex-start;">
+          <a href="airbnb-host-signup.html" class="btn btn-orange btn-lg">
+            Become a Host
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="signup.html" class="btn btn-ghost-light btn-lg">Create Free Account</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:200px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+          <p class="footer__tagline">Kenya's trusted marketplace for rentals, property sales and Airbnb stays. Find. Connect. Live.</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" class="footer__social-btn" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg></a>
+            <a href="#" class="footer__social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="footer__social-btn" aria-label="Twitter / X"><svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Quick Links</div>
+          <div class="footer__links">
+            <a href="index.html">Home</a>
+            <a href="listings.html">All Listings</a>
+            <a href="airbnb.html">Airbnb Stays</a>
+            <a href="upload-property.html">List Your Property</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Company</div>
+          <div class="footer__links">
+            <a href="about.html">About Us</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="refunds.html">Refund Policy</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <div class="footer__links">
+            <a href="messages.html">Send Message</a>
+            <a href="tel:+254742125812">+254 742 125 812</a>
+            <a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 NyumbaHub. Find • Connect • Live.</p>
+        <div class="footer__bottom-links">
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="refunds.html">Refunds</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script src="airbnb.js"></script>
+  <script>
+  /* ── Hamburger ── */
+  document.getElementById('hamburger').addEventListener('click', function () {
+    this.classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  /* ── Scroll reveal ── */
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  /* ── Notification badge ── */
+  (function () {
+    const badge = document.getElementById('notifBadge');
+    const count = 0; /* replace with real API count */
+    if (count > 0) {
+      badge.textContent = count > 9 ? '9+' : count;
+      badge.style.display = 'flex';
+    }
+  })();
+
+  /* ── Category tab switching ── */
+  document.querySelectorAll('.ab-cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      /* Update active tab */
+      document.querySelectorAll('.ab-cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cat = btn.dataset.cat;
+
+      /* Update heading */
+      document.getElementById('sectionHeading').textContent =
+        cat === 'all' ? 'All Stays' : btn.textContent.trim();
+
+      /* Show correct panel — hide all, show active */
+      document.querySelectorAll('.cat-panel').forEach(p => p.classList.remove('active'));
+      const panel = document.getElementById('panel-' + cat);
+      if (panel) {
+        panel.classList.add('active');
+        /* Re-trigger reveal animations on newly visible cards */
+        panel.querySelectorAll('.reveal:not(.visible)').forEach(el => ro.observe(el));
+      }
+
+      /* If backend has loaded data for this category, let airbnb.js filter too */
+      if (window.AirbnbPage && typeof window.AirbnbPage.filterByCategory === 'function') {
+        window.AirbnbPage.filterByCategory(cat);
+      }
+    });
+  });
+
+  /* Show all-stays panel on load */
+  const defaultPanel = document.getElementById('panel-all');
+  if (defaultPanel) defaultPanel.classList.add('active');
+
+  /* ── Destination card clicks ── */
+  document.querySelectorAll('.ab-dest-card').forEach(card => {
+    card.addEventListener('click', e => {
+      e.preventDefault();
+      const dest = card.dataset.dest;
+      document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+      if (window.AirbnbPage && typeof window.AirbnbPage.filterByDestination === 'function') {
+        window.AirbnbPage.filterByDestination(dest);
+      }
+    });
+  });
+
+  /* ── Filter button toggles ── */
+  ['filterGuests','filterPrice','filterBeds','filterPool','filterWifi','filterSuperhost'].forEach(id => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      btn.classList.toggle('active');
+      if (window.AirbnbPage && typeof window.AirbnbPage.applyFilters === 'function') {
+        window.AirbnbPage.applyFilters();
+      }
+    });
+  });
+
+  /* ── Card renderer — called by airbnb.js ── */
+  window.renderAirbnbCard = function (p) {
+    const isSaved = window.NyumbaHubApp?.Favorites?.isSaved(p.id) || false;
+    const amenity = (on, paths, label) => `
+      <div class="ab-amenity${on ? '' : ' ab-amenity--unavailable'}">
+        <div class="ab-amenity__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>
+        </div>
+        <span class="ab-amenity__label">${label}</span>
+      </div>`;
+
+    const stars = r => '★'.repeat(Math.floor(r || 0)) + (((r||0)%1)>=.5?'½':'') + '☆'.repeat(5-Math.ceil(r||0));
+
+    const catLabel = { luxury_villa:'Luxury Villa', holiday_home:'Holiday Home', beach_apartment:'Beach Apt', studio:'Studio', cabin:'Cabin', serviced_apartment:'Serviced Apt' };
+
+    return `
+    <article class="ab-card reveal">
+      <div class="ab-card__img-wrap">
+        <img class="ab-card__img"
+             src="${p.images?.[0] || 'images/placeholder-airbnb.jpg'}"
+             alt="${p.title || 'Airbnb Stay'}" loading="lazy"
+             onerror="this.src='images/placeholder-airbnb.jpg'">
+        <div class="ab-card__badges">
+          ${p.hostVerified ? `<span class="ab-badge ab-badge--verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Host Verified</span>` : ''}
+          ${p.superHost    ? `<span class="ab-badge ab-badge--superhost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Superhost</span>` : ''}
+        </div>
+        <div class="ab-card__cat">${catLabel[p.category] || 'Stay'}</div>
+        <div class="ab-card__rating-strip">
+          <span class="ab-card__stars">${stars(p.rating)}</span>
+          <span class="ab-card__rating-num">${(p.rating||0).toFixed(1)}</span>
+          <span class="ab-card__review-count">(${p.reviews||0})</span>
+        </div>
+        <div class="ab-card__actions">
+          <button class="ab-card__action-btn${isSaved ? ' is-saved' : ''}" data-favorite-id="${p.id}" onclick="window.AirbnbPage?.saveProperty('${p.id}')" aria-label="Save" title="Save">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="ab-card__action-btn" onclick="window.AirbnbPage?.shareProperty('${p.id}')" aria-label="Share" title="Share">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="ab-card__body">
+        <div class="ab-card__price-row">
+          <div class="ab-card__price">KSh ${Number(p.pricePerNight||0).toLocaleString()}<span> / night</span></div>
+          <div class="ab-card__host">
+            <img src="${p.host?.avatar||'images/placeholder-avatar.jpg'}" alt="${p.host?.name||'Host'}" onerror="this.src='images/placeholder-avatar.jpg'">
+            ${p.host?.name||'Host'}
+          </div>
+        </div>
+        <h3 class="ab-card__title">${p.title||'Airbnb Stay'}</h3>
+        <div class="ab-card__location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          ${p.location||''}${p.county ? ', '+p.county : ''}
+        </div>
+        <div class="ab-card__specs">
+          <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>${p.guests||0} Guests</span>
+          <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>${p.bedrooms||0} Beds</span>
+          <span class="ab-spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>${p.bathrooms||0} Baths</span>
+        </div>
+        <div class="ab-card__amenities">
+          ${amenity(p.amenities?.kitchen,    '<path d="M6 2v20M18 2v20M6 12h12M3 6h18"/>', 'Kitchen')}
+          ${amenity(p.amenities?.wifi,       '<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>', 'Wi-Fi')}
+          ${amenity(p.amenities?.parking,    '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/>', 'Parking')}
+          ${amenity(p.amenities?.pool,       '<path d="M2 12h20"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>', 'Pool')}
+          ${amenity(p.amenities?.ac,         '<path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><line x1="12" y1="20" x2="12" y2="16"/><line x1="9" y1="20" x2="15" y2="20"/>', 'A/C')}
+        </div>
+        <div class="ab-card__ctas">
+          <button class="btn-book" onclick="window.location.href='booking.html?id=${p.id}&type=airbnb'">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Book Stay
+          </button>
+          <button class="ab-card__cta-secondary" onclick="window.location.href='property-details.html?id=${p.id}&type=airbnb'">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            View Details
+          </button>
+          <button class="ab-card__cta-secondary" onclick="window.AirbnbPage?.messageHost('${p.host?.id}','${p.dbId}')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Message Host
+          </button>
+        </div>
+      </div>
+    </article>`;
+  };
+
+  /* ── Empty state ── */
+  window.renderAirbnbEmpty = function () {
+    return `
+    <div class="ab-empty">
+      <div class="ab-empty__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h3>No Airbnb Properties Available</h3>
+      <p>No Airbnb stays have been listed yet. Be the first to share your space and start earning from guests across Kenya.</p>
+      <a href="airbnb-host-signup.html" class="btn btn-primary btn-lg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;"><path d="M12 5v14M5 12h14"/></svg>
+        Become a Host
+      </a>
+    </div>`;
+  };
+
+  /* ── UI updater called by airbnb.js after fetch ── */
+  window.updateAirbnbUI = function ({ totalCount, destinationCounts }) {
+    const liveEl = document.getElementById('liveCount');
+    if (liveEl) liveEl.textContent = `${totalCount} stay${totalCount!==1?'s':''} available`;
+
+    const rcEl = document.getElementById('resultsCount');
+    if (rcEl) rcEl.textContent = `${totalCount} result${totalCount!==1?'s':''}`;
+
+    const destMap = { Diani:'dest-diani', Watamu:'dest-watamu', Naivasha:'dest-naivasha', Kilimani:'dest-kilimani', Kileleshwa:'dest-kileleshwa', Kisumu:'dest-kisumu' };
+    Object.entries(destMap).forEach(([dest, id]) => {
+      const el = document.getElementById(id);
+      const c  = destinationCounts?.[dest] ?? 0;
+      if (el) el.textContent = `${c} stay${c!==1?'s':''} available`;
+    });
+
+    /* Hide skeletons, show grid */
+    document.getElementById('skeletonGrid').style.display = 'none';
+    document.getElementById('listingsGrid').style.display = '';
+
+    /* Re-observe new cards for reveal animation */
+    document.querySelectorAll('#listingsGrid .reveal').forEach(el => ro.observe(el));
+  };
+  </script>
+
+</body>
+</html>

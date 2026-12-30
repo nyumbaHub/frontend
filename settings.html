@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — NyumbaHub</title>
+  <link rel="icon" href="static/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+  /* ============================================================
+     SETTINGS PAGE — theme override + styles
+  ============================================================ */
+  :root {
+    --st-navy: #081C3A;
+    --st-navy-light: #0F2A52;
+    --st-orange: #FF6B00;
+    --st-accent: #FF6B00;
+  }
+  .st-page { background: var(--off-white); }
+  .st-main { padding: 100px 0 60px; }
+
+  .st-page-head { margin-bottom: 1.6rem; }
+  .st-page-head h1 { font-size: 1.6rem; font-weight: 900; color: var(--st-navy); margin-bottom: .3rem; }
+  .st-page-head p { font-size: .85rem; color: var(--text-muted); }
+
+  /* ── LAYOUT ── */
+  .st-layout { display: grid; grid-template-columns: 260px 1fr; gap: 1.6rem; align-items: start; }
+  @media (max-width: 900px) { .st-layout { grid-template-columns: 1fr; } }
+
+  /* ── SIDEBAR NAV ── */
+  .st-sidebar { background: #fff; border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); border: 1px solid var(--grey-100); padding: .8rem; position: sticky; top: 96px; }
+  @media (max-width: 900px) { .st-sidebar { position: static; display: flex; overflow-x: auto; gap: .4rem; scrollbar-width: none; } .st-sidebar::-webkit-scrollbar { display: none; } }
+  .st-nav-item {
+    display: flex; align-items: center; gap: .7rem; padding: .75rem .9rem; border-radius: var(--radius-md);
+    cursor: pointer; transition: var(--transition); font-size: .84rem; font-weight: 600; color: var(--text-muted);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .st-nav-item:hover { background: var(--off-white); color: var(--st-navy); }
+  .st-nav-item.active { background: var(--st-navy); color: #fff; }
+  .st-nav-item i { width: 18px; text-align: center; font-size: .9rem; }
+  .st-nav-item.active i { color: var(--st-orange); }
+
+  /* ── CONTENT PANELS ── */
+  .st-panel { display: none; }
+  .st-panel.active { display: block; animation: stFadeIn .35s ease; }
+  @keyframes stFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .st-card { background: #fff; border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); border: 1px solid var(--grey-100); padding: 1.8rem 2rem; margin-bottom: 1.4rem; transition: box-shadow .3s ease; }
+  .st-card:hover { box-shadow: var(--shadow-md); }
+  @media (max-width: 600px) { .st-card { padding: 1.4rem 1.3rem; } }
+  .st-card__title { font-size: 1rem; font-weight: 800; color: var(--st-navy); margin-bottom: .3rem; display: flex; align-items: center; gap: .6rem; }
+  .st-card__title i { color: var(--st-orange); }
+  .st-card__sub { font-size: .8rem; color: var(--text-muted); margin-bottom: 1.4rem; }
+
+  /* Form fields */
+  .st-group { display: flex; flex-direction: column; gap: .32rem; margin-bottom: 1.1rem; }
+  .st-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 560px) { .st-row { grid-template-columns: 1fr; } }
+  .st-group label { font-size: .72rem; font-weight: 700; color: var(--st-navy); text-transform: uppercase; letter-spacing: .05em; }
+  .st-group input, .st-group select {
+    height: 46px; padding: 0 1rem; border: 1.5px solid var(--grey-200); border-radius: var(--radius-md);
+    font-size: .87rem; font-family: var(--font); color: var(--text-dark); outline: none; transition: var(--transition);
+  }
+  .st-group input:focus, .st-group select:focus { border-color: var(--st-navy); box-shadow: 0 0 0 3px rgba(8,28,58,.08); }
+  .st-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23081C3A' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .8rem center; background-size: 15px; padding-right: 2.4rem; }
+
+  .st-btn-primary { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.6rem; border-radius: var(--radius-pill); border: none; background: var(--st-navy); color: #fff; font-family: var(--font); font-size: .84rem; font-weight: 700; cursor: pointer; transition: all .28s ease; }
+  .st-btn-primary:hover { background: var(--st-navy-light); box-shadow: 0 8px 22px rgba(8,28,58,.28); }
+  .st-btn-outline { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.6rem; border-radius: var(--radius-pill); border: 1.5px solid var(--grey-200); background: #fff; color: var(--st-navy); font-family: var(--font); font-size: .84rem; font-weight: 700; cursor: pointer; transition: var(--transition); }
+  .st-btn-outline:hover { border-color: var(--st-navy); background: var(--off-white); }
+  .st-btn-danger { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.6rem; border-radius: var(--radius-pill); border: 1.5px solid rgba(220,38,38,.3); background: #fff; color: var(--red); font-family: var(--font); font-size: .84rem; font-weight: 700; cursor: pointer; transition: var(--transition); }
+  .st-btn-danger:hover { background: rgba(220,38,38,.06); }
+
+  /* Toggle rows */
+  .st-toggle-list { display: flex; flex-direction: column; }
+  .st-toggle-row { display: flex; align-items: center; justify-content: space-between; padding: .9rem 0; border-bottom: 1px solid var(--grey-100); }
+  .st-toggle-row:last-child { border-bottom: none; }
+  .st-toggle-info__title { font-size: .86rem; font-weight: 700; color: var(--text-dark); }
+  .st-toggle-info__desc { font-size: .74rem; color: var(--text-muted); margin-top: 1px; }
+
+  .st-switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
+  .st-switch input { opacity: 0; width: 0; height: 0; }
+  .st-switch-slider { position: absolute; inset: 0; background: var(--grey-200); border-radius: var(--radius-pill); cursor: pointer; transition: var(--transition); }
+  .st-switch-slider::before { content: ''; position: absolute; width: 20px; height: 20px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: var(--transition); box-shadow: var(--shadow-xs); }
+  .st-switch input:checked + .st-switch-slider { background: var(--st-navy); }
+  .st-switch input:checked + .st-switch-slider::before { transform: translateX(20px); }
+
+  .st-subsection-title { font-size: .74rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; margin: 1.4rem 0 .3rem; }
+  .st-subsection-title:first-child { margin-top: 0; }
+
+  /* Danger zone */
+  .st-danger-zone { background: rgba(220,38,38,.04); border: 1.5px solid rgba(220,38,38,.2); border-radius: var(--radius-lg); padding: 1.2rem 1.4rem; margin-top: .6rem; }
+  .st-danger-zone__title { font-size: .84rem; font-weight: 800; color: var(--red); margin-bottom: .4rem; }
+  .st-danger-zone__desc { font-size: .78rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.6; }
+
+  /* Blocked users / trusted devices / recent logins lists */
+  .st-list-item { display: flex; align-items: center; gap: .8rem; padding: .8rem 0; border-bottom: 1px solid var(--grey-100); }
+  .st-list-item:last-child { border-bottom: none; }
+  .st-list-avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .st-list-icon { width: 38px; height: 38px; border-radius: 50%; background: var(--off-white); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .st-list-icon i { color: var(--st-navy); font-size: .9rem; }
+  .st-list-info { flex: 1; min-width: 0; }
+  .st-list-title { font-size: .84rem; font-weight: 700; color: var(--text-dark); }
+  .st-list-sub { font-size: .72rem; color: var(--text-muted); margin-top: 1px; }
+  .st-list-action { font-size: .74rem; font-weight: 700; color: var(--red); cursor: pointer; background: none; border: none; font-family: var(--font); flex-shrink: 0; }
+  .st-list-badge { font-size: .64rem; font-weight: 800; padding: 2px 9px; border-radius: var(--radius-pill); background: rgba(22,163,74,.12); color: var(--green); flex-shrink: 0; }
+
+  .st-empty-list { text-align: center; padding: 1.6rem; color: var(--text-muted); font-size: .82rem; }
+
+  /* Appearance — mode cards */
+  .st-mode-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: .9rem; margin-bottom: 1.4rem; }
+  @media (max-width: 500px) { .st-mode-grid { grid-template-columns: 1fr; } }
+  .st-mode-card { display: flex; flex-direction: column; align-items: center; gap: .6rem; padding: 1.2rem .8rem; border: 1.5px solid var(--grey-200); border-radius: var(--radius-lg); cursor: pointer; transition: var(--transition); text-align: center; }
+  .st-mode-card:hover { border-color: var(--st-navy); }
+  .st-mode-card.active { border-color: var(--st-navy); background: rgba(8,28,58,.04); }
+  .st-mode-card i { font-size: 1.4rem; color: var(--st-navy); }
+  .st-mode-card__label { font-size: .8rem; font-weight: 700; color: var(--text-dark); }
+
+  .st-accent-grid { display: flex; gap: .7rem; flex-wrap: wrap; }
+  .st-accent-swatch { width: 38px; height: 38px; border-radius: 50%; cursor: pointer; border: 3px solid transparent; transition: var(--transition); position: relative; }
+  .st-accent-swatch.active { border-color: var(--st-navy); }
+  .st-accent-swatch.active::after { content: '\\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: .7rem; }
+
+  /* Payments tabs */
+  .st-pay-tabs { display: flex; gap: .5rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+  .st-pay-tab { display: flex; align-items: center; gap: .4rem; padding: .55rem 1.1rem; border-radius: var(--radius-pill); border: 1.5px solid var(--grey-200); background: #fff; font-size: .8rem; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: var(--transition); }
+  .st-pay-tab.active { background: var(--st-navy); border-color: var(--st-navy); color: #fff; }
+  .st-pay-method-card { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.2rem; border: 1.5px solid var(--grey-100); border-radius: var(--radius-lg); margin-bottom: .7rem; }
+  .st-pay-method-icon { width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--off-white); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .st-pay-method-icon i { color: var(--st-navy); font-size: 1.1rem; }
+  .st-pay-method-title { font-size: .86rem; font-weight: 700; color: var(--st-navy); }
+  .st-pay-method-sub { font-size: .74rem; color: var(--text-muted); }
+  .st-pay-default-badge { margin-left: auto; font-size: .64rem; font-weight: 800; background: rgba(22,163,74,.12); color: var(--green); padding: 3px 9px; border-radius: var(--radius-pill); }
+
+  /* Support links */
+  .st-support-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: .8rem; }
+  @media (max-width: 560px) { .st-support-grid { grid-template-columns: 1fr; } }
+  .st-support-link { display: flex; align-items: center; gap: .8rem; padding: 1rem 1.1rem; border: 1.5px solid var(--grey-100); border-radius: var(--radius-lg); text-decoration: none; transition: var(--transition); }
+  .st-support-link:hover { border-color: var(--st-navy); background: var(--off-white); }
+  .st-support-link i { width: 22px; text-align: center; color: var(--st-orange); font-size: 1rem; }
+  .st-support-link span { font-size: .84rem; font-weight: 700; color: var(--st-navy); }
+  .st-version-note { text-align: center; font-size: .74rem; color: var(--text-muted); margin-top: 1.2rem; }
+
+  /* Skeleton */
+  .st-skel { background: linear-gradient(90deg, var(--grey-100) 25%, var(--grey-200) 50%, var(--grey-100) 75%); background-size: 400% 100%; animation: stShimmer 1.4s infinite; border-radius: var(--radius-md); }
+  @keyframes stShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  /* Dark mode ready */
+  body.st-dark { background: #0B1526; }
+  body.st-dark .st-card, body.st-dark .st-sidebar { background: #12203A; border-color: #1E3050; }
+  body.st-dark .st-card__title, body.st-dark .st-page-head h1, body.st-dark .st-toggle-info__title { color: #fff; }
+  body.st-dark .st-nav-item:hover { background: #1A2B4A; }
+
+  @media (max-width: 600px) {
+    .st-mode-grid { gap: .6rem; }
+  }
+  </style>
+  <script src="nh-api.js"></script>
+</head>
+<body class="st-page">
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar" style="--navy:#081C3A;">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+        </a>
+        <nav class="navbar__links">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="airbnb.html">Airbnb</a>
+          <a href="pricing.html">Pricing</a>
+        </nav>
+        <div class="navbar__actions">
+          <a href="notifications.html" class="notif-btn" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+          </a>
+          <div style="position:relative;">
+            <button id="profileBtn" style="display:flex;align-items:center;gap:.5rem;background:none;border:none;cursor:pointer;font-family:var(--font);">
+              <img id="navProfileAvatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt="Profile" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--grey-200);">
+            </button>
+            <div id="profileDropdown" style="display:none;position:absolute;top:48px;right:0;background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-lg);border:1px solid var(--grey-100);min-width:170px;overflow:hidden;z-index:200;">
+              <a href="profile.html" style="display:block;padding:.7rem 1rem;font-size:.82rem;font-weight:600;color:var(--st-navy);border-bottom:1px solid var(--grey-100);">Profile</a>
+              <a href="settings.html" style="display:block;padding:.7rem 1rem;font-size:.82rem;font-weight:600;color:var(--st-navy);border-bottom:1px solid var(--grey-100);">Settings</a>
+              <a href="login.html" id="navLogoutLink" style="display:block;padding:.7rem 1rem;font-size:.82rem;font-weight:600;color:var(--red);">Logout</a>
+            </div>
+          </div>
+          <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="listings.html">Listings</a>
+      <a href="airbnb.html">Airbnb</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="profile.html">Profile</a>
+      <a href="login.html" id="mobileLogoutLink">Logout</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       MAIN
+  ============================================================ -->
+  <main class="st-main">
+    <div class="container">
+
+      <div class="st-page-head">
+        <h1>Settings</h1>
+        <p>Manage your account, privacy, security and preferences.</p>
+      </div>
+
+      <div class="st-layout">
+
+        <!-- ══════════ SIDEBAR NAV ══════════ -->
+        <nav class="st-sidebar" id="settingsNav">
+          <div class="st-nav-item active" data-panel="account"><i class="fa-solid fa-user"></i> Account</div>
+          <div class="st-nav-item" data-panel="notifications"><i class="fa-solid fa-bell"></i> Notifications</div>
+          <div class="st-nav-item" data-panel="privacy"><i class="fa-solid fa-lock"></i> Privacy</div>
+          <div class="st-nav-item" data-panel="security"><i class="fa-solid fa-shield-halved"></i> Security</div>
+          <div class="st-nav-item" data-panel="appearance"><i class="fa-solid fa-palette"></i> Appearance</div>
+          <div class="st-nav-item" data-panel="payments"><i class="fa-solid fa-credit-card"></i> Payments</div>
+          <div class="st-nav-item" data-panel="ai"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Preferences</div>
+          <div class="st-nav-item" data-panel="support"><i class="fa-regular fa-circle-question"></i> Support</div>
+        </nav>
+
+
+        <!-- ══════════ CONTENT PANELS ══════════ -->
+        <div>
+
+          <!-- ════ ACCOUNT ════ -->
+          <div class="st-panel active" id="panel-account">
+            <div class="st-card">
+              <div class="st-card__title"><i class="fa-solid fa-user"></i> Account Details</div>
+              <div class="st-card__sub">Update your personal information.</div>
+              <form id="accountForm">
+                <div class="st-row">
+                  <div class="st-group">
+                    <label>Full Name</label>
+                    <input type="text" id="settingName" value="Achieng Odhiambo" data-field="name">
+                  </div>
+                  <div class="st-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="settingPhone" value="+254 712 345 678" data-field="phone">
+                  </div>
+                </div>
+                <div class="st-group">
+                  <label>Email Address</label>
+                  <input type="email" id="settingEmail" value="achieng.o@example.com" data-field="email">
+                </div>
+                <button type="submit" class="st-btn-primary"><i class="fa-solid fa-check"></i> Save Changes</button>
+              </form>
+            </div>
+
+            <div class="st-card">
+              <div class="st-card__title"><i class="fa-solid fa-key"></i> Change Password</div>
+              <div class="st-card__sub">Choose a strong password you don't use elsewhere.</div>
+              <form id="passwordForm">
+                <div class="st-group">
+                  <label>Current Password</label>
+                  <input type="password" id="currentPassword" placeholder="••••••••" required>
+                </div>
+                <div class="st-row">
+                  <div class="st-group">
+                    <label>New Password</label>
+                    <input type="password" id="newPassword" placeholder="••••••••" required>
+                  </div>
+                  <div class="st-group">
+                    <label>Confirm New Password</label>
+                    <input type="password" id="confirmPassword" placeholder="••••••••" required>
+                  </div>
+                </div>
+                <button type="submit" class="st-btn-primary"><i class="fa-solid fa-key"></i> Update Password</button>
+              </form>
+            </div>
+
+            <div class="st-card">
+              <div class="st-card__title" style="color:var(--red);"><i class="fa-solid fa-triangle-exclamation"></i> Danger Zone</div>
+              <div class="st-danger-zone">
+                <div class="st-danger-zone__title">Delete Account</div>
+                <div class="st-danger-zone__desc">This permanently deletes your account, listings, messages and booking history. This action cannot be undone.</div>
+                <button class="st-btn-danger" id="deleteAccountBtn"><i class="fa-solid fa-trash"></i> Delete My Account</button>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ════ NOTIFICATIONS ════ -->
+          <div class="st-panel" id="panel-notifications">
+            <div class="st-card">
+              <div class="st-card__title"><i class="fa-solid fa-bell"></i> Notification Channels</div>
+              <div class="st-card__sub">Choose how NyumbaHub reaches you.</div>
+              <div class="st-toggle-list" id="notifChannelsList">
+                <div class="st-toggle-row"><div><div class="st-toggle-info__title">Push Notifications</div><div class="st-toggle-info__desc">Alerts on your device</div></div><label class="st-switch"><input type="checkbox" id="notifPush" checked data-setting="notifPush"><span class="st-switch-slider"></span></label></div>
+                <div class="st-toggle-row"><div><div class="st-toggle-info__title">SMS</div><div class="st-toggle-info__desc">Text messages to your phone</div></div><label class="st-switch"><input type="checkbox" id="notifSms" checked data-setting="notifSms"><span class="st-switch-slider"></span></label></div>
+                <div class="st-toggle-row"><div><div class="st-toggle-info__title">Email</div><div class="st-toggle-info__desc">Updates to your inbox</div></div><label class="st-switch"><input type="checkbox" id="notifEmail" checked data-setting="notifEmail"><span class="st-switch-slider"></span></label></div>
+                <div class="st-toggle-row"><div><div class="st-toggle-info__title">WhatsApp</div><div class="st-toggle-info__desc">Messages via WhatsApp</div></div><label class="st-switch"><input type="checkbox" id="notifWhatsapp" data-setting="notifWhatsapp"><span class="st-switch-slider"></span></label></div>
+              </div>
+
+              <div class="st-subsection-title">Notification Types</div>
+              <div class="st-toggle-list" id="notifTypesList">
+                <div class="st-toggle-row"><div><div class="st-toggle-info__title">Bookings</div><div class="st-toggle-info__desc">Viewing requests &amp; confirmations</div></div><label class="st-switch"><input type="checkbox" id="notifBookings" checked data-setting="notifBookings"><span class="st-switch-slider"></span></label></div>
+                <div class="st-toggle-row"><div><div class="st-toggle-info__title">Messages</div><div class="st-toggle-info__desc">New chats from tenants &amp; landlords</div></div><label class="st-switch"><input type="checkbox" id="notifMessages" checked data-setting="notifMessages"><span class="st-switch-slider"></span></label></div>
+                <div class="st-toggle-row"><div><div class="st-toggle-info__title">Promotions</div><div class="st-toggle-info__desc">Offers, discounts and NyumbaHub news</div></div><label class="st-switch"><input type="checkbox" id="notifPromotions" data-setting="notifPromotions"><span class="st-switch-slider"></span></label></div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ════ PRIVACY ════ -->
+          <div class="st-panel" id="panel-privacy">
+            <div class="st-card">
+              <div class="st-card__title"><i class="fa-solid fa-lock"></i> Privacy Controls</div>
+              <div class="st-card__sub">Control what other users can see about you.</div>
+              <div class="st-toggle-list" id="privacyToggleList">
+                <div class="st-toggle-row"><div><div class="st-toggle-info__title">Hide Phone Number</div><div class="st-toggle-info__desc">Hide your number from public listings</div></div><label class="st-switch"><input type="checkbox" id="hidePhone" data-setting="hidePhone"><span class="st-switch-slider"></span></label></div>
+                <div class="st-toggle-row"><div><div class="st-toggle-info__title">Hide Email Address</div><div class="st-toggle-info__desc">Hide your email from other users</div></div><label class="st-switch"><input type="checkbox" id="hideEmail" checked data-setting="hideEmail"><span class="st-switch-slider"></span></label></div>
+                <div class="st-toggle-row"><div><div class="st-toggle-info__title">Hide Profile</div><div class="st-toggle-info__desc">Only verified users can view your profile</div></div><label class="st-switch"><input type="checkbox" id="hideProfile" data-setting="hideProfile"><span class="st-switch-slider"></span></label></div>
+              </div>
+
+              <div class="st-subsection-title">Who Can Message Me</div>
+              <div class="st-group" style="max-width:280px;">
+                <select id="whoCanMessage">
+                  <option value="everyone">Everyone</option>
+                  <option value="verified" selected>Verified Users Only</option>
+                  <option value="nobody">Nobody</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="st-card">
+              <div class="st-card__title"><i class="fa-solid fa-user-slash"></i> Blocked Users</div>
+              <div class="st-card__sub">People you've blocked can't message or view your listings.</div>
+              <div id="blockedUsersList"><!-- injected by settings.js --></div>
+            </div>
+
+            <div class="st-card">
+              <div class="st-card__title"><i class="fa-solid fa-database"></i> Your Data</div>
+              <div class="st-card__sub">Download a copy of your data, or permanently delete it from NyumbaHub.</div>
+              <div style="display:flex; gap:.7rem; flex-wrap:wrap;">
+                <button class="st-btn-outline" id="downloadDataBtn"><i class="fa-solid fa-download"></i> Download My Data</button>
+                <button class="st-btn-danger" id="deleteDataBtn"><i class="fa-solid fa-trash"></i> Delete My Data</button>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ════ SECURITY ════ -->
+          <div class="st-panel" id="panel-security">
+            <div class="st-card">
+              <div class="st-card__title"><i class="fa-solid fa-shield-halved"></i> Login Security</div>
+              <div class="st-toggle-list" id="securityToggleList">
+                <div class="st-toggle-row"><div><div class="st-toggle-info__title">Two-Factor Authentication</div><div class="st-toggle-info__desc">Extra code required at login</div></div><label class="st-switch"><input type="checkbox" id="twoFactor" data-setting="twoFactor"><span class="st-switch-slider"></span></label></div>
+                <div class="st-toggle-row"><div><div class="st-toggle-info__title">Fingerprint Login</div><div class="st-toggle-info__desc">Use your fingerprint on supported devices</div></div><label class="st-switch"><input type="checkbox" id="fingerprintLogin" checked data-setting="fingerprintLogin"><span class="st-switch-slider"></span></label></div>
+                <div class="st-toggle-row"><div><div class="st-toggle-info__title">Face Login</div><div class="st-toggle-info__desc">Use face recognition to sign in</div></div><label class="st-switch"><input type="checkbox" id="faceLogin" data-setting="faceLogin"><span class="st-switch-slider"></span></label></div>
+              </div>
+            </div>
+
+            <div class="st-card">
+              <div class="st-card__title"><i class="fa-solid fa-mobile-screen"></i> Trusted Devices</div>
+              <div id="trustedDevicesList"><!-- injected by settings.js --></div>
+            </div>
+
+            <div class="st-card">
+              <div class="st-card__title"><i class="fa-solid fa-clock-rotate-left"></i> Recent Logins</div>
+              <div id="recentLoginsList"><!-- injected by settings.js --></div>
+              <button class="st-btn-danger" id="logoutAllBtn" style="margin-top:1rem;"><i class="fa-solid fa-right-from-bracket"></i> Logout of All Devices</button>
+            </div>
+          </div>
+
+
+          <!-- ════ APPEARANCE ════ -->
+          <div class="st-panel" id="panel-appearance">
+            <div class="st-card">
+              <div class="st-card__title"><i class="fa-solid fa-palette"></i> Theme</div>
+              <div class="st-card__sub">Choose how NyumbaHub looks on your device.</div>
+              <div class="st-mode-grid" id="themeModeGrid">
+                <div class="st-mode-card active" data-mode="light"><i class="fa-solid fa-sun"></i><span class="st-mode-card__label">Light Mode</span></div>
+                <div class="st-mode-card" data-mode="dark"><i class="fa-solid fa-moon"></i><span class="st-mode-card__label">Dark Mode</span></div>
+                <div class="st-mode-card" data-mode="system"><i class="fa-solid fa-desktop"></i><span class="st-mode-card__label">System</span></div>
+              </div>
+
+              <div class="st-subsection-title">Accent Colour</div>
+              <div class="st-accent-grid" id="accentGrid">
+                <div class="st-accent-swatch active" style="background:#FF6B00;" data-accent="#FF6B00"></div>
+                <div class="st-accent-swatch" style="background:#2563EB;" data-accent="#2563EB"></div>
+                <div class="st-accent-swatch" style="background:#16A34A;" data-accent="#16A34A"></div>
+                <div class="st-accent-swatch" style="background:#9333EA;" data-accent="#9333EA"></div>
+                <div class="st-accent-swatch" style="background:#DC2626;" data-accent="#DC2626"></div>
+              </div>
+            </div>
+
+            <div class="st-card">
+              <div class="st-card__title"><i class="fa-solid fa-language"></i> Language</div>
+              <div class="st-group" style="max-width:280px;">
+                <select id="languageSelect">
+                  <option value="en" selected>English</option>
+                  <option value="sw">Kiswahili</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ════ PAYMENTS ════ -->
+          <div class="st-panel" id="panel-payments">
+            <div class="st-card">
+              <div class="st-card__title"><i class="fa-solid fa-credit-card"></i> Saved Payment Methods</div>
+              <div class="st-pay-tabs" id="payTabs">
+                <div class="st-pay-tab active" data-tab="mpesa"><i class="fa-solid fa-mobile-screen"></i> M-Pesa</div>
+                <div class="st-pay-tab" data-tab="cards"><i class="fa-regular fa-credit-card"></i> Cards</div>
+                <div class="st-pay-tab" data-tab="bank"><i class="fa-solid fa-building-columns"></i> Bank</div>
+              </div>
+              <div id="payMethodsList"><!-- injected by settings.js --></div>
+              <button class="st-btn-outline" id="addPaymentBtn" style="margin-top:.8rem;"><i class="fa-solid fa-plus"></i> Add Payment Method</button>
+            </div>
+
+            <div class="st-card">
+              <div class="st-card__title"><i class="fa-solid fa-receipt"></i> Subscriptions, Invoices &amp; Refunds</div>
+              <div class="st-support-grid">
+                <a href="pricing.html" class="st-support-link"><i class="fa-solid fa-file-invoice"></i><span>My Subscriptions</span></a>
+                <a href="#" class="st-support-link" id="viewInvoicesLink"><i class="fa-solid fa-file-invoice-dollar"></i><span>View Invoices</span></a>
+                <a href="#" class="st-support-link" id="viewRefundsLink"><i class="fa-solid fa-rotate-left"></i><span>Refund Requests</span></a>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ════ AI PREFERENCES ════ -->
+          <div class="st-panel" id="panel-ai">
+            <div class="st-card">
+              <div class="st-card__title"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Preferences</div>
+              <div class="st-card__sub">Control how NyumbaHub's AI helps you.</div>
+              <div class="st-toggle-list" id="aiToggleList">
+                <div class="st-toggle-row"><div><div class="st-toggle-info__title">AI Recommendations</div><div class="st-toggle-info__desc">Personalised property suggestions</div></div><label class="st-switch"><input type="checkbox" id="aiRecommendations" checked data-setting="aiRecommendations"><span class="st-switch-slider"></span></label></div>
+                <div class="st-toggle-row"><div><div class="st-toggle-info__title">Fraud Alerts</div><div class="st-toggle-info__desc">Warn me about suspicious activity</div></div><label class="st-switch"><input type="checkbox" id="aiFraudAlerts" checked data-setting="aiFraudAlerts"><span class="st-switch-slider"></span></label></div>
+                <div class="st-toggle-row"><div><div class="st-toggle-info__title">Duplicate Detection Alerts</div><div class="st-toggle-info__desc">Notify me of possible duplicate listings</div></div><label class="st-switch"><input type="checkbox" id="aiDuplicateAlerts" checked data-setting="aiDuplicateAlerts"><span class="st-switch-slider"></span></label></div>
+                <div class="st-toggle-row"><div><div class="st-toggle-info__title">Property Suggestions</div><div class="st-toggle-info__desc">Similar houses on property pages</div></div><label class="st-switch"><input type="checkbox" id="aiPropertySuggestions" checked data-setting="aiPropertySuggestions"><span class="st-switch-slider"></span></label></div>
+                <div class="st-toggle-row"><div><div class="st-toggle-info__title">AI Chat Assistant</div><div class="st-toggle-info__desc">Floating assistant in Messages</div></div><label class="st-switch"><input type="checkbox" id="aiChatAssistant" checked data-setting="aiChatAssistant"><span class="st-switch-slider"></span></label></div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ════ SUPPORT ════ -->
+          <div class="st-panel" id="panel-support">
+            <div class="st-card">
+              <div class="st-card__title"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</div>
+              <div class="st-support-grid">
+                <a href="help.html" class="st-support-link"><i class="fa-solid fa-life-ring"></i><span>Help Centre</span></a>
+                <a href="help.html#faqs" class="st-support-link"><i class="fa-regular fa-circle-question"></i><span>FAQs</span></a>
+                <a href="mailto:support@nyumbahub.co.ke" class="st-support-link"><i class="fa-regular fa-envelope"></i><span>Contact Support</span></a>
+                <a href="#" class="st-support-link" id="liveChatLink"><i class="fa-regular fa-comment-dots"></i><span>Live Chat</span></a>
+                <a href="terms.html" class="st-support-link"><i class="fa-solid fa-file-contract"></i><span>Terms &amp; Conditions</span></a>
+                <a href="privacy.html" class="st-support-link"><i class="fa-solid fa-shield-halved"></i><span>Privacy Policy</span></a>
+                <a href="about.html" class="st-support-link"><i class="fa-regular fa-circle-question"></i><span>About NyumbaHub</span></a>
+                <a href="#" class="st-support-link" id="reportBugLink"><i class="fa-solid fa-bug"></i><span>Report a Bug</span></a>
+              </div>
+              <div class="st-version-note">NyumbaHub v2.4.1 &nbsp;·&nbsp; Find. Connect. Live.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+          <p class="footer__tagline">Kenya's trusted marketplace for rentals, property sales and Airbnb stays. Find. Connect. Live.</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Company</div>
+          <div class="footer__links">
+            <a href="about.html">About Us</a>
+            <a href="listings.html">All Listings</a>
+            <a href="pricing.html">Pricing Plans</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Support</div>
+          <div class="footer__links">
+            <a href="help.html">Help Centre</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="privacy.html">Privacy Policy</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <div class="footer__links">
+            <a href="messages.html">Send a Message</a>
+            <a href="tel:+254742125812">+254 742 125 812</a>
+            <a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 NyumbaHub. Find • Connect • Live. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       settings.js
+  ============================================================ -->
+  <script src="settings.js"></script>
+
+  <script>
+  /* ── Hamburger ── */
+  document.getElementById('hamburger').addEventListener('click', function () {
+    this.classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  /* ── Notification badge ── */
+  (function () {
+    const badge = document.getElementById('notifBadge');
+    const count = 0;
+    if (count > 0) { badge.textContent = count > 9 ? '9+' : count; badge.style.display = 'flex'; }
+  })();
+
+  /* ── Profile dropdown ── */
+  const profileBtn = document.getElementById('profileBtn');
+  const profileDropdown = document.getElementById('profileDropdown');
+  profileBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    profileDropdown.style.display = profileDropdown.style.display === 'block' ? 'none' : 'block';
+  });
+  document.addEventListener('click', () => { profileDropdown.style.display = 'none'; });
+  </script>
+
+</body>
+</html>

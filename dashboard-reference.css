@@ -1,0 +1,81 @@
+/* Shared dashboard finish based on the supplied NyumbaHub admin reference. */
+:root {
+  --ad-sidebar-w: 285px;
+  --ld-sidebar-w: 285px;
+  --po-sidebar-w: 285px;
+  --ag-sidebar-w: 285px;
+  --ah-sidebar-w: 285px;
+  --nh-dash-ink: #111b2a;
+  --nh-dash-blue: #3345d5;
+}
+
+.ad-app, .ld-app, .po-app, .ag-app, .ah-app, .sd-page { background: #f5f7fb !important; }
+.ad-sidebar, .ld-sidebar, .po-sidebar, .ag-sidebar, .ah-sidebar, .nh-sd-side { background: var(--nh-dash-ink) !important; }
+.ad-sidebar__logo img, .ld-sidebar__logo img, .po-sidebar__logo img,
+.ag-sidebar__logo img, .ah-sidebar__logo img, .nh-sd-logo img {
+  object-fit: contain !important;
+  object-position: center !important;
+  mix-blend-mode: normal !important;
+  filter: brightness(1.08) contrast(1.06);
+}
+.ad-nav-item.active, .ld-nav-item.active, .po-nav-item.active,
+.ag-nav-item.active, .ah-nav-item.active, .nh-sd-item.active {
+  background: linear-gradient(100deg, #2e40cc, #4355e7) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(43,58,192,.28) !important;
+}
+.ad-nav-item.active i, .ld-nav-item.active i, .po-nav-item.active i,
+.ag-nav-item.active i, .ah-nav-item.active i, .nh-sd-item.active i { color: #fff !important; }
+
+.ad-card, .ld-card, .po-card, .ag-card, .ah-card, .sd-card {
+  border: 1px solid #e8edf4 !important;
+  border-radius: 16px !important;
+  background: #fff !important;
+  box-shadow: 0 5px 20px rgba(10,31,68,.055) !important;
+}
+.ad-topnav, .ld-topnav, .po-topnav, .ag-topnav, .ah-topnav {
+  min-height: 82px;
+  background: #fff !important;
+  border-bottom: 1px solid #e7ecf4 !important;
+  box-shadow: none !important;
+}
+
+@media (min-width: 1025px) {
+  .ad-sidebar, .ld-sidebar, .po-sidebar, .ag-sidebar, .ah-sidebar { width: 285px !important; }
+  .ad-main, .ld-main, .po-main, .ag-main, .ah-main { margin-left: 285px !important; }
+}
+
+/* Match the reference's saturated, easy-to-scan metric icons on admin and host views. */
+.ad-kpi-card, .ah-kpi-card {
+  position: relative;
+  min-height: 112px;
+  padding: 1.15rem 1.15rem 1rem 5.25rem !important;
+  border: 1px solid #edf0f5 !important;
+  border-radius: 15px !important;
+  background: #fff !important;
+  box-shadow: 0 5px 18px rgba(10,31,68,.05) !important;
+}
+.ad-kpi-card__label i, .ah-kpi-card__label i {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  transform: translateY(-50%);
+  border-radius: 13px;
+  background: #4f46e5;
+  color: #fff !important;
+  font-size: 1.1rem;
+}
+.ad-kpi-card:nth-child(4n + 2) .ad-kpi-card__label i,
+.ah-kpi-card:nth-child(4n + 2) .ah-kpi-card__label i { background: #22b455; }
+.ad-kpi-card:nth-child(4n + 3) .ad-kpi-card__label i,
+.ah-kpi-card:nth-child(4n + 3) .ah-kpi-card__label i { background: #ff8a00; }
+.ad-kpi-card:nth-child(4n + 4) .ad-kpi-card__label i,
+.ah-kpi-card:nth-child(4n + 4) .ah-kpi-card__label i { background: #0ea5e9; }
+
+@media (max-width: 600px) {
+  .ad-content, .ld-content, .po-content, .ag-content, .ah-content { padding: 1rem !important; }
+}

@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Details — NyumbaHub</title>
+  <link rel="icon" type="image/png" href="static/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+  /* ============================================================
+     PROPERTY DETAILS — page-specific theme override + styles
+     Uses this page's own Dark Blue / Orange brand values while
+     inheriting spacing, radius, shadow and font tokens from style.css
+  ============================================================ */
+  :root {
+    --pd-navy: #081C3A;
+    --pd-navy-light: #0F2A52;
+    --pd-navy-dark: #051228;
+    --pd-orange: #FF6B00;
+    --pd-orange-dark: #e05f00;
+  }
+  .pd-page { background: var(--off-white); }
+  .pd-main { padding-top: 72px; }
+
+  /* ── SKELETON LOADER ── */
+  .pd-skeleton-wrap { padding: 100px 0 60px; }
+  .pd-skel { background: linear-gradient(90deg, var(--grey-100) 25%, var(--grey-200) 50%, var(--grey-100) 75%); background-size: 400% 100%; animation: pdShimmer 1.4s infinite; border-radius: var(--radius-lg); }
+  @keyframes pdShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  .pd-skel-hero { height: 460px; margin-bottom: 1.4rem; }
+  .pd-skel-line { height: 16px; margin-bottom: .8rem; }
+  .pd-skel-line--60 { width: 60%; }
+  .pd-skel-line--40 { width: 40%; }
+
+  /* ── HERO SLIDER ── */
+  .pd-hero { position: relative; border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-lg); margin-bottom: 1rem; }
+  .pd-slider { position: relative; aspect-ratio: 16/8.5; background: var(--grey-100); overflow: hidden; }
+  .pd-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; }
+  .pd-slide.active { opacity: 1; z-index: 1; }
+  .pd-slide img, .pd-slide video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pd-slide__video-badge { position: absolute; bottom: 16px; right: 16px; background: rgba(8,28,58,.8); color: #fff; padding: .3rem .8rem; border-radius: var(--radius-pill); font-size: .68rem; font-weight: 700; display: flex; align-items: center; gap: .35rem; z-index: 3; }
+
+  .pd-slider__arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
+    width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,.9);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: var(--shadow-md); transition: var(--transition); border: none; color: var(--pd-navy);
+  }
+  .pd-slider__arrow:hover { background: #fff; transform: translateY(-50%) scale(1.08); }
+  .pd-slider__arrow--prev { left: 16px; }
+  .pd-slider__arrow--next { right: 16px; }
+
+  .pd-hero__top-badges { position: absolute; top: 16px; left: 16px; z-index: 5; display: flex; gap: .5rem; }
+  .pd-hero__badge { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .85rem; border-radius: var(--radius-pill); font-size: .68rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; backdrop-filter: blur(8px); }
+  .pd-hero__badge--verified { background: rgba(22,163,74,.92); color: #fff; }
+  .pd-hero__badge--featured { background: rgba(255,107,0,.92); color: #fff; }
+
+  .pd-hero__top-actions { position: absolute; top: 16px; right: 16px; z-index: 5; display: flex; gap: .5rem; }
+  .pd-icon-btn {
+    width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.92); border: none;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--pd-navy);
+    box-shadow: var(--shadow-sm); transition: var(--transition); font-size: .95rem;
+  }
+  .pd-icon-btn:hover { background: #fff; transform: scale(1.08); }
+  .pd-icon-btn.saved { color: #DC2626; }
+  .pd-icon-btn.saved i { font-weight: 900; }
+
+  .pd-hero__meta-bar {
+    position: absolute; bottom: 0; left: 0; right: 0; z-index: 4;
+    background: linear-gradient(to top, rgba(8,28,58,.82) 0%, transparent 100%);
+    padding: 2.4rem 1.4rem .9rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: .5rem;
+  }
+  .pd-hero__meta-left { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+  .pd-hero__meta-item { display: flex; align-items: center; gap: .4rem; font-size: .74rem; font-weight: 600; color: rgba(255,255,255,.85); }
+  .pd-hero__meta-item i { font-size: .8rem; color: var(--pd-orange); }
+  .pd-hero__counter { background: rgba(0,0,0,.5); color: #fff; padding: .3rem .8rem; border-radius: var(--radius-pill); font-size: .72rem; font-weight: 700; }
+
+  /* Thumbnails */
+  .pd-thumbs { display: flex; gap: .5rem; padding: .6rem; background: #fff; overflow-x: auto; scrollbar-width: thin; }
+  .pd-thumb { flex-shrink: 0; width: 88px; height: 66px; border-radius: var(--radius-sm); overflow: hidden; cursor: pointer; border: 2px solid transparent; transition: var(--transition); position: relative; }
+  .pd-thumb.active { border-color: var(--pd-orange); }
+  .pd-thumb img, .pd-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pd-thumb__play { position: absolute; inset: 0; background: rgba(8,28,58,.4); display: flex; align-items: center; justify-content: center; color: #fff; font-size: .9rem; }
+
+  /* ── LAYOUT ── */
+  .pd-layout { display: grid; grid-template-columns: 1fr 380px; gap: 2rem; align-items: start; margin-top: 1.6rem; }
+  @media (max-width: 980px) { .pd-layout { grid-template-columns: 1fr; } }
+
+  .pd-card { background: #fff; border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); border: 1px solid var(--grey-100); padding: 1.8rem 2rem; margin-bottom: 1.4rem; transition: box-shadow .3s ease; }
+  .pd-card:hover { box-shadow: var(--shadow-md); }
+  @media (max-width: 600px) { .pd-card { padding: 1.4rem 1.3rem; } }
+  .pd-section-title { font-size: 1rem; font-weight: 800; color: var(--pd-navy); margin-bottom: 1.2rem; display: flex; align-items: center; gap: .6rem; }
+  .pd-section-title i { color: var(--pd-orange); font-size: 1rem; }
+
+  /* ── PROPERTY INFO ── */
+  .pd-info-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: .9rem; }
+  .pd-prop-title { font-size: 1.5rem; font-weight: 900; color: var(--pd-navy); letter-spacing: -.01em; line-height: 1.25; margin-bottom: .5rem; }
+  .pd-prop-title .fa-circle-check { color: var(--green); font-size: 1rem; margin-left: .5rem; vertical-align: middle; }
+  .pd-prop-loc { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; font-size: .85rem; color: var(--text-muted); }
+  .pd-prop-loc span { display: flex; align-items: center; gap: .4rem; }
+  .pd-prop-loc i { color: var(--pd-navy); }
+  .pd-prop-type-pill { display: inline-flex; align-items: center; gap: .4rem; background: rgba(8,28,58,.07); color: var(--pd-navy); font-size: .7rem; font-weight: 700; padding: .35rem .9rem; border-radius: var(--radius-pill); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+
+  .pd-price-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid var(--grey-100); }
+  @media (max-width: 500px) { .pd-price-grid { grid-template-columns: 1fr; } }
+  .pd-price-item { background: var(--off-white); border-radius: var(--radius-md); padding: 1rem 1.2rem; }
+  .pd-price-item__label { font-size: .68rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: .3rem; }
+  .pd-price-item__val { font-size: 1.15rem; font-weight: 900; color: var(--pd-navy); }
+  .pd-price-item__val small { font-size: .68rem; font-weight: 500; color: var(--text-muted); }
+  .pd-price-item--avail .pd-price-item__val { color: var(--green); font-size: .95rem; display: flex; align-items: center; gap: .4rem; }
+  .pd-price-item--avail .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pdPulse 2s ease-in-out infinite; flex-shrink: 0; }
+  @keyframes pdPulse { 0%,100% { box-shadow: 0 0 0 2px rgba(22,163,74,.2); } 50% { box-shadow: 0 0 0 5px rgba(22,163,74,.3); } }
+
+  /* ── AI SUMMARY CARD ── */
+  .pd-ai-card {
+    background: linear-gradient(135deg, rgba(8,28,58,.05), rgba(255,107,0,.04));
+    border: 1.5px solid rgba(8,28,58,.12);
+    border-radius: var(--radius-xl);
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.4rem;
+    display: flex;
+    gap: 1.1rem;
+    align-items: flex-start;
+    position: relative;
+    overflow: hidden;
+  }
+  .pd-ai-card::before { content: ''; position: absolute; top: -30%; right: -10%; width: 200px; height: 200px; background: radial-gradient(circle, rgba(255,107,0,.08) 0%, transparent 70%); pointer-events: none; }
+  .pd-ai-card__icon { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--pd-navy), var(--pd-navy-light)); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 6px 18px rgba(8,28,58,.3); position: relative; z-index: 1; }
+  .pd-ai-card__icon i { color: #fff; font-size: 1.1rem; }
+  .pd-ai-card__label { font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--pd-orange); margin-bottom: .4rem; }
+  .pd-ai-card__text { font-size: .92rem; color: var(--pd-navy); line-height: 1.7; font-style: italic; font-weight: 500; }
+
+  /* ── DESCRIPTION ── */
+  .pd-description { font-size: .88rem; color: var(--text-dark); line-height: 1.85; }
+  /* Line 139 — debugged: -webkit-line-clamp had no standard 'line-clamp' beside it (editor/linters warn, and future browsers read the standard one);
+     long unbroken text (links, phone numbers) could also push the card wider than the screen. */
+  .pd-description.clamped { display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .pd-read-more { margin-top: .7rem; font-size: .82rem; font-weight: 700; color: var(--pd-orange); cursor: pointer; display: inline-flex; align-items: center; gap: .3rem; background: none; border: none; font-family: var(--font); }
+
+  /* ── AMENITIES ── */
+  .pd-amenities-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: .8rem; }
+  @media (max-width: 700px) { .pd-amenities-grid { grid-template-columns: repeat(3,1fr); } }
+  @media (max-width: 480px) { .pd-amenities-grid { grid-template-columns: repeat(2,1fr); } }
+  .pd-amenity { display: flex; flex-direction: column; align-items: center; gap: .5rem; text-align: center; padding: 1rem .6rem; border-radius: var(--radius-md); background: var(--off-white); transition: var(--transition); }
+  .pd-amenity:hover { background: rgba(8,28,58,.06); transform: translateY(-3px); }
+  .pd-amenity__icon { width: 42px; height: 42px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-xs); }
+  .pd-amenity__icon i { color: var(--pd-navy); font-size: 1.05rem; }
+  .pd-amenity__label { font-size: .74rem; font-weight: 600; color: var(--text-dark); }
+
+  /* ── MAP ── */
+  .pd-map-frame { height: 260px; border-radius: var(--radius-lg); overflow: hidden; position: relative; background: linear-gradient(135deg,#E7E9F2,#C7CEDE); margin-bottom: 1.4rem; border: 1px solid var(--grey-100); }
+  .pd-map-frame__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(8,28,58,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(8,28,58,.06) 1px, transparent 1px); background-size: 24px 24px; }
+  .pd-map-frame__pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-100%); }
+  .pd-map-frame__pin i { font-size: 2rem; color: var(--pd-orange); filter: drop-shadow(0 4px 8px rgba(0,0,0,.25)); }
+  .pd-map-frame__label { position: absolute; bottom: 10px; left: 10px; background: rgba(255,255,255,.92); padding: .35rem .9rem; border-radius: var(--radius-pill); font-size: .74rem; font-weight: 700; color: var(--pd-navy); }
+
+  .pd-nearby-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: .7rem; }
+  @media (max-width: 700px) { .pd-nearby-grid { grid-template-columns: repeat(3,1fr); } }
+  @media (max-width: 480px) { .pd-nearby-grid { grid-template-columns: repeat(2,1fr); } }
+  .pd-nearby-item { display: flex; align-items: center; gap: .55rem; background: var(--off-white); border-radius: var(--radius-md); padding: .7rem .8rem; font-size: .78rem; font-weight: 600; color: var(--pd-navy); }
+  .pd-nearby-item i { color: var(--pd-orange); font-size: .9rem; flex-shrink: 0; }
+  .pd-nearby-item small { display: block; font-weight: 400; color: var(--text-muted); font-size: .68rem; }
+
+  /* ── VIRTUAL TOUR ── */
+  .pd-tour-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 560px) { .pd-tour-grid { grid-template-columns: 1fr; } }
+  .pd-tour-card { position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16/10; cursor: pointer; }
+  .pd-tour-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+  .pd-tour-card:hover img { transform: scale(1.06); }
+  .pd-tour-card__overlay { position: absolute; inset: 0; background: rgba(8,28,58,.45); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; color: #fff; transition: var(--transition); }
+  .pd-tour-card:hover .pd-tour-card__overlay { background: rgba(8,28,58,.6); }
+  .pd-tour-card__play { width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,.95); display: flex; align-items: center; justify-content: center; color: var(--pd-orange); font-size: 1.4rem; transition: var(--transition); }
+  .pd-tour-card:hover .pd-tour-card__play { transform: scale(1.1); }
+  .pd-tour-card__label { font-size: .85rem; font-weight: 700; }
+
+  /* ── SIMILAR HOUSES ── */
+  .pd-similar-scroll { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: .5rem; scrollbar-width: thin; }
+  .pd-similar-card { flex-shrink: 0; width: 240px; background: #fff; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-xs); border: 1px solid var(--grey-100); transition: var(--transition); cursor: pointer; }
+  .pd-similar-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .pd-similar-card__img-wrap { position: relative; height: 140px; }
+  .pd-similar-card__img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pd-similar-card__ai-badge { position: absolute; top: 8px; left: 8px; background: rgba(255,107,0,.92); color: #fff; font-size: .6rem; font-weight: 800; padding: 2px 8px; border-radius: var(--radius-pill); display: flex; align-items: center; gap: .25rem; }
+  .pd-similar-card__body { padding: .9rem 1rem; }
+  .pd-similar-card__price { font-size: .95rem; font-weight: 900; color: var(--pd-navy); }
+  .pd-similar-card__price small { font-size: .68rem; font-weight: 500; color: var(--text-muted); }
+  .pd-similar-card__title { font-size: .78rem; font-weight: 600; color: var(--text-dark); margin: .3rem 0; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pd-similar-card__loc { font-size: .7rem; color: var(--text-muted); display: flex; align-items: center; gap: .3rem; }
+
+  /* ── REVIEWS ── */
+  .pd-rating-summary { display: flex; align-items: center; gap: 1.6rem; margin-bottom: 1.4rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--grey-100); flex-wrap: wrap; }
+  .pd-rating-big { text-align: center; }
+  .pd-rating-big__num { font-size: 2.4rem; font-weight: 900; color: var(--pd-navy); line-height: 1; }
+  .pd-rating-big__stars { color: #f59e0b; font-size: .9rem; margin: .3rem 0; }
+  .pd-rating-big__count { font-size: .74rem; color: var(--text-muted); }
+  .pd-rating-bars { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: .4rem; }
+  .pd-rating-bar-row { display: flex; align-items: center; gap: .6rem; font-size: .72rem; color: var(--text-muted); }
+  .pd-rating-bar-row .stars-label { width: 42px; flex-shrink: 0; }
+  .pd-rating-bar-track { flex: 1; height: 6px; background: var(--grey-100); border-radius: 4px; overflow: hidden; }
+  .pd-rating-bar-fill { height: 100%; background: var(--pd-orange); border-radius: 4px; }
+
+  .pd-review { padding: 1.2rem 0; border-bottom: 1px solid var(--grey-100); }
+  .pd-review:last-child { border-bottom: none; padding-bottom: 0; }
+  .pd-review__head { display: flex; align-items: center; gap: .7rem; margin-bottom: .6rem; }
+  .pd-review__avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .pd-review__name { font-size: .84rem; font-weight: 700; color: var(--pd-navy); }
+  .pd-review__date { font-size: .7rem; color: var(--text-muted); }
+  .pd-review__stars { color: #f59e0b; font-size: .78rem; margin-left: auto; }
+  .pd-review__text { font-size: .82rem; color: var(--text-dark); line-height: 1.7; margin-bottom: .6rem; }
+  .pd-review__reply { background: var(--off-white); border-radius: var(--radius-md); padding: .8rem 1rem; margin-left: 1rem; border-left: 3px solid var(--pd-orange); }
+  .pd-review__reply-label { font-size: .68rem; font-weight: 800; color: var(--pd-orange); text-transform: uppercase; letter-spacing: .04em; margin-bottom: .3rem; display: flex; align-items: center; gap: .3rem; }
+  .pd-review__reply-text { font-size: .78rem; color: var(--text-dark); line-height: 1.6; }
+
+  /* ── CONTACT CARD (sidebar, sticky) ── */
+  .pd-contact-card { position: sticky; top: 96px; }
+  .pd-landlord-row { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.4rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--grey-100); }
+  .pd-landlord-photo { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--grey-100); flex-shrink: 0; }
+  .pd-landlord-name { font-size: .95rem; font-weight: 800; color: var(--pd-navy); display: flex; align-items: center; gap: .4rem; }
+  .pd-landlord-name .fa-circle-check { color: var(--green); font-size: .82rem; }
+  .pd-landlord-role { font-size: .74rem; color: var(--text-muted); margin-top: 1px; }
+  .pd-landlord-response { font-size: .68rem; color: var(--green); font-weight: 600; margin-top: 3px; display: flex; align-items: center; gap: .3rem; }
+
+  .pd-contact-btns { display: flex; flex-direction: column; gap: .7rem; margin-bottom: 1.2rem; }
+  .pd-contact-btn {
+    height: 48px; border-radius: var(--radius-pill); border: none; font-family: var(--font);
+    font-size: .86rem; font-weight: 700; cursor: pointer; transition: all .28s ease;
+    display: flex; align-items: center; justify-content: center; gap: .6rem;
+  }
+  .pd-contact-btn--primary { background: var(--pd-navy); color: #fff; }
+  .pd-contact-btn--primary:hover { background: var(--pd-navy-light); box-shadow: 0 8px 24px rgba(8,28,58,.3); transform: translateY(-1px); }
+  .pd-contact-btn--whatsapp { background: #25D366; color: #fff; }
+  .pd-contact-btn--whatsapp:hover { background: #1fb855; box-shadow: 0 8px 24px rgba(37,211,102,.35); }
+  .pd-contact-btn--outline { background: #fff; border: 1.5px solid var(--grey-200); color: var(--pd-navy); }
+  .pd-contact-btn--outline:hover { border-color: var(--pd-navy); background: var(--off-white); }
+
+  .pd-contact-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: 1rem; }
+  .pd-contact-report { display: flex; align-items: center; justify-content: center; gap: .4rem; font-size: .76rem; color: var(--red); font-weight: 600; cursor: pointer; background: none; border: none; font-family: var(--font); width: 100%; padding: .5rem; }
+  .pd-contact-report:hover { text-decoration: underline; }
+
+  .pd-price-highlight { text-align: center; background: var(--off-white); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.2rem; }
+  .pd-price-highlight__val { font-size: 1.5rem; font-weight: 900; color: var(--pd-navy); }
+  .pd-price-highlight__val span { font-size: .74rem; font-weight: 500; color: var(--text-muted); }
+
+  /* ── STICKY BOTTOM BAR (mobile) ── */
+  .pd-sticky-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 400; background: #fff; box-shadow: 0 -4px 24px rgba(8,28,58,.14); padding: .7rem 1rem; }
+  .pd-sticky-bar__inner { display: grid; grid-template-columns: repeat(4,1fr); gap: .5rem; }
+  .pd-sticky-btn { display: flex; flex-direction: column; align-items: center; gap: .25rem; background: none; border: none; font-family: var(--font); cursor: pointer; padding: .3rem; color: var(--text-muted); font-size: .64rem; font-weight: 700; }
+  .pd-sticky-btn i { font-size: 1.05rem; }
+  .pd-sticky-btn--primary { background: var(--pd-navy); color: #fff; border-radius: var(--radius-md); }
+  .pd-sticky-btn--primary i { color: var(--pd-orange); }
+  .pd-sticky-btn.saved i { color: #DC2626; }
+  @media (max-width: 900px) {
+    .pd-sticky-bar { display: block; }
+    .pd-main { padding-bottom: 80px; }
+  }
+
+  /* ── DARK MODE READY (toggle class on body) ── */
+  body.pd-dark { background: #0B1526; }
+  body.pd-dark .pd-card, body.pd-dark .pd-contact-card, body.pd-dark .pd-similar-card { background: #12203A; border-color: #1E3050; }
+  body.pd-dark .pd-prop-title, body.pd-dark .pd-section-title, body.pd-dark .pd-price-item__val { color: #fff; }
+  body.pd-dark .pd-description, body.pd-dark .pd-amenity__label { color: #C4CEDD; }
+  body.pd-dark .pd-price-item, body.pd-dark .pd-amenity { background: #1A2B4A; }
+
+  /* ── FADE-IN ── */
+  .pd-fade { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+  .pd-fade.visible { opacity: 1; transform: none; }
+
+  /* ── GLASSMORPHISM MODAL (report listing) ── */
+  .pd-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(8,28,58,.55); backdrop-filter: blur(6px); z-index: 600; align-items: center; justify-content: center; padding: 20px; }
+  .pd-modal-overlay.show { display: flex; }
+  .pd-modal { background: rgba(255,255,255,.98); backdrop-filter: blur(10px); border-radius: var(--radius-xl); max-width: 480px; width: 100%; box-shadow: var(--shadow-2xl); }
+  .pd-modal__head { display: flex; justify-content: space-between; align-items: center; padding: 1.3rem 1.6rem; border-bottom: 1px solid var(--grey-100); }
+  .pd-modal__title { font-size: 1.02rem; font-weight: 800; color: var(--pd-navy); }
+  .pd-modal__close { width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--off-white); color: var(--pd-navy); cursor: pointer; }
+  .pd-modal__body { padding: 1.5rem 1.6rem; }
+  .pd-modal .bk-group-label { font-size: .72rem; font-weight: 700; color: var(--pd-navy); text-transform: uppercase; letter-spacing: .05em; display: block; margin-bottom: .35rem; }
+  .pd-modal select, .pd-modal textarea { width: 100%; padding: .7rem .9rem; border: 1.5px solid var(--grey-200); border-radius: var(--radius-md); font-family: var(--font); font-size: .85rem; margin-bottom: 1rem; outline: none; }
+  .pd-modal textarea { resize: vertical; }
+
+  @media (max-width: 600px) {
+    .pd-hero__meta-bar { padding: 1.8rem 1rem .7rem; }
+    .pd-price-grid { gap: .7rem; }
+  }
+  </style>
+  <script src="nh-api.js"></script>
+<script src="app.js"></script>
+</head>
+<body class="pd-page">
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar" style="--navy:#081C3A;">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+        </a>
+        <nav class="navbar__links">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="airbnb.html">Airbnb</a>
+          <a href="pricing.html">Pricing</a>
+        </nav>
+        <div class="navbar__actions">
+          <a href="notifications.html" class="notif-btn" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+          </a>
+          <a href="login.html" class="btn-nav-login">Login</a>
+          <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="listings.html">Listings</a>
+      <a href="airbnb.html">Airbnb</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Sign Up</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       SKELETON LOADER — shown while property data loads
+  ============================================================ -->
+  <div class="container pd-skeleton-wrap" id="skeletonLoader">
+    <div class="pd-skel pd-skel-hero"></div>
+    <div class="pd-skel pd-skel-line pd-skel-line--60"></div>
+    <div class="pd-skel pd-skel-line pd-skel-line--40"></div>
+  </div>
+
+
+  <!-- ============================================================
+       MAIN CONTENT — hidden until property data is loaded
+  ============================================================ -->
+  <main class="pd-main container" id="pageContent" style="display:none;">
+
+    <!-- ══════════ PROPERTY HERO SLIDER ══════════ -->
+    <div class="pd-hero pd-fade">
+      <div class="pd-slider" id="heroSlider">
+
+        <div class="pd-hero__top-badges">
+          <span class="pd-hero__badge pd-hero__badge--verified" id="heroVerifiedBadge"><i class="fa-solid fa-circle-check"></i> Verified</span>
+          <span class="pd-hero__badge pd-hero__badge--featured" id="heroFeaturedBadge"><i class="fa-solid fa-star"></i> Featured</span>
+        </div>
+        <div class="pd-hero__top-actions">
+          <button class="pd-icon-btn" id="favBtn" aria-label="Save to favourites" data-id="favoriteBtn"><i class="fa-regular fa-heart"></i></button>
+          <button class="pd-icon-btn" id="shareBtn" aria-label="Share"><i class="fa-solid fa-share-nodes"></i></button>
+        </div>
+
+        <button class="pd-slider__arrow pd-slider__arrow--prev" id="prevSlideBtn" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="pd-slider__arrow pd-slider__arrow--next" id="nextSlideBtn" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+
+        <div id="slidesWrap"><!-- slides injected by property-details.js --></div>
+
+        <div class="pd-hero__meta-bar">
+          <div class="pd-hero__meta-left">
+            <span class="pd-hero__meta-item"><i class="fa-regular fa-eye"></i> <span id="viewsCount">—</span> views</span>
+            <span class="pd-hero__meta-item"><i class="fa-solid fa-hashtag"></i> <span id="propertyIdMeta">—</span></span>
+            <span class="pd-hero__meta-item"><i class="fa-regular fa-calendar"></i> Listed <span id="listedDateMeta">—</span></span>
+          </div>
+          <div class="pd-hero__counter" id="slideCounter">1 / 1</div>
+        </div>
+      </div>
+
+      <div class="pd-thumbs" id="thumbsWrap"><!-- thumbnails injected by JS --></div>
+    </div>
+
+
+    <div class="pd-layout">
+
+      <!-- ══════════ LEFT COLUMN ══════════ -->
+      <div>
+
+        <!-- PROPERTY INFO -->
+        <div class="pd-card pd-fade" id="propertyInfoCard">
+          <div class="pd-info-top">
+            <div>
+              <h1 class="pd-prop-title" id="propTitle">Loading…<i class="fa-solid fa-circle-check" id="titleVerifiedIcon" style="display:none;"></i></h1>
+              <div class="pd-prop-loc">
+                <span><i class="fa-solid fa-location-dot"></i> <span id="propArea">—</span></span>
+                <span><i class="fa-solid fa-map"></i> <span id="propCounty">—</span></span>
+                <span><i class="fa-solid fa-graduation-cap"></i> <span id="propDistance">—</span></span>
+              </div>
+            </div>
+            <div class="pd-prop-type-pill" id="propTypePill">—</div>
+          </div>
+
+          <div class="pd-price-grid">
+            <div class="pd-price-item">
+              <div class="pd-price-item__label">Rent</div>
+              <div class="pd-price-item__val" id="propRent">—</div>
+            </div>
+            <div class="pd-price-item">
+              <div class="pd-price-item__label">Deposit</div>
+              <div class="pd-price-item__val" id="propDeposit">—</div>
+            </div>
+            <div class="pd-price-item pd-price-item--avail">
+              <div class="pd-price-item__label">Availability</div>
+              <div class="pd-price-item__val"><span class="dot"></span><span id="propAvailability">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI PROPERTY SUMMARY -->
+        <div class="pd-ai-card pd-fade" id="aiSummaryCard">
+          <div class="pd-ai-card__icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <div>
+            <div class="pd-ai-card__label">AI Property Summary</div>
+            <p class="pd-ai-card__text" id="aiSummaryText">Generating an AI summary of this property…</p>
+          </div>
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="pd-card pd-fade">
+          <div class="pd-section-title"><i class="fa-solid fa-file-lines"></i> Description</div>
+          <p class="pd-description clamped" id="propDescription">Loading description…</p>
+          <button class="pd-read-more" id="readMoreBtn">Read more <i class="fa-solid fa-chevron-down"></i></button>
+        </div>
+
+        <!-- AMENITIES -->
+        <div class="pd-card pd-fade">
+          <div class="pd-section-title"><i class="fa-solid fa-list-check"></i> Amenities</div>
+          <div class="pd-amenities-grid" id="amenitiesGrid"><!-- injected by JS --></div>
+        </div>
+
+        <!-- MAP + NEARBY PLACES -->
+        <div class="pd-card pd-fade">
+          <div class="pd-section-title"><i class="fa-solid fa-map-location-dot"></i> Location &amp; Nearby Places</div>
+          <div class="pd-map-frame" id="mapFrame">
+            <div class="pd-map-frame__grid"></div>
+            <div class="pd-map-frame__pin"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="pd-map-frame__label">📍 Approximate location</div>
+          </div>
+          <div class="pd-nearby-grid" id="nearbyGrid"><!-- injected by JS --></div>
+        </div>
+
+        <!-- VIRTUAL TOUR -->
+        <div class="pd-card pd-fade">
+          <div class="pd-section-title"><i class="fa-solid fa-cube"></i> Virtual Tour</div>
+          <div class="pd-tour-grid">
+            <div class="pd-tour-card" id="tour360Btn">
+              <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=500&amp;q=80" alt="360 virtual tour">
+              <div class="pd-tour-card__overlay">
+                <div class="pd-tour-card__play"><i class="fa-solid fa-arrows-spin"></i></div>
+                <div class="pd-tour-card__label">View in 360°</div>
+              </div>
+            </div>
+            <div class="pd-tour-card" id="tourVideoBtn">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500&amp;q=80" alt="Property video tour">
+              <div class="pd-tour-card__overlay">
+                <div class="pd-tour-card__play"><i class="fa-solid fa-play"></i></div>
+                <div class="pd-tour-card__label">Watch Video</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIMILAR HOUSES -->
+        <div class="pd-card pd-fade">
+          <div class="pd-section-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Similar Houses — AI Recommended</div>
+          <div class="pd-similar-scroll" id="similarGrid"><!-- injected by JS --></div>
+        </div>
+
+        <!-- REVIEWS -->
+        <div class="pd-card pd-fade">
+          <div class="pd-section-title"><i class="fa-solid fa-star"></i> Tenant Reviews</div>
+          <div class="pd-rating-summary">
+            <div class="pd-rating-big">
+              <div class="pd-rating-big__num" id="avgRating">—</div>
+              <div class="pd-rating-big__stars" id="avgStars">☆☆☆☆☆</div>
+              <div class="pd-rating-big__count" id="reviewCount">— reviews</div>
+            </div>
+            <div class="pd-rating-bars" id="ratingBars"><!-- injected by JS --></div>
+          </div>
+          <div id="reviewsList"><!-- injected by JS --></div>
+        </div>
+
+      </div>
+
+
+      <!-- ══════════ RIGHT COLUMN — CONTACT CARD ══════════ -->
+      <div>
+        <div class="pd-card pd-contact-card pd-fade">
+          <div class="pd-landlord-row">
+            <img class="pd-landlord-photo" id="landlordPhoto" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&amp;q=80" alt="Landlord">
+            <div>
+              <div class="pd-landlord-name"><span id="landlordName">—</span> <i class="fa-solid fa-circle-check" id="landlordVerifiedIcon" style="display:none;"></i></div>
+              <div class="pd-landlord-role" id="landlordRole">Property Owner</div>
+              <div class="pd-landlord-response"><i class="fa-regular fa-clock"></i> Usually responds within an hour</div>
+            </div>
+          </div>
+
+          <div class="pd-price-highlight">
+            <div class="pd-price-highlight__val" id="sidebarPrice">—<span>/month</span></div>
+          </div>
+
+          <div class="pd-contact-btns">
+            <a href="booking.html" class="pd-contact-btn pd-contact-btn--primary" id="bookViewingBtn">
+              <i class="fa-solid fa-calendar-check"></i> Book a Viewing
+            </a>
+            <a href="https://wa.me/254742125812?text=Hello%20NyumbaHub%2C%20I%27m%20interested%20in%20this%20property" target="_blank" rel="noopener" class="pd-contact-btn pd-contact-btn--whatsapp" id="whatsappBtn">
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            </a>
+            <a href="messages.html" class="pd-contact-btn pd-contact-btn--outline" id="chatBtn">
+              <i class="fa-regular fa-comment-dots"></i> Chat with Landlord
+            </a>
+          </div>
+
+          <div class="pd-contact-row2">
+            <a href="tel:+254742125812" class="pd-contact-btn pd-contact-btn--outline" id="callBtn" title="Call about this property" style="height:44px;font-size:.8rem;">
+              <i class="fa-solid fa-phone"></i> Call
+            </a>
+            <button type="button" class="pd-contact-btn pd-contact-btn--outline" id="saveBtn2" style="height:44px;font-size:.8rem;">
+              <i class="fa-regular fa-bookmark"></i> Save
+            </button>
+          </div>
+
+          <button type="button" class="pd-contact-report" id="reportListingBtn">
+            <i class="fa-solid fa-flag"></i> Report this listing
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+
+  <!-- ============================================================
+       STICKY BOTTOM BAR (mobile)
+  ============================================================ -->
+  <div class="pd-sticky-bar" id="stickyBar">
+    <div class="pd-sticky-bar__inner">
+      <button class="pd-sticky-btn pd-sticky-btn--primary" id="stickyBookBtn"><i class="fa-solid fa-calendar-check"></i>Book a Viewing</button>
+      <button class="pd-sticky-btn" id="stickyChatBtn"><i class="fa-regular fa-comment-dots"></i>Chat</button>
+      <button class="pd-sticky-btn" id="stickySaveBtn"><i class="fa-regular fa-heart"></i>Save</button>
+      <button class="pd-sticky-btn" id="stickyShareBtn"><i class="fa-solid fa-share-nodes"></i>Share</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+          <p class="footer__tagline">Kenya's trusted marketplace for rentals, property sales and Airbnb stays. Find. Connect. Live.</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Company</div>
+          <div class="footer__links">
+            <a href="about.html">About Us</a>
+            <a href="listings.html">All Listings</a>
+            <a href="airbnb.html">Airbnb Stays</a>
+            <a href="pricing.html">Pricing Plans</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Support</div>
+          <div class="footer__links">
+            <a href="help.html">Help Centre</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="refunds.html">Refund Policy</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <div class="footer__links">
+            <a href="messages.html">Send a Message</a>
+            <a href="tel:+254742125812">+254 742 125 812</a>
+            <a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 NyumbaHub. Find • Connect • Live. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       REPORT LISTING MODAL
+  ============================================================ -->
+  <div class="pd-modal-overlay" id="reportModalOverlay">
+    <div class="pd-modal">
+      <div class="pd-modal__head">
+        <div class="pd-modal__title">Report This Listing</div>
+        <button class="pd-modal__close" id="closeReportModalBtn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="pd-modal__body">
+        <form id="reportListingForm">
+          <label class="bk-group-label" for="reportReason">Reason</label>
+          <select id="reportReason" required>
+            <option value="">Select a reason…</option>
+            <option value="fake_listing">This listing looks fake</option>
+            <option value="viewing_fee">Landlord requested a viewing fee</option>
+            <option value="wrong_info">Information is incorrect</option>
+            <option value="already_rented">Property already rented/sold</option>
+            <option value="scam">Suspected scam</option>
+            <option value="other">Other</option>
+          </select>
+          <label class="bk-group-label" for="reportDetails">Additional details</label>
+          <textarea id="reportDetails" rows="4" placeholder="Tell us more…" required></textarea>
+          <button type="submit" class="pd-contact-btn pd-contact-btn--primary" style="width:100%;">
+            <i class="fa-solid fa-flag"></i> Submit Report
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       property-details.js
+  ============================================================ -->
+  <script src="property-details.js"></script>
+
+  <script>
+  /* ── Hamburger ── */
+  document.getElementById('hamburger').addEventListener('click', function () {
+    this.classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  /* ── Notification badge ── */
+  (function () {
+    const badge = document.getElementById('notifBadge');
+    const count = 0;
+    if (count > 0) { badge.textContent = count > 9 ? '9+' : count; badge.style.display = 'flex'; }
+  })();
+
+  
+/* ── Contact links: never leave a dead button ──
+   Debugged: the Call button shipped as href="tel:" and WhatsApp as href="#". If js/property-details.js had no phone number
+   for the owner, tapping them did nothing. They now default to NyumbaHub support and are re-checked after the page loads. */
+(function () {
+  const SUPPORT = '254742125812';
+  function fix () {
+    const call = document.getElementById('callBtn'), wa = document.getElementById('whatsappBtn');
+    if (call) { const h = (call.getAttribute('href') || '').trim(); if (!/^tel:\+?\d{9,}$/.test(h.replace(/[\s()-]/g, ''))) call.setAttribute('href', 'tel:+' + SUPPORT); }
+    if (wa) { const h = (wa.getAttribute('href') || '').trim(); if (!/^https?:\/\/(wa\.me|api\.whatsapp\.com)\/\d{9,}/.test(h)) wa.setAttribute('href', 'https://wa.me/' + SUPPORT + '?text=' + encodeURIComponent("Hello NyumbaHub, I'm interested in this property")); wa.setAttribute('target', '_blank'); wa.setAttribute('rel', 'noopener'); }
+  }
+  fix(); window.addEventListener('load', () => { fix(); setTimeout(fix, 1500); });
+})();
+
+/* ── Description "Read more": only show it when the text is actually clamped ── */
+(function () {
+  function sync () {
+    const d = document.getElementById('propDescription'), b = document.getElementById('readMoreBtn'); if (!d || !b) return;
+    if (d.classList.contains('clamped')) b.style.display = (d.scrollHeight <= d.clientHeight + 1) ? 'none' : '';
+  }
+  window.addEventListener('load', () => { sync(); setTimeout(sync, 1200); });
+  const d = document.getElementById('propDescription'); if (d) new MutationObserver(sync).observe(d, { childList: true, characterData: true, subtree: true });
+})();
+/* ── Fade-in on scroll ──
+   Debugged: sections injected by property-details.js after page load (similar homes, reviews, amenities…) were never
+   observed, so they stayed at opacity:0 and looked missing; browsers without IntersectionObserver hid everything too. */
+(function () {
+  const reveal = el => el.classList.add('visible');
+  const io = ('IntersectionObserver' in window)
+    ? new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } }); }, { threshold: 0.08 })
+    : null;
+  const watch = el => { if (el.classList.contains('visible')) return; io ? io.observe(el) : reveal(el); };
+  const scan = root => { (root.matches && root.matches('.pd-fade') ? [root] : []).concat([...(root.querySelectorAll ? root.querySelectorAll('.pd-fade') : [])]).forEach(watch); };
+  scan(document);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) scan(n); }))).observe(document.body, { childList: true, subtree: true });
+  setTimeout(() => document.querySelectorAll('.pd-fade:not(.visible)').forEach(reveal), 2500);   // safety net: never leave a section invisible
+})();
+</script>
+<script data-nh>!function(){"use strict";const e={viewing:"Book a Viewing",crib:"Book a Crib",stay:"Book a Stay"};function t(t){document.querySelectorAll('a[href*="booking.html"], #bookViewingBtn, #stickyBookBtn').forEach(o=>{const i=o.getAttribute("href")||"",n=/bookingType=([a-z_]+)/i.exec(i),r=t||(a=n&&n[1],{airbnb:"stay",hostel:"crib",student:"crib",student_hostel:"crib"}[String(a||"").toLowerCase()]||(e[a]?a:"viewing")),s=e[r];var a;for(const e of o.childNodes)if(3===e.nodeType&&/book|reserve/i.test(e.nodeValue)&&e.nodeValue.trim().length<40){e.nodeValue.trim()!==s&&(e.nodeValue=e.nodeValue.replace(/\S[\s\S]*\S|\S/,s));break}if("A"===o.tagName&&i&&/booking\.html/.test(i)&&!/[?&](id|propertyId|property)=/.test(i)){const e=new URLSearchParams(location.search).get("id")||new URLSearchParams(location.search).get("propertyId");e&&o.setAttribute("href",i+(i.indexOf("?")>-1?"&":"?")+"propertyId="+encodeURIComponent(e)+"&id="+encodeURIComponent(e))}if(t&&"A"===o.tagName&&o.getAttribute("href")){const e=o.getAttribute("href"),t="bookingType="+("stay"===r?"airbnb":r);if(e.indexOf(t)<0){const i=e.replace(/([?&])bookingType=[a-z_]+&?/i,"$1").replace(/[?&]$/,"");o.setAttribute("href",i+(i.indexOf("?")>-1?"&":"?")+t)}}})}const o={viewing:["Viewing is FREE","No viewing fee, ever — if anyone asks you to pay to view, refuse and report them. Property viewings are free. For a rental, the owner pays 10% of the first month’s rent; refundable deposits are separate and are not commissioned. You pay KES 0 in platform fees."],crib:["Book a Crib — you pay KES 0 platform fees","The 48-hour payment deadline starts when NyumbaHub locks the selected unit after owner approval where required. The required payment is due through website checkout. Student commission is 10% of one month rent and excludes the refundable deposit."],stay:["Book a Stay — you pay KES 0 platform fees","Your stay payment is made through NyumbaHub checkout. The 48-hour payment deadline starts when NyumbaHub locks your selected dates after owner approval where required. The host pays 12% of gross booking value; you pay no platform commission."]},i={viewing:"10% of first month’s rent for residential and commercial rentals",crib:"10% of one month’s rent for student accommodation",stay:"12% of gross booking value"};function n(){const e=((document.getElementById("propTypePill")||{}).textContent||"")+" "+(new URLSearchParams(location.search).get("type")||"");return/airbnb|stay|short/i.test(e)?"stay":/hostel|student|crib/i.test(e)?"crib":"viewing"}function r(){const e=document.querySelector(".pd-price-grid");if(!e)return!1;let r=document.getElementById("nhDetailsNote");r||(r=document.createElement("div"),r.id="nhDetailsNote",r.style.cssText="margin-top:1rem;border:2px solid #16A34A;background:#F0FDF4;border-radius:14px;padding:.95rem 1.1rem;font-family:inherit",e.parentNode.insertBefore(r,e.nextSibling));const s=n(),a=o[s];return r.innerHTML=`<div style="font-weight:800;color:#0A1F44;font-size:.95rem">🛡️ ${a[0]}</div><div style="font-size:.8rem;color:#166534;line-height:1.65;margin-top:.25rem">${a[1]}</div><div style="font-size:.74rem;color:#5A4A32;margin-top:.45rem">Owner pays NyumbaHub <strong style="color:#16A34A;font-weight:900">${i[s]}</strong> — when the stated commission base is earned.</div>`,t(s),!0}function s(){let e;document.getElementById("propTypePill")&&(r(),new MutationObserver(()=>r()).observe(document.getElementById("propTypePill"),{childList:!0,characterData:!0,subtree:!0})),t(),new MutationObserver(()=>{clearTimeout(e),e=setTimeout(()=>t(document.getElementById("propTypePill")?n():null),150)}).observe(document.body,{childList:!0,subtree:!0})}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",s):s()}();
+</script>
+</body>
+</html>

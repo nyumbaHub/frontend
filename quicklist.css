@@ -1,0 +1,21 @@
+/* QuickList keeps the existing listing fields and autosave, with four clear stages. */
+.up-wizard > form { display: grid; gap: .85rem; }
+.up-step-panel { margin: 0; }
+.up-step-panel[data-panel="5"] { display: none !important; }
+
+/* Type + information and location + price are grouped into single stages. */
+.up-step-panel[data-panel="1"] #next1,
+.up-step-panel[data-panel="2"] #prev2,
+.up-step-panel[data-panel="3"] #next3,
+.up-step-panel[data-panel="4"] #goAmenities { display: none !important; }
+.up-step-panel[data-panel="1"] .up-step-actions,
+.up-step-panel[data-panel="3"] .up-step-actions { display: none !important; }
+
+.up-progress-wrap { max-width: 900px; }
+.up-step-dot__label { max-width: 120px; }
+
+@media (max-width: 600px) {
+  .up-progress-wrap { padding: 0 .35rem; }
+  .up-step-dot__label { max-width: 78px; font-size: .58rem; }
+  .up-step-dot__circle { width: 32px; height: 32px; }
+}

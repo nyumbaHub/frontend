@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Abuse — NyumbaHub</title>
+<link rel="icon" href="static/Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--rp-navy:#081C3A;--rp-navy-light:#0F2A52;--rp-orange:#FF6B00;}
+.rp-page{background:var(--off-white);}
+.rp-main{padding-top:72px;padding-bottom:60px;}
+
+.rp-hero{background:linear-gradient(135deg,var(--rp-navy) 0%,var(--rp-navy-light) 100%);padding:3.2rem 0 2.4rem;position:relative;overflow:hidden;}
+.rp-hero::before{content:'';position:absolute;top:-40%;right:-8%;width:400px;height:400px;background:radial-gradient(circle,rgba(255,107,0,.12) 0%,transparent 65%);pointer-events:none;}
+.rp-hero__inner{position:relative;z-index:1;display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap;}
+.rp-hero__icon{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.rp-hero__icon i{font-size:1.8rem;color:#fff;}
+.rp-hero__title{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:900;color:#fff;letter-spacing:-.02em;margin-bottom:.4rem;}
+.rp-hero__sub{font-size:.9rem;color:rgba(255,255,255,.68);max-width:560px;line-height:1.7;}
+.rp-warning{display:flex;align-items:flex-start;gap:.8rem;background:rgba(220,38,38,.1);border:1.5px solid rgba(220,38,38,.35);border-radius:var(--radius-lg);padding:1rem 1.3rem;margin-top:1.6rem;position:relative;z-index:1;}
+.rp-warning i{color:#fca5a5;font-size:1.15rem;flex-shrink:0;margin-top:1px;}
+.rp-warning p{font-size:.84rem;color:#fff;line-height:1.65;font-weight:600;margin:0;}
+
+.rp-layout{display:grid;grid-template-columns:1fr 320px;gap:1.8rem;align-items:start;margin-top:1.8rem;}
+@media(max-width:960px){.rp-layout{grid-template-columns:1fr;}}
+
+.rp-card{background:#fff;border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);border:1px solid var(--grey-100);padding:1.8rem 2rem;margin-bottom:1.4rem;}
+@media(max-width:600px){.rp-card{padding:1.4rem 1.3rem;}}
+.rp-card__title{font-size:1rem;font-weight:800;color:var(--rp-navy);margin-bottom:.3rem;display:flex;align-items:center;gap:.6rem;}
+.rp-card__title i{color:var(--rp-orange);}
+.rp-card__sub{font-size:.8rem;color:var(--text-muted);margin-bottom:1.3rem;}
+
+.rp-group{display:flex;flex-direction:column;gap:.32rem;margin-bottom:1.05rem;}
+.rp-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+@media(max-width:560px){.rp-row{grid-template-columns:1fr;}}
+.rp-group label{font-size:.72rem;font-weight:700;color:var(--rp-navy);text-transform:uppercase;letter-spacing:.05em;}
+.rp-group label span{color:var(--grey-500);font-weight:400;text-transform:none;letter-spacing:0;}
+.rp-group input,.rp-group select,.rp-group textarea{height:46px;padding:0 1rem;border:1.5px solid var(--grey-200);border-radius:var(--radius-md);font-size:.87rem;color:var(--text-dark);font-family:var(--font);outline:none;transition:var(--transition);}
+.rp-group textarea{height:auto;padding:.75rem 1rem;resize:vertical;}
+.rp-group input:focus,.rp-group select:focus,.rp-group textarea:focus{border-color:var(--rp-navy);box-shadow:0 0 0 3px rgba(8,28,58,.08);}
+.rp-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23081C3A' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .8rem center;background-size:15px;padding-right:2.4rem;}
+.rp-fields-disabled{opacity:.45;pointer-events:none;}
+
+.rp-anon-row{display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem;background:var(--off-white);border-radius:var(--radius-md);margin-bottom:1.2rem;}
+.rp-anon-row input{width:18px;height:18px;accent-color:var(--rp-navy);cursor:pointer;}
+.rp-anon-row label{font-size:.84rem;font-weight:700;color:var(--rp-navy);cursor:pointer;}
+
+.rp-char-count{text-align:right;font-size:.72rem;color:var(--text-muted);margin-top:.3rem;}
+.rp-char-count.warn{color:#a16207;font-weight:700;}
+.rp-char-count.error{color:var(--red);font-weight:700;}
+
+.rp-upload-zone{border:2px dashed var(--grey-300);border-radius:var(--radius-lg);padding:2.2rem 1.5rem;text-align:center;cursor:pointer;transition:var(--transition);background:var(--off-white);position:relative;margin-bottom:1rem;}
+.rp-upload-zone.dragover,.rp-upload-zone:hover{border-color:var(--rp-navy);background:rgba(8,28,58,.03);}
+.rp-upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.rp-upload-zone i{font-size:1.8rem;color:var(--rp-navy);margin-bottom:.6rem;display:block;}
+.rp-upload-zone__title{font-size:.9rem;font-weight:700;color:var(--rp-navy);margin-bottom:.2rem;}
+.rp-upload-zone__sub{font-size:.76rem;color:var(--text-muted);}
+.rp-file-list{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem;}
+.rp-file-item{display:flex;align-items:center;gap:.8rem;padding:.7rem .9rem;border:1.5px solid var(--grey-100);border-radius:var(--radius-md);}
+.rp-file-thumb{width:42px;height:42px;border-radius:var(--radius-sm);object-fit:cover;flex-shrink:0;background:var(--off-white);display:flex;align-items:center;justify-content:center;}
+.rp-file-thumb i{color:var(--rp-navy);font-size:1rem;}
+.rp-file-info{flex:1;min-width:0;}
+.rp-file-name{font-size:.8rem;font-weight:700;color:var(--rp-navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rp-file-size{font-size:.68rem;color:var(--text-muted);}
+.rp-file-progress{height:4px;background:var(--grey-100);border-radius:3px;overflow:hidden;margin-top:.3rem;}
+.rp-file-progress-fill{height:100%;background:var(--green);width:0%;transition:width .3s;}
+.rp-file-del{width:28px;height:28px;border-radius:50%;background:rgba(220,38,38,.08);border:none;color:var(--red);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.rp-evidence-note{display:flex;align-items:flex-start;gap:.6rem;background:rgba(220,38,38,.06);border:1.5px solid rgba(220,38,38,.2);border-radius:var(--radius-md);padding:.8rem 1rem;}
+.rp-evidence-note i{color:var(--red);font-size:.95rem;flex-shrink:0;margin-top:1px;}
+.rp-evidence-note p{font-size:.78rem;color:#991b1b;font-weight:600;line-height:1.55;margin:0;}
+
+.rp-priority-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;}
+@media(max-width:560px){.rp-priority-grid{grid-template-columns:repeat(2,1fr);}}
+.rp-priority-btn{display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:.9rem .5rem;border:1.5px solid var(--grey-200);border-radius:var(--radius-lg);cursor:pointer;transition:var(--transition);background:#fff;}
+.rp-priority-btn i{font-size:1.1rem;}
+.rp-priority-btn span{font-size:.78rem;font-weight:700;color:var(--rp-navy);}
+.rp-priority-btn[data-p="low"] i{color:var(--green);}
+.rp-priority-btn[data-p="medium"] i{color:#a16207;}
+.rp-priority-btn[data-p="high"] i{color:var(--rp-orange);}
+.rp-priority-btn[data-p="urgent"] i{color:var(--red);}
+.rp-priority-btn.selected{border-color:var(--rp-navy);background:rgba(8,28,58,.04);box-shadow:0 0 0 3px rgba(8,28,58,.08);}
+.rp-urgent-warning{display:none;align-items:flex-start;gap:.7rem;background:rgba(220,38,38,.08);border:1.5px solid rgba(220,38,38,.3);border-radius:var(--radius-md);padding:.9rem 1.1rem;margin-top:1rem;}
+.rp-urgent-warning.show{display:flex;}
+.rp-urgent-warning i{color:var(--red);font-size:1.1rem;flex-shrink:0;margin-top:1px;}
+.rp-urgent-warning p{font-size:.8rem;color:#991b1b;font-weight:700;line-height:1.6;margin:0;}
+
+.rp-btn-submit{width:100%;height:52px;border:none;border-radius:var(--radius-pill);background:var(--rp-orange);color:#fff;font-family:var(--font);font-size:.92rem;font-weight:700;cursor:pointer;transition:all .28s ease;display:flex;align-items:center;justify-content:center;gap:.5rem;}
+.rp-btn-submit:hover:not(:disabled){background:#e05f00;box-shadow:0 8px 26px rgba(255,107,0,.3);transform:translateY(-1px);}
+.rp-btn-submit:disabled{opacity:.5;cursor:not-allowed;}
+
+/* Status check */
+.rp-status-row{display:flex;gap:.7rem;}
+@media(max-width:480px){.rp-status-row{flex-direction:column;}}
+.rp-status-row input{flex:1;}
+.rp-btn-check{height:46px;padding:0 1.4rem;border:none;border-radius:var(--radius-md);background:var(--rp-navy);color:#fff;font-family:var(--font);font-size:.84rem;font-weight:700;cursor:pointer;transition:var(--transition);white-space:nowrap;}
+.rp-btn-check:hover{background:var(--rp-navy-light);}
+.rp-status-result{display:none;margin-top:1.2rem;padding:1rem 1.2rem;border-radius:var(--radius-md);background:var(--off-white);}
+.rp-status-result.show{display:block;}
+.rp-status-pill{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .9rem;border-radius:100px;font-size:.72rem;font-weight:800;margin-bottom:.5rem;}
+.rp-status-pill--received{background:rgba(8,28,58,.08);color:var(--rp-navy);}
+.rp-status-pill--review{background:rgba(234,179,8,.14);color:#a16207;}
+.rp-status-pill--info{background:rgba(255,107,0,.1);color:var(--rp-orange);}
+.rp-status-pill--resolved{background:rgba(22,163,74,.12);color:var(--green);}
+.rp-status-pill--closed{background:rgba(100,116,139,.12);color:#475569;}
+.rp-status-desc{font-size:.8rem;color:var(--text-dark);line-height:1.6;}
+
+/* Safety card sidebar */
+.rp-sidebar{position:sticky;top:96px;}
+.rp-safety-list{display:flex;flex-direction:column;gap:.75rem;}
+.rp-safety-item{display:flex;align-items:flex-start;gap:.6rem;font-size:.8rem;color:var(--text-dark);line-height:1.6;}
+.rp-safety-item i{color:var(--green);font-size:.85rem;margin-top:2px;flex-shrink:0;}
+
+/* Toast / success modal */
+.rp-modal-overlay{display:none;position:fixed;inset:0;background:rgba(8,28,58,.6);backdrop-filter:blur(6px);z-index:600;align-items:center;justify-content:center;padding:20px;}
+.rp-modal-overlay.show{display:flex;}
+.rp-modal{background:#fff;border-radius:var(--radius-xl);max-width:440px;width:100%;padding:2.2rem 2rem;text-align:center;box-shadow:var(--shadow-2xl);}
+.rp-modal__icon{width:70px;height:70px;border-radius:50%;background:rgba(22,163,74,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;}
+.rp-modal__icon i{font-size:1.8rem;color:var(--green);}
+.rp-modal__title{font-size:1.15rem;font-weight:800;color:var(--rp-navy);margin-bottom:.5rem;}
+.rp-modal__desc{font-size:.85rem;color:var(--text-muted);line-height:1.65;margin-bottom:1.2rem;}
+.rp-modal__ref{background:var(--off-white);border-radius:var(--radius-md);padding:.9rem;font-size:.95rem;font-weight:800;color:var(--rp-navy);margin-bottom:1.4rem;letter-spacing:.02em;}
+.rp-modal__close-btn{width:100%;height:46px;border:none;border-radius:var(--radius-pill);background:var(--rp-navy);color:#fff;font-family:var(--font);font-weight:700;font-size:.85rem;cursor:pointer;}
+
+.rp-fade{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;}
+.rp-fade.visible{opacity:1;transform:none;}
+body.rp-dark{background:#0B1526;}
+body.rp-dark .rp-card{background:#12203A;border-color:#1E3050;}
+</style>
+  <script src="nh-api.js"></script>
+</head>
+<body class="rp-page">
+
+<header class="navbar" id="navbar" style="--navy:#081C3A;">
+  <div class="container">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <img src="static/Logo-Mark.png" alt="NyumbaHub" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" style="height:52px;width:auto;object-fit:contain;">
+        <div class="navbar__logo-text" style="display:none;"><span class="navbar__logo-name">nyumba<em>Hub</em></span><span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span></div>
+      </a>
+      <nav class="navbar__links">
+        <a href="index.html">Home</a>
+        <a href="listings.html">Listings</a>
+        <a href="airbnb.html">Airbnb</a>
+        <a href="pricing.html">Pricing</a>
+      </nav>
+      <div class="navbar__actions">
+        <a href="notifications.html" class="notif-btn" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="notif-badge" id="notifBadge" style="display:none;">0</span></a>
+        <a href="login.html" class="btn-nav-login">Login</a>
+        <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a><a href="listings.html">Listings</a><a href="airbnb.html">Airbnb</a>
+    <a href="pricing.html">Pricing</a><a href="login.html">Login</a><a href="signup.html">Sign Up</a>
+  </nav>
+</header>
+
+<main class="rp-main">
+  <section class="rp-hero">
+    <div class="container">
+      <div class="rp-hero__inner">
+        <div class="rp-hero__icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div>
+          <h1 class="rp-hero__title">Report an Issue</h1>
+          <p class="rp-hero__sub">Help us keep NyumbaHub safe, trusted and stress-free for everyone.</p>
+        </div>
+      </div>
+      <div class="rp-warning">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <p>If you believe you are being scammed or threatened, do not send money or share sensitive information. Report it below and, if you are in immediate danger, contact your local emergency services first.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="rp-layout">
+      <div>
+
+        <form id="reportForm">
+          <!-- YOUR INFORMATION -->
+          <div class="rp-card rp-fade">
+            <div class="rp-card__title"><i class="fa-solid fa-user"></i> Your Information</div>
+            <div class="rp-card__sub">This helps us follow up with you about your report.</div>
+
+            <div class="rp-anon-row">
+              <input type="checkbox" id="anonCheckbox">
+              <label for="anonCheckbox">Report anonymously — hide my identity from this report</label>
+            </div>
+
+            <div id="identityFields">
+              <div class="rp-row">
+                <div class="rp-group"><label>Full Name</label><input type="text" id="rpName" placeholder="Your full name"></div>
+                <div class="rp-group"><label>Email Address</label><input type="email" id="rpEmail" placeholder="you@example.com"></div>
+              </div>
+              <div class="rp-row">
+                <div class="rp-group"><label>Phone Number</label><input type="tel" id="rpPhone" placeholder="07XXXXXXXX"></div>
+                <div class="rp-group"><label>User Account ID <span>(optional)</span></label><input type="text" id="rpAccountId" placeholder="e.g. NH-USR-2214"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WHAT ARE YOU REPORTING -->
+          <div class="rp-card rp-fade">
+            <div class="rp-card__title"><i class="fa-solid fa-flag"></i> What Are You Reporting?</div>
+            <div class="rp-group" style="margin-bottom:0;">
+              <label>Report Type</label>
+              <select id="rpType" required>
+                <option value="">Select a category…</option>
+                <option value="fake_listing">Fake Property Listing</option>
+                <option value="property_scam">Property Scam</option>
+                <option value="fake_landlord">Fake Landlord</option>
+                <option value="fake_tenant">Fake Tenant</option>
+                <option value="fraudulent_agent">Fraudulent Agent</option>
+                <option value="harassment">Harassment</option>
+                <option value="threats">Threats</option>
+                <option value="inappropriate_messages">Inappropriate Messages</option>
+                <option value="fake_photos">Fake Photos</option>
+                <option value="duplicate_listing">Duplicate Listing</option>
+                <option value="suspicious_payment">Suspicious Payment Request</option>
+                <option value="misleading_info">Misleading Property Information</option>
+                <option value="airbnb_issue">Airbnb Issue</option>
+                <option value="hostel_issue">Hostel Issue</option>
+                <option value="account_abuse">Account Abuse</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- REPORT DETAILS -->
+          <div class="rp-card rp-fade">
+            <div class="rp-card__title"><i class="fa-solid fa-list-check"></i> Report Details</div>
+            <div class="rp-card__sub">Fill in whichever fields are relevant — all optional.</div>
+            <div class="rp-row">
+              <div class="rp-group"><label>Property ID</label><input type="text" id="rpPropertyId" placeholder="e.g. NH-VL0231"></div>
+              <div class="rp-group"><label>Listing URL / Reference</label><input type="text" id="rpListingRef" placeholder="Link or reference number"></div>
+            </div>
+            <div class="rp-row">
+              <div class="rp-group"><label>Username</label><input type="text" id="rpUsername" placeholder="Username involved"></div>
+              <div class="rp-group"><label>Landlord / Agent Name</label><input type="text" id="rpLandlordName" placeholder="Name involved"></div>
+            </div>
+            <div class="rp-row">
+              <div class="rp-group"><label>Booking ID</label><input type="text" id="rpBookingId" placeholder="e.g. BK-7F3A9C2"></div>
+              <div class="rp-group"><label>Message ID</label><input type="text" id="rpMessageId" placeholder="If reporting a chat message"></div>
+            </div>
+          </div>
+
+          <!-- DESCRIPTION -->
+          <div class="rp-card rp-fade">
+            <div class="rp-card__title"><i class="fa-solid fa-file-lines"></i> Description</div>
+            <div class="rp-group" style="margin-bottom:0;">
+              <label>Please explain what happened</label>
+              <textarea id="rpDescription" rows="6" maxlength="3000" placeholder="Share as much detail as you can — dates, what was said, and anything else that would help us investigate." required></textarea>
+              <div class="rp-char-count" id="descCharCount">0 / 3,000 characters</div>
+            </div>
+          </div>
+
+          <!-- EVIDENCE -->
+          <div class="rp-card rp-fade">
+            <div class="rp-card__title"><i class="fa-solid fa-paperclip"></i> Evidence</div>
+            <div class="rp-card__sub">Screenshots, images or documents that support your report.</div>
+            <div class="rp-upload-zone" id="evidenceZone">
+              <input type="file" id="evidenceInput" accept="image/*,.pdf,.doc,.docx" multiple>
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <div class="rp-upload-zone__title">Drag &amp; drop evidence here, or tap to browse</div>
+              <div class="rp-upload-zone__sub">Images, screenshots and documents · up to 15MB each</div>
+            </div>
+            <div class="rp-file-list" id="evidenceFileList"></div>
+            <div class="rp-evidence-note">
+              <i class="fa-solid fa-lock"></i>
+              <p>Do not upload passwords, PINs, OTPs or other sensitive credentials. NyumbaHub staff will never ask for these.</p>
+            </div>
+          </div>
+
+          <!-- PRIORITY -->
+          <div class="rp-card rp-fade">
+            <div class="rp-card__title"><i class="fa-solid fa-gauge-high"></i> Report Priority</div>
+            <div class="rp-priority-grid" id="priorityGrid">
+              <div class="rp-priority-btn" data-p="low"><i class="fa-solid fa-circle-info"></i><span>Low</span></div>
+              <div class="rp-priority-btn" data-p="medium"><i class="fa-solid fa-triangle-exclamation"></i><span>Medium</span></div>
+              <div class="rp-priority-btn" data-p="high"><i class="fa-solid fa-fire"></i><span>High</span></div>
+              <div class="rp-priority-btn" data-p="urgent"><i class="fa-solid fa-bell"></i><span>Urgent</span></div>
+            </div>
+            <div class="rp-urgent-warning" id="urgentWarning">
+              <i class="fa-solid fa-phone"></i>
+              <p>If you or someone else is in immediate danger, please contact your local police or emergency services right away — do not rely on NyumbaHub alone for urgent, time-critical safety issues.</p>
+            </div>
+          </div>
+
+          <button type="submit" class="rp-btn-submit" id="submitReportBtn">
+            <i class="fa-solid fa-paper-plane"></i> Submit Report
+          </button>
+        </form>
+
+        <!-- REPORT STATUS -->
+        <div class="rp-card rp-fade" style="margin-top:1.4rem;">
+          <div class="rp-card__title"><i class="fa-solid fa-magnifying-glass"></i> Check Report Status</div>
+          <div class="rp-card__sub">Already submitted a report? Track its progress here.</div>
+          <div class="rp-status-row">
+            <input type="text" id="statusRefInput" placeholder="e.g. NYH-284719">
+            <button type="button" class="rp-btn-check" id="checkStatusBtn">Check Status</button>
+          </div>
+          <div class="rp-status-result" id="statusResult"></div>
+        </div>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="rp-sidebar">
+        <div class="rp-card rp-fade">
+          <div class="rp-card__title"><i class="fa-solid fa-shield-heart"></i> Stay Safe on NyumbaHub</div>
+          <div class="rp-safety-list">
+            <div class="rp-safety-item"><i class="fa-solid fa-check"></i>Never send money before verifying a property.</div>
+            <div class="rp-safety-item"><i class="fa-solid fa-check"></i>Never share your M-Pesa PIN.</div>
+            <div class="rp-safety-item"><i class="fa-solid fa-check"></i>Never share an OTP.</div>
+            <div class="rp-safety-item"><i class="fa-solid fa-check"></i>Be careful with suspicious links.</div>
+            <div class="rp-safety-item"><i class="fa-solid fa-check"></i>Verify property details before making payments.</div>
+            <div class="rp-safety-item"><i class="fa-solid fa-check"></i>Report suspicious listings.</div>
+            <div class="rp-safety-item"><i class="fa-solid fa-check"></i>Keep communication on NyumbaHub where possible.</div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="static/Logo-Mark.png" alt="NyumbaHub" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" style="height:52px;width:auto;object-fit:contain;">
+        <div class="navbar__logo-text" style="display:none;"><span class="navbar__logo-name">nyumba<em>Hub</em></span><span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span></div>
+        <p class="footer__tagline">Pata Nyumba Bila Stress. Kenya's trusted marketplace for rentals, property sales and Airbnb stays.</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="footer__social-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" class="footer__social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="footer__social-btn" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div><div class="footer__col-title">Company</div><div class="footer__links"><a href="index.html">Home</a><a href="listings.html">Listings</a><a href="airbnb.html">Airbnb</a><a href="listings.html#hostels">Hostels</a><a href="pricing.html">Pricing</a><a href="about.html">About</a></div></div>
+      <div><div class="footer__col-title">Support</div><div class="footer__links"><a href="help.html">Help</a><a href="report-abuse.html">Report Abuse</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div></div>
+      <div><div class="footer__col-title">Contact</div><div class="footer__links"><a href="messages.html">Send a Message</a><a href="tel:+254742125812">+254 742 125 812</a><a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a></div></div>
+    </div>
+    <div class="footer__bottom"><p>© 2026 NyumbaHub. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="rp-modal-overlay" id="successModalOverlay">
+  <div class="rp-modal">
+    <div class="rp-modal__icon"><i class="fa-solid fa-check"></i></div>
+    <div class="rp-modal__title">Report Submitted</div>
+    <div class="rp-modal__desc">Thank you for helping keep NyumbaHub safe. Our team will review your report.</div>
+    <div class="rp-modal__ref" id="reportRefDisplay">Report Reference: #NYH-000000</div>
+    <button class="rp-modal__close-btn" id="closeSuccessModal">Done</button>
+  </div>
+</div>
+
+<script src="report-abuse.js"></script>
+<script>
+document.getElementById('hamburger').addEventListener('click',function(){this.classList.toggle('open');document.getElementById('mobileMenu').classList.toggle('open');});
+(function(){const b=document.getElementById('notifBadge');const c=0;if(c>0){b.textContent=c>9?'9+':c;b.style.display='flex';}})();
+const rpRO=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.08});
+document.querySelectorAll('.rp-fade').forEach(el=>rpRO.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing — NyumbaHub</title>
+  <link rel="icon" type="image/png" href="static/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+  /* ── PAGE HERO ── */
+  .pr-hero { position: relative; background: #0A1F44; padding: 130px 0 90px; overflow: hidden; }
+  .pr-hero__bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1400&q=80'); background-size: cover; background-position: center 40%; transform: scale(1.04); transition: transform 12s ease; }
+  .pr-hero:hover .pr-hero__bg { transform: scale(1); }
+  .pr-hero__overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,27,62,.4) 0%, rgba(10,27,62,.3) 40%, rgba(7,14,35,.68) 82%, rgba(7,14,35,.85) 100%); }
+  .pr-hero__inner { position: relative; z-index: 2; text-align: center; max-width: 720px; margin: 0 auto; }
+  .pr-hero__eye { display: inline-flex; align-items: center; gap: .5rem; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1rem; }
+  .pr-hero__eye::before, .pr-hero__eye::after { content: ''; width: 20px; height: 2px; background: var(--gold); border-radius: 2px; }
+  .pr-hero__title { font-size: clamp(2rem,4.5vw,3.1rem); font-weight: 900; color: #fff; letter-spacing: -.03em; line-height: 1.15; text-shadow: 0 2px 12px rgba(0,0,0,.45); margin-bottom: 1rem; }
+  .pr-hero__title em { font-style: normal; color: var(--orange); }
+  .pr-hero__sub { font-size: 1.02rem; color: rgba(255,255,255,.88); text-shadow: 0 1px 8px rgba(0,0,0,.4); line-height: 1.75; margin-bottom: 2.2rem; }
+  .pr-hero__btns { display: flex; gap: .9rem; justify-content: center; flex-wrap: wrap; }
+  .btn-hero-orange { display: inline-flex; align-items: center; gap: .55rem; padding: .9rem 2rem; border-radius: var(--radius-pill); background: var(--orange); color: #fff; font-family: var(--font); font-size: .95rem; font-weight: 700; transition: all .28s ease; }
+  .btn-hero-orange:hover { background: #e06a00; box-shadow: 0 10px 32px rgba(255,122,0,.4); transform: translateY(-2px); }
+  .btn-hero-ghost { display: inline-flex; align-items: center; gap: .55rem; padding: .9rem 2rem; border-radius: var(--radius-pill); background: rgba(255,255,255,.1); color: #fff; border: 1.5px solid rgba(255,255,255,.3); font-family: var(--font); font-size: .95rem; font-weight: 700; transition: var(--transition); }
+  .btn-hero-navy { display: inline-flex; align-items: center; gap: .55rem; padding: .9rem 2rem; border-radius: var(--radius-pill); background: #fff; color: var(--navy); font-family: var(--font); font-size: .95rem; font-weight: 700; transition: all .28s ease; }
+  .btn-hero-navy:hover { background: var(--off-white); box-shadow: 0 10px 32px rgba(0,0,0,.2); transform: translateY(-2px); }
+
+  /* Info callout */
+  .pr-callout { display: flex; align-items: flex-start; gap: .7rem; background: rgba(10,31,68,.05); border: 1.5px solid rgba(10,31,68,.14); border-radius: var(--radius-lg); padding: 1rem 1.3rem; }
+  .pr-callout svg { width: 18px; height: 18px; color: var(--navy); flex-shrink: 0; margin-top: 1px; }
+  .pr-callout p { font-size: .84rem; color: var(--navy); line-height: 1.65; }
+
+  /* Student hostel card */
+  .pr-hostel-card { display: grid; grid-template-columns: 340px 1fr; background: #fff; border-radius: var(--radius-2xl); overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--grey-100); max-width: 920px; margin: 0 auto; }
+  .pr-hostel-card__img { background-size: cover; background-position: center; min-height: 280px; }
+  .pr-hostel-card__body { padding: 2rem 2.2rem; }
+  .pr-hostel-card__badge { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--navy); background: rgba(10,31,68,.07); padding: .3rem .8rem; border-radius: var(--radius-pill); margin-bottom: .9rem; }
+  .pr-hostel-card__title { font-size: 1.3rem; font-weight: 900; color: var(--navy); margin-bottom: .4rem; }
+  .pr-hostel-card__price { font-size: 1.6rem; font-weight: 900; color: var(--navy); margin-bottom: .8rem; }
+  .pr-hostel-card__price span { font-size: .78rem; font-weight: 500; color: var(--text-muted); }
+  .pr-hostel-card__suitable { font-size: .82rem; color: var(--text-muted); margin-bottom: 1.2rem; line-height: 1.6; }
+  .pr-hostel-card__includes { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem .9rem; margin-bottom: 1.4rem; }
+  .pr-hostel-perk { display: flex; align-items: center; gap: .45rem; font-size: .8rem; color: var(--navy); font-weight: 600; }
+  .pr-hostel-perk svg { width: 14px; height: 14px; color: var(--green); flex-shrink: 0; }
+  @media (max-width: 700px) { .pr-hostel-card { grid-template-columns: 1fr; } .pr-hostel-card__img { min-height: 200px; } .pr-hostel-card__includes { grid-template-columns: 1fr; } }
+
+  /* Additional listings addon card */
+  .pr-addon-card { display: flex; align-items: center; gap: 2rem; background: #fff; border: 1.5px solid var(--grey-100); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); padding: 1.8rem 2.2rem; max-width: 820px; margin: 0 auto; flex-wrap: wrap; }
+  .pr-addon-card__title { font-size: 1.02rem; font-weight: 800; color: var(--navy); margin-bottom: .4rem; }
+  .pr-addon-card__desc { font-size: .82rem; color: var(--text-muted); line-height: 1.6; max-width: 340px; }
+  .pr-addon-card__price { text-align: center; flex-shrink: 0; }
+  .pr-addon-card__num { font-size: 1.5rem; font-weight: 900; color: var(--navy); }
+  .pr-addon-card__unit { font-size: .7rem; color: var(--text-muted); font-weight: 600; }
+
+  /* Checklist grid */
+  .pr-checklist-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: .8rem; max-width: 780px; margin: 0 auto; }
+  .pr-checklist-item { display: flex; align-items: center; gap: .6rem; font-size: .88rem; font-weight: 600; color: var(--navy); background: #fff; border: 1.5px solid var(--grey-100); border-radius: var(--radius-md); padding: .85rem 1.1rem; }
+  .pr-checklist-item svg { width: 16px; height: 16px; color: var(--green); flex-shrink: 0; }
+  @media (max-width: 600px) { .pr-checklist-grid { grid-template-columns: 1fr; } }
+
+  /* Payment methods */
+  .pr-payment-grid { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .pr-payment-card { display: flex; align-items: center; gap: .8rem; background: #fff; border: 1.5px solid var(--grey-100); border-radius: var(--radius-lg); padding: 1rem 1.7rem; box-shadow: var(--shadow-xs); }
+  .pr-payment-card--soon { opacity: .55; }
+  .pr-payment-card__icon { width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--off-white); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .pr-payment-card__icon svg { width: 20px; height: 20px; color: var(--navy); }
+  .pr-payment-card__name { font-size: .9rem; font-weight: 700; color: var(--navy); }
+  .pr-payment-card__note { font-size: .7rem; color: var(--text-muted); }
+
+  .pr-service-card__how { font-size: .74rem; color: var(--text-muted); line-height: 1.6; margin-top: .5rem; }
+  .btn-hero-ghost:hover { border-color: #fff; background: rgba(255,255,255,.16); }
+
+  /* ── FREE TRIAL BANNER ── */
+  .pr-trial { background: var(--navy); padding: 44px 0; position: relative; overflow: hidden; }
+  .pr-trial::before { content:''; position:absolute; top:-50%; left:-5%; width:400px; height:400px; background: radial-gradient(circle, rgba(255,122,0,.15) 0%, transparent 65%); pointer-events:none; }
+  .pr-trial::after { content:''; position:absolute; bottom:-50%; right:-5%; width:400px; height:400px; background: radial-gradient(circle, rgba(201,168,76,.1) 0%, transparent 65%); pointer-events:none; }
+  .pr-trial__inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  .pr-trial__title { font-size: clamp(1.15rem,2.2vw,1.5rem); font-weight: 900; color: #fff; margin-bottom: .5rem; letter-spacing: -.01em; }
+  .pr-trial__desc { font-size: .88rem; color: rgba(255,255,255,.6); line-height: 1.7; max-width: 560px; }
+  .pr-trial__desc strong { color: var(--gold-light); font-weight: 700; }
+  .pr-trial__perks { display: flex; gap: 1.4rem; margin-top: .7rem; flex-wrap: wrap; }
+  .pr-trial__perk { display: flex; align-items: center; gap: .4rem; font-size: .76rem; font-weight: 600; color: rgba(255,255,255,.55); }
+  .pr-trial__perk svg { width: 13px; height: 13px; color: #4ADE80; flex-shrink: 0; }
+
+  /* ── SECTION WRAPPER ── */
+  .pr-section { padding: 72px 0; }
+  .pr-section--alt { background: var(--off-white); }
+  .pr-section__head { text-align: center; max-width: 640px; margin: 0 auto 3rem; }
+
+  /* ── PRICING CARDS GRID ── */
+  .pr-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.4rem; }
+  .pr-card {
+    background: #fff; border-radius: var(--radius-xl); border: 1.5px solid var(--grey-100);
+    box-shadow: var(--shadow-sm); padding: 1.8rem 1.5rem; position: relative;
+    transition: var(--transition); display: flex; flex-direction: column;
+  }
+  .pr-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--orange); }
+  .pr-card--popular { border-color: var(--orange); box-shadow: 0 8px 32px rgba(255,122,0,.14); }
+  .pr-card--best { border-color: var(--navy); box-shadow: 0 8px 32px rgba(10,31,68,.14); }
+  .pr-ribbon {
+    position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+    padding: .28rem .9rem; border-radius: var(--radius-pill); font-size: .62rem; font-weight: 800;
+    letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; color: #fff;
+  }
+  .pr-ribbon--popular { background: var(--green); }
+  .pr-ribbon--best { background: var(--navy); }
+  .pr-card__type { font-size: .95rem; font-weight: 800; color: var(--navy); margin-bottom: .6rem; }
+  .pr-card__price { font-size: 1.7rem; font-weight: 900; color: var(--navy); letter-spacing: -.02em; margin-bottom: .1rem; }
+  .pr-card__price span { font-size: .78rem; font-weight: 500; color: var(--text-muted); }
+  .pr-card__max { display: inline-flex; align-items: center; gap: .3rem; font-size: .72rem; font-weight: 700; color: var(--orange); background: rgba(255,122,0,.08); padding: .25rem .65rem; border-radius: var(--radius-pill); margin: .6rem 0 .8rem; align-self: flex-start; }
+  .pr-card__max svg { width: 11px; height: 11px; }
+  .pr-card__desc { font-size: .78rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.1rem; flex: 1; }
+  .pr-card__cta { display: block; text-align: center; padding: .65rem; border-radius: var(--radius-pill); background: var(--off-white); color: var(--navy); font-size: .82rem; font-weight: 700; transition: var(--transition); }
+  .pr-card__cta:hover { background: var(--navy); color: #fff; }
+  .pr-card--popular .pr-card__cta, .pr-card--best .pr-card__cta { background: var(--navy); color: #fff; }
+  .pr-card--popular .pr-card__cta:hover { background: var(--orange); }
+  .pr-card--best .pr-card__cta:hover { background: var(--orange); }
+
+  /* Agency spotlight card */
+  .pr-agency {
+    grid-column: 1/-1; background: var(--navy); border-radius: var(--radius-2xl);
+    padding: 2.4rem 2.8rem; display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem; flex-wrap: wrap; position: relative; overflow: hidden; margin-top: .6rem;
+  }
+  .pr-agency::before { content:''; position:absolute; top:-40%; right:-8%; width:400px; height:400px; background: radial-gradient(circle, rgba(255,122,0,.12) 0%, transparent 65%); pointer-events:none; }
+  .pr-agency__left { position: relative; z-index: 1; }
+  .pr-agency__badge { display: inline-flex; align-items: center; gap: .4rem; font-size: .65rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-light); background: rgba(201,168,76,.15); padding: .3rem .8rem; border-radius: var(--radius-pill); margin-bottom: .8rem; }
+  .pr-agency__title { font-size: 1.4rem; font-weight: 900; color: #fff; margin-bottom: .5rem; }
+  .pr-agency__price { font-size: 2rem; font-weight: 900; color: var(--gold-light); margin-bottom: .8rem; }
+  .pr-agency__price span { font-size: .8rem; color: rgba(255,255,255,.5); font-weight: 500; }
+  .pr-agency__perks { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+  .pr-agency__perk { display: flex; align-items: center; gap: .4rem; font-size: .8rem; color: rgba(255,255,255,.7); font-weight: 600; }
+  .pr-agency__perk svg { width: 14px; height: 14px; color: var(--gold-light); flex-shrink: 0; }
+  .pr-agency__cta { position: relative; z-index: 1; flex-shrink: 0; }
+
+  /* ── AIRBNB SECTION ── */
+  .ab-fee-card { background: #fff; border-radius: var(--radius-xl); border: 1.5px solid var(--grey-100); box-shadow: var(--shadow-sm); padding: 2rem 2.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2.4rem; }
+  .ab-fee-card__label { font-size: .8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .4rem; }
+  .ab-fee-card__title { font-size: 1.15rem; font-weight: 800; color: var(--navy); }
+  .ab-fee-card__price { font-size: 2rem; font-weight: 900; color: var(--green); letter-spacing: -.02em; }
+  .ab-fee-card__price span { font-size: .75rem; color: var(--text-muted); font-weight: 500; }
+
+  .ab-comm-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.4rem; margin-bottom: 2.6rem; }
+  .ab-comm-card { background: #fff; border-radius: var(--radius-xl); border: 2px solid var(--grey-100); padding: 2rem 1.6rem; text-align: center; transition: var(--transition); position: relative; }
+  .ab-comm-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .ab-comm-card--best { border-color: var(--orange); box-shadow: 0 8px 32px rgba(255,122,0,.14); }
+  .ab-comm-card__tier { font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .8rem; }
+  .ab-comm-card__pct { font-size: 2.6rem; font-weight: 900; color: var(--navy); letter-spacing: -.03em; line-height: 1; margin-bottom: .3rem; }
+  .ab-comm-card--best .ab-comm-card__pct { color: var(--orange); }
+  .ab-comm-card__name { font-size: .95rem; font-weight: 700; color: var(--navy); margin-bottom: .8rem; }
+  .ab-comm-card__desc { font-size: .78rem; color: var(--text-muted); line-height: 1.6; }
+
+  .ab-example { background: var(--off-white); border-radius: var(--radius-xl); padding: 2rem 2.2rem; }
+  .ab-example__title { font-size: .95rem; font-weight: 800; color: var(--navy); margin-bottom: 1.4rem; text-align: center; }
+  .ab-example-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+  .ab-example-card { background: #fff; border-radius: var(--radius-lg); padding: 1.4rem 1.6rem; box-shadow: var(--shadow-xs); }
+  .ab-example-row { display: flex; justify-content: space-between; align-items: center; padding: .5rem 0; font-size: .84rem; }
+  .ab-example-row:not(:last-child) { border-bottom: 1px solid var(--grey-100); }
+  .ab-example-row__label { color: var(--text-muted); }
+  .ab-example-row__val { font-weight: 700; color: var(--navy); }
+  .ab-example-row--total .ab-example-row__val { color: var(--green); font-size: 1rem; }
+
+  /* ── BADGES TABLE ── */
+  .pr-badges-list { display: flex; flex-direction: column; gap: .7rem; }
+  .pr-badge-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    background: #fff; border: 1.5px solid var(--grey-100); border-radius: var(--radius-lg);
+    padding: 1.1rem 1.5rem; transition: var(--transition);
+  }
+  .pr-badge-row:hover { border-color: var(--orange); box-shadow: var(--shadow-sm); }
+  .pr-badge-row__left { display: flex; align-items: center; gap: .9rem; }
+  .pr-badge-row__icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,122,0,.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .pr-badge-row__icon svg { width: 18px; height: 18px; color: var(--orange); }
+  .pr-badge-row__name { font-size: .92rem; font-weight: 700; color: var(--navy); }
+  .pr-badge-row__desc { font-size: .76rem; color: var(--text-muted); margin-top: 1px; }
+  .pr-badge-row__price { font-size: 1.05rem; font-weight: 800; color: var(--navy); white-space: nowrap; }
+  .pr-badge-row__price--free { color: var(--green); }
+
+  /* ── VISIBILITY TIER PLANS (Silver / Gold / Platinum / Diamond) ── */
+  .tier-toggle { display: flex; justify-content: center; gap: .5rem; margin-bottom: 2.4rem; }
+  .tier-toggle-btn {
+    padding: .6rem 1.4rem; border-radius: var(--radius-pill); border: 1.5px solid var(--grey-200);
+    background: #fff; color: var(--text-muted); font-family: var(--font); font-size: .84rem; font-weight: 700;
+    cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: .5rem;
+  }
+  .tier-toggle-btn svg { width: 15px; height: 15px; }
+  .tier-toggle-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .tier-panel { display: none; }
+  .tier-panel.active { display: block; }
+
+  .tier-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.3rem; margin-bottom: 1.6rem; }
+  .tier-card {
+    position: relative; border-radius: var(--radius-xl); overflow: hidden;
+    box-shadow: var(--shadow-md); transition: transform .3s ease, box-shadow .3s ease;
+    background: #fff; border: 2px solid transparent;
+  }
+  .tier-card:hover { transform: translateY(-10px) scale(1.015); }
+
+  /* Glossy top panel with icon */
+  .tier-card__top { padding: 1.7rem 1.4rem 1.4rem; text-align: center; position: relative; overflow: hidden; }
+
+  /* Diagonal glass sheen — permanent subtle highlight */
+  .tier-card__top::before {
+    content: ''; position: absolute; top: -50%; left: -20%; width: 60%; height: 200%;
+    background: linear-gradient(120deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.05) 40%, transparent 60%);
+    transform: rotate(20deg); pointer-events: none;
+  }
+  /* Moving shine sweep on hover */
+  .tier-card__top::after {
+    content: ''; position: absolute; top: -60%; left: -60%; width: 40%; height: 220%;
+    background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.85) 50%, transparent 100%);
+    transform: rotate(20deg) translateX(-140%);
+    transition: transform .85s ease;
+    pointer-events: none;
+  }
+  .tier-card:hover .tier-card__top::after { transform: rotate(20deg) translateX(340%); }
+
+  .tier-card__icon-wrap {
+    width: 58px; height: 58px; border-radius: 50%; margin: 0 auto .8rem;
+    display: flex; align-items: center; justify-content: center; position: relative; z-index: 1;
+    box-shadow: inset 0 2px 5px rgba(255,255,255,.7), inset 0 -3px 6px rgba(0,0,0,.15), 0 6px 16px rgba(0,0,0,.22);
+  }
+  .tier-card__icon-wrap svg { width: 27px; height: 27px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.15)); }
+  .tier-card__name { font-size: 1.08rem; font-weight: 900; letter-spacing: .03em; margin-bottom: .2rem; position: relative; z-index: 1; text-shadow: 0 1px 1px rgba(255,255,255,.3); }
+  .tier-card__tagline { font-size: .66rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .35rem; position: relative; z-index: 1; opacity: .8; }
+  .tier-card__days { font-size: .76rem; font-weight: 700; position: relative; z-index: 1; opacity: .92; }
+  .tier-card__body { background: #fff; padding: 1.5rem 1.4rem 1.6rem; }
+  .tier-card__price { font-size: 1.8rem; font-weight: 900; color: var(--navy); text-align: center; letter-spacing: -.02em; margin-bottom: 1rem; }
+  .tier-card__price span { font-size: .72rem; font-weight: 500; color: var(--text-muted); }
+  .tier-benefits { display: flex; flex-direction: column; gap: .55rem; margin-bottom: 1.2rem; }
+  .tier-benefit { display: flex; align-items: flex-start; gap: .5rem; font-size: .78rem; color: var(--text-dark); line-height: 1.4; }
+  .tier-benefit svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 1px; }
+  .tier-card__cta { display: block; text-align: center; padding: .68rem; border-radius: var(--radius-pill); font-size: .82rem; font-weight: 700; transition: var(--transition); }
+
+  /* ═══ SILVER — cool chrome shine ═══ */
+  .tier-card--silver { border-color: #9AA5B1; }
+  .tier-card--silver:hover { box-shadow: 0 16px 40px rgba(148,163,184,.35); }
+  .tier-card--silver .tier-card__top { background: linear-gradient(145deg, #F8FAFC 0%, #CBD5E1 30%, #94A3B8 55%, #64748B 75%, #CBD5E1 100%); }
+  .tier-card--silver .tier-card__icon-wrap { background: radial-gradient(circle at 35% 30%, #ffffff, #CBD5E1 45%, #64748B 100%); }
+  .tier-card--silver .tier-card__icon-wrap svg { color: #334155; }
+  .tier-card--silver .tier-card__name, .tier-card--silver .tier-card__tagline, .tier-card--silver .tier-card__days { color: #1E293B; }
+  .tier-card--silver .tier-benefit svg { color: #64748B; }
+  .tier-card--silver .tier-card__cta { background: var(--off-white); color: #334155; }
+  .tier-card--silver .tier-card__cta:hover { background: linear-gradient(135deg,#94A3B8,#64748B); color: #fff; }
+
+  /* ═══ GOLD — rich 24k shine ═══ */
+  .tier-card--gold { border-color: #E0A800; }
+  .tier-card--gold:hover { box-shadow: 0 16px 40px rgba(224,168,0,.4); }
+  .tier-card--gold .tier-card__top { background: linear-gradient(145deg, #FFF6D5 0%, #FFE180 25%, #F0B429 50%, #C9880A 75%, #FFDE7A 100%); }
+  .tier-card--gold .tier-card__icon-wrap { background: radial-gradient(circle at 35% 30%, #FFFBEA, #FFD54F 45%, #B8860B 100%); }
+  .tier-card--gold .tier-card__icon-wrap svg { color: #6B4E00; }
+  .tier-card--gold .tier-card__name, .tier-card--gold .tier-card__tagline, .tier-card--gold .tier-card__days { color: #5C3D00; }
+  .tier-card--gold .tier-benefit svg { color: #D9A400; }
+  .tier-card--gold .tier-card__cta { background: rgba(224,168,0,.14); color: #7A5600; }
+  .tier-card--gold .tier-card__cta:hover { background: linear-gradient(135deg,#FFD54F,#C9880A); color: #4a3400; }
+
+  /* ═══ PLATINUM — icy blue-lilac shine ═══ */
+  .tier-card--platinum { border-color: #6C7BB8; }
+  .tier-card--platinum:hover { box-shadow: 0 16px 40px rgba(108,123,184,.38); }
+  .tier-card--platinum .tier-card__top { background: linear-gradient(145deg, #F3F5FF 0%, #D6DCFB 25%, #A6B1E8 50%, #5E6CAE 75%, #C7CFF7 100%); }
+  .tier-card--platinum .tier-card__icon-wrap { background: radial-gradient(circle at 35% 30%, #ffffff, #C3CBF5 45%, #5E6CAE 100%); }
+  .tier-card--platinum .tier-card__icon-wrap svg { color: #2D3468; }
+  .tier-card--platinum .tier-card__name, .tier-card--platinum .tier-card__tagline, .tier-card--platinum .tier-card__days { color: #262C57; }
+  .tier-card--platinum .tier-benefit svg { color: #6C7BB8; }
+  .tier-card--platinum .tier-card__cta { background: rgba(108,123,184,.14); color: #2D3468; }
+  .tier-card--platinum .tier-card__cta:hover { background: linear-gradient(135deg,#A6B1E8,#5E6CAE); color: #fff; }
+
+  /* ═══ DIAMOND — vivid cyan sparkle ═══ */
+  .tier-card--diamond { border-color: #00B8D9; box-shadow: 0 10px 34px rgba(0,184,217,.25); }
+  .tier-card--diamond:hover { box-shadow: 0 18px 46px rgba(0,184,217,.45); }
+  .tier-card--diamond .tier-card__top { background: linear-gradient(145deg, #EAFEFF 0%, #A6F3FF 25%, #35D6F0 50%, #0090A8 75%, #8FEEFF 100%); }
+  .tier-card--diamond .tier-card__icon-wrap { background: radial-gradient(circle at 35% 30%, #ffffff, #7FE9FA 45%, #00A8C0 100%); }
+  .tier-card--diamond .tier-card__icon-wrap svg { color: #004B57; }
+  .tier-card--diamond .tier-card__name, .tier-card--diamond .tier-card__tagline, .tier-card--diamond .tier-card__days { color: #003D47; }
+  .tier-card--diamond .tier-benefit svg { color: #00B8D9; }
+  .tier-card--diamond .tier-card__cta { background: rgba(0,184,217,.14); color: #004B57; }
+  .tier-card--diamond .tier-card__cta:hover { background: linear-gradient(135deg,#35D6F0,#0090A8); color: #fff; }
+
+  .tier-ribbon {
+    position: absolute; top: 12px; right: -32px; transform: rotate(45deg); z-index: 2;
+    padding: .28rem 2.4rem; font-size: .6rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+    color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  }
+  .tier-ribbon--green { background: linear-gradient(135deg, #22C55E, #15803D); }
+
+  .tier-note { text-align: center; font-size: .8rem; color: var(--text-muted); max-width: 560px; margin: 0 auto 2.6rem; line-height: 1.7; }
+
+  @media (max-width: 1100px) { .tier-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 560px) { .tier-grid { grid-template-columns: 1fr; } .tier-toggle { flex-direction: column; align-items: center; } }
+
+  /* ── HOW IT WORKS STEPS ── */
+  .pr-steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; margin-bottom: 2.6rem; }
+  .pr-step { background: #fff; border-radius: var(--radius-xl); border: 1.5px solid var(--grey-100); padding: 1.6rem 1.5rem; position: relative; }
+  .pr-step__num { width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: .9rem; font-weight: 800; margin-bottom: .9rem; }
+  .pr-step__title { font-size: .92rem; font-weight: 800; color: var(--navy); margin-bottom: .4rem; }
+  .pr-step__desc { font-size: .8rem; color: var(--text-muted); line-height: 1.6; }
+  .pr-step-arrow { display: none; }
+  @media (min-width: 769px) {
+    .pr-steps { position: relative; }
+    .pr-step:not(:last-child)::after {
+      content: '›'; position: absolute; top: 50%; right: -1.1rem; transform: translateY(-50%);
+      font-size: 1.4rem; font-weight: 700; color: var(--grey-300); z-index: 1;
+    }
+  }
+  .pr-callout {
+    display: flex; align-items: flex-start; gap: .9rem;
+    background: rgba(22,163,74,.06); border: 1.5px solid rgba(22,163,74,.2);
+    border-radius: var(--radius-lg); padding: 1.1rem 1.4rem; margin-bottom: 2.4rem;
+  }
+  .pr-callout svg { width: 20px; height: 20px; color: var(--green); flex-shrink: 0; margin-top: 2px; }
+  .pr-callout p { font-size: .85rem; color: var(--text-dark); line-height: 1.65; }
+  .pr-callout strong { color: var(--green); font-weight: 800; }
+  .pr-callout--info { background: rgba(10,31,68,.05); border-color: rgba(10,31,68,.15); }
+  .pr-callout--info svg { color: var(--navy); }
+  .pr-callout--info strong { color: var(--navy); }
+
+  /* ── AIRBNB "HOW IT WORKS" MARKETING GRAPHIC ── */
+  .pr-airbnb-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.1rem; max-width: 1000px; margin: 0 auto 2.8rem; position: relative; }
+  .pr-airbnb-step {
+    background: #fff; border: 1.5px solid var(--grey-100); border-radius: var(--radius-xl);
+    padding: 1.6rem 1.3rem 1.4rem; text-align: center; position: relative;
+    transition: var(--transition); box-shadow: var(--shadow-xs);
+  }
+  .pr-airbnb-step:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .pr-airbnb-step__icon {
+    width: 52px; height: 52px; border-radius: 50%; margin: 0 auto .9rem;
+    background: rgba(10,31,68,.07); display: flex; align-items: center; justify-content: center;
+  }
+  .pr-airbnb-step__icon svg { width: 24px; height: 24px; color: var(--navy); }
+  .pr-airbnb-step__num {
+    position: absolute; top: 10px; right: 12px; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--navy); color: #fff; font-size: .72rem; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pr-airbnb-step__title { font-size: .88rem; font-weight: 800; color: var(--navy); margin-bottom: .45rem; }
+  .pr-airbnb-step__desc { font-size: .78rem; color: var(--text-muted); line-height: 1.6; }
+  .pr-airbnb-step--highlight { border-color: var(--green); background: rgba(22,163,74,.045); }
+  .pr-airbnb-step--highlight .pr-airbnb-step__icon { background: rgba(22,163,74,.14); }
+  .pr-airbnb-step--highlight .pr-airbnb-step__icon svg { color: var(--green); }
+  .pr-airbnb-step--highlight .pr-airbnb-step__num { background: var(--green); }
+  .pr-airbnb-step--highlight .pr-airbnb-step__desc strong { color: var(--green); }
+  @media (min-width: 769px) {
+    .pr-airbnb-step:not(:last-child)::after {
+      content: '›'; position: absolute; top: 50%; right: -1rem; transform: translateY(-50%);
+      font-size: 1.3rem; font-weight: 700; color: var(--grey-300); z-index: 1;
+    }
+  }
+  @media (max-width: 900px) { .pr-airbnb-steps { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 520px) { .pr-airbnb-steps { grid-template-columns: 1fr; } }
+
+  /* ── OPTIONAL SERVICES ── */
+  .pr-services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; }
+  .pr-service-card { background: #fff; border-radius: var(--radius-lg); border: 1.5px solid var(--grey-100); padding: 1.5rem 1.6rem; transition: var(--transition); }
+  .pr-service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--navy); }
+  .pr-service-card__icon { width: 44px; height: 44px; border-radius: var(--radius-md); background: rgba(10,31,68,.07); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+  .pr-service-card__icon svg { width: 20px; height: 20px; color: var(--navy); }
+  .pr-service-card__title { font-size: .92rem; font-weight: 700; color: var(--navy); margin-bottom: .3rem; }
+  .pr-service-card__price { font-size: 1.2rem; font-weight: 900; color: var(--orange); margin-bottom: .6rem; }
+  .pr-service-card__desc { font-size: .78rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem; }
+  .pr-service-card__order { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 700; color: var(--navy); transition: var(--transition); }
+  .pr-service-card__order svg { width: 12px; height: 12px; }
+  .pr-service-card:hover .pr-service-card__order { color: var(--orange); gap: .55rem; }
+
+  /* ── WHY PRICING ── */
+  .pr-why-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.6rem; }
+  .pr-why-card { padding: 2rem 1.8rem; border-radius: var(--radius-xl); border: 1.5px solid var(--grey-100); background: #fff; transition: var(--transition); position: relative; overflow: hidden; }
+  .pr-why-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--orange); transform: scaleX(0); transition: transform .35s ease; transform-origin: left; }
+  .pr-why-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+  .pr-why-card:hover::before { transform: scaleX(1); }
+  .pr-why-icon { width: 52px; height: 52px; background: rgba(255,122,0,.1); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; }
+  .pr-why-icon svg { width: 24px; height: 24px; color: var(--orange); }
+  .pr-why-card h4 { font-size: .98rem; font-weight: 800; color: var(--navy); margin-bottom: .5rem; }
+  .pr-why-card p { font-size: .82rem; line-height: 1.65; }
+
+  /* ── FAQ ── */
+  .pr-faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: .7rem; }
+  .pr-faq-item { background: #fff; border: 1.5px solid var(--grey-100); border-radius: var(--radius-lg); overflow: hidden; transition: var(--transition); }
+  .pr-faq-item.open { border-color: var(--orange); }
+  .pr-faq-q { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.4rem; cursor: pointer; user-select: none; }
+  .pr-faq-q h4 { font-size: .92rem; font-weight: 700; color: var(--navy); }
+  .pr-faq-q .chevron { width: 18px; height: 18px; color: var(--text-muted); transition: transform .25s ease; flex-shrink: 0; }
+  .pr-faq-item.open .chevron { transform: rotate(180deg); color: var(--orange); }
+  .pr-faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+  .pr-faq-item.open .pr-faq-a { max-height: 200px; }
+  .pr-faq-a p { padding: 0 1.4rem 1.2rem; font-size: .85rem; line-height: 1.7; }
+
+  /* ── CTA ── */
+  .pr-cta { padding: 84px 0; background: #0A1F44; position: relative; overflow: hidden; text-align: center; }
+  .pr-cta::before { content:''; position:absolute; top:-40%; left:50%; transform:translateX(-50%); width:700px; height:700px; background: radial-gradient(circle, rgba(255,122,0,.1) 0%, transparent 65%); pointer-events:none; }
+  .pr-cta__inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+  .pr-cta__title { font-size: clamp(1.7rem,3.2vw,2.5rem); font-weight: 900; color: #fff; letter-spacing: -.02em; margin-bottom: 1rem; }
+  .pr-cta__title em { font-style: normal; color: var(--orange); }
+  .pr-cta__btns { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin-top: 1.6rem; }
+
+  /* ── COMMISSION MODELS: Student Hostels (10%) & Airbnb (12%) ── */
+  .pr-trust--solo { max-width: 800px; margin: 0 auto; border: 1.5px solid var(--grey-100); border-radius: var(--radius-2xl); box-shadow: var(--shadow-md); background: #fff; }
+  .pr-pct12 { color: var(--green); font-weight: 900; }
+  .ab-comm-card--best .ab-comm-card__pct.pr-pct12 { color: var(--green); font-weight: 900; font-size: 4.6rem; letter-spacing: -.04em; }
+  strong.pr-pct12 { font-size: 1.12em; }
+  .pr-trust { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; padding: 1.4rem 2rem; background: var(--section-alt); border-top: 1px solid var(--grey-100); }
+  .pr-trust__item { display: flex; align-items: flex-start; gap: .65rem; }
+  .pr-trust__icon { width: 28px; height: 28px; border-radius: 50%; background: rgba(201,168,76,.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--navy); }
+  .pr-trust__item strong { display: block; font-size: .8rem; font-weight: 800; color: var(--navy); line-height: 1.3; }
+  .pr-trust__item span { font-size: .74rem; color: var(--text-muted); line-height: 1.5; }
+  .pr-model-cta { display: flex; justify-content: center; margin-top: 2.2rem; }
+  .pr-model-cta .pr-card__cta { min-width: 260px; background: var(--navy); color: #fff; padding: .85rem 2rem; font-size: .9rem; }
+  .pr-model-cta .pr-card__cta:hover { background: var(--orange); }
+  @media (max-width: 768px) {
+    .pr-trust { grid-template-columns: 1fr; padding: 1.2rem 1.5rem; }
+  }
+
+  /* ── Residential / commercial commission ── */
+  .pr-pct-xl { font-size: 5.4rem !important; }
+  .pr-types { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; max-width: 820px; margin: 0 auto 2.4rem; }
+  .pr-type-chip { background: #fff; border: 1.5px solid var(--grey-200); border-radius: 100px; padding: .35rem .95rem; font-size: .78rem; font-weight: 700; color: var(--navy); }
+  @media (max-width: 640px) { .pr-pct-xl { font-size: 4rem !important; } }
+
+  /* ── Pricing at a glance ── */
+  .pr-glance { background: #fff; padding: 46px 0 8px; }
+  .pr-glance__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; max-width: 1080px; margin: 0 auto; }
+  .pr-glance__card { display: block; text-align: center; border: 2px solid var(--grey-100); border-radius: var(--radius-xl); padding: 1.4rem 1rem 1.2rem; background: #fff; transition: var(--transition); }
+  .pr-glance__card:hover { border-color: var(--green); transform: translateY(-4px); box-shadow: 0 12px 34px rgba(22,163,74,.16); }
+  .pr-glance__pct { font-size: 4.2rem; font-weight: 900; line-height: 1; letter-spacing: -.04em; color: var(--green); }
+  .pr-glance__who { font-size: .95rem; font-weight: 800; color: var(--navy); margin-top: .5rem; }
+  .pr-glance__on { font-size: .76rem; color: var(--text-muted); margin-top: .15rem; line-height: 1.5; }
+  .pr-glance__note { text-align: center; font-size: .84rem; color: var(--text-muted); margin: 1.2rem auto 0; max-width: 720px; line-height: 1.7; }
+  .pr-glance__note strong { color: var(--green); }
+  @media (max-width: 900px) { .pr-glance__grid { grid-template-columns: repeat(2, 1fr); } .pr-glance__pct { font-size: 3.4rem; } }
+  @media (max-width: 480px) { .pr-glance__grid { grid-template-columns: 1fr; } }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .55s ease, transform .55s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .delay-1 { transition-delay: .08s; } .delay-2 { transition-delay: .16s; } .delay-3 { transition-delay: .24s; } .delay-4 { transition-delay: .32s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .pr-grid { grid-template-columns: repeat(3,1fr); }
+    .ab-comm-grid, .pr-services-grid, .pr-why-grid { grid-template-columns: repeat(2,1fr); }
+  }
+  @media (max-width: 768px) {
+    .pr-hero { padding: 110px 0 64px; }
+    .pr-grid { grid-template-columns: repeat(2,1fr); }
+    .ab-comm-grid, .pr-services-grid, .pr-why-grid { grid-template-columns: 1fr; }
+    .ab-example-grid { grid-template-columns: 1fr; }
+    .pr-agency { flex-direction: column; text-align: center; }
+    .pr-agency__perks { justify-content: center; }
+    .pr-badge-row { flex-direction: column; align-items: flex-start; gap: .6rem; }
+  }
+  @media (max-width: 480px) {
+    .pr-grid { grid-template-columns: 1fr; }
+    .pr-trial__inner { text-align: center; justify-content: center; }
+    .pr-trial__perks { justify-content: center; }
+  }
+  </style>
+  <script src="nh-api.js"></script>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+        </a>
+        <nav class="navbar__links">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="airbnb.html">Airbnb</a>
+          <a href="pricing.html" class="active">Pricing</a>
+        </nav>
+        <div class="navbar__actions">
+          <a href="notifications.html" class="notif-btn" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+          </a>
+          <a href="login.html" class="btn-nav-login">Login</a>
+          <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="listings.html">Listings</a>
+      <a href="airbnb.html">Airbnb</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Sign Up</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="pr-hero">
+    <div class="pr-hero__bg"></div>
+    <div class="pr-hero__overlay"></div>
+    <div class="container">
+      <div class="pr-hero__inner">
+        <div class="pr-hero__eye">Simple, Transparent Pricing</div>
+        <h1 class="pr-hero__title">Transparent Pricing.<br><em>Maximum Exposure.</em></h1>
+        <p class="pr-hero__sub">Free listings and simple commissions for landlords, agencies, developers, hostels and Airbnb hosts across Kenya — you pay only when you earn.</p>
+        <div class="pr-hero__btns">
+          <a href="signup.html" class="btn-hero-orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            Start Free Trial
+          </a>
+          <a href="upload-property.html" class="btn-hero-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            List Property
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ============================================================
+       PRICING AT A GLANCE
+  ============================================================ -->
+  <section class="pr-glance" id="glance">
+    <div class="container">
+      <div class="pr-glance__grid">
+        <a href="#listingFees" class="pr-glance__card"><div class="pr-glance__pct">10%</div><div class="pr-glance__who">Residential</div><div class="pr-glance__on">of first month's rent</div></a>
+        <a href="#commercialFees" class="pr-glance__card"><div class="pr-glance__pct">10%</div><div class="pr-glance__who">Commercial</div><div class="pr-glance__on">of first month's rent</div></a>
+        <a href="#hostels" class="pr-glance__card"><div class="pr-glance__pct">10%</div><div class="pr-glance__who">Student Hostels</div><div class="pr-glance__on">of one month's rent</div></a>
+        <a href="#airbnbPricing" class="pr-glance__card"><div class="pr-glance__pct">12%</div><div class="pr-glance__who">Airbnb Stays</div><div class="pr-glance__on">of gross booking value</div></a>
+        <a href="#salesCommission" class="pr-glance__card"><div class="pr-glance__pct">2.4%</div><div class="pr-glance__who">Property Sales</div><div class="pr-glance__on">of gross purchase price</div></a>
+      </div>
+      <p class="pr-glance__note"><strong>Listing is free and viewings are always free.</strong> No monthly plans for rentals — NyumbaHub charges landlords and hosts the commission shown below; refundable security deposits are recorded separately and are not commissioned.</p>
+    </div>
+  </section>
+
+
+
+
+  <!-- ============================================================
+       LAUNCH OFFER (Free Trial)
+  ============================================================ -->
+  <section class="pr-trial">
+    <div class="container">
+      <div class="pr-trial__inner">
+        <div>
+          <div class="pr-trial__title">🎉 LAUNCH OFFER — ENJOY FREE LISTING WITH US</div>
+          <p class="pr-trial__desc">Every new property owner, Airbnb host or student hostel receives <strong>FREE LISTING completely FREE</strong>, including:</p>
+          <div class="pr-trial__perks">
+            <span class="pr-trial__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>AI Verification</span>
+            <span class="pr-trial__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>AI Duplicate Detection</span>
+            <span class="pr-trial__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Booking Requests</span>
+            <span class="pr-trial__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Property Dashboard</span>
+            <span class="pr-trial__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Analytics</span>
+            <span class="pr-trial__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Guest/Tenant Messaging</span>
+          </div>
+          
+        </div>
+        <a href="signup.html?trial=1" class="btn-hero-navy" style="flex-shrink:0;">Claim Free Trial</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       STUDENT HOSTEL SPOTLIGHT BANNER
+  ============================================================ -->
+  <section class="pr-trial" id="hostelBanner" style="background:var(--navy);">
+    <div class="container">
+      <div class="pr-trial__inner">
+        <div>
+          <div class="pr-trial__title">🎓 STUDENT HOSTEL SPOTLIGHT</div>
+          <p class="pr-trial__desc">Running a university or college hostel? List your rooms <strong>free</strong> and pay just <strong>10% commission on one month’s rent</strong> — only when a student books and pays.</p>
+          <div class="pr-trial__perks">
+            <span class="pr-trial__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Free Room Listing</span>
+            <span class="pr-trial__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>48-Hour Reservation Deadline</span>
+            <span class="pr-trial__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Hostel Dashboard</span>
+          </div>
+        </div>
+        <a href="#hostels" class="btn-hero-navy" style="flex-shrink:0;">See How It Works</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       STUDENT HOSTELS — 10% OF ONE MONTH’S RENT
+  ============================================================ -->
+  <section class="pr-section pr-section--alt" id="hostels">
+    <div class="container">
+      <div class="pr-section__head reveal">
+        <span class="section-eyebrow">For Student Hostels</span>
+        <h2 class="section-title">Student Hostels — List Free, Pay Only When You Fill Rooms</h2>
+        <p class="section-sub" style="margin:0 auto;">Reach verified students across Kenya's campuses. No monthly fee — you pay 10% of one month's rent (not the semester total). Refundable deposits are recorded separately and are not commissioned.</p>
+      </div>
+
+      <div class="promo-banner reveal">
+        <div class="promo-banner__content">
+          <span class="promo-badge">Success-Based Pricing</span>
+          <div class="promo-discount" style="color:#4ADE80">10<span style="color:#4ADE80">%</span></div>
+          <div class="promo-headline">Commission on One Month’s Rent</div>
+          <p class="promo-sub">Zero listing fees and zero risk. The commission is 10% of one month’s rent. Refundable security deposits and semester totals are excluded.</p>
+          <div class="promo-bullets">
+            <div class="promo-bullet"><span class="promo-bullet-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>List unlimited hostel rooms for KES 0</div>
+            <div class="promo-bullet"><span class="promo-bullet-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Students pay KES 0 platform fees</div>
+            <div class="promo-bullet"><span class="promo-bullet-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>A 48-hour payment deadline starts when a unit or stay dates are locked</div>
+            <div class="promo-bullet"><span class="promo-bullet-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>90% of first month’s rent after commission; deposit stays separate</div>
+          </div>
+          <a href="signup.html?role=landlord&amp;plan=student-hostel-commission" class="btn btn-gold btn-lg" style="width:fit-content;">List Hostel Rooms Free</a>
+        </div>
+        <div class="promo-banner__image">
+          <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=900&q=80" alt="Student hostel room">
+          <div class="promo-image-overlay"></div>
+          <div class="promo-floating-tag-top">KES 0 To List</div>
+          <div class="promo-floating-tag">
+            <div class="promo-float-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div><strong>Website Checkout</strong><span>Payments require provider confirmation</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pr-airbnb-steps reveal" style="margin-top:2.8rem;">
+        <div class="pr-airbnb-step">
+          <div class="pr-airbnb-step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+          <div class="pr-airbnb-step__num">1</div>
+          <div class="pr-airbnb-step__title">List Your Rooms Free</div>
+          <div class="pr-airbnb-step__desc">Add your hostel, rooms and beds with photos — no listing or subscription fees.</div>
+        </div>
+        <div class="pr-airbnb-step">
+          <div class="pr-airbnb-step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+          <div class="pr-airbnb-step__num">2</div>
+          <div class="pr-airbnb-step__title">Owner Approves and Locks a Unit</div>
+          <div class="pr-airbnb-step__desc">If owner approval is required, the selected unit is locked after approval and the 48-hour payment deadline begins.</div>
+        </div>
+        <div class="pr-airbnb-step">
+          <div class="pr-airbnb-step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="pr-airbnb-step__num">3</div>
+          <div class="pr-airbnb-step__title">48-Hour Payment Deadline</div>
+          <div class="pr-airbnb-step__desc">The 48-hour payment deadline starts when NyumbaHub locks the selected unit or dates, after owner approval where required. Payment confirmation depends on the provider; this deadline is separate from refund eligibility.</div>
+        </div>
+        <div class="pr-airbnb-step pr-airbnb-step--highlight">
+          <div class="pr-airbnb-step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <div class="pr-airbnb-step__num">4</div>
+          <div class="pr-airbnb-step__title">You Receive 90%</div>
+          <div class="pr-airbnb-step__desc">Commission is <strong>10% of one month’s rent</strong>. Refundable security deposits are separate and carry no commission.</div>
+        </div>
+      </div>
+
+      <div class="pr-trust pr-trust--solo reveal">
+          <div class="pr-trust__item"><div class="pr-trust__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Pay only when you win</strong><span>Listing is free. Commission is 10% of one month’s rent, not the refundable deposit.</span></div></div>
+          <div class="pr-trust__item"><div class="pr-trust__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Separate refundable deposits</strong><span>A 48-hour payment deadline starts when NyumbaHub locks the selected unit or stay dates, after approval where required.</span></div></div>
+          <div class="pr-trust__item"><div class="pr-trust__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>One flat, honest fee</strong><span>10% of one month’s rent. Deposits are not commissioned; no setup or subscription fee.</span></div></div>
+      </div>
+
+      <div class="pr-model-cta">
+        <a href="signup.html?role=landlord&amp;plan=student-hostel-commission" class="pr-card__cta">List Hostel Rooms Free</a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ============================================================
+       RESIDENTIAL PROPERTIES
+  ============================================================ -->
+  <section class="pr-section" id="listingFees">
+    <div class="container">
+      <div class="pr-section__head reveal">
+        <span class="section-eyebrow">Residential Properties</span>
+        <h2 class="section-title">Residential Properties — List Free, Pay 10% of First Month’s Rent</h2>
+        <p class="section-sub" style="margin:0 auto;">Rooms, bedsitters, apartments, houses and villas. No monthly plans — residential commission is 10% of the first month’s rent. Refundable security deposits are separate and are not commissioned.</p>
+      </div>
+
+      <div class="ab-comm-grid">
+        <div class="ab-comm-card reveal delay-1">
+          <div class="ab-comm-card__tier">Listing Fee</div>
+          <div class="ab-comm-card__pct">KES 0</div>
+          <div class="ab-comm-card__name">List for Free</div>
+          <div class="ab-comm-card__desc">No monthly plan, no listing limits and no upfront cost. Put your property in front of verified seekers today.</div>
+        </div>
+        <div class="ab-comm-card ab-comm-card--best reveal delay-2">
+          <div class="pr-ribbon pr-ribbon--popular">Simple &amp; Fair</div>
+          <div class="ab-comm-card__tier">Commission on First Month’s Rent</div>
+          <div class="ab-comm-card__pct pr-pct12 pr-pct-xl">10%</div>
+          <div class="ab-comm-card__name">10% of First Month’s Rent</div>
+          <div class="ab-comm-card__desc">One flat 10% on the first month's rent. Security deposits are recorded separately and are not commissioned.</div>
+        </div>
+        <div class="ab-comm-card reveal delay-3">
+          <div class="ab-comm-card__tier">You Keep</div>
+          <div class="ab-comm-card__pct">90%</div>
+          <div class="ab-comm-card__name">Owner Allocation</div>
+          <div class="ab-comm-card__desc">You retain 90% of the first month’s rent after commission. Refundable security deposits are held separately and are not reduced by commission.</div>
+        </div>
+      </div>
+
+      <div class="pr-types reveal"><span class="pr-type-chip">Single rooms</span><span class="pr-type-chip">Bedsitters</span><span class="pr-type-chip">Studios</span><span class="pr-type-chip">1–4+ bedroom</span><span class="pr-type-chip">Maisonettes</span><span class="pr-type-chip">Villas</span><span class="pr-type-chip">Mansions</span><span class="pr-type-chip">Apartment blocks</span></div>
+
+      <div class="pr-airbnb-steps reveal">
+        <div class="pr-airbnb-step">
+          <div class="pr-airbnb-step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+          <div class="pr-airbnb-step__num">1</div>
+          <div class="pr-airbnb-step__title">List Your Property Free</div>
+          <div class="pr-airbnb-step__desc">Upload photos, set your rent and deposit and go live — AI-verified within 24–48 hours.</div>
+        </div>
+        <div class="pr-airbnb-step">
+          <div class="pr-airbnb-step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div class="pr-airbnb-step__num">2</div>
+          <div class="pr-airbnb-step__title">Tenants Book a Viewing</div>
+          <div class="pr-airbnb-step__desc">Viewing is <strong>100% free</strong> — no viewing fee, ever. Landlords and agents who ask for one are penalised.</div>
+        </div>
+        <div class="pr-airbnb-step">
+          <div class="pr-airbnb-step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="pr-airbnb-step__num">3</div>
+          <div class="pr-airbnb-step__title">Lease Terms Agreed</div>
+          <div class="pr-airbnb-step__desc">After the rental is concluded, the commission is 10% of first month’s rent. Refundable security deposits are handled separately.</div>
+        </div>
+        <div class="pr-airbnb-step pr-airbnb-step--highlight">
+          <div class="pr-airbnb-step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+          <div class="pr-airbnb-step__num">4</div>
+          <div class="pr-airbnb-step__title">Owner Keeps 90% of First Month’s Rent</div>
+          <div class="pr-airbnb-step__desc">We charge <strong class="pr-pct12">10% of the first month’s rent</strong>. Refundable security deposits are not commissioned.</div>
+        </div>
+      </div>
+
+      <div class="pr-trust pr-trust--solo reveal">
+        <div class="pr-trust__item"><div class="pr-trust__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Pay only when you earn</strong><span>Listing is free. Residential and commercial commission is 10% of the first month’s rent; security deposits are separate.</span></div></div>
+        <div class="pr-trust__item"><div class="pr-trust__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Separate refundable deposits</strong><span>The owner keeps 90% of first month’s rent after commission. The refundable deposit is not the commission base.</span></div></div>
+        <div class="pr-trust__item"><div class="pr-trust__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Zero viewing fees</strong><span>Viewings are free for every seeker. It is strictly enforced.</span></div></div>
+      </div>
+
+      <div class="pr-model-cta">
+        <a href="signup.html?role=landlord&amp;plan=residential-commission" class="pr-card__cta">List Your Property Free</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       COMMERCIAL PROPERTIES
+  ============================================================ -->
+  <section class="pr-section pr-section--alt" id="commercialFees">
+    <div class="container">
+      <div class="pr-section__head reveal">
+        <span class="section-eyebrow">Commercial Spaces</span>
+        <h2 class="section-title">Commercial Properties — List Free, Pay 10% of First Month’s Rent</h2>
+        <p class="section-sub" style="margin:0 auto;">Shops, offices and warehouses for Kenya’s growing business community. No monthly plans — commercial commission is 10% of the first month’s rent. Refundable security deposits are separate.</p>
+      </div>
+
+      <div class="ab-comm-grid">
+        <div class="ab-comm-card reveal delay-1">
+          <div class="ab-comm-card__tier">Listing Fee</div>
+          <div class="ab-comm-card__pct">KES 0</div>
+          <div class="ab-comm-card__name">List for Free</div>
+          <div class="ab-comm-card__desc">No monthly plan, no listing limits and no upfront cost. Put your commercial space in front of verified seekers today.</div>
+        </div>
+        <div class="ab-comm-card ab-comm-card--best reveal delay-2">
+          <div class="pr-ribbon pr-ribbon--popular">Simple &amp; Fair</div>
+          <div class="ab-comm-card__tier">Commission on First Month’s Rent</div>
+          <div class="ab-comm-card__pct pr-pct12 pr-pct-xl">10%</div>
+          <div class="ab-comm-card__name">10% of First Month’s Rent</div>
+          <div class="ab-comm-card__desc">One flat 10% on the first month's rent. Security deposits are recorded separately and are not commissioned.</div>
+        </div>
+        <div class="ab-comm-card reveal delay-3">
+          <div class="ab-comm-card__tier">You Keep</div>
+          <div class="ab-comm-card__pct">90%</div>
+          <div class="ab-comm-card__name">Owner Allocation</div>
+          <div class="ab-comm-card__desc">You retain 90% of the first month’s rent after commission. Refundable security deposits are held separately and are not reduced by commission.</div>
+        </div>
+      </div>
+
+      <div class="pr-types reveal"><span class="pr-type-chip">Shops</span><span class="pr-type-chip">Offices</span><span class="pr-type-chip">Warehouses</span></div>
+
+      <div class="pr-airbnb-steps reveal">
+        <div class="pr-airbnb-step">
+          <div class="pr-airbnb-step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+          <div class="pr-airbnb-step__num">1</div>
+          <div class="pr-airbnb-step__title">List Your Property Free</div>
+          <div class="pr-airbnb-step__desc">Upload photos, set your rent and deposit and go live — AI-verified within 24–48 hours.</div>
+        </div>
+        <div class="pr-airbnb-step">
+          <div class="pr-airbnb-step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div class="pr-airbnb-step__num">2</div>
+          <div class="pr-airbnb-step__title">Businesses Book a Viewing</div>
+          <div class="pr-airbnb-step__desc">Viewing is <strong>100% free</strong> — no viewing fee, ever. Landlords and agents who ask for one are penalised.</div>
+        </div>
+        <div class="pr-airbnb-step">
+          <div class="pr-airbnb-step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="pr-airbnb-step__num">3</div>
+          <div class="pr-airbnb-step__title">Lease Terms Agreed</div>
+          <div class="pr-airbnb-step__desc">After the rental is concluded, the commission is 10% of first month’s rent. Refundable security deposits are handled separately.</div>
+        </div>
+        <div class="pr-airbnb-step pr-airbnb-step--highlight">
+          <div class="pr-airbnb-step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+          <div class="pr-airbnb-step__num">4</div>
+          <div class="pr-airbnb-step__title">Owner Keeps 90% of First Month’s Rent</div>
+          <div class="pr-airbnb-step__desc">We charge <strong class="pr-pct12">10% of the first month’s rent</strong>. Refundable security deposits are not commissioned.</div>
+        </div>
+      </div>
+
+      <div class="pr-trust pr-trust--solo reveal">
+        <div class="pr-trust__item"><div class="pr-trust__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Pay only when you earn</strong><span>Listing is free. Residential and commercial commission is 10% of the first month’s rent; security deposits are separate.</span></div></div>
+        <div class="pr-trust__item"><div class="pr-trust__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Separate refundable deposits</strong><span>The owner keeps 90% of first month’s rent after commission. The refundable deposit is not the commission base.</span></div></div>
+        <div class="pr-trust__item"><div class="pr-trust__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Zero viewing fees</strong><span>Viewings are free for every seeker. It is strictly enforced.</span></div></div>
+      </div>
+
+      <div class="pr-model-cta">
+        <a href="signup.html?role=landlord&amp;plan=commercial-commission" class="pr-card__cta">List Your Property Free</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       AIRBNB HOSTS — 12% COMMISSION ON STAYS
+  ============================================================ -->
+  <section class="pr-section" id="airbnbPricing">
+    <div class="container">
+      <div class="pr-section__head reveal">
+        <span class="section-eyebrow">For Short-Stay Hosts</span>
+        <h2 class="section-title">Airbnb Hosts — Earn More, Pay Only When You Host</h2>
+        <p class="section-sub" style="margin:0 auto;">No monthly fees. Listing is free. The host commission is <strong class="pr-pct12">12% of gross booking value</strong>; the remaining 88% is allocated to the host before provider processing.</p>
+      </div>
+
+      <div class="ab-comm-grid">
+        <div class="ab-comm-card reveal delay-1">
+          <div class="ab-comm-card__tier">Listing Fee</div>
+          <div class="ab-comm-card__pct">KES 0</div>
+          <div class="ab-comm-card__name">List for Free</div>
+          <div class="ab-comm-card__desc">No subscription and no upfront cost. Put your stay in front of verified guests today.</div>
+        </div>
+        <div class="ab-comm-card ab-comm-card--best reveal delay-2">
+          <div class="pr-ribbon pr-ribbon--popular">Simple &amp; Fair</div>
+          <div class="ab-comm-card__tier">Commission</div>
+          <div class="ab-comm-card__pct pr-pct12">12%</div>
+          <div class="ab-comm-card__name">12% of Gross Booking Value</div>
+          <div class="ab-comm-card__desc">The commission is 12% of gross booking value. The remaining 88% is the host allocation before provider processing.</div>
+        </div>
+        <div class="ab-comm-card reveal delay-3">
+          <div class="ab-comm-card__tier">You Keep</div>
+          <div class="ab-comm-card__pct">88%</div>
+          <div class="ab-comm-card__name">Host Allocation</div>
+          <div class="ab-comm-card__desc">The 88% host allocation is recorded separately from commission; payout follows the approved provider settlement process.</div>
+        </div>
+      </div>
+
+      <div class="pr-airbnb-steps reveal">
+        <div class="pr-airbnb-step">
+          <div class="pr-airbnb-step__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div class="pr-airbnb-step__num">1</div>
+          <div class="pr-airbnb-step__title">List Your Stay Free</div>
+          <div class="pr-airbnb-step__desc">Upload photos, set your nightly price and go live — AI-verified within 24–48 hours.</div>
+        </div>
+        <div class="pr-airbnb-step">
+          <div class="pr-airbnb-step__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </div>
+          <div class="pr-airbnb-step__num">2</div>
+          <div class="pr-airbnb-step__title">Guests Find &amp; Book You</div>
+          <div class="pr-airbnb-step__desc">Verified guests discover your stay and pay securely through NyumbaHub with M-Pesa.</div>
+        </div>
+        <div class="pr-airbnb-step">
+          <div class="pr-airbnb-step__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="pr-airbnb-step__num">3</div>
+          <div class="pr-airbnb-step__title">48-Hour Protection</div>
+          <div class="pr-airbnb-step__desc">The 48-hour payment deadline starts when NyumbaHub locks the selected stay dates, after owner approval where required.</div>
+        </div>
+        <div class="pr-airbnb-step pr-airbnb-step--highlight">
+          <div class="pr-airbnb-step__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <div class="pr-airbnb-step__num">4</div>
+          <div class="pr-airbnb-step__title">You Get Paid 88%</div>
+          <div class="pr-airbnb-step__desc">NyumbaHub’s <strong class="pr-pct12">12% commission</strong> is calculated on gross booking value; 88% is allocated to the host.</div>
+        </div>
+      </div>
+
+      <div class="pr-trust pr-trust--solo reveal">
+          <div class="pr-trust__item"><div class="pr-trust__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Zero upfront cost</strong><span>No monthly fee. We earn only when you earn.</span></div></div>
+          <div class="pr-trust__item"><div class="pr-trust__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Host payout allocation</strong><span>88% of gross booking value is allocated to the host after commission; payout timing depends on the provider.</span></div></div>
+          <div class="pr-trust__item"><div class="pr-trust__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Protected 48-hour window</strong><span>The 48-hour payment deadline starts when NyumbaHub locks the selected stay dates, after owner approval where required.</span></div></div>
+      </div>
+
+      <div class="pr-model-cta">
+        <a href="airbnb-host-signup.html?plan=commission" class="pr-card__cta">Start Hosting Free</a>
+      </div>
+    </div>
+  </section>
+
+
+
+    <section class="pr-section" id="salesCommission">
+    <div class="container">
+      <div class="pr-section__head reveal">
+        <span class="section-eyebrow">For Property Sales</span>
+        <h2 class="section-title">Property Sale Commission</h2>
+        <p class="section-sub" style="margin:0 auto;">A single commission of <strong>2.4% of the gross purchase price</strong> applies to property sales.</p>
+      </div>
+      <div class="ab-comm-grid">
+        <div class="ab-comm-card reveal delay-1"><div class="ab-comm-card__tier">Listing Fee</div><div class="ab-comm-card__pct">KES 0</div><div class="ab-comm-card__name">List for Free</div><div class="ab-comm-card__desc">There is no charge to publish a property for sale.</div></div>
+        <div class="ab-comm-card ab-comm-card--best reveal delay-2"><div class="ab-comm-card__tier">Sale Commission</div><div class="ab-comm-card__pct">2.4%</div><div class="ab-comm-card__name">Of Gross Purchase Price</div><div class="ab-comm-card__desc">The commission base is the full purchase price, not a refundable booking deposit.</div></div>
+        <div class="ab-comm-card reveal delay-3"><div class="ab-comm-card__tier">Settlement</div><div class="ab-comm-card__pct">Review</div><div class="ab-comm-card__name">Approved Institution</div><div class="ab-comm-card__desc">Sale proceeds are handled separately through an approved financial institution and settlement review.</div></div>
+      </div>
+      <p class="pr-glance__note" style="margin-top:1.2rem;">The student and short-stay 48-hour hold does not apply to property-sale proceeds. Review the purchase agreement and Terms &amp; Conditions for the transaction details.</p>
+    </div>
+  </section>
+
+<!-- ============================================================
+       BUSINESS UNLIMITED
+  ============================================================ -->
+  <section class="pr-section" id="businessUnlimited">
+    <div class="container">
+      <div class="pr-section__head reveal">
+        <span class="section-eyebrow">For Agencies &amp; Developers</span>
+        <h2 class="section-title">Business Unlimited</h2>
+        <p class="section-sub" style="margin:0 auto;">One plan, every category, unlimited listings.</p>
+      </div>
+
+      <div class="pr-agency reveal">
+        <div class="pr-agency__left">
+          <div class="pr-agency__badge">⭐ Suitable for Real Estate Agencies · Property Developers · Property Management Companies</div>
+          <div class="pr-agency__title">Business Unlimited</div>
+          <div class="pr-agency__price">KES 15,000<span>/month</span></div>
+          <p style="color:rgba(255,255,255,.6); font-size:.85rem; margin-bottom:1.2rem;">Unlimited listings across Residential and Commercial categories.</p>
+          <div class="pr-agency__perks">
+            <span class="pr-agency__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Unlimited Listings</span>
+            <span class="pr-agency__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>AI Verification</span>
+            <span class="pr-agency__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>AI Duplicate Detection</span>
+            <span class="pr-agency__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Business Verification Badge</span>
+            <span class="pr-agency__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Bulk Upload</span>
+            <span class="pr-agency__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Premium Dashboard</span>
+            <span class="pr-agency__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Advanced Analytics</span>
+            <span class="pr-agency__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Listing Reports</span>
+            <span class="pr-agency__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Automatic Renewal</span>
+            <span class="pr-agency__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Priority Customer Support</span>
+            <span class="pr-agency__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Discounted Promotions</span>
+          </div>
+        </div>
+        <a href="signup.html?plan=business-unlimited" class="btn-hero-navy pr-agency__cta">Get Business Unlimited</a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ============================================================
+       PROPERTY PROMOTIONS (Visibility Boost Tiers)
+  ============================================================ -->
+  <section class="pr-section" id="boosts">
+    <div class="container">
+      <div class="pr-section__head reveal">
+        <span class="section-eyebrow">Get Noticed</span>
+        <h2 class="section-title">Property Promotions</h2>
+        <p class="section-sub" style="margin:0 auto;">Push your listing to the top of search results and get more enquiries, faster. Pick a tier, pick your days — pay once, boost applies instantly.</p>
+      </div>
+
+      <div class="tier-grid">
+
+        <div class="tier-card tier-card--silver reveal delay-1">
+          <div class="tier-card__top">
+            <div class="tier-card__icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div class="tier-card__name">Silver Boost</div>
+            <div class="tier-card__tagline">Sleek &amp; Effective</div>
+            <div class="tier-card__days">5 Days</div>
+          </div>
+          <div class="tier-card__body">
+            <div class="tier-card__price">KES 500</div>
+            <div class="tier-benefits">
+              <div class="tier-benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Top search placement</div>
+            </div>
+            <a href="upload-property.html?boost=silver" class="tier-card__cta">Choose Silver</a>
+          </div>
+        </div>
+
+        <div class="tier-card tier-card--gold reveal delay-2">
+          <div class="tier-ribbon tier-ribbon--green">Most Popular</div>
+          <div class="tier-card__top">
+            <div class="tier-card__icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <div class="tier-card__name">Gold Boost</div>
+            <div class="tier-card__tagline">Shine Bright</div>
+            <div class="tier-card__days">10 Days</div>
+          </div>
+          <div class="tier-card__body">
+            <div class="tier-card__price">KES 900</div>
+            <div class="tier-benefits">
+              <div class="tier-benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Featured listings</div>
+              <div class="tier-benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Homepage category placement</div>
+            </div>
+            <a href="upload-property.html?boost=gold" class="tier-card__cta">Choose Gold</a>
+          </div>
+        </div>
+
+        <div class="tier-card tier-card--platinum reveal delay-3">
+          <div class="tier-card__top">
+            <div class="tier-card__icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+            <div class="tier-card__name">Platinum Boost</div>
+            <div class="tier-card__tagline">Elite Exposure</div>
+            <div class="tier-card__days">20 Days</div>
+          </div>
+          <div class="tier-card__body">
+            <div class="tier-card__price">KES 1,600</div>
+            <div class="tier-benefits">
+              <div class="tier-benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Premium search ranking</div>
+              <div class="tier-benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Featured badge</div>
+            </div>
+            <a href="upload-property.html?boost=platinum" class="tier-card__cta">Choose Platinum</a>
+          </div>
+        </div>
+
+        <div class="tier-card tier-card--diamond reveal delay-4">
+          <div class="tier-card__top">
+            <div class="tier-card__icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></svg></div>
+            <div class="tier-card__name">Diamond Spotlight</div>
+            <div class="tier-card__tagline">Ultimate Spotlight</div>
+            <div class="tier-card__days">30 Days</div>
+          </div>
+          <div class="tier-card__body">
+            <div class="tier-card__price">KES 2,500</div>
+            <div class="tier-benefits">
+              <div class="tier-benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Homepage spotlight</div>
+              <div class="tier-benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Maximum visibility</div>
+            </div>
+            <a href="upload-property.html?boost=diamond" class="tier-card__cta">Choose Diamond</a>
+          </div>
+        </div>
+
+      </div>
+      <p class="tier-note">All promotions are a single one-time payment for the number of days shown. Your boost ends automatically after that — no auto-renewal, no surprise charges.</p>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       VERIFIED BADGES
+  ============================================================ -->
+  <section class="pr-section pr-section--alt" id="badges">
+    <div class="container">
+      <div class="pr-section__head reveal">
+        <span class="section-eyebrow">Build Trust</span>
+        <h2 class="section-title">Verified Badges</h2>
+        <p class="section-sub" style="margin:0 auto;">Trust and identity verification — separate from Property Promotions above. These confirm who you are, not how visible your listing is.</p>
+      </div>
+
+      <div class="pr-badges-list reveal">
+        <div class="pr-badge-row">
+          <div class="pr-badge-row__left">
+            <div class="pr-badge-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div><div class="pr-badge-row__name">Verified Listing</div><div class="pr-badge-row__desc">Basic verification for every property on NyumbaHub</div></div>
+          </div>
+          <div class="pr-badge-row__price pr-badge-row__price--free">Included</div>
+        </div>
+        <div class="pr-badge-row">
+          <div class="pr-badge-row__left">
+            <div class="pr-badge-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <div><div class="pr-badge-row__name">Verified Property Owner</div><div class="pr-badge-row__desc">ID-verified badge shown on your profile and listings</div></div>
+          </div>
+          <div class="pr-badge-row__price">KES 500</div>
+        </div>
+      </div>
+
+      <div class="pr-callout pr-callout--info reveal" style="margin-top:1.6rem; margin-bottom:0;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <p>Looking for a <strong>Silver</strong>, <strong>Gold</strong>, <strong>Platinum</strong> or <strong>Diamond</strong> badge to boost how visible your listing is? That's handled in the <strong>Property Promotions</strong> section above — this section is only about confirming your identity as a genuine owner.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       OPTIONAL SERVICES
+  ============================================================ -->
+  <section class="pr-section" id="services">
+    <div class="container">
+      <div class="pr-section__head reveal">
+        <span class="section-eyebrow">Add-Ons</span>
+        <h2 class="section-title">Optional Services</h2>
+        <p class="section-sub" style="margin:0 auto;">One-time, optional extras — our team helps you create a more attractive listing. None of these are required to publish.</p>
+      </div>
+
+      <div class="pr-services-grid">
+        <div class="pr-service-card reveal delay-1">
+          <div class="pr-service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+          <div class="pr-service-card__title">Professional Photography</div>
+          <div class="pr-service-card__price">KES 3,500</div>
+          <p class="pr-service-card__how">Our photographer visits your property once and delivers high-quality photos within 48 hours.</p>
+        </div>
+        <div class="pr-service-card reveal delay-2">
+          <div class="pr-service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div class="pr-service-card__title">Virtual Tour</div>
+          <div class="pr-service-card__price">KES 5,000</div>
+          <p class="pr-service-card__how">A 360° walkthrough tenants can explore online before booking a physical viewing.</p>
+        </div>
+        <div class="pr-service-card reveal delay-3">
+          <div class="pr-service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div>
+          <div class="pr-service-card__title">Property Video</div>
+          <div class="pr-service-card__price">KES 4,000</div>
+          <p class="pr-service-card__how">A short walkthrough video added directly to your listing gallery.</p>
+        </div>
+        <div class="pr-service-card reveal delay-4">
+          <div class="pr-service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="pr-service-card__title">Property Verification Visit</div>
+          <div class="pr-service-card__price">KES 2,000</div>
+          <p class="pr-service-card__how">Our team physically visits and confirms the property exists as described.</p>
+        </div>
+        <div class="pr-service-card reveal delay-1">
+          <div class="pr-service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 6a6 6 0 0 1 6 6"/><path d="M12 10a2 2 0 0 1 2 2"/><circle cx="12" cy="12" r="1"/></svg></div>
+          <div class="pr-service-card__title">AI Property Optimization</div>
+          <div class="pr-service-card__price">KES 500</div>
+          <p class="pr-service-card__how">Our AI rewrites your title and description to attract more clicks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       EVERY PLAN INCLUDES
+  ============================================================ -->
+  <section class="pr-section pr-section--alt" id="everyPlan">
+    <div class="container">
+      <div class="pr-section__head reveal">
+        <span class="section-eyebrow">Standard On Every Listing</span>
+        <h2 class="section-title">Every Listing Includes</h2>
+      </div>
+      <div class="pr-checklist-grid reveal">
+        <div class="pr-checklist-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>AI Duplicate Detection</div>
+        <div class="pr-checklist-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>AI Property Verification</div>
+        <div class="pr-checklist-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>AI Image Analysis</div>
+        <div class="pr-checklist-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Secure M-Pesa Payments</div>
+        <div class="pr-checklist-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Booking Requests</div>
+        <div class="pr-checklist-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Analytics Dashboard</div>
+        <div class="pr-checklist-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Reviews &amp; Ratings</div>
+        <div class="pr-checklist-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Guest &amp; Tenant Messaging</div>
+        <div class="pr-checklist-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Property Dashboard</div>
+        <div class="pr-checklist-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Mobile Friendly</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       WHY OUR PRICING
+  ============================================================ -->
+  <section class="pr-section" id="whyPricing">
+    <div class="container">
+      <div class="pr-section__head reveal">
+        <span class="section-eyebrow">Why NyumbaHub</span>
+        <h2 class="section-title">Why Our Pricing?</h2>
+        <p class="section-sub" style="margin:0 auto;">Built to give landlords, agencies and hosts real value — not hidden costs.</p>
+      </div>
+
+      <div class="pr-why-grid">
+        <div class="pr-why-card reveal delay-1">
+          <div class="pr-why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <h4>Free to List</h4>
+          <p>Listings and viewing requests are free. Rental commission is based on first-month rent; student deposits are separate, stays use 12% of gross booking value, and sales use 2.4% of gross purchase price.</p>
+        </div>
+        <div class="pr-why-card reveal delay-2">
+          <div class="pr-why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <h4>Affordable Pricing</h4>
+          <p>No monthly plans for rentals: 10% of first month's rent for residential and commercial, 10% of one month's rent for student hostels, 12% of Airbnb gross booking value, and 2.4% of gross sale price.</p>
+        </div>
+        <div class="pr-why-card reveal delay-3">
+          <div class="pr-why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <h4>No Hidden Charges</h4>
+          <p>The price you see is the price you pay. No surprise fees, ever.</p>
+        </div>
+        <div class="pr-why-card reveal delay-4">
+          <div class="pr-why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+          <h4>Secure M-Pesa Payments</h4>
+          <p>All payments processed safely through the Safaricom Daraja API.</p>
+        </div>
+        <div class="pr-why-card reveal delay-1">
+          <div class="pr-why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h4>Verified Marketplace</h4>
+          <p>Every listing and property owner is verified — trust built in from day one.</p>
+        </div>
+        <div class="pr-why-card reveal delay-2">
+          <div class="pr-why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <h4>No Lock-in</h4>
+          <p>No contracts and no monthly commitments. Optional promotions, badges and services are one-time purchases.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PAYMENT METHODS
+  ============================================================ -->
+  <section class="pr-section pr-section--alt" id="paymentMethods">
+    <div class="container">
+      <div class="pr-section__head reveal" style="margin-bottom:2rem;">
+        <span class="section-eyebrow">Pay Your Way</span>
+        <h2 class="section-title">Payment Methods</h2>
+      </div>
+      <div class="pr-payment-grid reveal">
+        <div class="pr-payment-card">
+          <div class="pr-payment-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+          <div><div class="pr-payment-card__name">Safaricom M-Pesa</div><div class="pr-payment-card__note">Instant &amp; secure</div></div>
+        </div>
+        <div class="pr-payment-card">
+          <div class="pr-payment-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11m16-11v11M8 14v3m4-3v3m4-3v3"/></svg></div>
+          <div><div class="pr-payment-card__name">Bank Transfer</div><div class="pr-payment-card__note">All major Kenyan banks</div></div>
+        </div>
+        <div class="pr-payment-card pr-payment-card--soon">
+          <div class="pr-payment-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+          <div><div class="pr-payment-card__name">Visa &amp; Mastercard</div><div class="pr-payment-card__note">Coming Soon</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FAQ
+  ============================================================ -->
+  <section class="pr-section" id="faq">
+    <div class="container">
+      <div class="pr-section__head reveal">
+        <span class="section-eyebrow">Questions</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="pr-faq-list reveal">
+        <div class="pr-faq-item open">
+          <div class="pr-faq-q"><h4>Why is listing free?</h4><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="pr-faq-a"><p>We only earn when you earn. That way landlords, Airbnb hosts and hostel managers can experience the full value of NyumbaHub — real enquiries, verified tenants and secure M-Pesa payments — before spending a single shilling.</p></div>
+        </div>
+        <div class="pr-faq-item">
+          <div class="pr-faq-q"><h4>When do I pay NyumbaHub?</h4><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="pr-faq-a"><p>You pay nothing to list. NyumbaHub’s commission is 10% of first month's rent for residential and commercial, 10% of one month's rent for student hostels (not the semester, and not the refundable deposit), 12% of gross booking value for Airbnb, and 2.4% of the purchase price for sales. Optional promotions, badges and services are billed when you buy them.</p></div>
+        </div>
+        <div class="pr-faq-item">
+          <div class="pr-faq-q"><h4>Can I still buy promotions and badges?</h4><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="pr-faq-a"><p>Yes. Boosts (Silver, Gold, Platinum, Diamond), the Verified Owner badge and optional services can be bought at any time from your dashboard, by M-Pesa.</p></div>
+        </div>
+        <div class="pr-faq-item">
+          <div class="pr-faq-q"><h4>Can I stop anytime?</h4><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="pr-faq-a"><p>Absolutely — there are no lock-in contracts or monthly plans to cancel. You can remove a listing from your dashboard at any time.</p></div>
+        </div>
+        <div class="pr-faq-item">
+          <div class="pr-faq-q"><h4>How does NyumbaHub charge Airbnb hosts?</h4><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="pr-faq-a"><p>Listing your Airbnb stay is free, with no monthly fee. The host commission is 12% of gross booking value. The 88% host allocation is recorded separately from the 12% commission. Payment settlement follows verified provider records.</p></div>
+        </div>
+        <div class="pr-faq-item">
+          <div class="pr-faq-q"><h4>Is there a limit on how many properties I can list?</h4><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="pr-faq-a"><p>No. Listings are free and unlimited on the commission model — you pay commission on first-month rent for residential and commercial rentals, one month’s rent for student accommodation, gross booking value for Airbnb, or gross sale price.</p></div>
+        </div>
+        <div class="pr-faq-item">
+          <div class="pr-faq-q"><h4>How does pricing work for university and college hostels?</h4><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="pr-faq-a"><p>Listing your hostel rooms is free. We take 10% of one month's rent — never the whole semester payment, and never the refundable security deposit. The refundable deposit is not commissioned. Student commission is 10% of one month’s rent; students pay no separate platform commission.</p></div>
+        </div>
+        <div class="pr-faq-item">
+          <div class="pr-faq-q"><h4>Can agencies and developers have unlimited listings?</h4><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="pr-faq-a"><p>Yes — the Business Unlimited plan (KES 15,000/month) gives real estate agencies, developers and property management companies unlimited listings across Residential and Commercial categories, plus bulk upload, advanced analytics and priority support.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- ============================================================
+       CTA
+  ============================================================ -->
+  <section class="pr-cta">
+    <div class="container">
+      <div class="pr-cta__inner">
+        <h2 class="pr-cta__title">Ready to List Your <em>Property?</em></h2>
+        <p style="color:rgba(255,255,255,.6); font-size:.92rem; line-height:1.7;">List your property today — it’s free, and you pay only when you earn.</p>
+        <div class="pr-cta__btns">
+          <a href="signup.html?trial=1" class="btn-hero-navy">List Your Property Free</a>
+          <a href="upload-property.html" class="btn-hero-ghost">Upload Property</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+          <p class="footer__tagline">Kenya's trusted marketplace for rentals, property sales and Airbnb stays. Find. Connect. Live.</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" class="footer__social-btn" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg></a>
+            <a href="#" class="footer__social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="footer__social-btn" aria-label="Twitter / X"><svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Quick Links</div>
+          <div class="footer__links">
+            <a href="index.html">Home</a>
+            <a href="listings.html">All Listings</a>
+            <a href="airbnb.html">Airbnb Stays</a>
+            <a href="upload-property.html">List Your Property</a>
+            <a href="pricing.html">Pricing Plans</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Company</div>
+          <div class="footer__links">
+            <a href="about.html">About Us</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="refunds.html">Refund Policy</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <div class="footer__links">
+            <a href="messages.html">Send a Message</a>
+            <a href="tel:+254742125812">+254 742 125 812</a>
+            <a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 NyumbaHub. Find • Connect • Live. All rights reserved.</p>
+        <div class="footer__bottom-links">
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="refunds.html">Refunds</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       pricing.js
+  ============================================================ -->
+  <script src="pricing.js"></script>
+
+  <script>
+  /* ── Hamburger ── */
+  document.getElementById('hamburger').addEventListener('click', function () {
+    this.classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  /* ── Notification badge ── */
+  (function () {
+    const badge = document.getElementById('notifBadge');
+    const count = 0;
+    if (count > 0) { badge.textContent = count > 9 ? '9+' : count; badge.style.display = 'flex'; }
+  })();
+
+  /* ── Scroll reveal ── */
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  /* ── Boost tier toggle — Rental vs Airbnb ── */
+  document.querySelectorAll('.tier-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tier-toggle-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tier-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.panel).classList.add('active');
+    });
+  });
+
+  /* ── FAQ accordion ── */
+  document.querySelectorAll('.pr-faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.pr-faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+  </script>
+
+</body>
+</html>

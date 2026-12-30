@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refund Policy — NyumbaHub</title>
+  <link rel="icon" href="static/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+  /* ============================================================
+     REFUND POLICY PAGE — theme override + styles
+  ============================================================ */
+  :root { --rf-navy: #081C3A; --rf-navy-light: #0F2A52; --rf-orange: #FF6B00; }
+  .rf-page { background: var(--off-white); }
+  .rf-main { padding-top: 72px; padding-bottom: 60px; }
+
+  .rf-hero { background: linear-gradient(135deg, var(--rf-navy) 0%, var(--rf-navy-light) 100%); padding: 3.4rem 0 2.6rem; position: relative; overflow: hidden; }
+  .rf-hero::before { content: ''; position: absolute; top: -40%; right: -8%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,107,0,.12) 0%, transparent 65%); pointer-events: none; }
+  .rf-hero__eye { display: inline-flex; align-items: center; gap: .5rem; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #ffb98a; margin-bottom: .8rem; position: relative; z-index: 1; }
+  .rf-hero__title { font-size: clamp(1.7rem,3.4vw,2.4rem); font-weight: 900; color: #fff; letter-spacing: -.02em; margin-bottom: .6rem; position: relative; z-index: 1; }
+  .rf-hero__sub { font-size: .88rem; color: rgba(255,255,255,.65); max-width: 620px; line-height: 1.75; position: relative; z-index: 1; }
+  .rf-hero__updated { display: inline-flex; align-items: center; gap: .4rem; font-size: .74rem; color: rgba(255,255,255,.55); margin-top: 1rem; position: relative; z-index: 1; }
+
+  .rf-layout { display: grid; grid-template-columns: 260px 1fr; gap: 1.8rem; align-items: start; margin-top: 1.8rem; }
+  @media (max-width: 900px) { .rf-layout { grid-template-columns: 1fr; } }
+
+  .rf-toc { position: sticky; top: 96px; background: rgba(255,255,255,.7); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(8,28,58,.08); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); padding: 1.3rem 1.1rem; max-height: calc(100vh - 120px); overflow-y: auto; }
+  @media (max-width: 900px) { .rf-toc { position: static; max-height: none; margin-bottom: 1.2rem; } }
+  .rf-toc__title { font-size: .74rem; font-weight: 800; color: var(--rf-navy); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .8rem; padding: 0 .4rem; }
+  .rf-toc-link { display: flex; align-items: center; gap: .6rem; padding: .55rem .6rem; border-radius: var(--radius-sm); font-size: .78rem; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: var(--transition); }
+  .rf-toc-link:hover { background: rgba(8,28,58,.06); color: var(--rf-navy); }
+  .rf-toc-link.active { background: var(--rf-navy); color: #fff; }
+
+  .rf-section { background: #fff; border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); border: 1px solid var(--grey-100); padding: 2rem 2.2rem; margin-bottom: 1.3rem; scroll-margin-top: 96px; transition: box-shadow .3s ease; }
+  .rf-section:hover { box-shadow: var(--shadow-md); }
+  @media (max-width: 600px) { .rf-section { padding: 1.5rem 1.4rem; } }
+  .rf-section__head { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.1rem; }
+  .rf-section__icon { width: 38px; height: 38px; border-radius: 50%; background: var(--rf-navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: .95rem; flex-shrink: 0; }
+  .rf-section__title { font-size: 1.1rem; font-weight: 800; color: var(--rf-navy); }
+  .rf-section p { font-size: .87rem; color: var(--text-dark); line-height: 1.8; margin-bottom: .9rem; }
+  .rf-section p:last-child { margin-bottom: 0; }
+
+  .rf-refund-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; margin-top: 1rem; }
+  .rf-refund-summary__card { padding: 1rem 1.1rem; border-radius: var(--radius-lg); border: 1px solid; }
+  .rf-refund-summary__card h3 { font-size: .88rem; margin-bottom: .45rem; }
+  .rf-refund-summary__card ul { display: grid; gap: .35rem; margin: 0; padding-left: 1.1rem; }
+  .rf-refund-summary__card li { font-size: .78rem; line-height: 1.55; }
+  .rf-refund-summary__card--yes { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+  .rf-refund-summary__card--yes h3 { color: #166534; }
+  .rf-refund-summary__card--no { background: #fff5f5; border-color: #fecaca; color: #991b1b; }
+  .rf-refund-summary__card--no h3 { color: #991b1b; }
+  .rf-commission-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; margin: .9rem 0 1rem; }
+  .rf-commission-card { padding: .85rem 1rem; border: 1px solid var(--grey-100); border-radius: var(--radius-md); background: #fff; }
+  .rf-commission-card strong { display: block; color: var(--rf-navy); font-size: .8rem; }
+  .rf-commission-card span { color: var(--text-muted); font-size: .76rem; }
+  @media (max-width: 600px) { .rf-refund-summary, .rf-commission-grid { grid-template-columns: 1fr; } }
+
+  /* Refund outcome cards */
+  .rf-outcome-grid { display: flex; flex-direction: column; gap: .8rem; }
+  .rf-outcome-card { display: flex; align-items: center; gap: 1rem; background: var(--off-white); border-radius: var(--radius-lg); padding: 1.1rem 1.3rem; border: 1.5px solid var(--grey-100); }
+  .rf-outcome-icon { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .rf-outcome-icon i { font-size: 1.05rem; }
+  .rf-outcome-icon--full { background: rgba(22,163,74,.12); } .rf-outcome-icon--full i { color: var(--green); }
+  .rf-outcome-icon--partial { background: rgba(234,179,8,.14); } .rf-outcome-icon--partial i { color: #a16207; }
+  .rf-outcome-icon--none { background: rgba(220,38,38,.1); } .rf-outcome-icon--none i { color: var(--red); }
+  .rf-outcome-icon--info { background: rgba(8,28,58,.08); } .rf-outcome-icon--info i { color: var(--rf-navy); }
+  .rf-outcome-body { flex: 1; }
+  .rf-outcome-title { font-size: .86rem; font-weight: 700; color: var(--rf-navy); }
+  .rf-outcome-desc { font-size: .78rem; color: var(--text-muted); margin-top: 2px; line-height: 1.55; }
+  .rf-outcome-pct { font-size: .95rem; font-weight: 900; flex-shrink: 0; white-space: nowrap; }
+  .rf-outcome-pct--full { color: var(--green); }
+  .rf-outcome-pct--partial { color: #a16207; }
+  .rf-outcome-pct--none { color: var(--red); }
+
+  /* Cancellation timing table */
+  .rf-timing-table { width: 100%; border-collapse: collapse; margin-top: .8rem; font-size: .82rem; }
+  .rf-timing-table th { text-align: left; padding: .7rem .9rem; background: var(--rf-navy); color: #fff; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; }
+  .rf-timing-table th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+  .rf-timing-table th:last-child { border-radius: 0 var(--radius-sm) 0 0; }
+  .rf-timing-table td { padding: .8rem .9rem; border-bottom: 1px solid var(--grey-100); color: var(--text-dark); }
+  .rf-timing-table tr:last-child td { border-bottom: none; }
+  .rf-timing-table td.pct { font-weight: 800; }
+  .rf-timing-table td.pct--full { color: var(--green); }
+  .rf-timing-table td.pct--partial { color: #a16207; }
+  .rf-timing-table td.pct--none { color: var(--red); }
+  @media (max-width: 560px) { .rf-timing-table { display: block; overflow-x: auto; white-space: nowrap; } }
+
+  /* Non-refundable list */
+  .rf-nonrefund-list { display: flex; flex-direction: column; gap: .6rem; }
+  .rf-nonrefund-item { display: flex; align-items: flex-start; gap: .6rem; font-size: .86rem; color: var(--text-dark); line-height: 1.7; }
+  .rf-nonrefund-item i { color: var(--red); flex-shrink: 0; margin-top: 3px; font-size: .8rem; }
+
+  /* Processing time cards */
+  .rf-processing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
+  @media (max-width: 700px) { .rf-processing-grid { grid-template-columns: 1fr; } }
+  .rf-processing-card { background: var(--off-white); border-radius: var(--radius-lg); padding: 1.3rem 1.2rem; text-align: center; border: 1.5px solid var(--grey-100); }
+  .rf-processing-icon { width: 46px; height: 46px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-xs); display: flex; align-items: center; justify-content: center; margin: 0 auto .7rem; }
+  .rf-processing-icon i { color: var(--rf-navy); font-size: 1.1rem; }
+  .rf-processing-title { font-size: .88rem; font-weight: 800; color: var(--rf-navy); margin-bottom: .3rem; }
+  .rf-processing-time { font-size: .78rem; color: var(--text-muted); }
+  .rf-processing-time strong { color: var(--rf-orange); }
+
+  /* Callouts */
+  .rf-callout { display: flex; align-items: flex-start; gap: .8rem; background: rgba(8,28,58,.05); border: 1.5px solid rgba(8,28,58,.14); border-radius: var(--radius-lg); padding: 1.1rem 1.3rem; margin-bottom: 1.2rem; }
+  .rf-callout i { color: var(--rf-navy); font-size: 1.15rem; flex-shrink: 0; margin-top: 1px; }
+  .rf-callout p { font-size: .84rem; color: var(--rf-navy); line-height: 1.7; margin: 0; }
+  .rf-callout--green { background: rgba(22,163,74,.06); border-color: rgba(22,163,74,.22); }
+  .rf-callout--green i { color: var(--green); }
+  .rf-callout--green p { color: #15803D; }
+
+  .rf-contact-grid { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .rf-contact-item { display: flex; align-items: center; gap: .7rem; background: var(--off-white); border-radius: var(--radius-md); padding: .9rem 1.3rem; flex: 1; min-width: 220px; }
+  .rf-contact-item i { width: 38px; height: 38px; border-radius: 50%; background: var(--rf-navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: .9rem; flex-shrink: 0; }
+  .rf-contact-item a { font-size: .84rem; font-weight: 700; color: var(--rf-navy); text-decoration: none; }
+  .rf-contact-item a:hover { text-decoration: underline; }
+
+  .rf-fade { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+  .rf-fade.visible { opacity: 1; transform: none; }
+
+  body.rf-dark { background: #0B1526; }
+  body.rf-dark .rf-section, body.rf-dark .rf-toc { background: #12203A; border-color: #1E3050; }
+  body.rf-dark .rf-outcome-card, body.rf-dark .rf-processing-card { background: #1A2B4A; }
+  </style>
+  <script src="nh-api.js"></script>
+</head>
+<body class="rf-page">
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar" style="--navy:#081C3A;">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+        </a>
+        <nav class="navbar__links">
+          <a href="index.html">Home</a>
+          <a href="listings.html">Listings</a>
+          <a href="airbnb.html">Airbnb</a>
+          <a href="pricing.html">Pricing</a>
+        </nav>
+        <div class="navbar__actions">
+          <a href="notifications.html" class="notif-btn" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+          </a>
+          <a href="login.html" class="btn-nav-login">Login</a>
+          <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a><a href="listings.html">Listings</a><a href="airbnb.html">Airbnb</a>
+      <a href="pricing.html">Pricing</a><a href="login.html">Login</a><a href="signup.html">Sign Up</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="rf-hero">
+    <div class="container">
+      <div class="rf-hero__eye">Legal</div>
+      <h1 class="rf-hero__title">Refund Policy</h1>
+      <p class="rf-hero__sub">This Refund Policy explains how paid booking amounts, refundable security deposits, and optional paid services are handled. Read this policy alongside the terms agreed for each booking and the current Pricing page.</p>
+      <div class="rf-hero__updated"><i class="fa-regular fa-calendar"></i> Last updated: 7 December 2026</div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       MAIN
+  ============================================================ -->
+  <main class="rf-main">
+    <div class="container">
+      <div class="rf-layout">
+
+        <nav class="rf-toc" id="tocNav">
+          <div class="rf-toc__title">On This Page</div>
+          <a href="#r1" class="rf-toc-link" data-section="r1">Introduction</a>
+          <a href="#r2" class="rf-toc-link" data-section="r2">Subscription Refunds</a>
+          <a href="#r3" class="rf-toc-link" data-section="r3">Booking Refunds</a>
+          <a href="#r4" class="rf-toc-link" data-section="r4">Airbnb Refunds</a>
+          <a href="#r5" class="rf-toc-link" data-section="r5">Student Hostel Refunds</a>
+          <a href="#r6" class="rf-toc-link" data-section="r6">Duplicate Payments</a>
+          <a href="#r7" class="rf-toc-link" data-section="r7">Failed Transactions</a>
+          <a href="#r8" class="rf-toc-link" data-section="r8">Processing Time</a>
+          <a href="#r9" class="rf-toc-link" data-section="r9">Non-Refundable Situations</a>
+          <a href="#r10" class="rf-toc-link" data-section="r10">Contact</a>
+        </nav>
+
+        <div>
+
+          <!-- 1. INTRODUCTION -->
+          <section class="rf-section rf-fade" id="r1">
+            <div class="rf-section__head"><div class="rf-section__icon"><i class="fa-solid fa-file-invoice-dollar"></i></div><h2 class="rf-section__title">Introduction</h2></div>
+            <p>Refund eligibility applies to money actually captured and confirmed by the payment provider. The agreed booking cancellation terms, payment record, applicable tenancy or Host agreement, and applicable law determine the amount. No single cancellation percentage or provider processing deadline applies to every booking.</p>
+            <p><strong>Commission is charged to the owner, host, or seller under the published pricing model.</strong> Tenants, students, and guests do not pay a separate NyumbaHub commission. A customer refund does not automatically reverse or refund a provider-side commission; any commission or settlement adjustment is reviewed and recorded separately.</p>
+            <div class="rf-refund-summary" aria-label="Refundable and non-refundable amounts at a glance">
+              <div class="rf-refund-summary__card rf-refund-summary__card--yes"><h3>Refundable when the terms or payment record support it</h3><ul><li>Captured booking payment when the owner or Host declines before confirmation.</li><li>Duplicate confirmed charges and confirmed failed transactions where funds were deducted.</li><li>Security deposit balance, subject to documented deductions allowed by the agreement and applicable law.</li><li>Cancellation amounts where the disclosed booking terms or applicable law provide a refund.</li></ul></div>
+              <div class="rf-refund-summary__card rf-refund-summary__card--no"><h3>Not automatically refundable</h3><ul><li>Activated optional boosts or services, where the purchase terms and applicable law permit this.</li><li>Late cancellation or no-show amounts only where the accepted terms clearly provide for forfeiture and applicable law permits it.</li><li>Owner/host/seller commission as a separate customer charge; the customer does not pay it, and adjustments are handled separately.</li><li>Unpaid or expired reservations with no provider-confirmed charge have no payment amount to refund.</li></ul></div>
+            </div>
+          </section>
+
+          <!-- 2. SUBSCRIPTION REFUNDS -->
+          <section class="rf-section rf-fade" id="r2">
+            <div class="rf-section__head"><div class="rf-section__icon"><i class="fa-solid fa-receipt"></i></div><h2 class="rf-section__title">Subscription Refunds</h2></div>
+            <div class="rf-outcome-grid">
+              <div class="rf-outcome-card">
+                <div class="rf-outcome-icon rf-outcome-icon--none"><i class="fa-solid fa-xmark"></i></div>
+                <div class="rf-outcome-body"><div class="rf-outcome-title">Listing Subscriptions</div><div class="rf-outcome-desc">Listings on the commission model are free. If an optional paid plan is offered, its price and refund conditions are shown before purchase; eligibility follows those terms and applicable law.</div></div>
+                <div class="rf-outcome-pct rf-outcome-pct--partial">Per disclosed terms</div>
+              </div>
+              <div class="rf-outcome-card">
+                <div class="rf-outcome-icon rf-outcome-icon--none"><i class="fa-solid fa-xmark"></i></div>
+                <div class="rf-outcome-body"><div class="rf-outcome-title">Boost Packages</div><div class="rf-outcome-desc">Silver, Gold, Platinum and Diamond boosts are generally not refundable after activation because visibility starts immediately, subject to the terms shown at purchase and applicable law. If a paid boost was not activated, request a review.</div></div>
+                <div class="rf-outcome-pct rf-outcome-pct--none">Non-Refundable</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. BOOKING REFUNDS -->
+          <section class="rf-section rf-fade" id="r3">
+            <div class="rf-section__head"><div class="rf-section__icon"><i class="fa-regular fa-calendar-check"></i></div><h2 class="rf-section__title">Booking Refunds</h2></div>
+            <div class="rf-callout rf-callout--green">
+              <i class="fa-solid fa-shield-halved"></i>
+              <p><strong>Property viewing requests are free.</strong> A student security deposit or stay amount may be collected through the approved payment provider. Tenants, students, and guests pay no separate NyumbaHub commission; commission is charged to the owner or host using the pricing base described on the Pricing page. Security deposits are separate from commission.</p>
+            </div>
+            <p><strong>Commission bases:</strong> these are owner-, host-, or seller-side charges, not separate customer fees. Refundable security deposits are excluded. The commission rate does not define or reduce the customer’s refund entitlement.</p>
+            <div class="rf-commission-grid" aria-label="NyumbaHub commission rates">
+              <div class="rf-commission-card"><strong>Residential rentals · 10%</strong><span>Of the first month’s rent.</span></div>
+              <div class="rf-commission-card"><strong>Commercial spaces · 10%</strong><span>Of the first month’s rent.</span></div>
+              <div class="rf-commission-card"><strong>Student hostels · 10%</strong><span>Of one month’s equivalent rent only; not the semester total or refundable security deposit.</span></div>
+              <div class="rf-commission-card"><strong>Airbnb and short stays · 12%</strong><span>Of gross booking value.</span></div>
+              <div class="rf-commission-card"><strong>Property sales · 2.4%</strong><span>Of gross selling price.</span></div>
+            </div>
+            <div class="rf-outcome-grid">
+              <div class="rf-outcome-card">
+                <div class="rf-outcome-icon rf-outcome-icon--full"><i class="fa-solid fa-check"></i></div>
+                <div class="rf-outcome-body"><div class="rf-outcome-title">Booking Request Declined</div><div class="rf-outcome-desc">If a Landlord or Host declines before confirming the booking, any provider-confirmed amount captured for it is refundable through the original payment channel.</div></div>
+                <div class="rf-outcome-pct rf-outcome-pct--full">Refundable</div>
+              </div>
+              <div class="rf-outcome-card">
+                <div class="rf-outcome-icon rf-outcome-icon--full"><i class="fa-solid fa-check"></i></div>
+                <div class="rf-outcome-body"><div class="rf-outcome-title">Booking Cancelled by Landlord</div><div class="rf-outcome-desc">If a confirmed booking is cancelled by the Landlord or Host, the customer’s refund follows the agreed booking terms and any applicable tenancy or Host agreement. Any commission or settlement change is reviewed separately and is not automatic.</div></div>
+                <div class="rf-outcome-pct rf-outcome-pct--full">Per booking terms</div>
+              </div>
+              <div class="rf-outcome-card">
+                <div class="rf-outcome-icon rf-outcome-icon--partial"><i class="fa-solid fa-clock"></i></div>
+                <div class="rf-outcome-body"><div class="rf-outcome-title">Booking Cancelled by Tenant</div><div class="rf-outcome-desc">The refund amount follows the cancellation terms agreed for that booking. No fixed percentage applies across all booking types.</div></div>
+                <div class="rf-outcome-pct rf-outcome-pct--partial">Depends on Timing</div>
+              </div>
+            </div>
+
+            <p>A 48-hour payment deadline starts only when NyumbaHub creates a temporary unit or selected-date lock, after owner approval where required. If the deadline expires without verified payment, the reservation expires. Any provider response still pending must be reconciled before inventory is released. Sales and viewing appointments do not use the 48-hour timer.</p>
+            <p class="rf-callout rf-callout--green">Before paying, review the cancellation terms shown for that booking. Viewing requests are free. A refundable rental or student security deposit is separate from rent and commission; the refundable balance follows the written agreement, documented permitted deductions, and applicable law.</p>
+          </section>
+
+          <!-- 4. AIRBNB REFUNDS -->
+          <section class="rf-section rf-fade" id="r4">
+            <div class="rf-section__head"><div class="rf-section__icon"><i class="fa-solid fa-suitcase-rolling"></i></div><h2 class="rf-section__title">Airbnb Refunds</h2></div>
+            <div class="rf-outcome-grid">
+              <div class="rf-outcome-card">
+                <div class="rf-outcome-icon rf-outcome-icon--partial"><i class="fa-solid fa-house"></i></div>
+                <div class="rf-outcome-body"><div class="rf-outcome-title">Before Check-In</div><div class="rf-outcome-desc">For a short stay, refund eligibility follows the cancellation terms agreed with the Host and applicable law. The host commission is 12% of gross booking value. A provider-confirmed guest refund does not automatically reverse commission; any adjustment is reviewed and recorded separately during settlement.</div></div>
+                <div class="rf-outcome-pct rf-outcome-pct--partial">Per Host Policy</div>
+              </div>
+              <div class="rf-outcome-card">
+                <div class="rf-outcome-icon rf-outcome-icon--none"><i class="fa-solid fa-door-open"></i></div>
+                <div class="rf-outcome-body"><div class="rf-outcome-title">After Check-In</div><div class="rf-outcome-desc">After check-in, refund requests are reviewed against the Host’s policy and the reported circumstances. Contact Support promptly for a verified property or safety issue.</div></div>
+                <div class="rf-outcome-pct rf-outcome-pct--none">Review per policy</div>
+              </div>
+            </div>
+            <p style="margin-top:.9rem;font-size:.78rem;color:var(--text-muted);">The Host’s cancellation terms and any applicable law continue to apply.</p>
+          </section>
+
+          <!-- 5. STUDENT HOSTEL REFUNDS -->
+          <section class="rf-section rf-fade" id="r5">
+            <div class="rf-section__head"><div class="rf-section__icon"><i class="fa-solid fa-building-columns"></i></div><h2 class="rf-section__title">Student Hostel Refunds</h2></div>
+            <div class="rf-outcome-grid">
+              <div class="rf-outcome-card">
+                <div class="rf-outcome-icon rf-outcome-icon--full"><i class="fa-solid fa-check"></i></div>
+                <div class="rf-outcome-body"><div class="rf-outcome-title">Student Rent and Security Deposit</div><div class="rf-outcome-desc">If the owner rejects before confirmation, any captured booking payment is refundable. The security deposit is held separately and its refundable balance follows the written hostel terms and applicable law, less documented permitted deductions. The 10% owner commission is based on one month’s equivalent rent, not the semester total or deposit.</div></div>
+                <div class="rf-outcome-pct rf-outcome-pct--full">Refundable if rejected</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. DUPLICATE PAYMENTS -->
+          <section class="rf-section rf-fade" id="r6">
+            <div class="rf-section__head"><div class="rf-section__icon"><i class="fa-regular fa-copy"></i></div><h2 class="rf-section__title">Duplicate Payments</h2></div>
+            <div class="rf-outcome-grid">
+              <div class="rf-outcome-card">
+                <div class="rf-outcome-icon rf-outcome-icon--full"><i class="fa-solid fa-check"></i></div>
+                <div class="rf-outcome-body"><div class="rf-outcome-title">Accidental Duplicate Charge</div><div class="rf-outcome-desc">If the provider confirms that the same subscription, boost, or booking was charged twice, the duplicate amount is refundable through the original payment channel.</div></div>
+                <div class="rf-outcome-pct rf-outcome-pct--full">Refundable</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. FAILED TRANSACTIONS -->
+          <section class="rf-section rf-fade" id="r7">
+            <div class="rf-section__head"><div class="rf-section__icon"><i class="fa-solid fa-triangle-exclamation"></i></div><h2 class="rf-section__title">Failed Transactions</h2></div>
+            <p>If the provider reports a failed payment but confirms that funds were deducted, that amount is eligible for reversal. Contact Refund Support with the provider reference. A reversal is complete only after provider confirmation; screenshots alone do not establish payment or reversal.</p>
+          </section>
+
+          <!-- 8. PROCESSING TIME -->
+          <section class="rf-section rf-fade" id="r8">
+            <div class="rf-section__head"><div class="rf-section__icon"><i class="fa-regular fa-clock"></i></div><h2 class="rf-section__title">Refund Processing Time</h2></div>
+            <p>Once a refund is approved, Support will share the provider’s expected processing window. The payment provider controls when the funds appear in the original account.</p>
+            <div class="rf-processing-grid">
+              <div class="rf-processing-card">
+                <div class="rf-processing-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                <div class="rf-processing-title">M-Pesa</div>
+                <div class="rf-processing-time">Provider estimate shared after approval</div>
+              </div>
+              <div class="rf-processing-card">
+                <div class="rf-processing-icon"><i class="fa-solid fa-building-columns"></i></div>
+                <div class="rf-processing-title">Bank Transfer</div>
+                <div class="rf-processing-time">Provider estimate shared after approval</div>
+              </div>
+              <div class="rf-processing-card">
+                <div class="rf-processing-icon"><i class="fa-regular fa-credit-card"></i></div>
+                <div class="rf-processing-title">Cards</div>
+                <div class="rf-processing-time">Provider estimate shared after approval</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 9. NON-REFUNDABLE SITUATIONS -->
+          <section class="rf-section rf-fade" id="r9">
+            <div class="rf-section__head"><div class="rf-section__icon"><i class="fa-solid fa-ban"></i></div><h2 class="rf-section__title">Non-Refundable Situations</h2></div>
+            <p>The following amounts are not automatically refundable. For cancellations and no-shows, a deduction or forfeiture applies only if it was clearly disclosed and accepted for that booking and is permitted by applicable law:</p>
+            <div class="rf-nonrefund-list">
+              <div class="rf-nonrefund-item"><i class="fa-solid fa-xmark"></i> A no-show amount only where the booking’s accepted cancellation terms clearly state the consequence and applicable law allows it.</div>
+              <div class="rf-nonrefund-item"><i class="fa-solid fa-xmark"></i> A late-cancellation amount only where the disclosed terms provide for it; there is no single platform-wide 24-hour rule.</div>
+              <div class="rf-nonrefund-item"><i class="fa-solid fa-xmark"></i> A completed stay or service already used, except where the agreed terms or applicable law provide a remedy.</div>
+              <div class="rf-nonrefund-item"><i class="fa-solid fa-xmark"></i> An activated visibility boost, subject to the purchase terms and applicable law.</div>
+              <div class="rf-nonrefund-item"><i class="fa-solid fa-xmark"></i> An amount tied to a false or fraudulent refund claim; this does not remove any separate rights relating to a valid payment or dispute.</div>
+            </div>
+          </section>
+
+          <!-- 10. CONTACT -->
+          <section class="rf-section rf-fade" id="r10">
+            <div class="rf-section__head"><div class="rf-section__icon"><i class="fa-solid fa-headset"></i></div><h2 class="rf-section__title">Contact</h2></div>
+            <p>Nothing in this policy limits rights or remedies available under applicable Kenyan law. Have a question about a refund? Contact Refund Support with the booking and payment references.</p>
+            <div class="rf-contact-grid">
+              <div class="rf-contact-item"><i class="fa-solid fa-headset"></i> <a href="mailto:support@nyumbahub.co.ke">Refund Support</a></div>
+              <div class="rf-contact-item"><i class="fa-regular fa-envelope"></i> <a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a></div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  <section class="rf-section" id="refundPortal" style="max-width:1100px;margin:0 auto 32px;padding:0 20px">
+    <div class="rf-section__head"><div class="rf-section__icon"><i class="fa-solid fa-rotate-left"></i></div><h2 class="rf-section__title">Request or review a refund</h2></div>
+    <p>Enter the reference for a provider-confirmed payment. A booking receipt alone is not proof that money was paid. Submitting a request starts a review and does not confirm a refund.</p>
+    <p id="refundNotice" role="status" aria-live="polite"></p>
+    <form id="refundRequestForm" style="display:grid;gap:12px;max-width:720px">
+      <label>Payment reference<input name="paymentId" required placeholder="Payment E-ID or reference"></label>
+      <label>Refund amount in KSh (leave blank to request the remaining balance)<input name="amount" type="number" min="1" step="1"></label>
+      <label>Reason and booking reference<textarea name="reason" minlength="10" required rows="4"></textarea></label>
+      <button type="submit">Submit refund request</button>
+    </form>
+    <h2 style="margin-top:28px">Refund records</h2><div id="refundRequestList" aria-live="polite"></div>
+    <p>For an approved request, an administrator records the payment provider’s confirmed refund reference and amount. The page does not claim that money was returned before provider confirmation.</p>
+  </section>
+  <style>#refundRequestForm label,.refund-card form label{display:grid;gap:6px;font-weight:600}#refundRequestForm input,#refundRequestForm textarea,.refund-card input,.refund-card textarea,.refund-card select{box-sizing:border-box;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}#refundRequestForm button,.refund-card button{width:max-content;border:0;border-radius:999px;padding:11px 16px;background:#0a1f44;color:#fff;font-weight:700;cursor:pointer}.refund-card{background:#fff;border:1px solid #dbe2eb;border-radius:12px;padding:16px;margin:14px 0}.refund-card form{display:grid;gap:10px;margin-top:14px}</style>  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="static/Logo-Mark.png" alt="NyumbaHub"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               style="height:52px;width:auto;object-fit:contain;">
+          <div class="navbar__logo-text" style="display:none;">
+            <span class="navbar__logo-name">nyumba<em>Hub</em></span>
+            <span class="navbar__logo-tagline"><svg class="brand-spear brand-spear--left" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,4 14,2 26,2 26,6 14,6"/></svg><span class="brand-tagline-copy">Find.Connect.live</span><svg class="brand-spear brand-spear--right" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><polygon points="0,2 12,2 26,4 12,6 0,6"/></svg></span>
+          </div>
+          <p class="footer__tagline">Kenya's trusted marketplace for rentals, property sales and Airbnb stays. Find. Connect. Live.</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="footer__social-btn" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div><div class="footer__col-title">Company</div><div class="footer__links"><a href="about.html">About Us</a><a href="listings.html">All Listings</a><a href="pricing.html">Pricing Plans</a></div></div>
+        <div><div class="footer__col-title">Support</div><div class="footer__links"><a href="help.html">Help Centre</a><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="refunds.html">Refund Policy</a><a href="payment-policy.html">Payment Policy</a><a href="anti-circumvention.html">Case and Appeal Policy</a></div></div>
+        <div><div class="footer__col-title">Contact</div><div class="footer__links"><a href="messages.html">Send a Message</a><a href="tel:+254742125812">+254 742 125 812</a><a href="mailto:support@nyumbahub.co.ke">support@nyumbahub.co.ke</a></div></div>
+      </div>
+      <div class="footer__bottom"><p>© 2026 NyumbaHub. Find • Connect • Live. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script>
+  document.getElementById('hamburger').addEventListener('click', function () {
+    this.classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+  (function () {
+    const badge = document.getElementById('notifBadge');
+    const count = 0;
+    if (count > 0) { badge.textContent = count > 9 ? '9+' : count; badge.style.display = 'flex'; }
+  })();
+  const rfRO = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.rf-fade').forEach(el => rfRO.observe(el));
+
+  const rfSections = document.querySelectorAll('.rf-section');
+  const rfTocLinks = document.querySelectorAll('.rf-toc-link');
+  const rfTocObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) rfTocLinks.forEach(link => link.classList.toggle('active', link.dataset.section === entry.target.id));
+    });
+  }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+  rfSections.forEach(sec => rfTocObserver.observe(sec));
+  rfTocLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById(link.dataset.section)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  </script>
+
+  <script src="refund-center.js"></script>
+</body>
+</html>
